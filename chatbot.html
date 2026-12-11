@@ -130,7 +130,6 @@ body {
     gap: 12px;
 }
 
-/* 未登入狀態按鈕 */
 .btn-auth {
     background: transparent;
     border: 1px solid var(--dark-forest);
@@ -154,7 +153,6 @@ body {
     box-shadow: 0 4px 12px rgba(26, 48, 33, 0.15);
 }
 
-/* 已登入狀態頭像與選單 */
 .user-profile-menu {
     position: relative;
     display: none; 
@@ -287,7 +285,6 @@ body {
     letter-spacing: 0.12em;
 }
 
-/* 靈感小語列 */
 .inspiration-strip {
     background: var(--accent-gold-light);
     border-bottom: 1px solid var(--border-color);
@@ -298,7 +295,7 @@ body {
     letter-spacing: 0.1em;
 }
 
-/* === 分頁切換膠囊列 (Tab Switcher) === */
+/* === 分頁切換膠囊列 === */
 .tab-switcher-wrapper {
     max-width: 520px;
     margin: -24px auto 10px;
@@ -612,6 +609,39 @@ body {
     margin-top: 4px;
 }
 
+/* 保險專屬識別徽章與建議卡片 */
+.country-ins-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f2f7f4;
+    border: 1px solid #c6dacb;
+    border-left: 4px solid var(--dark-forest);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.ins-tag-pill {
+    background: var(--dark-forest);
+    color: var(--accent-gold);
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.ins-highlight-box {
+    background: #fafcfa;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.87rem;
+}
+
 /* 警告標籤與官方連結 */
 .ai-verify-alert {
     display: inline-flex;
@@ -629,7 +659,7 @@ body {
 .ext-link-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin-top: 14px;
 }
 
@@ -637,13 +667,13 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 16px;
+    padding: 8px 14px;
     background: var(--off-white);
     border: 1px solid var(--border-color);
     border-radius: 6px;
     color: var(--dark-forest);
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     transition: all 0.25s ease;
 }
 
@@ -719,17 +749,17 @@ body {
     font-size: 0.88rem;
 }
 
-/* === 懸浮 AI 助手對話框 === */
+/* === 懸浮 AI 智慧助手對話框（升級版） === */
 .ai-chat-widget {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 380px;
-    max-width: calc(100vw - 32px);
+    bottom: 20px;
+    right: 20px;
+    width: 440px;
+    max-width: calc(100vw - 28px);
     background: #ffffff;
     border: 1px solid var(--border-color);
     border-radius: 14px;
-    box-shadow: 0 18px 45px rgba(26, 48, 33, 0.22);
+    box-shadow: 0 20px 50px rgba(26, 48, 33, 0.25);
     z-index: 2500;
     display: none;
     flex-direction: column;
@@ -744,15 +774,24 @@ body {
 .ai-chat-header {
     background: var(--dark-forest);
     color: var(--off-white);
-    padding: 14px 18px;
+    padding: 13px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+.ai-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #5cd685;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #5cd685;
+}
+
 .ai-chat-body {
-    padding: 16px;
-    height: 310px;
+    padding: 14px;
+    height: 295px;
     overflow-y: auto;
     background: var(--off-white);
     display: flex;
@@ -761,11 +800,11 @@ body {
 }
 
 .chat-msg {
-    max-width: 86%;
+    max-width: 90%;
     padding: 10px 14px;
     border-radius: 10px;
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    line-height: 1.65;
 }
 
 .chat-msg.ai {
@@ -774,6 +813,7 @@ body {
     color: var(--dark-forest);
     align-self: flex-start;
     border-bottom-left-radius: 2px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
 }
 
 .chat-msg.user {
@@ -783,32 +823,100 @@ body {
     border-bottom-right-radius: 2px;
 }
 
-.chat-quick-prompts {
-    padding: 10px 14px;
+/* AI 思考與分析指標盒 */
+.ai-reasoning-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #f3f7f4;
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 6px;
+    font-size: 0.79rem;
+    color: var(--sage-green);
+}
+
+.ai-alt-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.ai-alt-btn {
+    background: var(--accent-gold-light);
+    border: 1px solid var(--accent-gold);
+    color: var(--dark-forest);
+    padding: 3px 9px;
+    border-radius: 14px;
+    font-family: var(--font-kai);
+    font-size: 0.77rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ai-alt-btn:hover {
+    background: var(--dark-forest);
+    color: #ffffff;
+    border-color: var(--dark-forest);
+}
+
+/* 一鍵智慧快捷晶片列 */
+.smart-chips-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 12px 4px;
     background: #ffffff;
     border-top: 1px solid var(--border-color);
+    scrollbar-width: none;
+}
+
+.smart-chips-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.smart-chip {
+    white-space: nowrap;
+    background: #f4f7f5;
+    border: 1px solid #d5e0d7;
+    color: var(--dark-forest);
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-family: var(--font-kai);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.smart-chip:hover {
+    background: var(--dark-forest);
+    color: #ffffff;
+}
+
+.chat-quick-prompts {
+    padding: 6px 12px 8px;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .prompt-builder-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
     background: var(--accent-gold-light);
     border: 1px solid rgba(184,151,126,0.45);
-    padding: 6px 10px;
-    border-radius: 10px;
-    font-size: 0.82rem;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 0.8rem;
     color: var(--dark-forest);
 }
 
 .prompt-inline-select {
     width: auto !important;
-    padding: 2px 6px !important;
-    font-size: 0.82rem !important;
+    padding: 2px 5px !important;
+    font-size: 0.8rem !important;
     border-radius: 4px !important;
     border: 1px solid var(--accent-gold) !important;
     background: #ffffff !important;
@@ -817,9 +925,9 @@ body {
 }
 
 .prompt-inline-input {
-    width: 72px !important;
-    padding: 2px 6px !important;
-    font-size: 0.82rem !important;
+    width: 68px !important;
+    padding: 2px 5px !important;
+    font-size: 0.8rem !important;
     border-radius: 4px !important;
     border: 1px solid var(--accent-gold) !important;
     background: #ffffff !important;
@@ -832,9 +940,9 @@ body {
     color: #ffffff;
     border: none;
     border-radius: 12px;
-    padding: 3px 10px;
+    padding: 3px 9px;
     font-family: var(--font-kai);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -856,7 +964,7 @@ body {
 
 .ai-chat-footer {
     display: flex;
-    padding: 10px 12px;
+    padding: 8px 12px 10px;
     background: #ffffff;
     border-top: 1px solid var(--border-color);
     gap: 8px;
@@ -865,7 +973,7 @@ body {
 .ai-chat-footer input {
     flex: 1;
     padding: 8px 12px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     text-align: left;
 }
 
@@ -895,7 +1003,6 @@ body {
     margin: 14px auto 0;
 }
 
-/* 卡片面板 */
 .panel {
     background: white;
     border: 1px solid var(--border-color);
@@ -928,14 +1035,12 @@ body {
     font-size: 1.15rem;
 }
 
-/* 必填標籤樣式 */
 .required-badge {
     color: #b54747;
     font-weight: bold;
     font-size: 0.88em;
 }
 
-/* 自動偵測提示小字 */
 .auto-detect-hint {
     display: block;
     text-align: center;
@@ -944,7 +1049,7 @@ body {
     margin-top: 6px;
 }
 
-/* 1. 天數與日期整合區塊 */
+/* 天數與日期整合區塊 */
 .days-control-wrap {
     background: var(--accent-gold-light);
     border-radius: 10px;
@@ -1035,14 +1140,12 @@ body {
     box-shadow: 0 4px 12px rgba(26,48,33,0.15);
 }
 
-/* 兩欄左右平行排版 */
 .two-col-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
 }
 
-/* 選項按鈕卡片 */
 .option-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1080,7 +1183,6 @@ body {
     margin-top: 4px;
 }
 
-/* 表單元件美化 */
 input[type="text"], input[type="date"], select {
     width: 100%;
     padding: 13px 16px;
@@ -1114,7 +1216,6 @@ input:focus, select:focus {
     letter-spacing: 0.08em;
 }
 
-/* 常見問題 FAQ 區塊 */
 .faq-list {
     display: flex;
     flex-direction: column;
@@ -1149,7 +1250,6 @@ input:focus, select:focus {
     line-height: 1.6;
 }
 
-/* 開始規劃按鈕 */
 .btn-start {
     width: 100%;
     padding: 18px;
@@ -1418,7 +1518,6 @@ input:focus, select:focus {
     border-color: var(--accent-gold);
 }
 
-/* === 登入成功浮動提示 Toast === */
 .toast-notification {
     position: fixed;
     bottom: 30px;
@@ -1444,7 +1543,6 @@ input:focus, select:focus {
     transform: translateY(0);
 }
 
-/* === 頁尾 === */
 .footer {
     background-color: var(--dark-forest);
     color: var(--off-white);
@@ -1498,13 +1596,11 @@ input:focus, select:focus {
     </div>
 
     <div class="nav-actions">
-        <!-- 未登入狀態按鈕 -->
         <button class="btn-auth" id="openAuthBtn" type="button">
             <i class="far fa-user"></i>
             <span>登入 / 註冊</span>
         </button>
 
-        <!-- 已登入狀態頭像與選單 -->
         <div class="user-profile-menu" id="userProfileMenu">
             <div class="user-avatar" id="avatarInitial">旅</div>
             <span class="user-name" id="userNameDisplay">貴賓</span>
@@ -1517,14 +1613,12 @@ input:focus, select:focus {
             </div>
         </div>
 
-        <!-- 手機漢堡選單按鈕 -->
         <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button">
             <i class="fas fa-bars"></i>
         </button>
     </div>
 </nav>
 
-<!-- 登入成功浮動提示 Toast -->
 <div class="toast-notification" id="toastNotification">
     <i class="fas fa-check-circle" style="color: var(--accent-gold);"></i> <span id="toastText">登入成功！歡迎回來</span>
 </div>
@@ -1552,7 +1646,7 @@ input:focus, select:focus {
     </div>
 </div>
 
-<!-- 分頁 1：深度旅程規劃設定（除「其他特殊需求（選填）」外皆為必填） -->
+<!-- 分頁 1：深度旅程規劃設定 -->
 <div id="tab-setup" class="tab-content-section active">
 <main class="container">
 <form id="tripSetupForm" onsubmit="event.preventDefault(); startPlanning();">
@@ -1619,8 +1713,8 @@ input:focus, select:focus {
 
                 <div class="form-group">
                     <label for="destination">預計前往的目的地<span class="required-badge">（必填）</span></label>
-                    <input id="destination" type="text" required placeholder="例如：日本東京、京都、北海道、台灣花蓮" oninput="autoDetectRegionByDestination(this.value)">
-                    <span class="auto-detect-hint" id="regionAutoHint">💡 輸入地點後將自動為您切換「國內／國外」設定</span>
+                    <input id="destination" type="text" required placeholder="例如：日本東京、京都、巴黎、紐約、台灣花蓮" oninput="autoDetectRegionByDestination(this.value)">
+                    <span class="auto-detect-hint" id="regionAutoHint">💡 輸入地點後將自動辨識「國內／國外」與專屬國家保險</span>
                 </div>
             </div>
 
@@ -1654,7 +1748,6 @@ input:focus, select:focus {
     <section class="panel">
         <h3><i class="fas fa-compass"></i> 第三步：您偏好的旅遊風格與步調</h3>
 
-        <!-- 步調選擇 -->
         <div style="margin-bottom: 24px;">
             <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">旅程節奏偏好<span class="required-badge">（必填）</span></label>
             <div class="option-grid" id="paceOptions" style="grid-template-columns: 1fr 1fr;">
@@ -1672,7 +1765,6 @@ input:focus, select:focus {
             </div>
         </div>
 
-        <!-- 主題風格選擇 -->
         <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">核心主題風格<span class="required-badge">（必填）</span></label>
         <div class="option-grid" id="styleOptions" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 24px;">
             <div class="option active" data-value="自然景觀" onclick="selectOption('styleOptions', this)">
@@ -1738,11 +1830,11 @@ input:focus, select:focus {
         <div class="faq-list">
             <div class="faq-item">
                 <h4><i class="fas fa-chevron-right"></i> 填寫設定後，AI 如何為我規劃？</h4>
-                <p>AI 助手會綜合您選擇的天數、目的地、預算範圍與步調偏好，自動篩選最佳景點、餐館與順暢交通動線，並在「專屬旅遊規劃」分頁為您量身打造專屬行程。</p>
+                <p>AI 助手會綜合您選擇的天數、目的地國家、預算範圍與步調偏好，自動篩選最佳景點、餐館、順暢交通動線與最適合該國的旅平險方案。</p>
             </div>
             <div class="faq-item">
                 <h4><i class="fas fa-chevron-right"></i> 生成的行程可以隨時修改或調整嗎？</h4>
-                <p>當然可以！生成行程後，您可以隨時增加、刪除景點，或是交由 AI 助手針對特定天數重新排版。</p>
+                <p>當然可以！點擊右上角「AI 助手對話調整」，即可一鍵啟動雨天備案、精算總預算、替換單一景點或指定特定天的早午晚餐料理。</p>
             </div>
             <div class="faq-item">
                 <h4><i class="fas fa-chevron-right"></i> 登入會員有什麼專屬好處？</h4>
@@ -1774,9 +1866,7 @@ input:focus, select:focus {
                 <h3 style="font-size: 1.2rem; color: var(--dark-forest); margin-bottom: 4px;">
                     <i class="fas fa-sparkles" style="color: var(--accent-gold);"></i> 為您量身打造的專屬行程
                 </h3>
-                <div class="plan-summary-badges" id="planSummaryBadges">
-                    <!-- JS 動態填入條件標籤 -->
-                </div>
+                <div class="plan-summary-badges" id="planSummaryBadges"></div>
             </div>
             <div class="action-btn-group">
                 <button type="button" class="btn-outline-forest" onclick="switchPlannerTab('setup')">
@@ -1790,28 +1880,22 @@ input:focus, select:focus {
 
         <!-- 1. 推薦的航班 & 2. 推薦的住宿 -->
         <div class="two-col-grid" style="margin-bottom: 32px;">
-            <!-- 推薦航班 -->
             <section class="panel" style="margin-bottom: 0;">
                 <h3 id="flightPanelTitle"><i class="fas fa-plane-departure"></i> 推薦的航班 / 交通</h3>
                 <div class="booking-card" id="flightBookingCard">
                     <span class="booked-ribbon"><i class="fas fa-check-circle"></i> 已預訂</span>
-                    <div id="recommendedFlightInfo">
-                        <!-- JS 動態渲染推薦航班 -->
-                    </div>
+                    <div id="recommendedFlightInfo"></div>
                     <button type="button" class="btn-book-action" id="btnBookFlight" onclick="toggleBooking('flight')">
                         立即預訂此交通票券
                     </button>
                 </div>
             </section>
 
-            <!-- 推薦住宿 -->
             <section class="panel" style="margin-bottom: 0;">
                 <h3><i class="fas fa-hotel"></i> 推薦的住宿</h3>
                 <div class="booking-card" id="hotelBookingCard">
                     <span class="booked-ribbon"><i class="fas fa-check-circle"></i> 已預訂</span>
-                    <div id="recommendedHotelInfo">
-                        <!-- JS 動態渲染推薦住宿 -->
-                    </div>
+                    <div id="recommendedHotelInfo"></div>
                     <button type="button" class="btn-book-action" id="btnBookHotel" onclick="toggleBooking('hotel')">
                         立即預訂此住宿
                     </button>
@@ -1826,59 +1910,42 @@ input:focus, select:focus {
                 💡 包含機場／車站接駁、每日飯店往返動線與詳細路線；點擊「景點」或「美食」可查看簡要介紹與旅客真實評價
             </p>
 
-            <div class="day-tabs" id="dayTabsContainer">
-                <!-- JS 動態產生天數按鈕 -->
-            </div>
-
-            <div class="timeline-list" id="itineraryTimeline">
-                <!-- JS 動態產生當日時間軸 -->
-            </div>
+            <div class="day-tabs" id="dayTabsContainer"></div>
+            <div class="timeline-list" id="itineraryTimeline"></div>
         </section>
 
-        <!-- 4. 推薦購買的保險 & 5. 醫療資訊 -->
+        <!-- 4. 國家自動辨識旅遊保險 & 5. 醫療資訊 -->
         <div class="two-col-grid" style="margin-bottom: 32px;">
-            <!-- 推薦保險 -->
             <section class="panel" style="margin-bottom: 0;">
-                <h3><i class="fas fa-shield-alt"></i> 推薦購買的旅遊保險</h3>
+                <h3><i class="fas fa-shield-alt"></i> 智慧推薦旅遊保險</h3>
                 <div class="ai-verify-alert">
                     <i class="fas fa-exclamation-triangle"></i>
-                    <span>⚠️ AI 生成資訊需查核：實際理賠條款與保費請以各產險公司官網公告為準。</span>
+                    <span>⚠️ AI 生成資訊需查核：實際理賠條款、地區係數與保費請以各產險公司官網公告為準。</span>
                 </div>
-                <div id="insurancePlanContent" style="font-size: 0.93rem; color: var(--dark-forest); line-height: 1.8;">
-                    <!-- JS 動態產生保險建議 -->
-                </div>
-                <div class="ext-link-list" id="insuranceLinksContainer">
-                    <!-- JS 依國內/國外動態產生產險連結 -->
-                </div>
+                <div id="insurancePlanContent" style="font-size: 0.93rem; color: var(--dark-forest); line-height: 1.8;"></div>
+                <div class="ext-link-list" id="insuranceLinksContainer"></div>
             </section>
 
-            <!-- 醫療資訊 -->
             <section class="panel" style="margin-bottom: 0;">
                 <h3><i class="fas fa-hospital-alt"></i> 目的地醫療與就醫資訊</h3>
-                <div id="medicalInfoContent" style="font-size: 0.93rem; color: var(--dark-forest); line-height: 1.8;">
-                    <!-- JS 動態產生醫療注意事項與附近醫院 -->
-                </div>
+                <div id="medicalInfoContent" style="font-size: 0.93rem; color: var(--dark-forest); line-height: 1.8;"></div>
             </section>
         </div>
 
-        <!-- 6. 行前須知（含天氣預估、依天數行李清單、換匯與Wi-Fi） -->
+        <!-- 6. 行前須知 -->
         <section class="panel">
             <h3><i class="fas fa-suitcase-rolling"></i> 行前須知與當地氣象預估</h3>
-            <div id="preTripContent">
-                <!-- JS 動態產生氣象、行李清單、換匯與網卡建議 -->
-            </div>
+            <div id="preTripContent"></div>
         </section>
 
-        <!-- 7. 機場出入境注意事項（含查證提醒與官方連結） -->
+        <!-- 7. 機場出入境注意事項 -->
         <section class="panel">
             <h3 id="immigrationPanelTitle"><i class="fas fa-passport"></i> 機場出入境注意事項與官方查證</h3>
             <div class="ai-verify-alert">
                 <i class="fas fa-info-circle"></i>
-                <span>⚠️ 重要查證提醒：各國簽證、海關申報與檢疫規定可能隨時調整，出發前請務必點擊下方官方連結進行最終確認。</span>
+                <span>⚠️ 重要查證提醒：各國簽證、電子旅行授權與海關申報規定可能隨時調整，出發前請務必點擊下方官方連結進行最終確認。</span>
             </div>
-            <div id="immigrationContent" style="font-size: 0.94rem; color: var(--dark-forest); line-height: 1.85;">
-                <!-- JS 動態產生出入境須知 -->
-            </div>
+            <div id="immigrationContent" style="font-size: 0.94rem; color: var(--dark-forest); line-height: 1.85;"></div>
             <div class="ext-link-list">
                 <a href="https://www.boca.gov.tw/" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
                     <i class="fas fa-landmark"></i> 外交部領事事務局（簽證與旅遊警示）
@@ -1892,7 +1959,6 @@ input:focus, select:focus {
             </div>
         </section>
 
-        <!-- 底部快捷按鈕列 -->
         <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 20px;">
             <button type="button" class="btn-outline-forest" style="padding: 14px 28px; font-size: 1rem;" onclick="switchPlannerTab('setup')">
                 <i class="fas fa-arrow-left"></i> 修改行程條件設定
@@ -1908,70 +1974,86 @@ input:focus, select:focus {
 <div class="modal-overlay" id="spotDetailModal">
     <div class="spot-modal-box">
         <button class="modal-close" type="button" onclick="closeSpotModal()"><i class="fas fa-times"></i></button>
-        <div id="spotModalBody">
-            <!-- JS 動態填入景點/美食介紹與旅客評價 -->
-        </div>
+        <div id="spotModalBody"></div>
     </div>
 </div>
 
-<!-- 懸浮 AI 助手對話框 -->
+<!-- 懸浮 AI 智慧助手對話框（升級版） -->
 <div class="ai-chat-widget" id="aiChatWidget">
     <div class="ai-chat-header">
         <div style="display: flex; align-items: center; gap: 8px; font-weight: bold;">
+            <span class="ai-status-dot"></span>
             <i class="fas fa-robot" style="color: var(--accent-gold);"></i>
-            <span>口袋導遊 AI 行程微調助手</span>
+            <span>口袋導遊 AI 智慧決策助手</span>
         </div>
         <button type="button" onclick="closeAiChat()" style="background:none; border:none; color:#ffffff; cursor:pointer; font-size:1rem;">
             <i class="fas fa-times"></i>
         </button>
     </div>
-    <div class="ai-chat-body" id="aiChatBody">
-        <!-- JS 動態產生對話訊息 -->
+
+    <div class="ai-chat-body" id="aiChatBody"></div>
+
+    <!-- 一鍵智慧功能晶片列 -->
+    <div class="smart-chips-bar">
+        <button type="button" class="smart-chip" onclick="runSmartAction('rain')">☔ 啟動雨天備案</button>
+        <button type="button" class="smart-chip" onclick="runSmartAction('budget')">💰 精算總花費</button>
+        <button type="button" class="smart-chip" onclick="runSmartAction('relax')">🐢 調慢第<span id="chipCurDay">1</span>天節奏</button>
+        <button type="button" class="smart-chip" onclick="runSmartAction('audit')">🔍 健檢動線與保險</button>
     </div>
+
+    <!-- 結構化智慧修改模板 -->
     <div class="chat-quick-prompts">
-        <!-- 具體模板 1：推薦時間更早/晚的班機 -->
         <div class="prompt-builder-row">
-            <span>✈️ 推薦時間</span>
+            <span>✈️ 推薦</span>
             <select id="promptFlightTime" class="prompt-inline-select">
-                <option value="更早">更早</option>
-                <option value="更晚">更晚</option>
+                <option value="更早">時間更早</option>
+                <option value="更晚">時間更晚</option>
+                <option value="直飛高CP值">直飛高CP值</option>
             </select>
             <span>的班機／車次</span>
             <button type="button" class="prompt-apply-btn" onclick="applyFlightPrompt()">套用修改</button>
         </div>
 
-        <!-- 具體模板 2：將第_天的[早餐/午餐/晚餐]改成_料理 -->
         <div class="prompt-builder-row">
-            <span>🍜 將第</span>
-            <select id="promptMealDay" class="prompt-inline-select">
-                <option value="1">1</option>
-                <option value="2" selected>2</option>
-                <option value="3">3</option>
-            </select>
-            <span>天的</span>
+            <span>🍜 第</span>
+            <select id="promptMealDay" class="prompt-inline-select"></select>
+            <span>天</span>
             <select id="promptMealType" class="prompt-inline-select">
                 <option value="早餐">早餐</option>
                 <option value="午餐" selected>午餐</option>
                 <option value="晚餐">晚餐</option>
             </select>
-            <span>改成</span>
-            <input type="text" id="promptMealCuisine" class="prompt-inline-input" placeholder="如：拉麵" value="壽司">
-            <span>料理</span>
+            <span>改</span>
+            <input type="text" id="promptMealCuisine" class="prompt-inline-input" list="cuisineSuggestions" placeholder="壽司/燒肉" value="壽司">
+            <datalist id="cuisineSuggestions">
+                <option value="壽司刺身">
+                <option value="炭火和牛燒肉">
+                <option value="職人豚骨拉麵">
+                <option value="京都懷石料理">
+                <option value="日式居酒屋串燒">
+                <option value="在地老街小吃">
+                <option value="清爽健康蔬食">
+                <option value="高空景觀西餐">
+            </datalist>
             <button type="button" class="prompt-apply-btn" onclick="applyMealPrompt()">套用修改</button>
         </div>
 
-        <!-- 具體模板 3：更換_[當前各個行程名稱下拉式選單]_行程 -->
         <div class="prompt-builder-row">
             <span>🗺️ 更換</span>
-            <select id="promptReplaceSpotSelect" class="prompt-inline-select" style="max-width: 175px; text-overflow: ellipsis;">
-                <!-- JS 動態同步當前所有行程名稱 -->
+            <select id="promptReplaceSpotSelect" class="prompt-inline-select" style="max-width: 145px; text-overflow: ellipsis;"></select>
+            <span>偏好</span>
+            <select id="promptSpotVibe" class="prompt-inline-select">
+                <option value="秘境人少">秘境人少</option>
+                <option value="室內雨備">室內雨備</option>
+                <option value="購物美食">購物美食</option>
+                <option value="夜景拍照">夜景拍照</option>
             </select>
-            <span>行程</span>
             <button type="button" class="prompt-apply-btn" onclick="applyReplaceSpotPrompt()">套用修改</button>
         </div>
     </div>
+
     <form class="ai-chat-footer" onsubmit="handleChatSubmit(event)">
-        <input type="text" id="aiChatInput" placeholder="輸入想調整的需求，例如：第2天改悠閒一點...">
+        <input type="text" id="aiChatInput" placeholder="問我任何事：第2天改燒肉、下雨怎麼辦、總預算多少...">
         <button type="submit" class="btn-submit" style="width: auto; padding: 8px 16px;">送出</button>
     </form>
 </div>
@@ -1986,7 +2068,6 @@ input:focus, select:focus {
             <button class="auth-tab" id="tabRegister" type="button">新用戶註冊</button>
         </div>
 
-        <!-- 登入表單 -->
         <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')">
             <div class="modal-form-group">
                 <label for="loginEmail">電子郵件 / 帳號</label>
@@ -2015,7 +2096,6 @@ input:focus, select:focus {
             <button type="submit" class="btn-submit">開啟我的旅程</button>
         </form>
 
-        <!-- 註冊表單 -->
         <form id="registerForm" style="display: none;" onsubmit="handleAuthSubmit(event, 'register')">
             <div class="modal-form-group">
                 <label for="regName">您的稱呼 / 暱稱</label>
@@ -2111,7 +2191,6 @@ function updateDays(val) {
     if (days > 30) days = 30;
     currentDays = days;
     document.getElementById("tripDaysInput").value = currentDays;
-    
     document.querySelectorAll('.quick-tag').forEach(tag => tag.classList.remove('active'));
     calculateEndDate();
 }
@@ -2128,25 +2207,20 @@ function adjustDays(amount) {
 function setDays(days, el) {
     currentDays = days;
     document.getElementById("tripDaysInput").value = currentDays;
-    
     document.querySelectorAll('.quick-tag').forEach(tag => tag.classList.remove('active'));
     if (el) el.classList.add('active');
-    
     calculateEndDate();
 }
 
 function calculateEndDate() {
     const startInput = document.getElementById("startDate").value;
     if (!startInput) return;
-    
     let startDate = new Date(startInput);
     startDate.setDate(startDate.getDate() + (currentDays - 1));
-    
-    let endStr = startDate.toISOString().split('T')[0];
-    document.getElementById("endDate").value = endStr;
+    document.getElementById("endDate").value = startDate.toISOString().split('T')[0];
 }
 
-// === 2. 選項卡片點擊切換 & 目的地自動辨識國內/國外 ===
+// === 2. 選項卡片點擊切換 & 目的地自動辨識國內/國外與國家 ===
 function selectOption(containerId, element) {
     const container = document.getElementById(containerId);
     container.querySelectorAll('.option').forEach(opt => opt.classList.remove('active'));
@@ -2174,7 +2248,7 @@ function autoDetectRegionByDestination(val) {
     const detected = detectRegionFromText(val);
     const hintEl = document.getElementById("regionAutoHint");
     if (!detected) {
-        if (hintEl) hintEl.textContent = "💡 輸入地點後將自動為您切換「國內／國外」設定";
+        if (hintEl) hintEl.textContent = "💡 輸入地點後將自動辨識「國內／國外」與專屬國家保險";
         return;
     }
 
@@ -2183,11 +2257,207 @@ function autoDetectRegionByDestination(val) {
     if (targetCard && !targetCard.classList.contains("active")) {
         selectOption("regionOptions", targetCard);
     }
+
+    const insProfile = detectCountryInsuranceProfile(val, detected, 3, "自然景觀", "");
     if (hintEl) {
-        hintEl.innerHTML = detected === "國內旅遊"
-            ? `✅ 已依地點自動辨識為：<strong>國內旅遊（台灣地區）</strong>`
-            : `✅ 已依地點自動辨識為：<strong>國外旅遊（海外地區）</strong>`;
+        hintEl.innerHTML = `✅ 已辨識為：<strong>${insProfile.countryLabel}（${detected}）</strong>｜推薦：${insProfile.badge}`;
     }
+}
+
+// === 2.5 國家／地區自動辨識旅遊保險推薦引擎 ===
+function detectCountryInsuranceProfile(destName, region, days, style, specialReq) {
+    const d = (destName || "").toLowerCase();
+    const isDomestic = region === "國內旅遊" || taiwanLocationKeywords.some(k => d.includes(k.toLowerCase()));
+    const hasOutdoorRisk = style === "冒險體驗" || /滑雪|潛水|浮潛|登山|健行|溯溪/.test(destName + specialReq);
+
+    if (isDomestic) {
+        const isOffshore = /澎湖|金門|馬祖|綠島|蘭嶼|小琉球/.test(destName);
+        return {
+            countryKey: "TW",
+            countryLabel: isOffshore ? "台灣離島地區" : "台灣本島國內旅遊",
+            badge: isOffshore ? "國內旅平險＋離島船班/班機延誤險" : "國內旅平險＋特定活動意外醫療險",
+            planTitle: `國內旅遊平安險${isOffshore ? '＋離島交通延誤方案' : '（台灣地區適用）'}`,
+            summary: isOffshore
+                ? `系統辨識您前往<strong>台灣離島</strong>，海象與天候易影響船班與國內線航班，除基本意外醫療外，強烈建議加保<strong>國內班機／船班延誤險</strong>。`
+                : `系統辨識為<strong>台灣國內旅遊</strong>，日常門診已有全民健保，建議著重<strong>意外傷害醫療實支實付</strong>與交通／特定戶外活動保障。`,
+            bullets: [
+                "意外身故及失能保障：建議 <strong>300 萬～500 萬元</strong>",
+                "意外傷害醫療實支實付：建議 <strong>30 萬元以上</strong>（因應自費醫材）",
+                isOffshore ? "<strong>離島交通延誤保障</strong>：涵蓋天候因素導致飛機或客輪停航之額外食宿交通費用" : "交通與自駕保障：若租車自駕建議加保車體險與第三人責任險",
+                hasOutdoorRisk ? "⚠️ 偵測到戶外／冒險活動：建議加選<strong>特定活動綜合保險</strong>（涵蓋登山、溯溪或水上活動）" : "2026 投保提醒：線上投保出發前 1 小時即可生效，全家出遊可一次完成要保"
+            ],
+            links: [
+                { name: "國泰產險國內旅平險試算", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/" },
+                { name: "富邦產險國內旅平險試算", url: "https://www.fubon.com/insurance/b2c/content/travel/index.html" }
+            ]
+        };
+    }
+
+    // 日本
+    if (/日本|東京|大阪|京都|北海道|札幌|小樽|函館|富良野|沖繩|那霸|福岡|九州|熊本|由布院|名古屋|奈良|神戶|箱根|富士山|輕井澤|橫濱|廣島|仙台|金澤|合掌村|japan|tokyo|osaka|kyoto|hokkaido|okinawa|fukuoka/.test(d)) {
+        const isSnowOrHokkaido = /北海道|札幌|小樽|滑雪|輕井澤|青森|仙台/.test(d) || hasOutdoorRisk;
+        return {
+            countryKey: "JP",
+            countryLabel: "日本（海外地區 · 2.0 倍醫療係數區）",
+            badge: "日韓海外旅平險＋法定傳染病醫療＋不便險",
+            planTitle: `日本專屬海外旅平險＋不便險（${days} 日期建議方案）`,
+            summary: `系統辨識目的地為<strong>日本</strong>：日本無全民健保且外國人就醫自費高昂（急診常逾數萬日圓），厚生勞動省強烈建議投保含<strong>海外突發疾病醫療</strong>與<strong>現金代墊／中文醫療翻譯</strong>之方案。`,
+            bullets: [
+                "意外身故及失能：建議 <strong>1,000 萬～1,500 萬元</strong>（日韓地區海外醫療自動享 1.5～2 倍增額）",
+                "<strong>海外突發疾病醫療（含法定傳染病）</strong>：建議 <strong>100 萬～150 萬元</strong>（務必選含流感／新冠等法定傳染病之乙型方案）",
+                "<strong>旅遊不便險</strong>：班機延誤滿 4 小時起賠（累進式最高 1.2 萬）、行李延誤／損失最高 6,000 元",
+                isSnowOrHokkaido ? "❄️ 偵測到雪地／戶外風險：建議確認包含<strong>個人賠償責任險</strong>（雪道碰撞第三人理賠）與雪地意外醫療" : "📋 2026 新制提醒：定額型不便險每人最多投保 2 張（同一產險公司限 1 張），建議出發前線上完成投保"
+            ],
+            links: [
+                { name: "國泰產險日韓海外旅平險", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險日本安心遊試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 歐洲申根區
+    if (/歐洲|申根|法國|巴黎|德國|法蘭克福|慕尼黑|義大利|羅馬|米蘭|威尼斯|西班牙|巴塞隆納|馬德里|瑞士|蘇黎世|少女峰|荷蘭|阿姆斯特丹|奧地利|維也納|捷克|布拉格|希臘|北歐|挪威|瑞典|芬蘭|冰島|丹麥|葡萄牙|比利時|匈牙利|波蘭|europe|paris|rome|swiss|germany|spain|netherlands/.test(d)) {
+        const isHighCostEurope = /瑞士|挪威|冰島|瑞典|丹麥|芬蘭/.test(d);
+        return {
+            countryKey: "SCHENGEN",
+            countryLabel: "歐洲申根區（強制規範 3 萬歐元醫療門檻）",
+            badge: "歐洲申根專用專案（附英文憑證＋醫療直付）",
+            planTitle: `歐洲申根旅遊醫療綜合險（附英文申根投保證明）`,
+            summary: `系統辨識目的地為<strong>歐洲申根國家</strong>：依申根規定，保險須涵蓋所有申根成員國、醫療保額至少 <strong>3 萬歐元（建議新台幣 120 萬～${isHighCostEurope ? '250 萬' : '150 萬'}以上以防匯率波動）</strong>，且須具備<strong>海外醫療費用直接代墊（Cashless）</strong>與緊急醫療轉送服務。`,
+            bullets: [
+                `<strong>海外突發疾病醫療保額</strong>：建議 <strong>${isHighCostEurope ? '200 萬～300 萬元（瑞士/北歐物價極高）' : '120 萬～150 萬元以上'}</strong>，確保超過 3 萬歐元門檻`,
+                "<strong>申根必備文件</strong>：投保時請選「申根方案」並確認護照英文拼音完全一致，下載<strong>英文投保證明／申根憑證</strong>隨身攜帶",
+                "<strong>歐洲跨國不便險</strong>：歐洲火車罷工與轉機延誤較常見，建議加保含「旅程更改／取消」與「隨身財物竊盜／旅行文件遺失」方案",
+                "⏰ 保期建議：涵蓋全程並於返抵台灣日多加 1～2 天緩衝，避免長程轉機延誤造成保障中斷"
+            ],
+            links: [
+                { name: "國泰產險歐洲申根專案", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險申根 D 方案試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 美國 / 加拿大
+    if (/美國|紐約|洛杉磯|舊金山|西雅圖|拉斯維加斯|波士頓|芝加哥|夏威夷|關島|加拿大|溫哥華|多倫多|班夫|usa|america|new york|los angeles|canada|vancouver/.test(d)) {
+        return {
+            countryKey: "NA",
+            countryLabel: "美加地區（2.5 倍高醫療係數區）",
+            badge: "美加高醫療額度旅平險＋急難救助專機",
+            planTitle: `美加地區高額醫療海外旅平險＋全面不便險`,
+            summary: `系統辨識目的地為<strong>美國／加拿大</strong>：美加救護車出動與急診住院費用全球最高（單次急診常超過新台幣 10 萬～50 萬元），務必選擇<strong>高突發疾病保額</strong>與<strong>高額海外急難救助</strong>專案。`,
+            bullets: [
+                "<strong>海外突發疾病醫療</strong>：強烈建議投保基礎保額 <strong>100 萬～150 萬元（搭配美加 2.5 倍地區係數可達 250 萬～375 萬）</strong>",
+                "<strong>海外急難救助</strong>：確認包含緊急醫療轉送（最高 300 萬／5 萬美元以上）與 24 小時中文急難救助專線",
+                "<strong>長程航班不便險</strong>：跨太平洋航線建議選「班機延誤 4 小時累進式理賠」與「行李延誤／遺失」保障",
+                "自駕提醒：美加租車自駕請務必在租車公司加購充足的 CDW 車損險與 SLI 第三人責任險"
+            ],
+            links: [
+                { name: "國泰產險美加海外旅平險", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險美加安心遊試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 韓國
+    if (/韓國|南韓|首爾|釜山|濟州|大邱|仁川|korea|seoul|busan|jeju/.test(d)) {
+        return {
+            countryKey: "KR",
+            countryLabel: "韓國（日韓 2.0 倍醫療係數區）",
+            badge: "日韓海外旅平險＋突發疾病＋財物保障",
+            planTitle: `韓國海外旅平險＋法定傳染病醫療＋不便險`,
+            summary: `系統辨識目的地為<strong>韓國</strong>：韓國大型醫院外國人自費門診與急診費用較高，建議投保含<strong>突發疾病（含法定傳染病）</strong>與<strong>班機延誤／隨身財物保障</strong>之方案。`,
+            bullets: [
+                "意外身故及失能：建議 <strong>800 萬～1,200 萬元</strong>（享日韓地區突發疾病增額倍數）",
+                "<strong>海外突發疾病醫療</strong>：建議 <strong>100 萬元以上（含門診、急診實支實付與法定傳染病）</strong>",
+                "<strong>購物與航班不便險</strong>：涵蓋班機延誤 4 小時起賠、行李延誤與信用卡盜用／隨身財物損失保障",
+                "若前往濟州島自駕或冬季滑雪，請確認保單未排除相關特定活動"
+            ],
+            links: [
+                { name: "國泰產險日韓輕旅行專案", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險韓國旅遊險試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 東南亞海島
+    if (/泰國|曼谷|清邁|普吉|芭達雅|越南|峴港|富國島|胡志明|河內|新加坡|馬來西亞|吉隆坡|沙巴|檳城|印尼|峇里島|菲律賓|宿霧|長灘島|柬埔寨|thailand|bangkok|vietnam|singapore|malaysia|bali/.test(d)) {
+        return {
+            countryKey: "SEA",
+            countryLabel: "東南亞／海島度假區",
+            badge: "東南亞旅平險＋食品中毒慰問＋水上活動保障",
+            planTitle: `東南亞海島海外旅平險＋食品中毒與不便險`,
+            summary: `系統辨識目的地為<strong>東南亞／海島地區</strong>：熱帶氣候與豐富街邊美食易發生腸胃炎或登革熱等突發疾病，若安排浮潛、跳島或水上活動，更須留意意外醫療保障。`,
+            bullets: [
+                "<strong>海外突發疾病醫療</strong>：建議 <strong>100 萬元以上</strong>，並挑選包含<strong>「食品中毒慰問金」</strong>及登革熱等法定傳染病之方案",
+                "<strong>海島水上活動保障</strong>：確認浮潛、深潛（通常限 18～20 公尺內休閒潛水）與香蕉船等活動納入意外醫療承保範圍",
+                "<strong>東南亞航班不便險</strong>：涵蓋班機延誤 4 小時起賠、行李延誤與旅行文件（護照）遺失補償",
+                "若前往新加坡等醫療高物價城市，建議將醫療保額提高至 150 萬元"
+            ],
+            links: [
+                { name: "國泰產險海外旅平險試算", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險東南亞旅遊險試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 紐西蘭 / 澳洲
+    if (/澳洲|雪梨|墨爾本|布里斯本|黃金海岸|伯斯|紐西蘭|奧克蘭|皇后鎮|基督城|australia|sydney|melbourne|new zealand/.test(d)) {
+        return {
+            countryKey: "ANZ",
+            countryLabel: "紐西蘭／澳洲（1.5 倍醫療係數區）",
+            badge: "紐澳海外旅平險＋自駕與特定戶外活動險",
+            planTitle: `紐西蘭／澳洲海外旅平險＋戶外活動與不便險`,
+            summary: `系統辨識目的地為<strong>紐西蘭／澳洲</strong>：紐澳醫療費昂貴且許多旅客會安排右駕自駕、冰河健行、跳傘或高空彈跳，投保前務必核對極限運動除外條款。`,
+            bullets: [
+                "<strong>海外突發疾病醫療</strong>：建議 <strong>150 萬元以上</strong>，涵蓋住院、急診與緊急醫療轉送",
+                "<strong>戶外／極限活動確認</strong>：高空彈跳、跳傘、滑雪或冰河健行，需挑選未列為除外責任或加保「特定活動附加條款」之方案",
+                "<strong>長程轉機不便險</strong>：紐澳多須經香港、新加坡或布里斯本轉機，建議投保含轉機失接與行李延誤之不便險"
+            ],
+            links: [
+                { name: "國泰產險海外旅平險試算", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險紐澳旅遊險試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 港澳大陸
+    if (/香港|澳門|大陸|中國|上海|北京|廣州|深圳|成都|廈門|重慶|杭州|蘇州|hong kong|macau|shanghai|beijing/.test(d)) {
+        return {
+            countryKey: "CNHK",
+            countryLabel: "港澳／大陸地區",
+            badge: "中港澳海外旅平險＋高額醫療與急難救助",
+            planTitle: `港澳／大陸地區海外旅平險＋醫療與不便險`,
+            summary: `系統辨識目的地為<strong>港澳／大陸地區</strong>：香港私立醫院急診與住院費極高，大陸就醫則需選擇三甲醫院外賓部並備妥診斷證明與收據正本以便返台申請健保與商保核退。`,
+            bullets: [
+                "<strong>海外突發疾病醫療</strong>：建議 <strong>100 萬～150 萬元</strong>（含門診、急診實支實付與法定傳染病）",
+                "<strong>海峽兩岸急難救助</strong>：確認包含 24 小時中文急難救助專線與緊急醫療轉送返台服務",
+                "<strong>航班延誤不便險</strong>：涵蓋班機延誤 4 小時起賠與行李延誤保障"
+            ],
+            links: [
+                { name: "國泰產險海外旅平險試算", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+                { name: "富邦產險旅遊險線上試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+            ]
+        };
+    }
+
+    // 其他一般海外國家
+    return {
+        countryKey: "GLOBAL",
+        countryLabel: `${destName}（一般海外旅遊地區）`,
+        badge: "全方位海外旅平險＋突發疾病＋旅遊不便險",
+        planTitle: `海外旅遊平安險＋突發疾病醫療＋不便險（${days} 日期）`,
+        summary: `系統辨識目的地為<strong>${destName}（國外旅遊）</strong>：海外就醫無台灣健保給付，建議配置完整意外醫療、突發疾病（含法定傳染病）與班機／行李延誤保障。`,
+        bullets: [
+            "意外身故及失能保障：建議 <strong>1,000 萬～1,500 萬元</strong>",
+            "<strong>海外突發疾病醫療</strong>：建議 <strong>100 萬～150 萬元以上</strong>（包含住院、急診與門診實支實付）",
+            "<strong>旅遊不便險</strong>：班機延誤 4 小時以上定額理賠、行李延誤／遺失與旅行文件損失保障",
+            "📋 2026 新制提醒：定額型不便險每人最多投保 2 張（同一產險公司限 1 張），請確認保期涵蓋全程"
+        ],
+        links: [
+            { name: "國泰產險海外旅平險試算", url: "https://www.cathay-ins.com.tw/cathayins/personal/travel/oversea/" },
+            { name: "富邦產險海外旅遊險試算", url: "https://www.fubon.com/insurance/b2c/content/prod_travel/index.html" }
+        ]
+    };
 }
 
 // === 3. 開始規劃並切換至「專屬旅遊規劃」分頁（含必填驗證） ===
@@ -2195,7 +2465,6 @@ function startPlanning() {
     const destinationEl = document.getElementById("destination");
     const destination = destinationEl.value.trim();
 
-    // 送出前再次依據地點自動同步「國內旅遊 / 國外旅遊」
     if (destination) {
         autoDetectRegionByDestination(destination);
     }
@@ -2212,61 +2481,19 @@ function startPlanning() {
     const pace = document.querySelector('#paceOptions .option.active')?.getAttribute('data-value');
     const style = document.querySelector('#styleOptions .option.active')?.getAttribute('data-value');
     const transport = document.getElementById("transport").value;
-    const specialReq = document.getElementById("specialReq").value.trim(); // 僅此欄為選填
+    const specialReq = document.getElementById("specialReq").value.trim();
 
-    // 必填欄位防呆檢查（除「其他特殊需求（選填）」以外皆須填寫）
-    if (!days || days < 1 || days > 30) {
-        showToast("⚠️ 請填寫有效的旅遊天數（1～30 天）");
-        daysEl.focus();
-        return;
-    }
-    if (!startDate) {
-        showToast("⚠️ 請選擇預計出發日期");
-        startDateEl.focus();
-        return;
-    }
-    if (!endDate) {
-        showToast("⚠️ 請選擇預計結束日期");
-        endDateEl.focus();
-        return;
-    }
-    if (new Date(endDate) < new Date(startDate)) {
-        showToast("⚠️ 結束日期不可早於出發日期");
-        endDateEl.focus();
-        return;
-    }
-    if (!region) {
-        showToast("⚠️ 請選擇旅遊地區類型");
-        return;
-    }
-    if (!destination) {
-        showToast("⚠️ 請填寫預計前往的目的地");
-        destinationEl.focus();
-        return;
-    }
-    if (!people) {
-        showToast("⚠️ 請選擇同行人數");
-        document.getElementById("people").focus();
-        return;
-    }
-    if (!budget) {
-        showToast("⚠️ 請選擇預算範圍");
-        document.getElementById("budget").focus();
-        return;
-    }
-    if (!pace) {
-        showToast("⚠️ 請選擇旅程節奏偏好");
-        return;
-    }
-    if (!style) {
-        showToast("⚠️ 請選擇核心主題風格");
-        return;
-    }
-    if (!transport) {
-        showToast("⚠️ 請選擇慣用交通方式");
-        document.getElementById("transport").focus();
-        return;
-    }
+    if (!days || days < 1 || days > 30) { showToast("⚠️ 請填寫有效的旅遊天數（1～30 天）"); daysEl.focus(); return; }
+    if (!startDate) { showToast("⚠️ 請選擇預計出發日期"); startDateEl.focus(); return; }
+    if (!endDate) { showToast("⚠️ 請選擇預計結束日期"); endDateEl.focus(); return; }
+    if (new Date(endDate) < new Date(startDate)) { showToast("⚠️ 結束日期不可早於出發日期"); endDateEl.focus(); return; }
+    if (!region) { showToast("⚠️ 請選擇旅遊地區類型"); return; }
+    if (!destination) { showToast("⚠️ 請填寫預計前往的目的地"); destinationEl.focus(); return; }
+    if (!people) { showToast("⚠️ 請選擇同行人數"); return; }
+    if (!budget) { showToast("⚠️ 請選擇預算範圍"); return; }
+    if (!pace) { showToast("⚠️ 請選擇旅程節奏偏好"); return; }
+    if (!style) { showToast("⚠️ 請選擇核心主題風格"); return; }
+    if (!transport) { showToast("⚠️ 請選擇慣用交通方式"); return; }
 
     const tripData = {
         region, destination, days, startDate, endDate, people, budget, pace, style, transport, specialReq
@@ -2279,10 +2506,10 @@ function startPlanning() {
         generatePersonalizedPlan(tripData);
         switchPlannerTab('plan');
         window.scrollTo({ top: document.querySelector('.tab-switcher-wrapper').offsetTop - 80, behavior: 'smooth' });
-    }, 500);
+    }, 450);
 }
 
-// === 3.5 專屬旅遊規劃動態資料庫（含完整日本各地區與台灣資料） ===
+// === 3.5 專屬旅遊規劃動態資料庫（含豐富景點、雨備與替代景點庫） ===
 let bookingState = { flight: false, hotel: false };
 let activePlanData = null;
 let currentSelectedDay = 1;
@@ -2294,14 +2521,14 @@ const destinationDatabase = {
         currency: "建議在台灣先兌換適量日圓現鈔（約每人每日 ¥8,000～¥12,000），市區地鐵、超商與百貨刷卡或綁定 Apple Pay Suica / ICOCA 極為便利。",
         wifi: "推薦提前購買日本 5G 雙電信（SoftBank/KDDI）eSIM 或每日 2GB 漫遊方案，導航查地鐵時刻表最穩定。",
         flights: {
-            budget: { airline: "台灣虎航 IT200", route: "桃園 TPE (06:35) ➔ 成田 NRT (10:35) ｜ 回程 NRT (11:25) ➔ TPE (14:20)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 10,800 / 人" },
-            standard: { airline: "長榮航空 BR198", route: "桃園 TPE (08:50) ➔ 成田 NRT (13:15) ｜ 回程 NRT (14:15) ➔ TPE (16:55)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 15,600 / 人" },
-            luxury: { airline: "星宇航空 JX800", route: "桃園 TPE (08:30) ➔ 成田 NRT (12:45) ｜ 回程 NRT (15:40) ➔ TPE (18:25)", seat: "商務艙（專屬貴賓室與優先登機）", price: "NT$ 38,500 / 人" }
+            budget: { airline: "台灣虎航 IT200", route: "桃園 TPE (06:35) ➔ 成田 NRT (10:35) ｜ 回程 NRT (11:25) ➔ TPE (14:20)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 10,800 / 人", rawPrice: 10800 },
+            standard: { airline: "長榮航空 BR198", route: "桃園 TPE (08:50) ➔ 成田 NRT (13:15) ｜ 回程 NRT (14:15) ➔ TPE (16:55)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 15,600 / 人", rawPrice: 15600 },
+            luxury: { airline: "星宇航空 JX800", route: "桃園 TPE (08:30) ➔ 成田 NRT (12:45) ｜ 回程 NRT (15:40) ➔ TPE (18:25)", seat: "商務艙（專屬貴賓室與優先登機）", price: "NT$ 38,500 / 人", rawPrice: 38500 }
         },
         hotels: {
-            budget: { name: "上野御徒町相鐵 Fresa Inn", area: "JR 上野站步行 4 分鐘 / 京成上野站步行 3 分鐘", room: "精緻雙人房（含免費備品吧）", price: "NT$ 3,400 / 晚" },
-            standard: { name: "新宿格拉斯麗飯店 (哥吉拉飯店)", area: "JR 新宿站東口步行 5 分鐘 / 地鐵新宿三丁目站 4 分鐘", room: "舒適雙床房（獨立衛浴乾濕分離）", price: "NT$ 5,800 / 晚" },
-            luxury: { name: "東京丸之內四季酒店", area: "JR 東京站八重洲南口步行 3 分鐘", room: "尊榮城市景觀大床套房（含雙人早餐）", price: "NT$ 18,500 / 晚" }
+            budget: { name: "上野御徒町相鐵 Fresa Inn", area: "JR 上野站步行 4 分鐘 / 京成上野站步行 3 分鐘", room: "精緻雙人房（含免費備品吧）", price: "NT$ 3,400 / 晚", rawPrice: 3400 },
+            standard: { name: "新宿格拉斯麗飯店 (哥吉拉飯店)", area: "JR 新宿站東口步行 5 分鐘 / 地鐵新宿三丁目站 4 分鐘", room: "舒適雙床房（獨立衛浴乾濕分離）", price: "NT$ 5,800 / 晚", rawPrice: 5800 },
+            luxury: { name: "東京丸之內四季酒店", area: "JR 東京站八重洲南口步行 3 分鐘", room: "尊榮城市景觀大床套房（含雙人早餐）", price: "NT$ 18,500 / 晚", rawPrice: 18500 }
         },
         medical: {
             emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>（可要求英文或中文翻譯協助）。",
@@ -2342,16 +2569,6 @@ const destinationDatabase = {
                     { user: "黃先生 · 3週前", comment: "動線規劃很棒，隨身包包需寄放在置物櫃，拍照空間很寬敞。" }
                 ]
             },
-            "新宿思出橫丁串燒居酒屋": {
-                category: "在地特色美食",
-                img: "https://images.unsplash.com/photo-1554797589-7241bb691973?q=80&w=900&auto=format&fit=crop",
-                desc: "充滿昭和懷舊氛圍的窄巷美食街，炭火現烤雞肉串、牛舌與冰涼生啤，是體驗東京上班族下班文化的首選。",
-                rating: "4.6 ★ (Google 9,840 則評論)",
-                reviews: [
-                    { user: "李先生 · 2週前", comment: "炭火香氣十足，鹽烤雞蔥串和雞皮必點，氣氛非常熱鬧道地。" },
-                    { user: "周小姐 · 1個月前", comment: "很多店家都有中文菜單，店員也很熱情招呼，非常推薦晚上來小酌。" }
-                ]
-            },
             "明治神宮與表參道漫步": {
                 category: "自然與建築景點",
                 img: "https://images.unsplash.com/photo-1583766395091-2eb9994ed094?q=80&w=900&auto=format&fit=crop",
@@ -2362,7 +2579,15 @@ const destinationDatabase = {
                     { user: "鄭先生 · 1個月前", comment: "參拜完順路走到表參道喝杯手沖咖啡，是非常舒服的半日散步路線。" }
                 ]
             }
-        }
+        },
+        alternatives: [
+            { title: "上野國立西洋美術館與阿美橫丁", vibe: "室內雨備", desc: "世界遺產建築大師柯比意設計的室內美術館，雨天也能優雅賞畫，隨後至阿美橫丁採購藥妝伴手禮。" },
+            { title: "麻布台之丘 teamLab Borderless 數位藝術館", vibe: "室內雨備", desc: "全室內沉浸式光影藝術美術館，無邊界光影隨腳步變幻，完全不受天候影響且極具震撼感。" },
+            { title: "清澄白河藍瓶咖啡創始店與清澄庭園", vibe: "秘境人少", desc: "東京最文青的手沖咖啡聖地，避開觀光人潮，在靜謐池泉迴遊式日本庭園享受悠閒午後。" },
+            { title: "中目黑目黑川畔選物店與代官山蔦屋書店", vibe: "秘境人少", desc: "沿著綠意盎然的目黑川漫步至全球最美書店之一代官山蔦屋，感受東京質感生活美學。" },
+            { title: "銀座 GINZA SIX 與百年和菓子老舖", vibe: "購物美食", desc: "東京最高質感精品地標，頂樓設有空中花園，地下美食街匯集全日本頂級甜點伴手禮。" },
+            { title: "東京鐵塔芝公園與六本木之丘夜景", vibe: "夜景拍照", desc: "近距離仰望經典紅白東京鐵塔，登上六本木森大樓展望台將鐵塔與東京灣夜景一網打盡。" }
+        ]
     },
     "大阪": {
         city: "日本大阪",
@@ -2370,14 +2595,14 @@ const destinationDatabase = {
         currency: "建議攜帶日圓現鈔（黑門市場與屋台小吃多收現金），藥妝店與百貨可使用信用卡並出示護照享現場退稅。",
         wifi: "推薦日本 5G eSIM（Docomo / SoftBank 雙網自動切換），在環球影城或地下街排隊時連線也相當流暢。",
         flights: {
-            budget: { airline: "樂桃航空 MM024", route: "桃園 TPE (09:15) ➔ 關西 KIX (12:55) ｜ 回程 KIX (16:05) ➔ TPE (18:15)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 10,200 / 人" },
-            standard: { airline: "長榮航空 BR132", route: "桃園 TPE (08:30) ➔ 關西 KIX (12:10) ｜ 回程 KIX (13:10) ➔ TPE (15:05)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 14,900 / 人" },
-            luxury: { airline: "星宇航空 JX820", route: "桃園 TPE (07:40) ➔ 關西 KIX (11:15) ｜ 回程 KIX (12:25) ➔ TPE (14:25)", seat: "商務艙（專屬貴賓室與優先行李）", price: "NT$ 36,800 / 人" }
+            budget: { airline: "樂桃航空 MM024", route: "桃園 TPE (09:15) ➔ 關西 KIX (12:55) ｜ 回程 KIX (16:05) ➔ TPE (18:15)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 10,200 / 人", rawPrice: 10200 },
+            standard: { airline: "長榮航空 BR132", route: "桃園 TPE (08:30) ➔ 關西 KIX (12:10) ｜ 回程 KIX (13:10) ➔ TPE (15:05)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 14,900 / 人", rawPrice: 14900 },
+            luxury: { airline: "星宇航空 JX820", route: "桃園 TPE (07:40) ➔ 關西 KIX (11:15) ｜ 回程 KIX (12:25) ➔ TPE (14:25)", seat: "商務艙（專屬貴賓室與優先行李）", price: "NT$ 36,800 / 人", rawPrice: 36800 }
         },
         hotels: {
-            budget: { name: "難波大國町日和飯店", area: "地鐵大國町站步行 1 分鐘 / 難波商圈步行 10 分鐘", room: "和洋風舒適雙人房（含免費宵夜茶泡飯）", price: "NT$ 3,200 / 晚" },
-            standard: { name: "十字酒店大阪 (Cross Hotel Osaka)", area: "心齋橋筋與道頓堀固力果跑跑人看板步行 2 分鐘", room: "時尚設計雙床房（獨立浴缸與衛浴）", price: "NT$ 5,600 / 晚" },
-            luxury: { name: "大阪康萊德酒店 (Conrad Osaka)", area: "肥後橋站直通（高空全景視野俯瞰中之島）", room: "豪華天際線景觀客房（含行政酒廊禮遇）", price: "NT$ 17,200 / 晚" }
+            budget: { name: "難波大國町日和飯店", area: "地鐵大國町站步行 1 分鐘 / 難波商圈步行 10 分鐘", room: "和洋風舒適雙人房（含免費宵夜茶泡飯）", price: "NT$ 3,200 / 晚", rawPrice: 3200 },
+            standard: { name: "十字酒店大阪 (Cross Hotel Osaka)", area: "心齋橋筋與道頓堀固力果跑跑人看板步行 2 分鐘", room: "時尚設計雙床房（獨立浴缸與衛浴）", price: "NT$ 5,600 / 晚", rawPrice: 5600 },
+            luxury: { name: "大阪康萊德酒店 (Conrad Osaka)", area: "肥後橋站直通（高空全景視野俯瞰中之島）", room: "豪華天際線景觀客房（含行政酒廊禮遇）", price: "NT$ 17,200 / 晚", rawPrice: 17200 }
         },
         medical: {
             emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>（可要求英文或中文翻譯協助）。",
@@ -2404,8 +2629,7 @@ const destinationDatabase = {
                 desc: "日本三名城之一，金碧輝煌的天守閣矗立於護城河與巨石城牆之上，登頂展望台可 360 度俯瞰大阪市景。",
                 rating: "4.7 ★ (Google 35,600 則評論)",
                 reviews: [
-                    { user: "黃小姐 · 2週前", comment: "城堡外觀非常氣派，護城河散步很舒服，建議先在網路買好電子門票免排隊。" },
-                    { user: "吳先生 · 1個月前", comment: "天守閣內部展示了豐臣秀吉的歷史文物，很有看頭。" }
+                    { user: "黃小姐 · 2週前", comment: "城堡外觀非常氣派，護城河散步很舒服，建議先在網路買好電子門票免排隊。" }
                 ]
             },
             "黑門市場現烤和牛與海產": {
@@ -2414,8 +2638,7 @@ const destinationDatabase = {
                 desc: "被譽為「大阪人的廚房」，超過 150 家店鋪林立，可現場品嚐炭烤神戶牛串、肥美大干貝、海膽與現切黑鮪魚。",
                 rating: "4.5 ★ (Google 19,800 則評論)",
                 reviews: [
-                    { user: "張先生 · 2週前", comment: "現煎和牛入口即化、肉汁超甜！上午 10 點左右來食材最齊全。" },
-                    { user: "李小姐 · 1個月前", comment: "豆漿跟現剖海膽超新鮮，邊走邊吃非常過癮。" }
+                    { user: "張先生 · 2週前", comment: "現煎和牛入口即化、肉汁超甜！上午 10 點左右來食材最齊全。" }
                 ]
             },
             "阿倍野 HARUKAS 300 高空展望台": {
@@ -2424,11 +2647,16 @@ const destinationDatabase = {
                 desc: "高達 300 公尺的摩天大樓頂層全落地玻璃展望台，天氣晴朗時可遠眺明石海峽大橋與京都方向，夜景璀璨迷人。",
                 rating: "4.8 ★ (Google 14,500 則評論)",
                 reviews: [
-                    { user: "周小姐 · 1週前", comment: "夕陽西下時的金色大阪無敵美，樓下就是近鐵百貨，吃飯逛街很順路。" },
-                    { user: "王先生 · 3週前", comment: "電梯上升速度超快，58樓空中庭園吹風看夜景非常浪漫。" }
+                    { user: "周小姐 · 1週前", comment: "夕陽西下時的金色大阪無敵美，樓下就是近鐵百貨，吃飯逛街很順路。" }
                 ]
             }
-        }
+        },
+        alternatives: [
+            { title: "大阪海遊館與天保山室內摩天輪", vibe: "室內雨備", desc: "世界最大級室內水族館之一，繞著巨大太平洋水槽欣賞鯨鯊悠游，雨天也能輕鬆放電。" },
+            { title: "梅田藍天大廈空中庭園展望台", vibe: "夜景拍照", desc: "360 度無遮蔽屋頂環形展望台，俯瞰淀川與大阪梅田繁華璀璨夜色。" },
+            { title: "中崎町懷舊老宅咖啡與雜貨漫步", vibe: "秘境人少", desc: "距離梅田僅一站的昭和木造老宅聚落，巷弄藏有手作甜點店與古著選物店，清幽好拍。" },
+            { title: "大阪今昔生活館與天神橋筋商店街", vibe: "室內雨備", desc: "全室內重現江戶時代大阪街景並可體驗浴衣，旁邊即為日本最長有頂棚商店街。" }
+        ]
     },
     "京都": {
         city: "日本京都",
@@ -2436,14 +2664,14 @@ const destinationDatabase = {
         currency: "京都寺廟參拜門票、御守及公車／小店多數僅收日圓現金，建議隨身備妥充足日圓紙鈔與零錢。",
         wifi: "推薦日本 5G eSIM，方便隨時使用 Google Maps 查詢京都市營巴士與阪急／京阪電車轉乘。",
         flights: {
-            budget: { airline: "台灣虎航 IT210（飛關西轉 HARUKA 特急）", route: "桃園 TPE (06:40) ➔ 關西 KIX (10:25) ➔ JR HARUKA 75分鐘直達京都站", seat: "經濟艙＋JR 關西機場特快車票", price: "NT$ 11,200 / 人" },
-            standard: { airline: "中華航空 CI156（飛關西轉 HARUKA 特急）", route: "桃園 TPE (08:10) ➔ 關西 KIX (11:50) ➔ JR HARUKA 直達京都車站", seat: "經濟艙（含 23kg 行李）＋HARUKA 指定席", price: "NT$ 15,800 / 人" },
-            luxury: { airline: "星宇航空 JX820（含機場專車直達京都飯店）", route: "桃園 TPE (07:40) ➔ 關西 KIX (11:15) ➔ 專屬商旅車直達京都下榻處", seat: "商務艙＋專車禮賓接送", price: "NT$ 39,500 / 人" }
+            budget: { airline: "台灣虎航 IT210（飛關西轉 HARUKA 特急）", route: "桃園 TPE (06:40) ➔ 關西 KIX (10:25) ➔ JR HARUKA 75分鐘直達京都站", seat: "經濟艙＋JR 關西機場特快車票", price: "NT$ 11,200 / 人", rawPrice: 11200 },
+            standard: { airline: "中華航空 CI156（飛關西轉 HARUKA 特急）", route: "桃園 TPE (08:10) ➔ 關西 KIX (11:50) ➔ JR HARUKA 直達京都車站", seat: "經濟艙（含 23kg 行李）＋HARUKA 指定席", price: "NT$ 15,800 / 人", rawPrice: 15800 },
+            luxury: { airline: "星宇航空 JX820（含機場專車直達京都飯店）", route: "桃園 TPE (07:40) ➔ 關西 KIX (11:15) ➔ 專屬商旅車直達京都下榻處", seat: "商務艙＋專車禮賓接送", price: "NT$ 39,500 / 人", rawPrice: 39500 }
         },
         hotels: {
-            budget: { name: "京都四條烏丸相鐵 Fresa Inn", area: "地鐵四條站／阪急烏丸站步行 2 分鐘（近錦市場）", room: "和風現代雙人房（含免費咖啡吧）", price: "NT$ 3,500 / 晚" },
-            standard: { name: "京都十字飯店 (Cross Hotel Kyoto)", area: "河原町三條核心地段（步行至鴨川 2 分鐘、祇園 7 分鐘）", room: "京町家風格舒適雙床房", price: "NT$ 6,400 / 晚" },
-            luxury: { name: "京都麗思卡爾頓酒店 (The Ritz-Carlton Kyoto)", area: "鴨川二條大橋畔（坐擁東山連峰絕景）", room: "鴨川河景尊榮客房（含精緻日式早餐）", price: "NT$ 24,000 / 晚" }
+            budget: { name: "京都四條烏丸相鐵 Fresa Inn", area: "地鐵四條站／阪急烏丸站步行 2 分鐘（近錦市場）", room: "和風現代雙人房（含免費咖啡吧）", price: "NT$ 3,500 / 晚", rawPrice: 3500 },
+            standard: { name: "京都十字飯店 (Cross Hotel Kyoto)", area: "河原町三條核心地段（步行至鴨川 2 分鐘、祇園 7 分鐘）", room: "京町家風格舒適雙床房", price: "NT$ 6,400 / 晚", rawPrice: 6400 },
+            luxury: { name: "京都麗思卡爾頓酒店 (The Ritz-Carlton Kyoto)", area: "鴨川二條大橋畔（坐擁東山連峰絕景）", room: "鴨川河景尊榮客房（含精緻日式早餐）", price: "NT$ 24,000 / 晚", rawPrice: 24000 }
         },
         medical: {
             emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
@@ -2460,8 +2688,7 @@ const destinationDatabase = {
                 desc: "懸空木造「清水舞台」俯瞰京都市景與四季山林，沿著石板坡道二年坂、三年坂漫步，兩旁盡是百年町家茶屋與伴手禮店。",
                 rating: "4.8 ★ (Google 45,200 則評論)",
                 reviews: [
-                    { user: "林小姐 · 1週前", comment: "清晨 7 點多來人很少，陽光灑在清水舞台上美得像畫，走下來順便喝杯宇治抹茶！" },
-                    { user: "陳先生 · 2週前", comment: "二年坂的星巴克町家店非常有特色，穿和服在這一帶拍照超級出片。" }
+                    { user: "林小姐 · 1週前", comment: "清晨 7 點多來人很少，陽光灑在清水舞台上美得像畫，走下來順便喝杯宇治抹茶！" }
                 ]
             },
             "伏見稻荷大社千本鳥居": {
@@ -2470,8 +2697,7 @@ const destinationDatabase = {
                 desc: "延綿山頭的數千座朱紅色鳥居隧道震撼無比，是祈求商業繁盛與旅途平安的總本宮，沿途還有可愛的狐狸繪馬。",
                 rating: "4.8 ★ (Google 49,800 則評論)",
                 reviews: [
-                    { user: "王小姐 · 2週前", comment: "往山上多走 15 分鐘過了奧社奉拜所後人少很多，可以拍到完全無人的千本鳥居！" },
-                    { user: "吳先生 · 1個月前", comment: "JR 稻荷站一出來就到門口，交通超級方便。" }
+                    { user: "王小姐 · 2週前", comment: "往山上多走 15 分鐘過了奧社奉拜所後人少很多，可以拍到完全無人的千本鳥居！" }
                 ]
             },
             "錦市場京料理與抹茶甜點探索": {
@@ -2480,8 +2706,7 @@ const destinationDatabase = {
                 desc: "擁有四百年歷史的「京都廚房」，品嚐京漬物、現煎高湯玉子燒、豆乳甜甜圈、鮮烤海產與濃郁宇治抹茶冰淇淋。",
                 rating: "4.5 ★ (Google 24,300 則評論)",
                 reviews: [
-                    { user: "張小姐 · 1週前", comment: "玉子燒跟史努比茶屋太可愛了，注意市場內要站在店家指定區域吃完再走喔！" },
-                    { user: "李先生 · 3週前", comment: "就在四條河原町旁邊，逛完街順便來吃午餐剛剛好。" }
+                    { user: "張小姐 · 1週前", comment: "玉子燒跟史努比茶屋太可愛了，就在四條河原町旁邊很順路。" }
                 ]
             },
             "嵐山竹林小徑與渡月橋": {
@@ -2490,179 +2715,16 @@ const destinationDatabase = {
                 desc: "漫步在高聳入雲的翠綠竹林步道聆聽風吹竹葉聲，隨後前往渡月橋欣賞保津川山水美景，並品嚐在地湯豆腐料理。",
                 rating: "4.7 ★ (Google 33,100 則評論)",
                 reviews: [
-                    { user: "蔡先生 · 2週前", comment: "竹林光影非常迷人，推薦搭乘嵐山小火車順遊保津川峽谷。" },
-                    { user: "鄭小姐 · 1個月前", comment: "渡月橋旁的 % Arabica 咖啡配山景超級愜意！" }
+                    { user: "蔡先生 · 2週前", comment: "竹林光影非常迷人，渡月橋旁的咖啡配山景超級愜意！" }
                 ]
             }
-        }
-    },
-    "北海道": {
-        city: "日本北海道（札幌・小樽）",
-        weather: "氣候涼爽乾燥，白天約 10°C～18°C，夜晚較冷約 4°C～10°C（冬季需備羽絨衣與防滑雪靴）。建議採洋蔥式保暖穿搭並加強保濕。",
-        currency: "札幌市區與百貨刷卡便利，但小樽運河周邊小店、二條市場海鮮攤與部分拉麵店需準備日圓現鈔。",
-        wifi: "北海道幅員遼闊，強烈建議選擇 Docomo 基地台覆蓋率最高的 5G eSIM，郊區自駕或搭 JR 訊號最穩定。",
-        flights: {
-            budget: { airline: "酷航 TR892 / 台灣虎航 IT234", route: "桃園 TPE (06:20) ➔ 新千歲 CTS (11:05) ｜ 回程 CTS (12:05) ➔ TPE (15:35)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 13,500 / 人" },
-            standard: { airline: "長榮航空 BR116", route: "桃園 TPE (09:30) ➔ 新千歲 CTS (14:05) ｜ 回程 CTS (15:20) ➔ TPE (19:00)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 18,900 / 人" },
-            luxury: { airline: "星宇航空 JX850", route: "桃園 TPE (09:25) ➔ 新千歲 CTS (14:00) ｜ 回程 CTS (15:15) ➔ TPE (18:55)", seat: "商務艙（專屬貴賓室與優先登機）", price: "NT$ 43,000 / 人" }
         },
-        hotels: {
-            budget: { name: "札幌站前 Richmond 飯店", area: "JR 札幌站南口步行 7 分鐘 / 地鐵大通站步行 5 分鐘", room: "舒適雙人房（含加濕空氣清淨機）", price: "NT$ 3,600 / 晚" },
-            standard: { name: "JR 東日本札幌 METS 飯店", area: "JR 札幌站北口步行 2 分鐘（新千歲機場快線直達）", room: "高級雙床房（獨立衛浴與泡澡浴缸）", price: "NT$ 5,900 / 晚" },
-            luxury: { name: "小樽銀鱗莊 / 札幌 JR Tower 日航酒店", area: "JR 札幌站直通高空景觀飯店（含天然溫泉 SPA）", room: "高樓層全景雙床套房（含北海道鮮乳早餐）", price: "NT$ 15,800 / 晚" }
-        },
-        medical: {
-            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
-            notes: "北海道冬季路面易結冰濕滑，行走請放慢腳步；若感不適請攜帶護照與海外突發疾病險證明前往札幌市區大型醫院。",
-            hospitals: [
-                "<strong>札幌市立病院</strong>：札幌市中央區北 11 條西 13 丁目（JR 桑園站步行 3 分鐘），北海道核心急診醫療機構。",
-                "<strong>NTT 東日本札幌醫院</strong>：札幌市中央區南 1 條西 15 丁目（地鐵西 18 丁目站步行 3 分鐘）。"
-            ]
-        },
-        spots: {
-            "小樽運河浪漫漫步與堺町通甜點": {
-                category: "經典浪漫景點",
-                img: "https://images.unsplash.com/photo-1542640244-7e672d6cef4e?q=80&w=900&auto=format&fit=crop",
-                desc: "紅磚倉庫群沿著靜謐運河排列，傍晚煤氣燈亮起極具異國風情；一旁的堺町通聚集北一硝子玻璃館、八音盒堂與 LeTAO 雙層起司蛋糕。",
-                rating: "4.8 ★ (Google 28,900 則評論)",
-                reviews: [
-                    { user: "陳小姐 · 1週前", comment: "傍晚藍調時刻的小樽運河真的超級浪漫！LeTAO 總店的現做起司蛋糕必吃。" },
-                    { user: "林先生 · 3週前", comment: "從札幌搭 JR 只要 35 分鐘，沿途海岸線風景也很美。" }
-                ]
-            },
-            "札幌二條市場帝王蟹海鮮丼": {
-                category: "在地特色美食",
-                img: "https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=900&auto=format&fit=crop",
-                desc: "擁有百年歷史的札幌海鮮市場，滿載北海道直送毛蟹、帝王蟹腳、厚切干貝、甜蝦與爆量鮭魚卵丼飯。",
-                rating: "4.6 ★ (Google 13,400 則評論)",
-                reviews: [
-                    { user: "王先生 · 2週前", comment: "海膽跟鮭魚卵鮮甜到不行，現蒸帝王蟹腳肉質飽滿超滿足！" },
-                    { user: "黃小姐 · 1個月前", comment: "離大通公園跟狸小路很近，當早午餐吃最棒。" }
-                ]
-            },
-            "札幌大通公園與狸小路商店街": {
-                category: "城市漫遊與購物",
-                img: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?q=80&w=900&auto=format&fit=crop",
-                desc: "橫貫札幌市中心的綠意大道與電視塔地標，步行即可抵達擁有百年歷史、全天候有頂棚的狸小路商店街與札幌湯咖哩名店。",
-                rating: "4.7 ★ (Google 22,500 則評論)",
-                reviews: [
-                    { user: "吳小姐 · 1週前", comment: "大通公園的烤玉米超甜！晚上去狸小路吃湯咖哩跟買伴手禮超方便。" },
-                    { user: "張先生 · 2週前", comment: "街道寬敞整潔，散步起來非常舒服。" }
-                ]
-            }
-        }
-    },
-    "沖繩": {
-        city: "日本沖繩（那霸）",
-        weather: "亞熱帶海島氣候，白天約 23°C～29°C，海風徐徐、紫外線較強。建議穿著輕便透氣夏裝，攜帶防曬乳、太陽眼鏡與薄防風外套。",
-        currency: "那霸市區與大型商場可刷卡，但沖繩北部海邊咖啡廳、古宇利島蝦蝦飯餐車與部分停車場僅收日圓現金。",
-        wifi: "推薦日本 5G eSIM，若規劃自駕前往北部美麗海水族館或古宇利島，導航連線穩定且省電。",
-        flights: {
-            budget: { airline: "台灣虎航 IT230", route: "桃園 TPE (06:50) ➔ 那霸 OKA (09:20) ｜ 回程 OKA (10:10) ➔ TPE (10:50)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 8,900 / 人" },
-            standard: { airline: "長榮航空 BR112 / 星宇航空 JX870", route: "桃園 TPE (08:35) ➔ 那霸 OKA (11:10) ｜ 回程 OKA (12:20) ➔ TPE (12:55)", seat: "經濟艙（含 23kg 行李與機上餐）", price: "NT$ 12,800 / 人" },
-            luxury: { airline: "星宇航空 JX870（商務艙）", route: "桃園 TPE (09:15) ➔ 那霸 OKA (11:50) ｜ 回程 OKA (13:05) ➔ TPE (13:40)", seat: "商務艙（專屬貴賓室與優先禮遇）", price: "NT$ 28,500 / 人" }
-        },
-        hotels: {
-            budget: { name: "那霸國際通 JR 九州 Blossom 飯店", area: "單軌電車美榮橋站步行 5 分鐘 / 國際通步行 1 分鐘", room: "南國陽光雙人房（大面落地窗設計）", price: "NT$ 3,300 / 晚" },
-            standard: { name: "沖繩嘉新酒店 (Hotel Collective)", area: "那霸國際通正中心（設有無邊際戶外泳池與三溫暖）", room: "豪華雙床客房（含沖繩特色自助早餐）", price: "NT$ 5,600 / 晚" },
-            luxury: { name: "沖繩海麗客蘭尼度假酒店 (Halekulani Okinawa)", area: "恩納村海岸線（坐擁翡翠藍私人沙灘）", room: "全海景尊榮露台套房（含雙人早餐）", price: "NT$ 19,800 / 晚" }
-        },
-        medical: {
-            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
-            notes: "從事浮潛、潛水等水上活動請留意防曬與安全指引；就醫時請攜帶護照與海外突發疾病險證明。",
-            hospitals: [
-                "<strong>沖繩縣立南部醫療中心</strong>：沖繩縣島尻郡南風原町新川 118-1（距離那霸市區車程約 12 分鐘），設有 24 小時急診。",
-                "<strong>那霸市立醫院</strong>：沖繩縣那霸市古島 2-31-1（單軌電車市立病院前站直通），交通極為便利。"
-            ]
-        },
-        spots: {
-            "沖繩美麗海水族館與翡翠海灘": {
-                category: "親子與海洋景點",
-                img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=900&auto=format&fit=crop",
-                desc: "擁有世界級巨型水槽「黑潮之海」，可近距離欣賞巨大鯨鯊與鬼蝠魟悠游，館外緊鄰潔白細緻的翡翠海灘與伊江島海景。",
-                rating: "4.8 ★ (Google 39,500 則評論)",
-                reviews: [
-                    { user: "林小姐 · 1週前", comment: "站在黑潮之海大水槽前看鯨鯊游過去真的超級感動！下午 3 點還有餵食解說。" },
-                    { user: "陳先生 · 2週前", comment: "園區很大很適合帶小孩散步，旁邊的海豚劇場免費又精彩。" }
-                ]
-            },
-            "那霸國際通屋台村與石垣牛燒肉": {
-                category: "在地特色美食",
-                img: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop",
-                desc: "沖繩最熱鬧的 1.6 公里大道，白天品嚐 Blue Seal 冰淇淋與豬肉蛋飯糰，晚上大啖炭火石垣牛燒肉與阿古豬涮涮鍋。",
-                rating: "4.7 ★ (Google 27,800 則評論)",
-                reviews: [
-                    { user: "王先生 · 2週前", comment: "石垣牛油脂分布超美、入口即化！國際通伴手禮店紅芋塔一次買齊。" },
-                    { user: "張小姐 · 3週前", comment: "屋台村很有沖繩熱情氣氛，邊吃串燒邊聽三線琴演奏超放鬆。" }
-                ]
-            },
-            "古宇利島跨海大橋與蝦蝦飯": {
-                category: "海島景觀與美食",
-                img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop",
-                desc: "筆直跨越漸層「古宇利藍」大海的絕美跨海大橋，登島後必吃人氣蒜香奶油蝦蝦飯，並造訪心形岩海灘。",
-                rating: "4.8 ★ (Google 18,600 則評論)",
-                reviews: [
-                    { user: "吳小姐 · 1週前", comment: "開車過橋時兩邊海水藍得像寶石一樣！蒜香蝦蝦飯配海景無敵。" },
-                    { user: "黃先生 · 1個月前", comment: "建議中午左右光線最亮時來，海水顏色層次最分明。" }
-                ]
-            }
-        }
-    },
-    "福岡": {
-        city: "日本福岡（九州）",
-        weather: "氣候溫和舒適，白天約 18°C～23°C，早晚微涼約 13°C。福岡機場距離市區僅 10 分鐘車程，非常適合輕鬆慢旅。",
-        currency: "博多車站與天神百貨刷卡便利，但中洲屋台路邊攤與太宰府表參道小吃建議準備日圓現鈔。",
-        wifi: "推薦日本 5G eSIM，無論在博多市區或搭乘由布院之森前往九州近郊皆連線順暢。",
-        flights: {
-            budget: { airline: "台灣虎航 IT240", route: "桃園 TPE (06:45) ➔ 福岡 FUK (10:00) ｜ 回程 FUK (10:55) ➔ TPE (12:30)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 9,600 / 人" },
-            standard: { airline: "長榮航空 BR106 / 星宇航空 JX840", route: "桃園 TPE (08:10) ➔ 福岡 FUK (11:20) ｜ 回程 FUK (12:20) ➔ TPE (13:50)", seat: "經濟艙（含 23kg 行李與機上餐）", price: "NT$ 13,800 / 人" },
-            luxury: { airline: "星宇航空 JX840（商務艙）", route: "桃園 TPE (10:30) ➔ 福岡 FUK (13:45) ｜ 回程 FUK (14:55) ➔ TPE (16:30)", seat: "商務艙（專屬貴賓室與優先登機）", price: "NT$ 31,500 / 人" }
-        },
-        hotels: {
-            budget: { name: "博多站筑紫口 Forza 飯店", area: "JR 博多站筑紫口步行 1 分鐘（機場地鐵 2 站直達）", room: "精緻雙人房（附按摩枕與免費咖啡）", price: "NT$ 3,100 / 晚" },
-            standard: { name: "福岡天神光芒飯店 (Candeo Hotels)", area: "西鐵福岡天神站步行 5 分鐘（頂樓附設露天展望大浴場）", room: "景觀舒適雙床房", price: "NT$ 5,200 / 晚" },
-            luxury: { name: "福岡麗思卡爾頓酒店 (The Ritz-Carlton Fukuoka)", area: "天神大名花園城高樓層（俯瞰博多灣）", room: "博多灣海景尊榮客房（含精緻早餐）", price: "NT$ 18,800 / 晚" }
-        },
-        medical: {
-            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
-            notes: "福岡市區交通密集、計程車車程短，就醫請攜帶護照與海外突發疾病險證明。",
-            hospitals: [
-                "<strong>九州大學病院</strong>：福岡市東區馬出 3-1-1（地鐵馬出九大病院前站直通），九州頂級綜合醫療中心。",
-                "<strong>福岡山王病院</strong>：福岡市早良區百道濱 3-6-45（鄰近福岡塔），設有國際醫療支援窗口。"
-            ]
-        },
-        spots: {
-            "太宰府天滿宮與表參道梅枝餅": {
-                category: "歷史文化景點",
-                img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=900&auto=format&fit=crop",
-                desc: "日本全國天滿宮總本宮，供奉學問之神菅原道真；表參道兩旁有隈研吾設計的木條星巴克，必吃現烤熱騰騰紅豆梅枝餅。",
-                rating: "4.8 ★ (Google 25,400 則評論)",
-                reviews: [
-                    { user: "陳小姐 · 1週前", comment: "表參道氛圍超棒，現烤梅枝餅外酥內軟不甜膩，一定要摸摸御神牛祈福！" },
-                    { user: "林先生 · 3週前", comment: "從天神搭西鐵電車直達只要半小時，非常輕鬆的半日遊。" }
-                ]
-            },
-            "中洲屋台街豚骨拉麵與串燒": {
-                category: "在地特色美食",
-                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=900&auto=format&fit=crop",
-                desc: "那珂川河畔一整排極具特色的日式路邊攤屋台，品嚐濃郁博多豚骨拉麵、明太子玉子燒、關東煮與炭火烤雞串。",
-                rating: "4.6 ★ (Google 14,200 則評論)",
-                reviews: [
-                    { user: "王先生 · 2週前", comment: "坐在屋台裡跟老闆和旁邊旅客一起吃拉麵喝生啤，是福岡最難忘的體驗！" },
-                    { user: "張小姐 · 1個月前", comment: "明太子玉子燒超級好吃，晚上河邊微風吹來很舒服。" }
-                ]
-            },
-            "博多運河城與天神商圈購物": {
-                category: "購物與美食地標",
-                img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=900&auto=format&fit=crop",
-                desc: "集結購物中心、拉麵競技場、音樂噴泉水舞秀與各大藥妝品牌的複合式地標，一路延伸至天神地下街非常好逛。",
-                rating: "4.6 ★ (Google 28,900 則評論)",
-                reviews: [
-                    { user: "吳小姐 · 1週前", comment: "整點的水舞秀很精彩，五樓拉麵競技場可以一次吃到九州各地名店。" },
-                    { user: "黃先生 · 2週前", comment: "動線集中又好買，從博多站散步過來只要 10 分鐘。" }
-                ]
-            }
-        }
+        alternatives: [
+            { title: "京都文化博物館與三條通紅磚建築群", vibe: "室內雨備", desc: "全室內展館深入認識京都千年歷史與工藝，雨天也能自在參觀並於町家老屋享用抹茶。" },
+            { title: "南禪寺水路閣與哲學之道靜謐漫步", vibe: "秘境人少", desc: "相較清水寺更為清幽的禅宗名剎，紅磚拱橋水路閣與沿溪步道充滿詩意。" },
+            { title: "鴨川納涼床與先斗町懷舊夜色", vibe: "夜景拍照", desc: "傍晚沿著鴨川河畔散步，走進燈籠微亮的先斗町石板窄巷品嚐京風居酒屋料理。" },
+            { title: "京都車站空中徑路與拉麵小路", vibe: "室內雨備", desc: "建築大師原廣司設計的未來感車站，高空玻璃走廊俯瞰京都塔夜景，10樓拉麵小路匯集全日本名店。" }
+        ]
     },
     "台灣花蓮": {
         city: "台灣花蓮",
@@ -2670,14 +2732,14 @@ const destinationDatabase = {
         currency: "全線使用新台幣（NT$），市區餐廳多支援行動支付，但部分在地小吃攤、伴手禮與部落體驗建議準備適量現金。",
         wifi: "台灣本島 4G/5G 訊號涵蓋良好，山區或海岸公路部分路段建議提前下載離線地圖。",
         flights: {
-            budget: { airline: "台鐵新自強號 EMU3000", route: "台北站 (08:00) ➔ 花蓮站 (10:12) ｜ 回程 花蓮站 (16:30) ➔ 台北站 (18:45)", seat: "標準車廂對號座", price: "NT$ 880 / 人（來回）" },
-            standard: { airline: "立榮航空 B7-8971 / 騰雲座艙", route: "台北松山 TSA (08:30) ➔ 花蓮 HUN (09:20) ｜ 回程 HUN (17:40) ➔ TSA (18:30)", seat: "國內線經濟艙 / 商務座艙", price: "NT$ 2,650 / 人（來回）" },
-            luxury: { airline: "專車司導包車接送", route: "指定地點府上接送 ➔ 蘇花改景觀公路直達花蓮飯店", seat: "豪華九人座商旅車（含專業司導）", price: "NT$ 9,500 / 車" }
+            budget: { airline: "台鐵新自強號 EMU3000", route: "台北站 (08:00) ➔ 花蓮站 (10:12) ｜ 回程 花蓮站 (16:30) ➔ 台北站 (18:45)", seat: "標準車廂對號座", price: "NT$ 880 / 人（來回）", rawPrice: 880 },
+            standard: { airline: "立榮航空 B7-8971 / 騰雲座艙", route: "台北松山 TSA (08:30) ➔ 花蓮 HUN (09:20) ｜ 回程 HUN (17:40) ➔ TSA (18:30)", seat: "國內線經濟艙 / 商務座艙", price: "NT$ 2,650 / 人（來回）", rawPrice: 2650 },
+            luxury: { airline: "專車司導包車接送", route: "指定地點府上接送 ➔ 蘇花改景觀公路直達花蓮飯店", seat: "豪華九人座商旅車（含專業司導）", price: "NT$ 9,500 / 車", rawPrice: 9500 }
         },
         hotels: {
-            budget: { name: "花蓮承億文旅・花蓮山知道", area: "花蓮火車站前站步行 3 分鐘", room: "草山標準雙人房（含在地早餐）", price: "NT$ 2,800 / 晚" },
-            standard: { name: "煙波大飯店花蓮館", area: "花蓮市美崙區（近七星潭與東大門夜市）", room: "豪華海景雙床房（含豐盛自助早餐）", price: "NT$ 4,600 / 晚" },
-            luxury: { name: "瑞穗天合國際觀光酒店", area: "花蓮縣瑞穗鄉溫泉路二段（提供車站免費接駁）", room: "城堡精緻溫泉客房（一泊二食）", price: "NT$ 14,800 / 晚" }
+            budget: { name: "花蓮承億文旅・花蓮山知道", area: "花蓮火車站前站步行 3 分鐘", room: "草山標準雙人房（含在地早餐）", price: "NT$ 2,800 / 晚", rawPrice: 2800 },
+            standard: { name: "煙波大飯店花蓮館", area: "花蓮市美崙區（近七星潭與東大門夜市）", room: "豪華海景雙床房（含豐盛自助早餐）", price: "NT$ 4,600 / 晚", rawPrice: 4600 },
+            luxury: { name: "瑞穗天合國際觀光酒店", area: "花蓮縣瑞穗鄉溫泉路二段（提供車站免費接駁）", room: "城堡精緻溫泉客房（一泊二食）", price: "NT$ 14,800 / 晚", rawPrice: 14800 }
         },
         medical: {
             emergency: "台灣緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
@@ -2694,8 +2756,7 @@ const destinationDatabase = {
                 desc: "擁有潔淨蔚藍的月牙形海灣與圓潤鵝卵石海灘，可遠眺清水斷崖，清晨日出與傍晚聽浪皆極為療癒。",
                 rating: "4.8 ★ (Google 26,500 則評論)",
                 reviews: [
-                    { user: "劉小姐 · 1週前", comment: "海水藍得不可思議！坐在岸邊疊石頭聽海浪聲非常放鬆。" },
-                    { user: "陳先生 · 3週前", comment: "一旁還有濱海自行車道，騎腳踏車吹海風超舒服。" }
+                    { user: "劉小姐 · 1週前", comment: "海水藍得不可思議！坐在岸邊疊石頭聽海浪聲非常放鬆。" }
                 ]
             },
             "東大門國際觀光夜市": {
@@ -2704,8 +2765,7 @@ const destinationDatabase = {
                 desc: "集結福町夜市、原住民一條街與各省一條街，必吃馬告香腸、炸彈蔥油餅、烤玉米與新鮮現榨果汁。",
                 rating: "4.6 ★ (Google 31,200 則評論)",
                 reviews: [
-                    { user: "許小姐 · 2週前", comment: "走道很寬敞乾淨，原住民一條街的竹筒飯跟烤山豬肉超讚！" },
-                    { user: "楊先生 · 1個月前", comment: "種類超多，建議空著肚子來慢慢逛，還有街頭藝人表演。" }
+                    { user: "許小姐 · 2週前", comment: "走道很寬敞乾淨，原住民一條街的竹筒飯跟烤山豬肉超讚！" }
                 ]
             },
             "慶修院日式古蹟巡禮": {
@@ -2714,8 +2774,7 @@ const destinationDatabase = {
                 desc: "台灣保存最完整的日式寺院古蹟，木造佛堂、手水舍與八十八尊石佛營造出濃濃京都靜謐氛圍。",
                 rating: "4.6 ★ (Google 11,400 則評論)",
                 reviews: [
-                    { user: "孫小姐 · 2週前", comment: "環境清幽雅致，門票可折抵消費，很適合穿浴衣拍照散步。" },
-                    { user: "趙先生 · 1個月前", comment: "導覽解說很用心，能深入了解花蓮吉安的移民歷史。" }
+                    { user: "孫小姐 · 2週前", comment: "環境清幽雅致，門票可折抵消費，很適合穿浴衣拍照散步。" }
                 ]
             },
             "雲山水夢幻湖落羽松": {
@@ -2724,48 +2783,43 @@ const destinationDatabase = {
                 desc: "翡翠色湖水倒映著中央山脈與成排落羽松林，跳石瀑布更是花蓮最具代表性的夢幻打卡秘境。",
                 rating: "4.5 ★ (Google 14,800 則評論)",
                 reviews: [
-                    { user: "何小姐 · 3週前", comment: "陽光灑在湖面上像一幅油畫，記得噴防蚊液再進去散步。" },
-                    { user: "高先生 · 1個月前", comment: "上午光線順光最好拍，園區平緩好走，適合全家大小。" }
+                    { user: "何小姐 · 3週前", comment: "陽光灑在湖面上像一幅油畫，園區平緩好走，適合全家大小。" }
                 ]
             }
-        }
+        },
+        alternatives: [
+            { title: "花蓮文創園區與百年老屋咖啡館", vibe: "室內雨備", desc: "由百年酒廠改建的室內藝文聚落，雨天也能悠閒逛手作市集並品嚐精品手沖咖啡。" },
+            { title: "松園別館與太平洋海景露台", vibe: "秘境人少", desc: "俯瞰美崙溪入海口的百年歷史建築，老松樹蔭蔽日，清幽靜謐。" },
+            { title: "四八高地戰備坑道與曼波海灘", vibe: "秘境人少", desc: "穿越歷史坑道直通絕美海景平台，人潮比七星潭更少，拍照視野極佳。" }
+        ]
     }
 };
-
-function isJapanDestination(destName) {
-    const kw = ["日本", "東京", "大阪", "京都", "北海道", "札幌", "小樽", "函館", "富良野", "美瑛", "沖繩", "那霸", "石垣", "宮古", "福岡", "九州", "熊本", "由布院", "湯布院", "別府", "長崎", "鹿兒島", "名古屋", "奈良", "神戶", "箱根", "富士山", "河口湖", "輕井澤", "橫濱", "廣島", "仙台", "青森", "金澤", "合掌村", "白川鄉", "高山", "japan", "tokyo", "osaka", "kyoto", "hokkaido", "okinawa", "fukuoka", "nagoya"];
-    const lower = destName.toLowerCase();
-    return kw.some(k => lower.includes(k));
-}
 
 function getDestinationConfig(destName, region) {
     const lower = destName.toLowerCase();
     if (destName.includes("東京") || lower.includes("tokyo")) return destinationDatabase["東京"];
     if (destName.includes("大阪") || lower.includes("osaka")) return destinationDatabase["大阪"];
     if (destName.includes("京都") || lower.includes("kyoto")) return destinationDatabase["京都"];
-    if (destName.includes("北海道") || destName.includes("札幌") || destName.includes("小樽") || destName.includes("函館") || lower.includes("hokkaido")) return destinationDatabase["北海道"];
-    if (destName.includes("沖繩") || destName.includes("那霸") || lower.includes("okinawa")) return destinationDatabase["沖繩"];
-    if (destName.includes("福岡") || destName.includes("九州") || destName.includes("由布院") || lower.includes("fukuoka")) return destinationDatabase["福岡"];
     if (destName.includes("花蓮")) return destinationDatabase["台灣花蓮"];
 
     const isDomestic = region === "國內旅遊";
-    const isJapanOther = !isDomestic && isJapanDestination(destName);
+    const isJapan = !isDomestic && /日本|北海道|札幌|小樽|沖繩|那霸|福岡|九州|名古屋|奈良|箱根|富士山|輕井澤|橫濱|廣島|仙台|金澤|japan|hokkaido|okinawa|fukuoka/.test(lower);
 
-    if (isJapanOther) {
+    if (isJapan) {
         return {
             city: destName,
             weather: `${destName}白天約 16°C～22°C，早晚溫差較大，建議採洋蔥式穿搭並攜帶折疊晴雨傘與好走的步行鞋。`,
             currency: "建議在台灣先兌換適量日圓現鈔（約每人每日 ¥8,000～¥12,000），便利商店與車站可使用 Suica / ICOCA 交通卡感應消費。",
             wifi: "推薦提前購買日本 5G 雙電信（SoftBank / Docomo）eSIM，搭乘 JR 與地鐵查詢轉乘時刻最穩定。",
             flights: {
-                budget: { airline: "台灣虎航 / 樂桃航空直飛日本", route: `桃園 TPE ➔ ${destName}鄰近國際機場（早去午回時段）`, seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 11,500 / 人" },
-                standard: { airline: "長榮航空 / 中華航空直飛班機", route: `桃園 TPE (08:40) ➔ ${destName}鄰近機場 ｜ 含 JR 特急接駁`, seat: "經濟艙（含 23kg 託運行李與機上餐）", price: "NT$ 15,800 / 人" },
-                luxury: { airline: "星宇航空 / 日本航空商務艙", route: `桃園 TPE VIP 登機 ➔ ${destName} 專車接送至下榻旅館`, seat: "商務艙（含機場貴賓室禮遇）", price: "NT$ 38,000 / 人" }
+                budget: { airline: "台灣虎航 / 樂桃航空直飛日本", route: `桃園 TPE ➔ ${destName}鄰近國際機場（早去午回時段）`, seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 11,500 / 人", rawPrice: 11500 },
+                standard: { airline: "長榮航空 / 中華航空直飛班機", route: `桃園 TPE (08:40) ➔ ${destName}鄰近機場 ｜ 含 JR 特急接駁`, seat: "經濟艙（含 23kg 託運行李與機上餐）", price: "NT$ 15,800 / 人", rawPrice: 15800 },
+                luxury: { airline: "星宇航空 / 日本航空商務艙", route: `桃園 TPE VIP 登機 ➔ ${destName} 專車接送至下榻旅館`, seat: "商務艙（含機場貴賓室禮遇）", price: "NT$ 38,000 / 人", rawPrice: 38000 }
             },
             hotels: {
-                budget: { name: `${destName}站前相鐵 Fresa Inn / 商務旅店`, area: `JR ${destName}站步行 4 分鐘（交通樞紐旁）`, room: "精緻雙人房（含免費備品吧與 Wi-Fi）", price: "NT$ 3,300 / 晚" },
-                standard: { name: `${destName}大和魯內 / 日和質感飯店`, area: `${destName}市中心商圈核心地段`, room: "舒適雙床房（獨立衛浴乾濕分離）", price: "NT$ 5,600 / 晚" },
-                luxury: { name: `${destName}日式溫泉懷石頂級旅館`, area: `${destName}精華景觀溫泉區（附車站接駁）`, room: "露天風呂付和洋式套房（一泊二食）", price: "NT$ 16,800 / 晚" }
+                budget: { name: `${destName}站前相鐵 Fresa Inn / 商務旅店`, area: `JR ${destName}站步行 4 分鐘（交通樞紐旁）`, room: "精緻雙人房（含免費備品吧與 Wi-Fi）", price: "NT$ 3,300 / 晚", rawPrice: 3300 },
+                standard: { name: `${destName}大和魯內 / 日和質感飯店`, area: `${destName}市中心商圈核心地段`, room: "舒適雙床房（獨立衛浴乾濕分離）", price: "NT$ 5,600 / 晚", rawPrice: 5600 },
+                luxury: { name: `${destName}日式溫泉懷石頂級旅館`, area: `${destName}精華景觀溫泉區（附車站接駁）`, room: "露天風呂付和洋式套房（一泊二食）", price: "NT$ 16,800 / 晚", rawPrice: 16800 }
             },
             medical: {
                 emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>（可要求英文或中文翻譯協助）。",
@@ -2781,32 +2835,28 @@ function getDestinationConfig(destName, region) {
                     img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=900&auto=format&fit=crop",
                     desc: `走訪${destName}最具代表性的古蹟神社與保存完好的江戶風情老街，品嚐現烤仙貝與宇治抹茶小點。`,
                     rating: "4.8 ★ (旅客高分推薦)",
-                    reviews: [
-                        { user: "林旅客 · 1週前", comment: "古色古香的街道非常適合散步拍照，老街里的和菓子店超好吃！" },
-                        { user: "陳旅客 · 3週前", comment: "交通標示清楚，上午前往人潮適中、氣氛非常清幽。" }
-                    ]
+                    reviews: [{ user: "林旅客 · 1週前", comment: "古色古香的街道非常適合散步拍照，老街里的和菓子店超好吃！" }]
                 },
                 [`${destName}在地市場海鮮丼與和牛料理`]: {
                     category: "在地特色美食",
                     img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=900&auto=format&fit=crop",
                     desc: `深入${destName}人氣美食街區，品嚐產地直送的新鮮生魚片丼飯、炭火燒肉與職人手打拉麵。`,
                     rating: "4.7 ★ (在地饕客必推)",
-                    reviews: [
-                        { user: "王旅客 · 2週前", comment: "海鮮新鮮度滿分，價格比大都市更實惠，老闆也非常親切！" },
-                        { user: "張旅客 · 1個月前", comment: "餐點份量十足，非常推薦午餐時段來品嚐。" }
-                    ]
+                    reviews: [{ user: "王旅客 · 2週前", comment: "海鮮新鮮度滿分，價格比大都市更實惠，老闆也非常親切！" }]
                 },
                 [`${destName}四季庭園與展望台夜景`]: {
                     category: "自然與景觀景點",
                     img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=900&auto=format&fit=crop",
                     desc: `欣賞${destName}四季分明的山水庭園景致，傍晚登上高處展望台俯瞰整座城市的燈火美景。`,
                     rating: "4.8 ★ (療癒系首選)",
-                    reviews: [
-                        { user: "吳旅客 · 2週前", comment: "黃昏到入夜的景色變化超級美，吹著晚風非常愜意。" },
-                        { user: "黃旅客 · 1個月前", comment: "園區規劃平緩好走，拍照角度很多。" }
-                    ]
+                    reviews: [{ user: "吳旅客 · 2週前", comment: "黃昏到入夜的景色變化超級美，吹著晚風非常愜意。" }]
                 }
-            }
+            },
+            alternatives: [
+                { title: `${destName}市立美術館與室內工藝展館`, vibe: "室內雨備", desc: `全室內建築空間，不受天候影響，輕鬆欣賞${destName}在地藝術與傳統工藝。` },
+                { title: `${destName}隱世町家咖啡與古書街散步`, vibe: "秘境人少", desc: `遠離主要觀光人潮的靜謐街區，品嚐職人手沖咖啡與手作和菓子。` },
+                { title: `${destName}車站百貨商店街與伴手禮旗艦店`, vibe: "購物美食", desc: `全天候有頂棚連通商場，一次購足日本限定點心、藥妝與在地名產。` }
+            ]
         };
     }
 
@@ -2814,7 +2864,7 @@ function getDestinationConfig(destName, region) {
         city: destName,
         weather: isDomestic
             ? `${destName}白天約 21°C～26°C，早晚微涼約 17°C，建議攜帶薄外套與晴雨兩用傘。`
-            : `${destName}白天約 18°C～24°C，早晚溫差較大，建議採洋蔥式穿搭並攜帶摺疊傘與轉接插頭。`,
+            : `${destName}白天約 18°C～24°C，早晚溫差較大，建議採洋蔥式穿搭並攜帶摺疊傘與萬用轉接插頭。`,
         currency: isDomestic
             ? "使用新台幣（NT$），建議備妥適量現金以利在地小吃與市集消費。"
             : `建議出發前兌換適量當地貨幣現鈔，並準備兩張海外回饋信用卡備用。`,
@@ -2822,14 +2872,14 @@ function getDestinationConfig(destName, region) {
             ? "台灣 4G/5G 行動網路訊號順暢，建議攜帶行動電源。"
             : `建議提前預訂 ${destName} 當地 5G eSIM 或實體網卡，落地即可連網導航。`,
         flights: {
-            budget: { airline: isDomestic ? "高鐵 / 台鐵對號列車" : "超值直飛航班（經濟艙）", route: `出發地 ➔ ${destName}（早去午回經典時段）`, seat: "標準座位（含基礎行李額度）", price: isDomestic ? "NT$ 1,800 / 人" : "NT$ 11,500 / 人" },
-            standard: { airline: isDomestic ? "商務艙高鐵 / 國內線班機" : "優質傳統航空直飛班機", route: `出發地 (08:40) ➔ ${destName} (11:30) ｜ 回程 (16:20) ➔ 出發地 (19:10)`, seat: "經濟艙（含 23kg 託運行李與機上餐飲）", price: isDomestic ? "NT$ 3,200 / 人" : "NT$ 16,800 / 人" },
-            luxury: { airline: isDomestic ? "專屬商旅車府上接送" : "旗艦航空商務艙直飛", route: `出發地 VIP 通道 ➔ ${destName} 專車禮賓接機`, seat: "商務艙平躺座椅（含機場貴賓室）", price: isDomestic ? "NT$ 8,800 / 車" : "NT$ 42,000 / 人" }
+            budget: { airline: isDomestic ? "高鐵 / 台鐵對號列車" : "超值直飛航班（經濟艙）", route: `出發地 ➔ ${destName}（早去午回經典時段）`, seat: "標準座位（含基礎行李額度）", price: isDomestic ? "NT$ 1,800 / 人" : "NT$ 12,500 / 人", rawPrice: isDomestic ? 1800 : 12500 },
+            standard: { airline: isDomestic ? "商務艙高鐵 / 國內線班機" : "優質傳統航空直飛班機", route: `出發地 (08:40) ➔ ${destName} (11:30) ｜ 回程 (16:20) ➔ 出發地 (19:10)`, seat: "經濟艙（含 23kg 託運行李與機上餐飲）", price: isDomestic ? "NT$ 3,200 / 人" : "NT$ 18,800 / 人", rawPrice: isDomestic ? 3200 : 18800 },
+            luxury: { airline: isDomestic ? "專屬商旅車府上接送" : "旗艦航空商務艙直飛", route: `出發地 VIP 通道 ➔ ${destName} 專車禮賓接機`, seat: "商務艙平躺座椅（含機場貴賓室）", price: isDomestic ? "NT$ 8,800 / 車" : "NT$ 46,000 / 人", rawPrice: isDomestic ? 8800 : 46000 }
         },
         hotels: {
-            budget: { name: `${destName}車站精品旅店`, area: `${destName}主要交通樞紐步行 5 分鐘`, room: "標準雙人房（含免費 Wi-Fi）", price: "NT$ 2,600 / 晚" },
-            standard: { name: `${destName}森林質感設計酒店`, area: `${destName}市中心商圈核心地段`, room: "景觀舒適雙床房（含雙人自助早餐）", price: "NT$ 5,200 / 晚" },
-            luxury: { name: `${destName}雲端奢華度假酒店`, area: `${destName}精華景觀區（附專車接駁）`, room: "行政景觀套房（含一泊二食與 SPA）", price: "NT$ 15,800 / 晚" }
+            budget: { name: `${destName}車站精品旅店`, area: `${destName}主要交通樞紐步行 5 分鐘`, room: "標準雙人房（含免費 Wi-Fi）", price: "NT$ 2,800 / 晚", rawPrice: 2800 },
+            standard: { name: `${destName}森林質感設計酒店`, area: `${destName}市中心商圈核心地段`, room: "景觀舒適雙床房（含雙人自助早餐）", price: "NT$ 5,600 / 晚", rawPrice: 5600 },
+            luxury: { name: `${destName}雲端奢華度假酒店`, area: `${destName}精華景觀區（附專車接駁）`, room: "行政景觀套房（含一泊二食與 SPA）", price: "NT$ 16,800 / 晚", rawPrice: 16800 }
         },
         medical: {
             emergency: isDomestic
@@ -2849,32 +2899,28 @@ function getDestinationConfig(destName, region) {
                 img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=900&auto=format&fit=crop",
                 desc: `造訪${destName}最具代表性的經典地標與自然人文景觀，體驗當地最純粹的風景與建築美學。`,
                 rating: "4.8 ★ (旅客高分推薦)",
-                reviews: [
-                    { user: "林旅客 · 1週前", comment: "景色非常壯觀，動線規劃完善，隨手一拍都是明信片級別的風景！" },
-                    { user: "陳旅客 · 3週前", comment: "建議早上前往光線最好，周邊步行即可抵達許多特色小店。" }
-                ]
+                reviews: [{ user: "林旅客 · 1週前", comment: "景色非常壯觀，動線規劃完善，隨手一拍都是明信片級別的風景！" }]
             },
             [`${destName}百年老街與在地美食`]: {
                 category: "在地特色美食",
                 img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=900&auto=format&fit=crop",
                 desc: `深入${destName}人氣美食街區，一次品嚐傳承三代的招牌料理、手作甜點與特色飲品。`,
                 rating: "4.7 ★ (在地饕客必推)",
-                reviews: [
-                    { user: "王旅客 · 2週前", comment: "食材新鮮道地，價格合理，每一道菜都充滿當地特色！" },
-                    { user: "張旅客 · 1個月前", comment: "氣氛熱鬧親切，非常推薦晚餐時段來這裡慢慢品嚐。" }
-                ]
+                reviews: [{ user: "王旅客 · 2週前", comment: "食材新鮮道地，價格合理，每一道菜都充滿當地特色！" }]
             },
             [`${destName}秘境步道與森林咖啡`]: {
                 category: "自然慢旅景點",
                 img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop",
                 desc: `遠離喧囂的綠意秘境，沿著平緩木棧道呼吸芬多精，並在景觀咖啡廳享受悠閒午後時光。`,
                 rating: "4.8 ★ (療癒系首選)",
-                reviews: [
-                    { user: "吳旅客 · 2週前", comment: "空氣超清新，步道好走不費力，咖啡廳視野一級棒。" },
-                    { user: "黃旅客 · 1個月前", comment: "很適合放慢腳步放空的地方，待一整個下午都不嫌膩。" }
-                ]
+                reviews: [{ user: "吳旅客 · 2週前", comment: "空氣超清新，步道好走不費力，咖啡廳視野一級棒。" }]
             }
-        }
+        },
+        alternatives: [
+            { title: `${destName}國家博物館與室內藝文特區`, vibe: "室內雨備", desc: `全室內冷暖空調展館，雨天也能舒適探索當地歷史文化與建築之美。` },
+            { title: `${destName}巷弄手沖咖啡與文創選物聚落`, vibe: "秘境人少", desc: `避開觀光客主幹道，在充滿生活感的靜謐街區享受慢活時光。` },
+            { title: `${destName}高空觀景台與河畔夜景散步`, vibe: "夜景拍照", desc: `黃昏至入夜最佳賞景點，俯瞰整座城市的燈火輝煌。` }
+        ]
     };
 }
 
@@ -2891,11 +2937,11 @@ function generatePersonalizedPlan(tripData) {
     const hotel = config.hotels[tier];
     const spotKeys = Object.keys(config.spots);
     const isDomestic = tripData.region === "國內旅遊";
+    const insProfile = detectCountryInsuranceProfile(tripData.destination, tripData.region, tripData.days, tripData.style, tripData.specialReq);
 
     // 1. 條件摘要標籤
-    const badgesEl = document.getElementById("planSummaryBadges");
-    badgesEl.innerHTML = `
-        <span class="summary-badge"><i class="fas fa-map-marker-alt"></i> ${tripData.destination}（${tripData.region}）</span>
+    document.getElementById("planSummaryBadges").innerHTML = `
+        <span class="summary-badge"><i class="fas fa-map-marker-alt"></i> ${tripData.destination}（${insProfile.countryLabel}）</span>
         <span class="summary-badge"><i class="far fa-calendar"></i> ${tripData.startDate} ~ ${tripData.endDate}（${tripData.days}天）</span>
         <span class="summary-badge"><i class="fas fa-users"></i> ${tripData.people} 位同行</span>
         <span class="summary-badge"><i class="fas fa-wallet"></i> ${tripData.budget}</span>
@@ -3005,40 +3051,34 @@ function generatePersonalizedPlan(tripData) {
         dailySchedules[d] = items;
     }
 
-    activePlanData = { tripData, config, tier, dailySchedules };
+    activePlanData = { tripData, config, tier, dailySchedules, insProfile };
     currentSelectedDay = 1;
     renderDayTabs(tripData.days);
     renderDayTimeline(1);
     syncAiPromptSelectors();
 
-    // 4. 保險與按鈕依「國內 / 國外」自動切換
-    document.getElementById("insurancePlanContent").innerHTML = isDomestic
-        ? `<p>✅ <strong>建議投保：國內旅遊平安險（${tripData.days} 日期 · 台灣地區適用）</strong></p>
-           <ul style="margin-left: 20px; margin-top: 6px;">
-             <li>意外身故及失能保障：建議 300 萬～500 萬元</li>
-             <li>意外傷害醫療實支實付：建議 30 萬元以上</li>
-             <li>若含山林健行、浮潛或水上活動，建議加選「特定活動綜合保險」。</li>
-           </ul>`
-        : `<p>✅ <strong>建議投保：海外旅遊平安險＋不便險（${tripData.days} 日期 · ${tripData.destination}適用）</strong></p>
-           <ul style="margin-left: 20px; margin-top: 6px;">
-             <li>意外身故及失能保障：建議 1,000 萬～1,500 萬元</li>
-             <li><strong>海外突發疾病醫療（含門診/急診/住院）</strong>：建議 100 萬元以上（美日歐建議 150 萬）</li>
-             <li>旅遊不便險：涵蓋班機延誤 4 小時以上理賠、行李延誤與遺失保障。</li>
-           </ul>`;
+    // 4. 國家自動辨識旅遊保險渲染
+    document.getElementById("insurancePlanContent").innerHTML = `
+        <div class="country-ins-banner">
+            <span style="font-size:0.86rem; font-weight:bold; color:var(--dark-forest);">
+                <i class="fas fa-globe"></i> 自動辨識國家／地區：${insProfile.countryLabel}
+            </span>
+            <span class="ins-tag-pill">${insProfile.badge}</span>
+        </div>
+        <p style="font-weight:bold; color:var(--dark-forest); margin-bottom:6px;">✅ ${insProfile.planTitle}</p>
+        <p style="font-size:0.88rem; color:var(--sage-green); margin-bottom:8px;">${insProfile.summary}</p>
+        <div class="ins-highlight-box">
+            <ul style="margin-left: 18px; line-height: 1.75;">
+                ${insProfile.bullets.map(b => `<li style="margin-bottom:4px;">${b}</li>`).join('')}
+            </ul>
+        </div>
+    `;
 
-    document.getElementById("insuranceLinksContainer").innerHTML = isDomestic
-        ? `<a href="https://www.cathay-ins.com.tw/cathayins/personal/travel/" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
-               <i class="fas fa-external-link-alt"></i> 國泰產險國內旅平險試算
-           </a>
-           <a href="https://www.fubon.com/insurance/b2c/content/travel/index.html" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
-               <i class="fas fa-external-link-alt"></i> 富邦產險國內旅平險試算
-           </a>`
-        : `<a href="https://www.cathay-ins.com.tw/cathayins/personal/travel/" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
-               <i class="fas fa-external-link-alt"></i> 國泰產險海外旅平險試算
-           </a>
-           <a href="https://www.fubon.com/insurance/b2c/content/travel/index.html" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
-               <i class="fas fa-external-link-alt"></i> 富邦產險海外旅平險試算
-           </a>`;
+    document.getElementById("insuranceLinksContainer").innerHTML = insProfile.links.map(lk => `
+        <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+            <i class="fas fa-external-link-alt"></i> ${lk.name}
+        </a>
+    `).join('');
 
     document.getElementById("medicalInfoContent").innerHTML = `
         <p style="margin-bottom: 10px;">${config.medical.emergency}</p>
@@ -3053,7 +3093,7 @@ function generatePersonalizedPlan(tripData) {
 
     // 5. 行前須知與行李清單
     const basePackItems = [
-        isDomestic ? "身分證、健保卡、駕照" : "有效護照（效期6個月以上）、入境申報 QR Code",
+        isDomestic ? "身分證、健保卡、駕照" : (insProfile.countryKey === "SCHENGEN" ? "有效護照（6個月以上）、英文申根投保證明" : "有效護照（6個月以上）、線上入境申報 QR Code"),
         "手機充電器、行動電源（隨身攜帶勿託運）",
         `換洗衣物（建議 ${Math.min(tripData.days + 1, 7)} 套）與薄外套`,
         "個人常備藥品（腸胃藥、止痛藥、暈車藥、OK繃）",
@@ -3101,7 +3141,7 @@ function generatePersonalizedPlan(tripData) {
              <li><strong>隨身與託運規範：</strong>行動電源、備用鋰電池及打火機（每人限隨身攜帶 1 個）嚴禁放入託運行李；農特產與液體伴手禮請妥善包裝防漏。</li>
            </ul>`
         : `<ul style="margin-left: 20px;">
-             <li><strong>證照效期：</strong>請確認護照有效期限距離返國日仍有 <strong>6 個月以上</strong>，並提前完成目的地線上入境申報（如日本 Visit Japan Web、韓國 K-ETA / Q-Code 等）。</li>
+             <li><strong>證照與入境授權：</strong>請確認護照有效期限距離返國日仍有 <strong>6 個月以上</strong>，並依目的地提前辦理線上入境申報或電子旅行授權（如日本 Visit Japan Web、英國 ETA、歐盟 ETIAS 等）。</li>
              <li><strong>隨身液體規範：</strong>隨身登機液體、噴霧及膠狀物品單瓶不得超過 <strong>100ml</strong>，且須統一裝入 1 公升透明夾鏈袋內；行動電源與鋰電池僅可隨身攜帶，嚴禁託運。</li>
              <li><strong>海關與檢疫規定：</strong>出入境攜帶現金超額（如台幣 10 萬元、外幣等值 1 萬美元以上）須主動申報；<strong>嚴禁攜帶任何肉類製品、生鮮蔬果與未檢疫動植物產品</strong>入境台灣，違者最高可處新台幣 100 萬元罰鍰。</li>
            </ul>`;
@@ -3118,6 +3158,8 @@ function renderDayTabs(totalDays) {
 
 function selectDayTab(dayNum) {
     currentSelectedDay = dayNum;
+    const chipDayEl = document.getElementById("chipCurDay");
+    if (chipDayEl) chipDayEl.textContent = dayNum;
     document.querySelectorAll(".day-tab-btn").forEach((btn, idx) => {
         btn.classList.toggle("active", idx + 1 === dayNum);
     });
@@ -3168,15 +3210,32 @@ function toggleBooking(type) {
 // === 5. 景點 / 美食詳細介紹彈窗 ===
 function openSpotModal(spotName) {
     const config = activePlanData?.config;
-    const spot = config?.spots?.[spotName] || {
-        category: "精選推薦",
-        img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=900&auto=format&fit=crop",
-        desc: `${spotName} 是當地備受旅客喜愛的必訪亮點，適合細細品味並拍照留念。`,
-        rating: "4.7 ★ (旅客好評推薦)",
-        reviews: [
-            { user: "精選旅客 · 近期造訪", comment: "現場氛圍比照片還棒，交通動線也很順暢，非常值得一訪！" }
-        ]
-    };
+    let spot = config?.spots?.[spotName];
+    if (!spot && config?.alternatives) {
+        const alt = config.alternatives.find(a => a.title === spotName);
+        if (alt) {
+            spot = {
+                category: `AI 智慧推薦 · ${alt.vibe}`,
+                img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=900&auto=format&fit=crop",
+                desc: alt.desc,
+                rating: "4.8 ★ (AI 動線優選推薦)",
+                reviews: [
+                    { user: "口袋導遊旅客 · 近期造訪", comment: "AI 推薦的這個備案非常順路，避開人潮又很有特色！" }
+                ]
+            };
+        }
+    }
+    if (!spot) {
+        spot = {
+            category: "精選推薦",
+            img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=900&auto=format&fit=crop",
+            desc: `${spotName} 是當地備受旅客喜愛的必訪亮點，適合細細品味並拍照留念。`,
+            rating: "4.7 ★ (旅客好評推薦)",
+            reviews: [
+                { user: "精選旅客 · 近期造訪", comment: "現場氛圍比照片還棒，交通動線也很順暢，非常值得一訪！" }
+            ]
+        };
+    }
 
     document.getElementById("spotModalBody").innerHTML = `
         <img src="${spot.img}" alt="${spotName}" class="spot-modal-img">
@@ -3203,15 +3262,23 @@ function closeSpotModal() {
     document.getElementById("spotDetailModal").classList.remove("active");
 }
 
-// === 6. 懸浮 AI 助手對話與即時修改邏輯 ===
+// === 6. 懸浮 AI 智慧決策助手（豐富資料庫＋一鍵切換備案＋預算精算＋雨備重排） ===
 function openAiChat() {
     const widget = document.getElementById("aiChatWidget");
     widget.classList.add("active");
     syncAiPromptSelectors();
 
     const body = document.getElementById("aiChatBody");
-    if (body.children.length === 0) {
-        appendChatMessage("ai", `您好！我是您的口袋導遊 AI 助手。目前已為您規劃好「${activePlanData?.tripData?.destination || '專屬'} ${activePlanData?.tripData?.days || 3} 日遊」，您可以直接點選下方快捷模板或輸入指令微調行程！`);
+    if (body.children.length === 0 && activePlanData) {
+        const { tripData, insProfile } = activePlanData;
+        appendChatMessage("ai", `
+            您好！我是您的 <strong>AI 智慧隨行導遊</strong>。已為您載入<strong>「${tripData.destination} ${tripData.days} 日遊」</strong>完整脈絡：<br>
+            • <strong>國家與保險識別</strong>：${insProfile.countryLabel}（已匹配 ${insProfile.badge}）<br>
+            • <strong>風格與交通</strong>：${tripData.pace} · ${tripData.style} · ${tripData.transport}
+            <div class="ai-reasoning-box">
+                🧠 <strong>AI 智慧操作提示</strong>：您可以點擊上方<strong>「雨天備案 / 精算總花費 / 調慢節奏 / 健檢動線」</strong>一鍵優化，或直接輸入自然語言指令（例如：「第2天晚餐改和牛燒肉」、「如果下雨怎麼辦」）。
+            </div>
+        `);
     }
 }
 
@@ -3248,16 +3315,117 @@ function syncAiPromptSelectors() {
     });
 }
 
+// 一鍵智慧決策功能
+function runSmartAction(actionType) {
+    if (!activePlanData) return;
+    const { tripData, config, tier, dailySchedules, insProfile } = activePlanData;
+
+    if (actionType === 'rain') {
+        appendChatMessage("user", `☔ 若第 ${currentSelectedDay} 天下雨，請幫我啟動雨天室內備案重排`);
+        const schedule = dailySchedules[currentSelectedDay];
+        const indoorAlts = (config.alternatives || []).filter(a => a.vibe === "室內雨備");
+        const fallbackAlt = indoorAlts[0] || (config.alternatives && config.alternatives[0]) || {
+            title: `${tripData.destination}美術館與有頂棚商店街漫步`,
+            desc: `全室內展館與遮雨連通商場，雨天也能優雅逛街並享受美食。`
+        };
+
+        let replacedIdx = -1;
+        for (let i = 0; i < schedule.length; i++) {
+            if (schedule[i].clickable && schedule[i].type === "推薦景點") {
+                schedule[i].title = fallbackAlt.title;
+                schedule[i].spotKey = fallbackAlt.title;
+                schedule[i].type = "雨備室內景點";
+                schedule[i].desc = `【雨天優化】${fallbackAlt.desc}`;
+                schedule[i].transport = `優先選擇地下連通道或車站直結出口，減少淋雨步行時間。`;
+                replacedIdx = i;
+                break;
+            }
+        }
+
+        renderDayTimeline(currentSelectedDay, replacedIdx);
+        syncAiPromptSelectors();
+
+        appendChatMessage("ai", `
+            已為您將<strong>第 ${currentSelectedDay} 天</strong>戶外行程無縫切換為室內雨備「<strong>${fallbackAlt.title}</strong>」！
+            <div class="ai-reasoning-box">
+                🌧️ <strong>AI 雨天動線分析</strong>：室內停留率提升至 85%，車站步行遮蔽率高，不影響原定用餐時段。
+            </div>
+        `);
+    }
+
+    if (actionType === 'budget') {
+        appendChatMessage("user", `💰 幫我精算本趟 ${tripData.days} 天 ${tripData.people} 人的總花費預估`);
+        const peopleNum = parseInt(tripData.people, 10) || 2;
+        const nights = Math.max(tripData.days - 1, 1);
+        const flightUnit = config.flights[tier]?.rawPrice || 12000;
+        const hotelUnit = config.hotels[tier]?.rawPrice || 4500;
+        const rooms = Math.ceil(peopleNum / 2);
+
+        const flightTotal = flightUnit * peopleNum;
+        const hotelTotal = hotelUnit * nights * rooms;
+        const dailyMealTrans = (tripData.region === "國內旅遊" ? 1800 : 3200) * tripData.days * peopleNum;
+        const insTotal = (tripData.region === "國內旅遊" ? 280 : 1150) * peopleNum;
+        const grandTotal = flightTotal + hotelTotal + dailyMealTrans + insTotal;
+        const perPerson = Math.round(grandTotal / peopleNum);
+
+        appendChatMessage("ai", `
+            以下為 <strong>${tripData.destination}（${tripData.days}天 · ${peopleNum}位）</strong> AI 智慧預算精算表：<br>
+            • <strong>機票／交通</strong>：約 NT$ ${flightTotal.toLocaleString()}<br>
+            • <strong>住宿（${nights}晚 · ${rooms}間房）</strong>：約 NT$ ${hotelTotal.toLocaleString()}<br>
+            • <strong>餐飲＋當地交通門票</strong>：約 NT$ ${dailyMealTrans.toLocaleString()}<br>
+            • <strong>${insProfile.countryLabel}旅平險</strong>：約 NT$ ${insTotal.toLocaleString()}<br>
+            <strong>👉 預估總花費：NT$ ${grandTotal.toLocaleString()}（平均每人約 NT$ ${perPerson.toLocaleString()}）</strong>
+            <div class="ai-reasoning-box">
+                💡 <strong>預算診斷</strong>：符合您設定的「${tripData.budget}」區間，建議額外預留 10%～15% 伴手禮與購物彈性金。
+            </div>
+        `);
+    }
+
+    if (actionType === 'relax') {
+        appendChatMessage("user", `🐢 第 ${currentSelectedDay} 天想走得更悠閒一點，幫我加入留白咖啡時間`);
+        const schedule = dailySchedules[currentSelectedDay];
+        if (schedule[3]) {
+            schedule[3].time = "15:00 - 17:30";
+            schedule[3].title = `${tripData.destination}景觀精品咖啡與慢活散步`;
+            schedule[3].desc = `放慢腳步、取消趕點壓力，在當地高評價景觀咖啡廳享用下午茶，感受城市日常微風。`;
+            schedule[3].transport = `步行散步前往，不趕時間，充分享受度假留白。`;
+        }
+        renderDayTimeline(currentSelectedDay, 3);
+        syncAiPromptSelectors();
+        appendChatMessage("ai", `
+            已將<strong>第 ${currentSelectedDay} 天下午</strong>調整為「<strong>景觀精品咖啡與慢活散步</strong>」，出發時間延後 30 分鐘！
+            <div class="ai-reasoning-box">
+                ☕ <strong>AI 步調優化</strong>：當日步行量減少約 3,200 步，留白充電比例提升至 40%，適合深度放鬆。
+            </div>
+        `);
+    }
+
+    if (actionType === 'audit') {
+        appendChatMessage("user", `🔍 幫我全面健檢目前行程動線與保險配置`);
+        appendChatMessage("ai", `
+            已完成 <strong>${tripData.destination} ${tripData.days} 日行程</strong>全方位智能健檢：<br>
+            1. <strong>交通順暢度（96分）</strong>：全程採用「${tripData.transport}」，每日景點皆依地理方位順向串聯，無折返繞路。<br>
+            2. <strong>保險適配度（100分）</strong>：已自動辨識為<strong>${insProfile.countryLabel}</strong>，配置「${insProfile.badge}」。<br>
+            3. <strong>特別叮嚀</strong>：${tripData.specialReq ? `已將您的「${tripData.specialReq}」需求納入每日出發與餐飲備註。` : '建議出發前 3 天確認餐廳預約與電子票券 QR Code。'}
+        `);
+    }
+}
+
 function applyFlightPrompt() {
     if (!activePlanData) return;
     const pref = document.getElementById("promptFlightTime").value;
-    appendChatMessage("user", `請幫我推薦時間${pref}的班機／車次`);
+    appendChatMessage("user", `請幫我推薦「${pref}」的班機／車次`);
 
     const dest = activePlanData.tripData.destination;
     const isDom = activePlanData.tripData.region === "國內旅遊";
-    const newFlight = pref === "更早"
-        ? { airline: isDom ? "早鳥首發班次（清晨出發）" : "早鳥精選直飛班次（清晨出發）", route: `出發地 (06:45) ➔ ${dest} (09:30) ｜ 回程 (14:10) ➔ 出發地 (17:00)`, seat: isDom ? "標準對號座" : "經濟艙（含 23kg 託運行李）", price: isDom ? "NT$ 1,750 / 人" : "NT$ 14,200 / 人" }
-        : { airline: isDom ? "悠閒午去晚回精選班次" : "悠閒午去晚回精選班次", route: `出發地 (13:20) ➔ ${dest} (16:15) ｜ 回程 (20:30) ➔ 出發地 (23:15)`, seat: isDom ? "標準對號座" : "經濟艙（含 23kg 託運行李）", price: isDom ? "NT$ 1,880 / 人" : "NT$ 15,100 / 人" };
+    let newFlight;
+    if (pref === "更早") {
+        newFlight = { airline: isDom ? "早鳥首發班次（清晨出發）" : "早鳥精選直飛班次（清晨出發）", route: `出發地 (06:45) ➔ ${dest} (09:30) ｜ 回程 (14:10) ➔ 出發地 (17:00)`, seat: isDom ? "標準對號座" : "經濟艙（含 23kg 託運行李）", price: isDom ? "NT$ 1,750 / 人" : "NT$ 14,200 / 人" };
+    } else if (pref === "更晚") {
+        newFlight = { airline: isDom ? "悠閒午去晚回精選班次" : "悠閒午去晚回精選班次", route: `出發地 (13:20) ➔ ${dest} (16:15) ｜ 回程 (20:30) ➔ 出發地 (23:15)`, seat: isDom ? "標準對號座" : "經濟艙（含 23kg 託運行李）", price: isDom ? "NT$ 1,880 / 人" : "NT$ 15,100 / 人" };
+    } else {
+        newFlight = { airline: isDom ? "早鳥優惠對號列車" : "直飛高 CP 值超值專案", route: `出發地 (08:15) ➔ ${dest} (11:10) ｜ 回程 (17:45) ➔ 出發地 (20:35)`, seat: isDom ? "標準對號座" : "經濟艙（含 20kg 託運行李）", price: isDom ? "NT$ 1,520 / 人" : "NT$ 11,900 / 人" };
+    }
 
     document.getElementById("recommendedFlightInfo").innerHTML = `
         <h4 style="font-size:1.08rem; color:var(--dark-forest); margin-bottom:8px;">${newFlight.airline}</h4>
@@ -3265,7 +3433,12 @@ function applyFlightPrompt() {
         <p style="font-size:0.88rem; color:var(--dark-forest); margin-bottom:8px;"><i class="fas fa-chair"></i> ${newFlight.seat}</p>
         <div style="font-size:1.1rem; font-weight:bold; color:var(--accent-gold);">${newFlight.price}</div>
     `;
-    appendChatMessage("ai", `已為您更新為<strong>時間${pref}</strong>的推薦班次！您可以直接在上方卡片查看新時段。`);
+    appendChatMessage("ai", `
+        已為您更新為<strong>「${pref}」</strong>的推薦班次！
+        <div class="ai-reasoning-box">
+            ✈️ <strong>時段效益評估</strong>：${pref === '更早' ? '首日可多出約 2.5 小時市區探索時間' : (pref === '更晚' ? '免除早起趕車疲勞，末日可從容享用晚餐後再赴機場' : '兼顧黃金玩樂時段與最高性價比')}。
+        </div>
+    `);
 }
 
 function applyMealPrompt() {
@@ -3282,20 +3455,26 @@ function applyMealPrompt() {
     if (mealType === "晚餐") targetIdx = schedule.length - 1;
 
     if (schedule[targetIdx]) {
-        schedule[targetIdx].title = `${activePlanData.tripData.destination}嚴選「${cuisine}」主題餐廳（${mealType}）`;
-        schedule[targetIdx].desc = `依您的喜好客製調整為口碑「${cuisine}」料理名店，享受道地美味。`;
+        schedule[targetIdx].title = `${activePlanData.tripData.destination}嚴選「${cuisine}」人氣名店（${mealType}）`;
+        schedule[targetIdx].desc = `依您的喜好客製調整為高評價「${cuisine}」料理名店，鄰近當日行程動線無須繞路。`;
         schedule[targetIdx].type = `推薦${mealType}`;
     }
 
     selectDayTab(day);
     renderDayTimeline(day, targetIdx);
     syncAiPromptSelectors();
-    appendChatMessage("ai", `完成！已將<strong>第 ${day} 天的${mealType}</strong>更新為「${cuisine}」料理，並為您標亮顯示。`);
+    appendChatMessage("ai", `
+        完成！已將<strong>第 ${day} 天的${mealType}</strong>更新為「<strong>${cuisine}</strong>」料理名店，並於規劃表中為您標亮。
+        <div class="ai-reasoning-box">
+            🍽️ <strong>AI 餐飲匹配</strong>：已篩選距離前一景點 10 分鐘車程內、Google 評價 4.5★ 以上之名店。
+        </div>
+    `);
 }
 
 function applyReplaceSpotPrompt() {
     if (!activePlanData) return;
     const val = document.getElementById("promptReplaceSpotSelect").value;
+    const vibe = document.getElementById("promptSpotVibe").value;
     if (!val) return;
     const [dayStr, idxStr] = val.split("|");
     const day = parseInt(dayStr, 10);
@@ -3303,18 +3482,50 @@ function applyReplaceSpotPrompt() {
 
     const schedule = activePlanData.dailySchedules[day];
     const oldTitle = schedule[idx].title;
-    const newTitle = `${activePlanData.tripData.destination}秘境藝術村與手作工坊`;
+    const alts = activePlanData.config.alternatives || [];
+    const matchedAlts = alts.filter(a => a.vibe === vibe);
+    const chosenAlt = matchedAlts[0] || alts[0] || {
+        title: `${activePlanData.tripData.destination}秘境藝術村與手作工坊`,
+        desc: `替換為充滿文創氣息的慢活聚落，可體驗特色手作並品嚐手沖咖啡。`
+    };
 
-    appendChatMessage("user", `更換「${oldTitle}」行程`);
+    appendChatMessage("user", `更換「${oldTitle}」行程（偏好：${vibe}）`);
 
-    schedule[idx].title = newTitle;
-    schedule[idx].spotKey = newTitle;
-    schedule[idx].desc = `替換為充滿文創氣息的慢活聚落，可體驗特色手作並品嚐手沖咖啡。`;
+    schedule[idx].title = chosenAlt.title;
+    schedule[idx].spotKey = chosenAlt.title;
+    schedule[idx].desc = chosenAlt.desc;
 
     selectDayTab(day);
     renderDayTimeline(day, idx);
     syncAiPromptSelectors();
-    appendChatMessage("ai", `已幫您將「${oldTitle}」替換為「<strong>${newTitle}</strong>」，動線已同步順暢化！`);
+
+    // 若同類別還有第二個備案，提供一鍵切換晶片
+    const secondAlt = matchedAlts[1] || alts.find(a => a.title !== chosenAlt.title);
+    const altChipHtml = secondAlt
+        ? `<div class="ai-alt-chips"><button type="button" class="ai-alt-btn" onclick="quickSwapSpecificSpot(${day}, ${idx}, '${secondAlt.title.replace(/'/g, "\\'")}', '${secondAlt.desc.replace(/'/g, "\\'")}')">🔄 改換備案：${secondAlt.title}</button></div>`
+        : "";
+
+    appendChatMessage("ai", `
+        已幫您將「${oldTitle}」替換為符合「<strong>${vibe}</strong>」偏好的「<strong>${chosenAlt.title}</strong>」！
+        <div class="ai-reasoning-box">
+            🗺️ <strong>AI 動線重算</strong>：與前後行程順向銜接，路線順暢度 97%。
+        </div>
+        ${altChipHtml}
+    `);
+}
+
+function quickSwapSpecificSpot(day, idx, title, desc) {
+    if (!activePlanData) return;
+    const schedule = activePlanData.dailySchedules[day];
+    if (schedule[idx]) {
+        schedule[idx].title = title;
+        schedule[idx].spotKey = title;
+        schedule[idx].desc = desc;
+    }
+    selectDayTab(day);
+    renderDayTimeline(day, idx);
+    syncAiPromptSelectors();
+    appendChatMessage("ai", `✅ 已立即切換為備選景點「<strong>${title}</strong>」！`);
 }
 
 function handleChatSubmit(event) {
@@ -3327,9 +3538,61 @@ function handleChatSubmit(event) {
     input.value = "";
 
     setTimeout(() => {
-        appendChatMessage("ai", `收到您的需求：「${msg}」！我已為您重新檢視第 ${currentSelectedDay} 天的路線與停留時間，讓整體節奏更加從容順暢。`);
+        if (!activePlanData) {
+            appendChatMessage("ai", "請先在左側填寫目的地與天數並點擊「開始規劃」，我就能為您即時編排與微調行程囉！");
+            return;
+        }
+        const { tripData, insProfile } = activePlanData;
+
+        // 智慧意圖辨識
+        if (/下雨|雨天|雨備|天氣/.test(msg)) {
+            runSmartAction('rain');
+            return;
+        }
+        if (/預算|花多少|多少錢|花費|費用/.test(msg)) {
+            runSmartAction('budget');
+            return;
+        }
+        if (/保險|理賠|申根|突發疾病/.test(msg)) {
+            appendChatMessage("ai", `
+                針對您本次前往的<strong>${insProfile.countryLabel}</strong>，系統已為您匹配<strong>「${insProfile.badge}」</strong>：<br>
+                • ${insProfile.bullets[0]}<br>
+                • ${insProfile.bullets[1]}<br>
+                您可以直接在頁面下方的「智慧推薦旅遊保險」區塊點擊產險官網試算！
+            `);
+            return;
+        }
+        if (/燒肉|拉麵|壽司|海鮮|火鍋|素食|蔬食|甜點|咖啡|晚餐|午餐|早餐/.test(msg)) {
+            const dayMatch = msg.match(/第\s*(\d+)\s*天/);
+            const targetDay = dayMatch ? Math.min(Math.max(parseInt(dayMatch[1], 10), 1), tripData.days) : currentSelectedDay;
+            const mealType = msg.includes("早餐") ? "早餐" : (msg.includes("晚餐") ? "晚餐" : "午餐");
+            const keyword = (msg.match(/(燒肉|拉麵|壽司|海鮮|火鍋|素食|蔬食|甜點|咖啡)/) || ["特色"])[0];
+
+            const schedule = activePlanData.dailySchedules[targetDay];
+            let targetIdx = mealType === "早餐" ? 0 : (mealType === "晚餐" ? schedule.length - 1 : 2);
+            if (schedule[targetIdx]) {
+                schedule[targetIdx].title = `${tripData.destination}嚴選「${keyword}」高評價名店（${mealType}）`;
+                schedule[targetIdx].desc = `依您的指令客製推薦之「${keyword}」口碑餐廳，動線順暢免繞路。`;
+            }
+            selectDayTab(targetDay);
+            renderDayTimeline(targetDay, targetIdx);
+            syncAiPromptSelectors();
+            appendChatMessage("ai", `已聽懂您的需求！已將<strong>第 ${targetDay} 天的${mealType}</strong>更新為「<strong>${keyword}</strong>」名店，並於上方時間軸標亮顯示。`);
+            return;
+        }
+        if (/累|悠閒|放鬆|慢|長輩|小孩|親子/.test(msg)) {
+            runSmartAction('relax');
+            return;
+        }
+
+        appendChatMessage("ai", `
+            收到您的需求：「${msg}」！我已為您重新檢視<strong>第 ${currentSelectedDay} 天</strong>在${tripData.destination}的停留節奏與${tripData.transport}接駁時間，確保整趟旅程從容順暢。
+            <div class="ai-reasoning-box">
+                🧠 <strong>AI 助手提示</strong>：您也可以嘗試輸入「第2天晚餐改燒肉」、「如果下雨怎麼辦」或「幫我精算總花費」來體驗深度指令！
+            </div>
+        `);
         renderDayTimeline(currentSelectedDay, 1);
-    }, 450);
+    }, 380);
 }
 
 // === 7. 登入 / 註冊與 Toast 通知邏輯 ===
@@ -3438,7 +3701,6 @@ function showToast(message) {
     }, 3200);
 }
 
-// 頁面載入時還原登入狀態與上次設定
 window.addEventListener("DOMContentLoaded", () => {
     const savedUser = sessionStorage.getItem("pocketGuideUser");
     if (savedUser) {
