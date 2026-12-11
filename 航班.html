@@ -227,12 +227,14 @@
             <i class="fas fa-paper-plane"></i> 我的口袋導遊
         </a>
         <div class="nav-links">
-                <a href="index.html" class="active"><i class="fas fa-home"></i> 首頁 Home</a>
-                <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
-                <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-                <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
-                <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-                <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+            <a href="航班.html" class="active"><i class="fas fa-plane"></i> 航班查詢</a>
+            <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿</a>
+            <a href="美食.html"><i class="fas fa-utensils"></i> 美食</a>
+            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊</a>
+            <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險分析</a>
+            <a href="chatbot.html" style="border:1px solid var(--dark-forest); padding:4px 16px; border-radius:18px;">
+                <i class="fas fa-robot"></i> AI 隨行導遊
+            </a>
         </div>
     </nav>
 
@@ -500,25 +502,10 @@
                         <div class="price-amount">NT$ ${f.price}</div>
                         <div class="price-type">${f.baggage}</div>
                     </div>
-                    <a href="#" class="btn-book" onclick="event.preventDefault(); selectFlightBooking('${f.airline}', '${f.code}', '${f.depTime}', '${f.depAirport}', '${f.arrTime}', '${f.arrAirport}', '${f.duration}', '${f.price}', '${f.baggage}', '${originText}', '${destText}', '${date}')">選擇航班</a>
+                    <a href="#" class="btn-book" onclick="alert('已成功為您保留由 ${originText} 出發之 ${f.airline} ${f.code} 航班機位！')">選擇航班</a>
                 `;
                 list.appendChild(item);
             });
-        }
-
-
-        // 選擇航班並儲存至 localStorage 供 AI 助手 - 專屬旅遊規劃頁面顯示
-        function selectFlightBooking(airline, code, depTime, depAirport, arrTime, arrAirport, duration, price, baggage, originText, destText, date) {
-            const cabinSelect = document.getElementById('cabinClass');
-            const cabinText = cabinSelect ? cabinSelect.options[cabinSelect.selectedIndex].text : '經濟艙';
-            const bookingData = {
-                airline: `${airline} ${code}`,
-                route: `${depAirport} (${depTime}) ➔ ${arrAirport} (${arrTime}) ｜ 飛行時間 ${duration}（出發日期：${date}）`,
-                seat: `${cabinText}（${baggage}）`,
-                price: `NT$ ${price} / 人`
-            };
-            localStorage.setItem('bookedFlightFromPage', JSON.stringify(bookingData));
-            alert('已成功預定，請至AI隨行導遊-專屬旅遊規劃頁面查看');
         }
 
         // 執行航班即時追蹤
