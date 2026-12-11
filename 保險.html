@@ -36,7 +36,7 @@
 
         /* === 導覽列 === */
         .navbar {
-            padding: 18px 6%;
+            padding: 16px 6%;
             display: flex; justify-content: space-between; align-items: center;
             position: sticky; top: 0; z-index: 1000;
             background: rgba(249, 251, 249, 0.92);
@@ -46,24 +46,37 @@
         }
 
         .logo {
-            font-size: 1.4rem; font-weight: bold;
-            letter-spacing: 0.18em; color: var(--dark-forest);
+            font-size: 1.38rem; font-weight: bold;
+            letter-spacing: 0.16em; color: var(--dark-forest);
             text-decoration: none; display: flex; align-items: center; gap: 10px;
         }
         .logo i { color: var(--accent-gold); }
 
-        .nav-links { display: flex; align-items: center; gap: 24px; }
+        .nav-links { display: flex; align-items: center; gap: 22px; }
         .nav-links a {
-            text-decoration: none; color: var(--dark-forest); font-size: 0.93rem;
+            text-decoration: none; color: var(--dark-forest); font-size: 0.92rem;
             transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
+            padding: 4px 0;
         }
+        .nav-links a i { color: var(--sage-green); }
+        .nav-links a:hover i, .nav-links a.active i { color: var(--accent-gold); }
         .nav-links a::after {
-            content: ''; position: absolute; bottom: -5px; left: 0;
+            content: ''; position: absolute; bottom: 0; left: 0;
             width: 0; height: 1.5px; background: var(--accent-gold); transition: 0.3s ease;
         }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-        /* === 主視覺 Hero（加入質感海灘夕陽背景圖） === */
+        .nav-btn-ai {
+            background: var(--dark-forest);
+            color: var(--off-white) !important;
+            padding: 6px 16px !important;
+            border-radius: 25px;
+            border: 1px solid var(--accent-gold);
+        }
+        .nav-btn-ai i { color: var(--accent-gold) !important; }
+        .nav-btn-ai::after { display: none !important; }
+
+        /* === 主視覺 Hero === */
         .hero {
             position: relative;
             padding: 100px 5% 85px;
@@ -90,7 +103,7 @@
             text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
         }
 
-        /* 法規提醒 Banner（毛玻璃質感） */
+        /* 法規提醒 Banner */
         .notice-banner {
             max-width: 980px; margin: 38px auto 0;
             background: rgba(244, 239, 233, 0.94);
@@ -114,7 +127,7 @@
             margin: 12px auto 0;
         }
 
-        /* === 試算分析器（懸浮交疊設計） === */
+        /* === 試算分析器 === */
         .calc-card {
             background: var(--card-bg); 
             border: 1px solid var(--border-color);
@@ -126,6 +139,31 @@
         .calc-card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
             background: linear-gradient(90deg, var(--dark-forest), var(--accent-gold));
+        }
+
+        /* AI 隨行導遊同步橫幅 */
+        .chatbot-sync-bar {
+            display: none;
+            background: var(--accent-gold-light);
+            border: 1px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 11px 18px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--dark-forest);
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            animation: fadeIn 0.35s ease;
+        }
+        .sync-pill {
+            background: var(--dark-forest);
+            color: var(--accent-gold);
+            font-size: 0.78rem;
+            padding: 3px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-gold);
         }
 
         .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 28px; }
@@ -162,7 +200,20 @@
         }
         .result-box.active { display: block; }
 
-        /* === 6 家比較表格升級 === */
+        .btn-sync-chatbot {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 14px;
+            background: var(--dark-forest); color: #FFFFFF;
+            border: 1px solid var(--accent-gold);
+            padding: 9px 20px; border-radius: 8px;
+            font-family: var(--font-kai); font-size: 0.9rem;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn-sync-chatbot:hover {
+            background: var(--accent-gold); color: var(--dark-forest);
+        }
+
+        /* === 6 家比較表格 === */
         .table-wrapper { 
             overflow-x: auto; margin-bottom: 75px; 
             border-radius: 14px; box-shadow: var(--shadow-soft);
@@ -189,7 +240,7 @@
             padding: 4px 10px; border-radius: 15px; font-size: 0.82rem; border: 1px solid var(--border-color);
         }
 
-        /* === 6 方案對稱卡片網格（加入精美頂部配圖） === */
+        /* === 6 方案對稱卡片網格 === */
         .card-grid { 
             display: grid; 
             grid-template-columns: repeat(3, 1fr); 
@@ -210,7 +261,11 @@
             border-color: var(--accent-gold);
         }
 
-        /* 卡片頂部圖片容器 */
+        .ins-card.synced-selected {
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(184, 151, 126, 0.25), var(--shadow-hover);
+        }
+
         .card-img-wrapper {
             position: relative;
             height: 165px;
@@ -257,13 +312,48 @@
         .ins-list li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
         .ins-list i { color: var(--accent-gold); margin-top: 4px; font-size: 0.82rem; }
 
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
         .btn-outline {
             display: block; text-align: center; text-decoration: none;
             color: var(--dark-forest); border: 1px solid var(--dark-forest);
-            padding: 9px 0; font-size: 0.9rem; transition: 0.3s; border-radius: 6px;
-            letter-spacing: 0.1em;
+            background: transparent;
+            padding: 8px 0; font-family: var(--font-kai); font-size: 0.88rem; transition: 0.3s; border-radius: 6px;
+            letter-spacing: 0.1em; cursor: pointer; width: 100%;
         }
-        .btn-outline:hover { background: var(--dark-forest); color: white; }
+        .btn-outline:hover { background: var(--light-sage); }
+
+        .btn-select-plan {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            background: var(--dark-forest); color: #FFFFFF;
+            border: 1px solid var(--dark-forest);
+            padding: 9px 0; font-family: var(--font-kai); font-size: 0.9rem;
+            border-radius: 6px; letter-spacing: 0.08em; cursor: pointer; transition: 0.3s; width: 100%;
+        }
+        .btn-select-plan:hover {
+            background: var(--accent-gold); border-color: var(--accent-gold); color: var(--dark-forest);
+        }
+        .btn-select-plan.selected {
+            background: var(--accent-gold); border-color: var(--accent-gold); color: var(--dark-forest); font-weight: bold;
+        }
+
+        /* 條款詳情彈窗 */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(17, 33, 22, 0.58);
+            backdrop-filter: blur(4px); display: none; align-items: center;
+            justify-content: center; z-index: 2000; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-card {
+            background: #FFFFFF; border-top: 4px solid var(--accent-gold);
+            border-radius: 14px; max-width: 500px; width: 100%; padding: 28px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+            animation: fadeIn 0.25s ease;
+        }
 
         /* === 頁尾 === */
         .footer {
@@ -298,13 +388,13 @@
             <i class="fas fa-paper-plane"></i> 我的口袋導遊
         </a>
         <div class="nav-links">
-                <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
-                <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
-                <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-                <a href="美食.html" class="active"><i class="fas fa-utensils"></i> 美食 Dining</a>
-                <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
-                <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-                <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+            <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
+            <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
+            <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
+            <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
+            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
+            <a href="保險.html" class="active"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
+            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
@@ -323,8 +413,14 @@
 
     <main class="container">
 
-        <!-- 試算分析器（三欄式平衡） -->
+        <!-- 試算分析器 -->
         <section class="calc-card">
+            <!-- 與 AI 隨行導遊即時連動橫幅 -->
+            <div class="chatbot-sync-bar" id="chatbotSyncBar">
+                <span id="chatbotSyncText"></span>
+                <span class="sync-pill"><i class="fas fa-sync-alt"></i> 已與 AI 隨行導遊連動</span>
+            </div>
+
             <h2 style="font-size: 1.25rem; margin-bottom: 24px; font-weight: normal; text-align: center;">
                 <i class="fas fa-sliders" style="color:var(--accent-gold); margin-right:8px;"></i> 智能需求試算與推薦
             </h2>
@@ -350,7 +446,7 @@
                     </select>
                 </div>
             </div>
-            <button class="btn-calc" onclick="runAnalysis()">分析專屬推薦</button>
+            <button type="button" class="btn-calc" onclick="runAnalysis()">分析專屬推薦</button>
 
             <!-- 分析結果呈現區域 -->
             <div class="result-box" id="resultBox">
@@ -358,6 +454,11 @@
                     <i class="fas fa-circle-check" style="color:var(--sage-green);"></i> 分析結果與建議
                 </h3>
                 <p id="resultText" style="color: var(--sage-green); font-size: 0.94rem;"></p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn-sync-chatbot" onclick="syncRecommendedToChatbot(true)">
+                        <i class="fas fa-robot"></i> 同步此建議方案至 AI 隨行導遊 ➔
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -428,12 +529,12 @@
             </table>
         </div>
 
-        <!-- 6 款精選特色方案（含視覺配圖之均衡 3×2 網格） -->
+        <!-- 6 款精選特色方案 -->
         <h2 class="section-title">精選 6 大特色方案</h2>
         <div class="card-grid">
             
             <!-- 卡片 1：富邦產險 -->
-            <div class="ins-card">
+            <div class="ins-card" data-plan-id="fubon">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=800&q=80" alt="自由行行李箱與旅途">
                     <div class="card-img-overlay"></div>
@@ -449,12 +550,17 @@
                             <li><i class="fas fa-angle-right"></i> 包含個人責任險與護照重辦補償</li>
                         </ul>
                     </div>
-                    <a href="#" class="btn-outline">詳細條款說明</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-outline" onclick="openPlanModal('fubon')">詳細條款說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('fubon', true)">
+                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- 卡片 2：安達產險 -->
-            <div class="ins-card">
+            <div class="ins-card" data-plan-id="chubb">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="海外急難醫療守護">
                     <div class="card-img-overlay"></div>
@@ -470,12 +576,17 @@
                             <li><i class="fas fa-angle-right"></i> 支援醫療專機轉送協助諮詢</li>
                         </ul>
                     </div>
-                    <a href="#" class="btn-outline">詳細條款說明</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-outline" onclick="openPlanModal('chubb')">詳細條款說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('chubb', true)">
+                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- 卡片 3：國泰產險 -->
-            <div class="ins-card">
+            <div class="ins-card" data-plan-id="cathay">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="航班延誤快速理賠">
                     <div class="card-img-overlay"></div>
@@ -491,12 +602,17 @@
                             <li><i class="fas fa-angle-right"></i> 全球中文緊急醫療救援諮詢</li>
                         </ul>
                     </div>
-                    <a href="#" class="btn-outline">詳細條款說明</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-outline" onclick="openPlanModal('cathay')">詳細條款說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('cathay', true)">
+                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- 卡片 4：新光產險 -->
-            <div class="ins-card">
+            <div class="ins-card" data-plan-id="shinkong">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="護照與旅行文件保障">
                     <div class="card-img-overlay"></div>
@@ -512,12 +628,17 @@
                             <li><i class="fas fa-angle-right"></i> 提供緊急電話諮詢與翻譯協助</li>
                         </ul>
                     </div>
-                    <a href="#" class="btn-outline">詳細條款說明</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-outline" onclick="openPlanModal('shinkong')">詳細條款說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('shinkong', true)">
+                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- 卡片 5：兆豐產險 -->
-            <div class="ins-card">
+            <div class="ins-card" data-plan-id="mega">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="商務出差保障">
                     <div class="card-img-overlay"></div>
@@ -533,12 +654,17 @@
                             <li><i class="fas fa-angle-right"></i> 全天候海外緊急救助專線支援</li>
                         </ul>
                     </div>
-                    <a href="#" class="btn-outline">詳細條款說明</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-outline" onclick="openPlanModal('mega')">詳細條款說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('mega', true)">
+                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- 卡片 6：臺灣產物 -->
-            <div class="ins-card">
+            <div class="ins-card" data-plan-id="tfmi">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="小資經濟自由行">
                     <div class="card-img-overlay"></div>
@@ -554,7 +680,12 @@
                             <li><i class="fas fa-angle-right"></i> 適合亞洲短程自由行旅客</li>
                         </ul>
                     </div>
-                    <a href="#" class="btn-outline">詳細條款說明</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-outline" onclick="openPlanModal('tfmi')">詳細條款說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('tfmi', true)">
+                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -562,31 +693,245 @@
 
     </main>
 
+    <!-- 詳細條款說明彈窗 -->
+    <div class="modal-overlay" id="planDetailModal" onclick="if(event.target===this) closePlanModal()">
+        <div class="modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 id="modalPlanTitle" style="font-size: 1.2rem; color: var(--dark-forest);"></h3>
+                <span id="modalPlanBadge" style="background: var(--accent-gold); color: #fff; padding: 2px 12px; border-radius: 20px; font-size: 0.78rem;"></span>
+            </div>
+            <p id="modalPlanDesc" style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 16px; line-height: 1.8;"></p>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn-outline" style="width: auto; padding: 7px 18px;" onclick="closePlanModal()">關閉</button>
+                <button type="button" id="modalSyncBtn" class="btn-select-plan" style="width: auto; padding: 7px 20px;">
+                    <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- 頁尾 -->
     <footer class="footer">
         <p>&copy; 2026 我的口袋導遊 Pocket Guide. 靜享熱帶陽光的溫潤與從容。</p>
     </footer>
 
     <script>
+        const INSURANCE_PLANS = {
+            fubon: {
+                id: "fubon",
+                company: "富邦產險",
+                planName: "富邦產險 - 快樂旅平險",
+                badge: "自由行首選",
+                dailyRate: 138,
+                summary: "海外突發疾病最高 100 萬（含法定傳染病）＋ 班機延誤滿 4 小時 $5,000",
+                detail: "【理賠重點】1. 海外突發疾病醫療最高 100 萬（含法定傳染病給付）。2. 班機延誤滿 4 小時定額給付 NT$5,000，行李延誤滿 6 小時給付 NT$5,000。3. 涵蓋旅程取消、旅程更改及 24 小時全球中文緊急救援專線。"
+            },
+            chubb: {
+                id: "chubb",
+                company: "安達產險",
+                planName: "安達產險 - 醫療強化型",
+                badge: "高額醫療",
+                dailyRate: 195,
+                summary: "海外突發疾病最高 150 萬（含法定傳染病與專機轉送）＋ 班機延誤滿 4 小時 $5,000",
+                detail: "【理賠重點】1. 針對歐美、日韓高醫療費地區強化，海外突發疾病醫療最高 150 萬並完整涵蓋法定傳染病。2. 提供海外緊急醫療專機轉送諮詢與直付協助。3. 班機延誤滿 4 小時給付 NT$5,000、行李延誤最高 NT$6,000。"
+            },
+            cathay: {
+                id: "cathay",
+                company: "國泰產險",
+                planName: "國泰產險 - 智能海外旅平",
+                badge: "快速理賠",
+                dailyRate: 135,
+                summary: "海外突發疾病最高 100 萬 ＋ 班機延誤滿 4 小時 $5,000（線上快速審核）",
+                detail: "【理賠重點】1. 支援線上快速審核理賠，班機延誤滿 4 小時定額給付 NT$5,000、行李延誤定額 NT$5,000。2. 海外突發疾病醫療最高 100 萬，指定方案含法定傳染病保障。"
+            },
+            shinkong: {
+                id: "shinkong",
+                company: "新光產險",
+                planName: "新光產險 - 旅途無憂專案",
+                badge: "證件保障",
+                dailyRate: 128,
+                summary: "海外突發疾病最高 100 萬 ＋ 護照旅行文件遺失與信用卡盜刷補償",
+                detail: "【理賠重點】1. 強化海外隨身財物、護照與旅行文件遺失補辦費用補償。2. 涵蓋信用卡遭盜刷損失保障與緊急翻譯協助。3. 班機延誤滿 4 小時定額給付 NT$3,000。"
+            },
+            mega: {
+                id: "mega",
+                company: "兆豐產險",
+                planName: "兆豐產險 - 海外商務旅平",
+                badge: "商務出差",
+                dailyRate: 120,
+                summary: "海外突發疾病最高 100 萬 ＋ 班機延誤滿 4 小時 $3,000（保費平實）",
+                detail: "【理賠重點】1. 條款精簡明確，適合短期商務出差與亞洲自由行。2. 班機延誤滿 4 小時定額 NT$3,000、行李延誤滿 6 小時 NT$3,000，並附全天候海外急難救助專線。"
+            },
+            tfmi: {
+                id: "tfmi",
+                company: "臺灣產物",
+                planName: "臺灣產物 - 自由行超值保",
+                badge: "小資經濟",
+                dailyRate: 108,
+                summary: "海外突發疾病最高 100 萬 ＋ 班機延誤每滿 4 小時 $3,000（高 CP 值）",
+                detail: "【理賠重點】1. 保費實惠親民，班機延誤採每滿 4 小時階梯式定額給付 NT$3,000。2. 涵蓋基礎海外突發疾病門診與住院實支實付，適合小資自由行旅客。"
+            }
+        };
+
+        let currentRecommendedPlanId = "fubon";
+        let syncedTripContext = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTripFromChatbot();
+            highlightSavedPlanCard();
+
+            // 監聽跨分頁即時更新（若同時開啟 chatbot.html 與 保險.html）
+            window.addEventListener('storage', (event) => {
+                if (event.key === 'pocketGuideTripState') {
+                    loadTripFromChatbot();
+                } else if (event.key === 'selectedInsuranceFromPage') {
+                    highlightSavedPlanCard();
+                }
+            });
+        });
+
+        function loadTripFromChatbot() {
+            try {
+                const raw = localStorage.getItem('pocketGuideTripState');
+                if (!raw) return;
+                const trip = JSON.parse(raw);
+                if (!trip || !trip.destination) return;
+
+                syncedTripContext = trip;
+                const destStr = trip.destination;
+                const daysVal = Math.min(60, Math.max(1, parseInt(trip.daysCount, 10) || 5));
+
+                const destSelect = document.getElementById('destination');
+                const prioritySelect = document.getElementById('priority');
+                const daysInput = document.getElementById('days');
+
+                daysInput.value = daysVal;
+
+                if (/巴黎|法國|CDG|羅馬|義大利|德國|法蘭克福|FRA|荷蘭|阿姆斯特丹|AMS|瑞士|西班牙|奧地利|捷克|北歐|申根|倫敦|英國|LHR|紐約|美國|JFK|洛杉磯|LAX|舊金山|加拿大|溫哥華|雪梨|澳洲|紐西蘭/i.test(destStr)) {
+                    destSelect.value = "eu_us";
+                    prioritySelect.value = "medical";
+                } else if (/日本|東京|北海道|CTS|札幌|大阪|京都|KIX|沖繩|福岡|韓國|首爾|ICN|釜山|泰國|曼谷|新加坡|越南|峴港|峇里島|香港|澳門/i.test(destStr)) {
+                    destSelect.value = "asia";
+                    prioritySelect.value = /北海道|CTS|滑雪|雪季/i.test(destStr) ? "medical" : "all";
+                } else {
+                    destSelect.value = "other";
+                    prioritySelect.value = "all";
+                }
+
+                const syncBar = document.getElementById('chatbotSyncBar');
+                const syncText = document.getElementById('chatbotSyncText');
+                if (syncBar && syncText) {
+                    syncText.innerHTML = `<i class="fas fa-magic" style="color: #9c7252; margin-right: 6px;"></i>已自動帶入 AI 隨行導遊行程：<strong>${destStr}</strong>（${trip.date ? trip.date + ' 出發 · ' : ''}${daysVal} 天 · ${trip.travelers || 2} 位成人）`;
+                    syncBar.style.display = 'flex';
+                }
+
+                runAnalysis();
+            } catch (e) {}
+        }
+
         function runAnalysis() {
             const dest = document.getElementById('destination').value;
             const priority = document.getElementById('priority').value;
-            const days = document.getElementById('days').value;
-            
+            const days = Math.min(60, Math.max(1, parseInt(document.getElementById('days').value, 10) || 5));
+            const pax = (syncedTripContext && syncedTripContext.travelers) ? syncedTripContext.travelers : 1;
+
             const resultBox = document.getElementById('resultBox');
             const resultText = document.getElementById('resultText');
 
             let recommendation = "";
             if (dest === "eu_us" || priority === "medical") {
-                recommendation = `針對您前往高醫療費用地區（${days} 天行程），建議優先選擇【安達產險 - 醫療強化型】。其提供最高 150 萬元的海外突發疾病與傳染病保障，能極大化降低醫療負擔。`;
+                currentRecommendedPlanId = "chubb";
+                const estTotal = INSURANCE_PLANS.chubb.dailyRate * days * pax;
+                recommendation = `針對您前往高醫療費用地區（${days} 天行程${pax > 1 ? ` / ${pax} 位成人` : ''}），建議優先選擇【安達產險 - 醫療強化型】（預估約 NT$ ${estTotal.toLocaleString()}）。其提供最高 150 萬元的海外突發疾病與傳染病保障，能極大化降低醫療負擔。`;
             } else if (priority === "delay") {
-                recommendation = `針對您偏好班機與行李延誤保障（${days} 天行程），建議選擇【富邦產險】或【國泰產險】。其延誤滿 4 小時即提供定額補償，且理賠申請流程簡便。`;
+                currentRecommendedPlanId = "cathay";
+                const estTotal = INSURANCE_PLANS.cathay.dailyRate * days * pax;
+                recommendation = `針對您偏好班機與行李延誤保障（${days} 天行程${pax > 1 ? ` / ${pax} 位成人` : ''}），建議選擇【國泰產險 - 智能海外旅平】或【富邦產險】（預估約 NT$ ${estTotal.toLocaleString()}）。其延誤滿 4 小時即提供定額補償，且理賠申請流程簡便。`;
             } else {
-                recommendation = `根據您的 ${days} 天綜合旅遊需求，推薦選擇【富邦產險 - 快樂旅平險】、【國泰產險】或【新光產險】，兼具醫療、不便險與財物保障，保障全面且極具 CP 值。`;
+                currentRecommendedPlanId = "fubon";
+                const estTotal = INSURANCE_PLANS.fubon.dailyRate * days * pax;
+                recommendation = `根據您的 ${days} 天綜合旅遊需求${pax > 1 ? `（${pax} 位成人）` : ''}，推薦選擇【富邦產險 - 快樂旅平險】（預估約 NT$ ${estTotal.toLocaleString()}），兼具醫療、不便險與財物保障，保障全面且極具 CP 值。`;
             }
 
             resultText.innerText = recommendation;
             resultBox.classList.add('active');
+        }
+
+        function syncRecommendedToChatbot(redirectToChatbot = true) {
+            selectAndSyncPlan(currentRecommendedPlanId, redirectToChatbot);
+        }
+
+        function selectAndSyncPlan(planId, redirectToChatbot = true) {
+            const plan = INSURANCE_PLANS[planId];
+            if (!plan) return;
+
+            const days = Math.min(60, Math.max(1, parseInt(document.getElementById('days').value, 10) || 5));
+            const destSelect = document.getElementById('destination').value;
+            const destLabelMap = {
+                asia: "日韓 / 東南亞地區",
+                eu_us: "美加 / 歐洲高醫療區",
+                other: "其他海外地區"
+            };
+
+            const payload = {
+                id: plan.id,
+                company: plan.company,
+                planName: plan.planName,
+                badge: plan.badge,
+                summary: plan.summary,
+                dailyRate: plan.dailyRate,
+                daysCount: days,
+                totalPerPerson: plan.dailyRate * days,
+                regionLabel: (syncedTripContext && syncedTripContext.destination) ? syncedTripContext.destination : destLabelMap[destSelect],
+                syncedAt: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem('selectedInsuranceFromPage', JSON.stringify(payload));
+            } catch (e) {}
+
+            highlightSavedPlanCard();
+
+            if (redirectToChatbot) {
+                window.location.href = 'chatbot.html?tab=plan';
+            }
+        }
+
+        function highlightSavedPlanCard() {
+            try {
+                const raw = localStorage.getItem('selectedInsuranceFromPage');
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+
+                document.querySelectorAll('.ins-card').forEach(card => {
+                    const isMatch = card.getAttribute('data-plan-id') === saved.id;
+                    card.classList.toggle('synced-selected', isMatch);
+                    const btn = card.querySelector('.btn-select-plan');
+                    if (btn) {
+                        if (isMatch) {
+                            btn.classList.add('selected');
+                            btn.innerHTML = `<i class="fas fa-check-circle"></i> 已同步至 AI 導遊（點擊返回檢視）`;
+                        } else {
+                            btn.classList.remove('selected');
+                            btn.innerHTML = `<i class="fas fa-robot"></i> 選擇並同步至 AI 導遊`;
+                        }
+                    }
+                });
+            } catch (e) {}
+        }
+
+        function openPlanModal(planId) {
+            const plan = INSURANCE_PLANS[planId];
+            if (!plan) return;
+            document.getElementById('modalPlanTitle').innerText = plan.planName;
+            document.getElementById('modalPlanBadge').innerText = plan.badge;
+            document.getElementById('modalPlanDesc').innerText = plan.detail;
+            document.getElementById('modalSyncBtn').onclick = () => selectAndSyncPlan(planId, true);
+            document.getElementById('planDetailModal').classList.add('active');
+        }
+
+        function closePlanModal() {
+            document.getElementById('planDetailModal').classList.remove('active');
         }
     </script>
 </body>
