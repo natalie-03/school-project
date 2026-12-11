@@ -3,366 +3,417 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>旅遊保險分析與比較 | 我的口袋導遊</title>
+    <title>旅遊保障配置與條款評估 | 我的口袋導遊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            /* --- 核心高級莫蘭迪配色 --- */
-            --dark-forest: #1A3021;      /* 墨綠：標題與主配色 */
-            --sage-green: #4A634E;       /* 鼠尾草綠：內文與微調色 */
-            --light-sage: #E8EFE9;       /* 淺鼠尾草：標籤與亮色底 */
-            --off-white: #F9FBF9;        /* 絲綢白：背景底色 */
-            --accent-gold: #B8977E;      /* 柔銅金：高級質感點綴 */
-            --accent-gold-light: #F4EFE9;/* 金屬淺光 */
-            --border-color: #E0ECE1;     /* 微線條 */
-            --card-bg: #FFFFFF;
-            --shadow-soft: 0 10px 30px rgba(26, 48, 33, 0.06);
-            --shadow-hover: 0 18px 40px rgba(26, 48, 33, 0.14);
-            
-            /* --- 標楷體字型家族 --- */
-            --font-kai: "標楷體", "BiauKai", "DFKai-SB", "STKaiti", "Kaiti SC", serif;
+            --forest-ink: #18291E;
+            --forest-deep: #111E16;
+            --sage-muted: #55675A;
+            --sage-tint: #EAECE6;
+            --alabaster-bg: #F7F5F0;
+            --stone-surface: #F0EDE6;
+            --card-paper: #FFFFFF;
+            --brass-accent: #9E8262;
+            --brass-tint: #F5F1EB;
+            --hairline: #DED9CF;
+            --shadow-quiet: 0 12px 32px rgba(24, 41, 30, 0.045);
+            --shadow-lift: 0 18px 40px rgba(24, 41, 30, 0.09);
+            --font-serif: "Noto Serif TC", "標楷體", "BiauKai", "PMingLiU", serif;
+            --font-en: "Cormorant Garamond", Georgia, serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            background-color: var(--off-white);
-            color: var(--dark-forest);
-            font-family: var(--font-kai);
-            line-height: 1.8;
+            background-color: var(--alabaster-bg);
+            color: var(--forest-ink);
+            font-family: var(--font-serif);
+            line-height: 1.85;
             letter-spacing: 0.06em;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* === 導覽列 === */
         .navbar {
-            padding: 16px 6%;
+            padding: 18px 6%;
             display: flex; justify-content: space-between; align-items: center;
             position: sticky; top: 0; z-index: 1000;
-            background: rgba(249, 251, 249, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
+            background: rgba(247, 245, 240, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--hairline);
         }
 
         .logo {
-            font-size: 1.38rem; font-weight: bold;
-            letter-spacing: 0.16em; color: var(--dark-forest);
-            text-decoration: none; display: flex; align-items: center; gap: 10px;
+            font-size: 1.32rem; font-weight: 700;
+            letter-spacing: 0.22em; color: var(--forest-ink);
+            text-decoration: none; display: flex; align-items: center; gap: 12px;
         }
-        .logo i { color: var(--accent-gold); }
+        .logo-mark {
+            width: 8px; height: 8px; border: 1px solid var(--brass-accent);
+            transform: rotate(45deg); display: inline-block;
+        }
 
-        .nav-links { display: flex; align-items: center; gap: 22px; }
+        .nav-links { display: flex; align-items: center; gap: 26px; }
         .nav-links a {
-            text-decoration: none; color: var(--dark-forest); font-size: 0.92rem;
-            transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
-            padding: 4px 0;
+            text-decoration: none; color: var(--forest-ink); font-size: 0.9rem;
+            transition: color 0.3s ease; position: relative; padding: 4px 0;
+            letter-spacing: 0.1em;
         }
-        .nav-links a i { color: var(--sage-green); }
-        .nav-links a:hover i, .nav-links a.active i { color: var(--accent-gold); }
         .nav-links a::after {
             content: ''; position: absolute; bottom: 0; left: 0;
-            width: 0; height: 1.5px; background: var(--accent-gold); transition: 0.3s ease;
+            width: 0; height: 1px; background: var(--brass-accent); transition: width 0.35s ease;
         }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a.active { color: var(--brass-accent); font-weight: 600; }
 
-        .nav-btn-ai {
-            background: var(--dark-forest);
-            color: var(--off-white) !important;
-            padding: 6px 16px !important;
-            border-radius: 25px;
-            border: 1px solid var(--accent-gold);
+        .nav-btn-concierge {
+            border: 1px solid var(--forest-ink);
+            color: var(--forest-ink) !important;
+            padding: 6px 18px !important;
+            border-radius: 2px;
+            letter-spacing: 0.14em !important;
+            transition: all 0.3s ease !important;
         }
-        .nav-btn-ai i { color: var(--accent-gold) !important; }
-        .nav-btn-ai::after { display: none !important; }
+        .nav-btn-concierge:hover {
+            background: var(--forest-ink);
+            color: var(--alabaster-bg) !important;
+        }
+        .nav-btn-concierge::after { display: none !important; }
 
         /* === 主視覺 Hero === */
         .hero {
             position: relative;
-            padding: 100px 5% 85px;
+            padding: 96px 5% 115px;
             text-align: center;
-            color: #FFFFFF;
-            background: linear-gradient(135deg, rgba(26, 48, 33, 0.85) 0%, rgba(26, 48, 33, 0.65) 50%, rgba(184, 151, 126, 0.55) 100%),
+            color: #FAF8F5;
+            background: linear-gradient(180deg, rgba(17, 30, 22, 0.84) 0%, rgba(24, 41, 30, 0.78) 100%),
                         url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
         }
 
-        .hero h1 { 
-            font-size: clamp(2.1rem, 4vw, 2.8rem); 
-            font-weight: normal; 
-            letter-spacing: 0.22em; 
-            margin-bottom: 16px; 
+        .hero-eyebrow {
+            font-family: var(--font-en);
+            font-size: 0.88rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: #D7C5AF;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 3.8vw, 2.65rem);
+            font-weight: 400;
+            letter-spacing: 0.24em;
+            margin-bottom: 16px;
             color: #FFFFFF;
-            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-        }
-        .hero p { 
-            font-size: 1.05rem; 
-            color: #F4EFE9; 
-            max-width: 780px; 
-            margin: 0 auto; 
-            line-height: 1.8;
-            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
         }
 
-        /* 法規提醒 Banner */
+        .hero p {
+            font-size: 0.98rem;
+            color: #E4E0D8;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* 法規備註條 */
         .notice-banner {
-            max-width: 980px; margin: 38px auto 0;
-            background: rgba(244, 239, 233, 0.94);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(184, 151, 126, 0.6);
-            padding: 16px 28px; border-radius: 12px; font-size: 0.92rem; color: var(--dark-forest);
-            display: flex; align-items: center; gap: 16px; text-align: left;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            max-width: 920px; margin: 36px auto 0;
+            background: rgba(247, 245, 240, 0.96);
+            border: 1px solid rgba(158, 130, 98, 0.5);
+            padding: 15px 28px; border-radius: 2px; font-size: 0.88rem; color: var(--forest-ink);
+            display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left;
+        }
+        .notice-tag {
+            font-size: 0.76rem; letter-spacing: 0.14em;
+            border: 1px solid var(--brass-accent); color: var(--brass-accent);
+            padding: 2px 10px; white-space: nowrap; flex-shrink: 0;
         }
 
-        /* === 內容區域 === */
-        .container { max-width: 1180px; margin: 0 auto; padding: 50px 4% 90px; }
+        /* === 容器與標題 === */
+        .container { max-width: 1160px; margin: 0 auto; padding: 48px 4% 96px; }
 
+        .section-header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+        .section-eyebrow {
+            font-family: var(--font-en);
+            font-size: 0.82rem;
+            letter-spacing: 0.28em;
+            color: var(--brass-accent);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
         .section-title {
-            text-align: center; font-size: 1.65rem; font-weight: normal;
-            margin-bottom: 42px; color: var(--dark-forest); letter-spacing: 0.2em;
-            position: relative;
+            font-size: 1.55rem; font-weight: 400;
+            color: var(--forest-ink); letter-spacing: 0.22em;
         }
-        .section-title::after {
-            content: ''; display: block; width: 45px; height: 2px; background: var(--accent-gold);
-            margin: 12px auto 0;
+        .section-rule {
+            width: 36px; height: 1px; background: var(--brass-accent);
+            margin: 14px auto 0;
         }
 
-        /* === 試算分析器 === */
+        /* === 保障配置評估面板 === */
         .calc-card {
-            background: var(--card-bg); 
-            border: 1px solid var(--border-color);
-            padding: 38px 42px; border-radius: 16px; 
-            margin-top: -85px; margin-bottom: 65px;
-            box-shadow: var(--shadow-soft);
-            position: relative; z-index: 10; overflow: hidden;
-        }
-        .calc-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, var(--dark-forest), var(--accent-gold));
+            background: var(--card-paper);
+            border: 1px solid var(--hairline);
+            padding: 40px 44px; border-radius: 3px;
+            margin-top: -85px; margin-bottom: 76px;
+            box-shadow: var(--shadow-quiet);
+            position: relative; z-index: 10;
         }
 
-        /* AI 隨行導遊同步橫幅 */
-        .chatbot-sync-bar {
+        .concierge-sync-bar {
             display: none;
-            background: var(--accent-gold-light);
-            border: 1px solid var(--accent-gold);
-            border-radius: 10px;
+            background: var(--brass-tint);
+            border-bottom: 1px solid var(--hairline);
             padding: 11px 18px;
-            margin-bottom: 24px;
-            font-size: 0.9rem;
-            color: var(--dark-forest);
+            margin: -40px -44px 30px -44px;
+            font-size: 0.86rem;
+            color: var(--forest-ink);
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            animation: fadeIn 0.35s ease;
         }
-        .sync-pill {
-            background: var(--dark-forest);
-            color: var(--accent-gold);
-            font-size: 0.78rem;
-            padding: 3px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--accent-gold);
+        .sync-status {
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            color: var(--brass-accent);
+            border-bottom: 1px solid var(--brass-accent);
+            padding-bottom: 1px;
         }
 
-        .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 28px; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; }
-        .form-group label { font-size: 0.94rem; color: var(--dark-forest); letter-spacing: 0.08em; font-weight: bold; }
-        
+        .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 32px; }
+        .form-group { display: flex; flex-direction: column; gap: 9px; }
+        .form-group label {
+            font-size: 0.86rem; color: var(--sage-muted);
+            letter-spacing: 0.14em; font-weight: 600;
+        }
+
         .form-group select, .form-group input {
-            padding: 12px 16px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-family: var(--font-kai); font-size: 0.94rem;
-            background: var(--off-white); color: var(--dark-forest); outline: none;
-            transition: 0.3s;
+            padding: 12px 14px; border: 1px solid var(--hairline);
+            border-radius: 2px; font-family: var(--font-serif); font-size: 0.94rem;
+            background: var(--alabaster-bg); color: var(--forest-ink); outline: none;
+            transition: border-color 0.3s ease, background 0.3s ease;
         }
         .form-group select:focus, .form-group input:focus {
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 10px rgba(184, 151, 126, 0.25);
+            border-color: var(--brass-accent);
+            background: #FFFFFF;
         }
 
-        .btn-calc {
-            background: var(--dark-forest); color: white; border: none;
-            padding: 13px 46px; font-family: var(--font-kai); font-size: 0.98rem;
-            cursor: pointer; transition: 0.3s; border-radius: 8px; letter-spacing: 0.16em;
-            display: block; margin: 0 auto; box-shadow: 0 6px 18px rgba(26, 48, 33, 0.16);
+        .btn-editorial {
+            background: var(--forest-ink); color: #FAF8F5; border: 1px solid var(--forest-ink);
+            padding: 13px 44px; font-family: var(--font-serif); font-size: 0.92rem;
+            cursor: pointer; transition: all 0.35s ease; border-radius: 2px;
+            letter-spacing: 0.2em; display: block; margin: 0 auto;
         }
-        .btn-calc:hover { 
-            background: var(--sage-green); 
-            transform: translateY(-2px);
+        .btn-editorial:hover {
+            background: transparent;
+            color: var(--forest-ink);
         }
 
         .result-box {
-            display: none; margin-top: 28px; padding: 22px 28px;
-            background: var(--light-sage); border-radius: 10px;
-            border-left: 5px solid var(--accent-gold);
+            display: none; margin-top: 30px; padding: 24px 28px;
+            background: var(--alabaster-bg); border: 1px solid var(--hairline);
+            border-left: 2px solid var(--brass-accent);
             animation: fadeIn 0.4s ease;
         }
         .result-box.active { display: block; }
 
-        .btn-sync-chatbot {
-            display: inline-flex; align-items: center; gap: 8px;
-            margin-top: 14px;
-            background: var(--dark-forest); color: #FFFFFF;
-            border: 1px solid var(--accent-gold);
-            padding: 9px 20px; border-radius: 8px;
-            font-family: var(--font-kai); font-size: 0.9rem;
-            cursor: pointer; transition: 0.3s;
+        .btn-sync-concierge {
+            display: inline-flex; align-items: center; gap: 10px;
+            margin-top: 16px;
+            background: transparent; color: var(--forest-ink);
+            border: 1px solid var(--forest-ink);
+            padding: 8px 22px; border-radius: 2px;
+            font-family: var(--font-serif); font-size: 0.86rem;
+            letter-spacing: 0.14em; cursor: pointer; transition: all 0.3s ease;
         }
-        .btn-sync-chatbot:hover {
-            background: var(--accent-gold); color: var(--dark-forest);
+        .btn-sync-concierge:hover {
+            background: var(--forest-ink); color: #FAF8F5;
         }
 
-        /* === 6 家比較表格 === */
-        .table-wrapper { 
-            overflow-x: auto; margin-bottom: 75px; 
-            border-radius: 14px; box-shadow: var(--shadow-soft);
-            border: 1px solid var(--border-color);
+        /* === 條款對比表格 === */
+        .table-wrapper {
+            overflow-x: auto; margin-bottom: 84px;
+            border: 1px solid var(--hairline);
+            background: var(--card-paper);
         }
         .compare-table {
-            width: 100%; border-collapse: collapse; background: var(--card-bg);
-            font-size: 0.92rem; text-align: left;
+            width: 100%; border-collapse: collapse;
+            font-size: 0.9rem; text-align: center;
         }
-
         .compare-table th, .compare-table td {
-            padding: 17px 18px; border-bottom: 1px solid var(--border-color); text-align: center;
+            padding: 18px 16px; border-bottom: 1px solid var(--hairline);
         }
-
         .compare-table th {
-            background: var(--dark-forest); color: white; font-weight: normal; letter-spacing: 0.1em;
+            background: var(--forest-ink); color: #FAF8F5;
+            font-weight: 400; letter-spacing: 0.14em; font-size: 0.86rem;
         }
-
         .compare-table tr:last-child td { border-bottom: none; }
-        .compare-table tr:hover { background: var(--off-white); }
+        .compare-table tbody tr { transition: background 0.25s ease; }
+        .compare-table tbody tr:hover { background: var(--alabaster-bg); }
 
-        .tag-active { 
-            background: var(--light-sage); color: var(--dark-forest); 
-            padding: 4px 10px; border-radius: 15px; font-size: 0.82rem; border: 1px solid var(--border-color);
+        .tag-included {
+            color: var(--forest-ink);
+            border-bottom: 1px solid var(--brass-accent);
+            padding-bottom: 2px;
+            font-size: 0.84rem;
         }
 
-        /* === 6 方案對稱卡片網格 === */
-        .card-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 28px; 
+        /* === 6 大嚴選方案卡片 === */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
         }
-        
+
         .ins-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 14px; overflow: hidden;
+            background: var(--card-paper); border: 1px solid var(--hairline);
+            border-radius: 3px; overflow: hidden;
             display: flex; flex-direction: column; justify-content: space-between;
-            transition: all 0.35s ease;
-            box-shadow: var(--shadow-soft);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
         }
 
-        .ins-card:hover { 
-            transform: translateY(-8px); 
-            box-shadow: var(--shadow-hover);
-            border-color: var(--accent-gold);
+        .ins-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lift);
+            border-color: var(--brass-accent);
         }
 
         .ins-card.synced-selected {
-            border: 2px solid var(--accent-gold);
-            box-shadow: 0 0 0 3px rgba(184, 151, 126, 0.25), var(--shadow-hover);
+            border: 1px solid var(--forest-ink);
+            box-shadow: 0 0 0 1px var(--forest-ink), var(--shadow-lift);
         }
 
         .card-img-wrapper {
             position: relative;
-            height: 165px;
+            height: 175px;
             overflow: hidden;
+            background: var(--stone-surface);
         }
         .card-img-wrapper img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            filter: saturate(0.86) contrast(1.02);
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .ins-card:hover .card-img-wrapper img {
-            transform: scale(1.08);
+            transform: scale(1.05);
         }
         .card-img-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(26, 48, 33, 0.72) 0%, rgba(26, 48, 33, 0.1) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(24, 41, 30, 0.45) 0%, transparent 55%);
         }
 
-        .ins-badge { 
+        .ins-badge {
             position: absolute;
             top: 14px;
-            right: 14px;
-            background: var(--accent-gold); color: white; 
-            padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; letter-spacing: 0.06em;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            left: 14px;
+            background: rgba(247, 245, 240, 0.94);
+            color: var(--forest-ink);
+            border: 1px solid rgba(158, 130, 98, 0.45);
+            padding: 3px 12px; border-radius: 2px;
+            font-size: 0.76rem; letter-spacing: 0.14em;
         }
 
         .card-body {
-            padding: 24px 26px 26px;
+            padding: 26px 28px 28px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             flex-grow: 1;
         }
 
-        .ins-title { 
-            font-size: 1.22rem; font-weight: bold; color: var(--dark-forest); 
-            margin-bottom: 10px;
+        .ins-title {
+            font-size: 1.16rem; font-weight: 600; color: var(--forest-ink);
+            margin-bottom: 8px; letter-spacing: 0.1em;
         }
 
-        .ins-list { list-style: none; margin: 16px 0 22px; color: var(--sage-green); font-size: 0.88rem; }
-        .ins-list li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
-        .ins-list i { color: var(--accent-gold); margin-top: 4px; font-size: 0.82rem; }
+        .ins-list {
+            list-style: none; margin: 18px 0 24px;
+            padding-top: 16px; border-top: 1px solid var(--hairline);
+            color: var(--sage-muted); font-size: 0.86rem;
+        }
+        .ins-list li {
+            margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.6;
+        }
+        .ins-list li::before {
+            content: '—'; color: var(--brass-accent); flex-shrink: 0;
+        }
 
         .card-actions {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
         .btn-outline {
-            display: block; text-align: center; text-decoration: none;
-            color: var(--dark-forest); border: 1px solid var(--dark-forest);
+            display: block; text-align: center;
+            color: var(--sage-muted); border: 1px solid var(--hairline);
             background: transparent;
-            padding: 8px 0; font-family: var(--font-kai); font-size: 0.88rem; transition: 0.3s; border-radius: 6px;
-            letter-spacing: 0.1em; cursor: pointer; width: 100%;
+            padding: 8px 0; font-family: var(--font-serif); font-size: 0.84rem;
+            transition: all 0.3s ease; border-radius: 2px;
+            letter-spacing: 0.14em; cursor: pointer; width: 100%;
         }
-        .btn-outline:hover { background: var(--light-sage); }
+        .btn-outline:hover {
+            border-color: var(--forest-ink);
+            color: var(--forest-ink);
+        }
 
         .btn-select-plan {
-            display: flex; align-items: center; justify-content: center; gap: 6px;
-            background: var(--dark-forest); color: #FFFFFF;
-            border: 1px solid var(--dark-forest);
-            padding: 9px 0; font-family: var(--font-kai); font-size: 0.9rem;
-            border-radius: 6px; letter-spacing: 0.08em; cursor: pointer; transition: 0.3s; width: 100%;
+            display: block; text-align: center;
+            background: var(--forest-ink); color: #FAF8F5;
+            border: 1px solid var(--forest-ink);
+            padding: 9px 0; font-family: var(--font-serif); font-size: 0.86rem;
+            border-radius: 2px; letter-spacing: 0.14em; cursor: pointer;
+            transition: all 0.3s ease; width: 100%;
         }
         .btn-select-plan:hover {
-            background: var(--accent-gold); border-color: var(--accent-gold); color: var(--dark-forest);
+            background: var(--brass-accent);
+            border-color: var(--brass-accent);
+            color: #FFFFFF;
         }
         .btn-select-plan.selected {
-            background: var(--accent-gold); border-color: var(--accent-gold); color: var(--dark-forest); font-weight: bold;
+            background: var(--brass-tint);
+            border-color: var(--brass-accent);
+            color: var(--forest-ink);
+            font-weight: 600;
         }
 
         /* 條款詳情彈窗 */
         .modal-overlay {
-            position: fixed; inset: 0; background: rgba(17, 33, 22, 0.58);
+            position: fixed; inset: 0; background: rgba(17, 30, 22, 0.55);
             backdrop-filter: blur(4px); display: none; align-items: center;
             justify-content: center; z-index: 2000; padding: 20px;
         }
         .modal-overlay.active { display: flex; }
         .modal-card {
-            background: #FFFFFF; border-top: 4px solid var(--accent-gold);
-            border-radius: 14px; max-width: 500px; width: 100%; padding: 28px;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+            background: var(--card-paper); border: 1px solid var(--hairline);
+            border-top: 2px solid var(--brass-accent);
+            border-radius: 3px; max-width: 500px; width: 100%; padding: 32px;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.18);
             animation: fadeIn 0.25s ease;
         }
 
         /* === 頁尾 === */
         .footer {
-            background-color: var(--dark-forest); color: var(--off-white);
-            padding: 42px 5%; text-align: center; font-size: 0.9rem; letter-spacing: 0.1em;
+            background-color: var(--forest-deep); color: #D5D0C5;
+            padding: 46px 5%; text-align: center; font-size: 0.86rem; letter-spacing: 0.16em;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -376,54 +427,55 @@
             .card-grid { grid-template-columns: 1fr; }
             .calc-grid { grid-template-columns: 1fr; }
             .notice-banner { flex-direction: column; text-align: center; }
-            .calc-card { padding: 24px; margin-top: -40px; }
+            .calc-card { padding: 28px 22px; margin-top: -40px; }
+            .concierge-sync-bar { margin: -28px -22px 24px -22px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 導覽列 -->
     <nav class="navbar">
         <a href="index.html" class="logo">
-            <i class="fas fa-paper-plane"></i> 我的口袋導遊
+            <span class="logo-mark"></span> 我的口袋導遊
         </a>
         <div class="nav-links">
-            <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
-            <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
-            <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-            <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
-            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
-            <a href="保險.html" class="active"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+            <a href="index.html">首頁 Home</a>
+            <a href="航班.html">航班 Flights</a>
+            <a href="住宿.html">住宿 Stays</a>
+            <a href="美食.html">美食 Dining</a>
+            <a href="旅遊.html">旅遊 Journal</a>
+            <a href="保險.html" class="active">保險 Protection</a>
+            <a href="chatbot.html" class="nav-btn-concierge">私人旅行禮賓</a>
         </div>
     </nav>
 
-    <!-- 主視覺 Banner -->
     <header class="hero">
-        <h1>海外保險．全方位智慧評估</h1>
-        <p>為您嚴選海外突發疾病、班機延誤與不便險條款，給予每趟旅途最平穩而優雅的守護。</p>
+        <span class="hero-eyebrow">Travel Protection &amp; Risk Advisory</span>
+        <h1>海外保障．靜謐周全的守護</h1>
+        <p>嚴選海外突發疾病、班機延誤與緊急救援條款，為每一段遠行奠定從容不迫的底氣。</p>
 
         <div class="notice-banner">
-            <i class="fas fa-shield-cat" style="font-size: 1.6rem; color: var(--accent-gold);"></i>
+            <span class="notice-tag">法規備註</span>
             <div>
-                <strong>2026 旅遊不便險新規提醒：</strong>海外旅行不便保險「定額給付型」每人同一旅程最多僅能投保 2 張（同一公司限投保 1 張），班機延誤每次給付上限為 NT$6,000。
+                <strong>2026 旅遊不便險規範：</strong>海外旅行不便保險「定額給付型」每人同一旅程最多僅能投保 2 張（同一產險公司限投保 1 張），班機延誤每次給付上限為 NT$6,000。
             </div>
         </div>
     </header>
 
     <main class="container">
 
-        <!-- 試算分析器 -->
+        <!-- 保障配置評估 -->
         <section class="calc-card">
-            <!-- 與 AI 隨行導遊即時連動橫幅 -->
-            <div class="chatbot-sync-bar" id="chatbotSyncBar">
+            <div class="concierge-sync-bar" id="chatbotSyncBar">
                 <span id="chatbotSyncText"></span>
-                <span class="sync-pill"><i class="fas fa-sync-alt"></i> 已與 AI 隨行導遊連動</span>
+                <span class="sync-status">已同步旅程參數</span>
             </div>
 
-            <h2 style="font-size: 1.25rem; margin-bottom: 24px; font-weight: normal; text-align: center;">
-                <i class="fas fa-sliders" style="color:var(--accent-gold); margin-right:8px;"></i> 智能需求試算與推薦
-            </h2>
+            <div class="section-header" style="margin-bottom: 28px;">
+                <span class="section-eyebrow">Tailored Assessment</span>
+                <h2 style="font-size: 1.3rem; font-weight: 400; letter-spacing: 0.2em;">專屬保障配置評估</h2>
+            </div>
+
             <div class="calc-grid">
                 <div class="form-group">
                     <label>旅遊目的地</label>
@@ -438,49 +490,49 @@
                     <input type="number" id="days" value="5" min="1" max="60">
                 </div>
                 <div class="form-group">
-                    <label>偏好保障重點</label>
+                    <label>保障側重方向</label>
                     <select id="priority">
-                        <option value="all">全面保障（突發疾病 + 不便險）</option>
-                        <option value="delay">重視班機與行李延誤賠償</option>
-                        <option value="medical">重視高額海外急難醫療救助</option>
+                        <option value="all">全面均衡（突發疾病與不便險）</option>
+                        <option value="delay">班機與行李延誤補償優先</option>
+                        <option value="medical">高額海外急難醫療救助優先</option>
                     </select>
                 </div>
             </div>
-            <button type="button" class="btn-calc" onclick="runAnalysis()">分析專屬推薦</button>
+            <button type="button" class="btn-editorial" onclick="runAnalysis()">評估適配方案</button>
 
-            <!-- 分析結果呈現區域 -->
             <div class="result-box" id="resultBox">
-                <h3 style="font-size: 1.08rem; color: var(--dark-forest); margin-bottom: 6px;">
-                    <i class="fas fa-circle-check" style="color:var(--sage-green);"></i> 分析結果與建議
-                </h3>
-                <p id="resultText" style="color: var(--sage-green); font-size: 0.94rem;"></p>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button type="button" class="btn-sync-chatbot" onclick="syncRecommendedToChatbot(true)">
-                        <i class="fas fa-robot"></i> 同步此建議方案至 AI 隨行導遊 ➔
-                    </button>
-                </div>
+                <div style="font-size: 0.82rem; letter-spacing: 0.18em; color: var(--brass-accent); margin-bottom: 6px;">ADVISORY NOTE</div>
+                <p id="resultText" style="color: var(--forest-ink); font-size: 0.94rem; line-height: 1.85;"></p>
+                <button type="button" class="btn-sync-concierge" onclick="syncRecommendedToChatbot(true)">
+                    納入私人旅行禮賓規劃 →
+                </button>
             </div>
         </section>
 
-        <!-- 6 家產險公司綜合比較表格 -->
-        <h2 class="section-title">熱門產險條款完整對比（6 大品牌）</h2>
+        <!-- 六大產險條款對比 -->
+        <div class="section-header">
+            <span class="section-eyebrow">Policy Comparison</span>
+            <h2 class="section-title">六大產險核心條款對照</h2>
+            <div class="section-rule"></div>
+        </div>
+
         <div class="table-wrapper">
             <table class="compare-table">
                 <thead>
                     <tr>
-                        <th>保險公司</th>
+                        <th>承保公司</th>
                         <th>海外突發疾病</th>
                         <th>法定傳染病</th>
                         <th>班機延誤給付</th>
                         <th>行李延誤給付</th>
-                        <th>專案特色亮點</th>
+                        <th>專案核心優勢</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><strong>富邦產險</strong></td>
                         <td>最高 100 萬</td>
-                        <td><span class="tag-active">含給付</span></td>
+                        <td><span class="tag-included">完整涵蓋</span></td>
                         <td>滿 4 小時 $5,000</td>
                         <td>滿 6 小時 $5,000</td>
                         <td>行程取消與更改之旅程補償完整</td>
@@ -488,23 +540,23 @@
                     <tr>
                         <td><strong>國泰產險</strong></td>
                         <td>最高 100 萬</td>
-                        <td><span class="tag-active">指定方案</span></td>
+                        <td><span class="tag-included">指定方案</span></td>
                         <td>滿 4 小時 $5,000</td>
                         <td>定額 $5,000</td>
-                        <td>線上理賠審核快速、滿意度高</td>
+                        <td>線上理賠審核效率高、體驗流暢</td>
                     </tr>
                     <tr>
                         <td><strong>安達產險</strong></td>
                         <td>最高 150 萬</td>
-                        <td><span class="tag-active">完整包含</span></td>
+                        <td><span class="tag-included">完整涵蓋</span></td>
                         <td>滿 4 小時 $5,000</td>
                         <td>最高 $6,000</td>
-                        <td>歐美高醫療費用地區第一首選</td>
+                        <td>歐美高醫療費地區首選保障</td>
                     </tr>
                     <tr>
                         <td><strong>新光產險</strong></td>
                         <td>最高 100 萬</td>
-                        <td><span class="tag-active">部分包含</span></td>
+                        <td><span class="tag-included">部分涵蓋</span></td>
                         <td>滿 4 小時 $3,000</td>
                         <td>滿 6 小時 $3,000</td>
                         <td>旅行文件遺失與信用卡盜刷保障</td>
@@ -515,7 +567,7 @@
                         <td>附加條款</td>
                         <td>滿 4 小時 $3,000</td>
                         <td>滿 6 小時 $3,000</td>
-                        <td>保費平實，適合海外短期出差</td>
+                        <td>條款簡明，適合短期商務差旅</td>
                     </tr>
                     <tr>
                         <td><strong>臺灣產物</strong></td>
@@ -523,196 +575,177 @@
                         <td>附加條款</td>
                         <td>每滿 4 小時 $3,000</td>
                         <td>定額 $3,000</td>
-                        <td>價格實惠，小資自由行首選</td>
+                        <td>保費平實，適合亞洲短程自由行</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <!-- 6 款精選特色方案 -->
-        <h2 class="section-title">精選 6 大特色方案</h2>
+        <!-- 嚴選方案 -->
+        <div class="section-header">
+            <span class="section-eyebrow">Curated Plans</span>
+            <h2 class="section-title">嚴選六款保障專案</h2>
+            <div class="section-rule"></div>
+        </div>
+
         <div class="card-grid">
-            
-            <!-- 卡片 1：富邦產險 -->
             <div class="ins-card" data-plan-id="fubon">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=800&q=80" alt="自由行行李箱與旅途">
+                    <img src="https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=800&q=80" alt="富邦產險">
                     <div class="card-img-overlay"></div>
                     <span class="ins-badge">自由行首選</span>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h3 class="ins-title">富邦產險 - 快樂旅平險</h3>
-                        <p style="color:var(--sage-green); font-size:0.88rem;">針對自由行旅客設計，提供完善的航班延誤與行程變更補償。</p>
+                        <h3 class="ins-title">富邦產險 · 快樂旅平險</h3>
+                        <p style="color:var(--sage-muted); font-size:0.88rem;">針對獨立自由行旅客設計，提供周全的航班延誤與行程變更補償。</p>
                         <ul class="ins-list">
-                            <li><i class="fas fa-angle-right"></i> 班機延誤滿 4 小時即達給付標準</li>
-                            <li><i class="fas fa-angle-right"></i> 24 小時海外緊急救援專線服務</li>
-                            <li><i class="fas fa-angle-right"></i> 包含個人責任險與護照重辦補償</li>
+                            <li>班機延誤滿 4 小時即達定額給付標準</li>
+                            <li>24 小時全球中文緊急救援專線</li>
+                            <li>涵蓋個人責任險與護照重辦費用補償</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-outline" onclick="openPlanModal('fubon')">詳細條款說明</button>
-                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('fubon', true)">
-                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                        </button>
+                        <button type="button" class="btn-outline" onclick="openPlanModal('fubon')">條款摘要說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('fubon', true)">納入旅程規劃</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 卡片 2：安達產險 -->
             <div class="ins-card" data-plan-id="chubb">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="海外急難醫療守護">
+                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="安達產險">
                     <div class="card-img-overlay"></div>
                     <span class="ins-badge">高額醫療</span>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h3 class="ins-title">安達產險 - 醫療強化型</h3>
-                        <p style="color:var(--sage-green); font-size:0.88rem;">專為歐美、日韓高醫療費用國家打造，保障極為全方位。</p>
+                        <h3 class="ins-title">安達產險 · 醫療強化型</h3>
+                        <p style="color:var(--sage-muted); font-size:0.88rem;">專為歐美、日本等高醫療費用地區打造，提供高規格醫療防護。</p>
                         <ul class="ins-list">
-                            <li><i class="fas fa-angle-right"></i> 海外突發疾病醫療保額高達 150 萬</li>
-                            <li><i class="fas fa-angle-right"></i> 涵蓋法定傳染病門診與住院補償</li>
-                            <li><i class="fas fa-angle-right"></i> 支援醫療專機轉送協助諮詢</li>
+                            <li>海外突發疾病醫療保額最高 150 萬元</li>
+                            <li>完整涵蓋法定傳染病門診與住院補償</li>
+                            <li>支援海外緊急醫療專機轉送諮詢</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-outline" onclick="openPlanModal('chubb')">詳細條款說明</button>
-                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('chubb', true)">
-                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                        </button>
+                        <button type="button" class="btn-outline" onclick="openPlanModal('chubb')">條款摘要說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('chubb', true)">納入旅程規劃</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 卡片 3：國泰產險 -->
             <div class="ins-card" data-plan-id="cathay">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="航班延誤快速理賠">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="國泰產險">
                     <div class="card-img-overlay"></div>
                     <span class="ins-badge">快速理賠</span>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h3 class="ins-title">國泰產險 - 智能海外旅平</h3>
-                        <p style="color:var(--sage-green); font-size:0.88rem;">支援快速線上投保與便捷理賠，服務品質優異的熱門方案。</p>
+                        <h3 class="ins-title">國泰產險 · 海外旅平專案</h3>
+                        <p style="color:var(--sage-muted); font-size:0.88rem;">支援線上快速投保與高效率數位理賠審核，服務品質穩健。</p>
                         <ul class="ins-list">
-                            <li><i class="fas fa-angle-right"></i> 班機延誤快速審核與定額補償</li>
-                            <li><i class="fas fa-angle-right"></i> 彈性搭售不便險與意外醫療額度</li>
-                            <li><i class="fas fa-angle-right"></i> 全球中文緊急醫療救援諮詢</li>
+                            <li>班機延誤快速審核與定額理賠給付</li>
+                            <li>彈性配置不便險與海外意外醫療額度</li>
+                            <li>全天候全球中文緊急醫療救援諮詢</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-outline" onclick="openPlanModal('cathay')">詳細條款說明</button>
-                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('cathay', true)">
-                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                        </button>
+                        <button type="button" class="btn-outline" onclick="openPlanModal('cathay')">條款摘要說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('cathay', true)">納入旅程規劃</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 卡片 4：新光產險 -->
             <div class="ins-card" data-plan-id="shinkong">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="護照與旅行文件保障">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="新光產險">
                     <div class="card-img-overlay"></div>
-                    <span class="ins-badge">證件保障</span>
+                    <span class="ins-badge">證件財物</span>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h3 class="ins-title">新光產險 - 旅途無憂專案</h3>
-                        <p style="color:var(--sage-green); font-size:0.88rem;">加強護照證件遺失與海外隨身財物保障，出遊更放心的選擇。</p>
+                        <h3 class="ins-title">新光產險 · 旅途無憂專案</h3>
+                        <p style="color:var(--sage-muted); font-size:0.88rem;">強化護照旅行文件遺失與海外隨身財物保障，遠行更為安心。</p>
                         <ul class="ins-list">
-                            <li><i class="fas fa-angle-right"></i> 包含海外隨身行李與護照遺失費用</li>
-                            <li><i class="fas fa-angle-right"></i> 信用卡遭盜刷損失補償</li>
-                            <li><i class="fas fa-angle-right"></i> 提供緊急電話諮詢與翻譯協助</li>
+                            <li>涵蓋海外隨身行李與護照遺失補辦費用</li>
+                            <li>包含信用卡遭盜刷損失風險補償</li>
+                            <li>提供海外緊急電話諮詢與翻譯協助</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-outline" onclick="openPlanModal('shinkong')">詳細條款說明</button>
-                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('shinkong', true)">
-                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                        </button>
+                        <button type="button" class="btn-outline" onclick="openPlanModal('shinkong')">條款摘要說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('shinkong', true)">納入旅程規劃</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 卡片 5：兆豐產險 -->
             <div class="ins-card" data-plan-id="mega">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="商務出差保障">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="兆豐產險">
                     <div class="card-img-overlay"></div>
-                    <span class="ins-badge">商務出差</span>
+                    <span class="ins-badge">商務差旅</span>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h3 class="ins-title">兆豐產險 - 海外商務旅平</h3>
-                        <p style="color:var(--sage-green); font-size:0.88rem;">條款清晰明瞭，適合頻繁出差與短期海外商務人士投保。</p>
+                        <h3 class="ins-title">兆豐產險 · 海外商務旅平</h3>
+                        <p style="color:var(--sage-muted); font-size:0.88rem;">條款架構清晰俐落，適合頻繁差旅與短期海外商務行程。</p>
                         <ul class="ins-list">
-                            <li><i class="fas fa-angle-right"></i> 班機與行李延誤費用定額給付</li>
-                            <li><i class="fas fa-angle-right"></i> 海外突發疾病門診住院保障</li>
-                            <li><i class="fas fa-angle-right"></i> 全天候海外緊急救助專線支援</li>
+                            <li>班機與行李延誤費用定額理賠給付</li>
+                            <li>海外突發疾病門診與住院醫療保障</li>
+                            <li>全天候海外緊急救助專線支援</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-outline" onclick="openPlanModal('mega')">詳細條款說明</button>
-                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('mega', true)">
-                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                        </button>
+                        <button type="button" class="btn-outline" onclick="openPlanModal('mega')">條款摘要說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('mega', true)">納入旅程規劃</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 卡片 6：臺灣產物 -->
             <div class="ins-card" data-plan-id="tfmi">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="小資經濟自由行">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="臺灣產物">
                     <div class="card-img-overlay"></div>
-                    <span class="ins-badge">小資經濟</span>
+                    <span class="ins-badge">輕旅精選</span>
                 </div>
                 <div class="card-body">
                     <div>
-                        <h3 class="ins-title">臺灣產物 - 自由行超值保</h3>
-                        <p style="color:var(--sage-green); font-size:0.88rem;">高 CP 值組合，提供小資族基礎且齊全的旅行風險防護。</p>
+                        <h3 class="ins-title">臺灣產物 · 自由行超值保</h3>
+                        <p style="color:var(--sage-muted); font-size:0.88rem;">保費配置精實，提供短天期海外自由行基礎且完整的風險防護。</p>
                         <ul class="ins-list">
-                            <li><i class="fas fa-angle-right"></i> 保費實惠，涵蓋基礎不便險項目</li>
-                            <li><i class="fas fa-angle-right"></i> 每滿 4 小時延誤階梯式給付</li>
-                            <li><i class="fas fa-angle-right"></i> 適合亞洲短程自由行旅客</li>
+                            <li>保費親民，涵蓋核心旅遊不便險項目</li>
+                            <li>每滿 4 小時班機延誤階梯式給付</li>
+                            <li>適合亞洲短程渡假與週末輕旅行</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-outline" onclick="openPlanModal('tfmi')">詳細條款說明</button>
-                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('tfmi', true)">
-                            <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                        </button>
+                        <button type="button" class="btn-outline" onclick="openPlanModal('tfmi')">條款摘要說明</button>
+                        <button type="button" class="btn-select-plan" onclick="selectAndSyncPlan('tfmi', true)">納入旅程規劃</button>
                     </div>
                 </div>
             </div>
-
         </div>
-
     </main>
 
-    <!-- 詳細條款說明彈窗 -->
+    <!-- 條款摘要彈窗 -->
     <div class="modal-overlay" id="planDetailModal" onclick="if(event.target===this) closePlanModal()">
         <div class="modal-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 id="modalPlanTitle" style="font-size: 1.2rem; color: var(--dark-forest);"></h3>
-                <span id="modalPlanBadge" style="background: var(--accent-gold); color: #fff; padding: 2px 12px; border-radius: 20px; font-size: 0.78rem;"></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline);">
+                <h3 id="modalPlanTitle" style="font-size: 1.15rem; font-weight: 600; color: var(--forest-ink);"></h3>
+                <span id="modalPlanBadge" style="border: 1px solid var(--brass-accent); color: var(--brass-accent); padding: 2px 10px; font-size: 0.76rem; letter-spacing: 0.12em;"></span>
             </div>
-            <p id="modalPlanDesc" style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 16px; line-height: 1.8;"></p>
-            <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                <button type="button" class="btn-outline" style="width: auto; padding: 7px 18px;" onclick="closePlanModal()">關閉</button>
-                <button type="button" id="modalSyncBtn" class="btn-select-plan" style="width: auto; padding: 7px 20px;">
-                    <i class="fas fa-robot"></i> 選擇並同步至 AI 導遊
-                </button>
+            <p id="modalPlanDesc" style="font-size: 0.92rem; color: var(--sage-muted); margin-bottom: 22px; line-height: 1.9;"></p>
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                <button type="button" class="btn-outline" style="width: auto; padding: 8px 20px;" onclick="closePlanModal()">關閉</button>
+                <button type="button" id="modalSyncBtn" class="btn-select-plan" style="width: auto; padding: 8px 22px;">納入旅程規劃</button>
             </div>
         </div>
     </div>
 
-    <!-- 頁尾 -->
     <footer class="footer">
-        <p>&copy; 2026 我的口袋導遊 Pocket Guide. 靜享熱帶陽光的溫潤與從容。</p>
+        <p>&copy; 2026 我的口袋導遊 POCKET GUIDE — 靜享每一段旅途的溫潤與從容</p>
     </footer>
 
     <script>
@@ -720,56 +753,56 @@
             fubon: {
                 id: "fubon",
                 company: "富邦產險",
-                planName: "富邦產險 - 快樂旅平險",
+                planName: "富邦產險 · 快樂旅平險",
                 badge: "自由行首選",
                 dailyRate: 138,
                 summary: "海外突發疾病最高 100 萬（含法定傳染病）＋ 班機延誤滿 4 小時 $5,000",
-                detail: "【理賠重點】1. 海外突發疾病醫療最高 100 萬（含法定傳染病給付）。2. 班機延誤滿 4 小時定額給付 NT$5,000，行李延誤滿 6 小時給付 NT$5,000。3. 涵蓋旅程取消、旅程更改及 24 小時全球中文緊急救援專線。"
+                detail: "承保重點：1. 海外突發疾病醫療最高 100 萬（含法定傳染病給付）。2. 班機延誤滿 4 小時定額給付 NT$5,000，行李延誤滿 6 小時給付 NT$5,000。3. 涵蓋旅程取消、旅程更改及 24 小時全球中文緊急救援專線。"
             },
             chubb: {
                 id: "chubb",
                 company: "安達產險",
-                planName: "安達產險 - 醫療強化型",
+                planName: "安達產險 · 醫療強化型",
                 badge: "高額醫療",
                 dailyRate: 195,
                 summary: "海外突發疾病最高 150 萬（含法定傳染病與專機轉送）＋ 班機延誤滿 4 小時 $5,000",
-                detail: "【理賠重點】1. 針對歐美、日韓高醫療費地區強化，海外突發疾病醫療最高 150 萬並完整涵蓋法定傳染病。2. 提供海外緊急醫療專機轉送諮詢與直付協助。3. 班機延誤滿 4 小時給付 NT$5,000、行李延誤最高 NT$6,000。"
+                detail: "承保重點：1. 針對歐美、日本等高醫療費地區強化，海外突發疾病醫療最高 150 萬並完整涵蓋法定傳染病。2. 提供海外緊急醫療專機轉送諮詢與直付協助。3. 班機延誤滿 4 小時給付 NT$5,000、行李延誤最高 NT$6,000。"
             },
             cathay: {
                 id: "cathay",
                 company: "國泰產險",
-                planName: "國泰產險 - 智能海外旅平",
+                planName: "國泰產險 · 海外旅平專案",
                 badge: "快速理賠",
                 dailyRate: 135,
                 summary: "海外突發疾病最高 100 萬 ＋ 班機延誤滿 4 小時 $5,000（線上快速審核）",
-                detail: "【理賠重點】1. 支援線上快速審核理賠，班機延誤滿 4 小時定額給付 NT$5,000、行李延誤定額 NT$5,000。2. 海外突發疾病醫療最高 100 萬，指定方案含法定傳染病保障。"
+                detail: "承保重點：1. 支援線上快速審核理賠，班機延誤滿 4 小時定額給付 NT$5,000、行李延誤定額 NT$5,000。2. 海外突發疾病醫療最高 100 萬，指定方案含法定傳染病保障。"
             },
             shinkong: {
                 id: "shinkong",
                 company: "新光產險",
-                planName: "新光產險 - 旅途無憂專案",
-                badge: "證件保障",
+                planName: "新光產險 · 旅途無憂專案",
+                badge: "證件財物",
                 dailyRate: 128,
                 summary: "海外突發疾病最高 100 萬 ＋ 護照旅行文件遺失與信用卡盜刷補償",
-                detail: "【理賠重點】1. 強化海外隨身財物、護照與旅行文件遺失補辦費用補償。2. 涵蓋信用卡遭盜刷損失保障與緊急翻譯協助。3. 班機延誤滿 4 小時定額給付 NT$3,000。"
+                detail: "承保重點：1. 強化海外隨身財物、護照與旅行文件遺失補辦費用補償。2. 涵蓋信用卡遭盜刷損失保障與緊急翻譯協助。3. 班機延誤滿 4 小時定額給付 NT$3,000。"
             },
             mega: {
                 id: "mega",
                 company: "兆豐產險",
-                planName: "兆豐產險 - 海外商務旅平",
-                badge: "商務出差",
+                planName: "兆豐產險 · 海外商務旅平",
+                badge: "商務差旅",
                 dailyRate: 120,
                 summary: "海外突發疾病最高 100 萬 ＋ 班機延誤滿 4 小時 $3,000（保費平實）",
-                detail: "【理賠重點】1. 條款精簡明確，適合短期商務出差與亞洲自由行。2. 班機延誤滿 4 小時定額 NT$3,000、行李延誤滿 6 小時 NT$3,000，並附全天候海外急難救助專線。"
+                detail: "承保重點：1. 條款精簡明確，適合短期商務出差與亞洲自由行。2. 班機延誤滿 4 小時定額 NT$3,000、行李延誤滿 6 小時 NT$3,000，並附全天候海外急難救助專線。"
             },
             tfmi: {
                 id: "tfmi",
                 company: "臺灣產物",
-                planName: "臺灣產物 - 自由行超值保",
-                badge: "小資經濟",
+                planName: "臺灣產物 · 自由行超值保",
+                badge: "輕旅精選",
                 dailyRate: 108,
-                summary: "海外突發疾病最高 100 萬 ＋ 班機延誤每滿 4 小時 $3,000（高 CP 值）",
-                detail: "【理賠重點】1. 保費實惠親民，班機延誤採每滿 4 小時階梯式定額給付 NT$3,000。2. 涵蓋基礎海外突發疾病門診與住院實支實付，適合小資自由行旅客。"
+                summary: "海外突發疾病最高 100 萬 ＋ 班機延誤每滿 4 小時 $3,000",
+                detail: "承保重點：1. 保費平實親民，班機延誤採每滿 4 小時階梯式定額給付 NT$3,000。2. 涵蓋基礎海外突發疾病門診與住院實支實付，適合短程自由行旅客。"
             }
         };
 
@@ -780,13 +813,9 @@
             loadTripFromChatbot();
             highlightSavedPlanCard();
 
-            // 監聽跨分頁即時更新（若同時開啟 chatbot.html 與 保險.html）
             window.addEventListener('storage', (event) => {
-                if (event.key === 'pocketGuideTripState') {
-                    loadTripFromChatbot();
-                } else if (event.key === 'selectedInsuranceFromPage') {
-                    highlightSavedPlanCard();
-                }
+                if (event.key === 'pocketGuideTripState') loadTripFromChatbot();
+                else if (event.key === 'selectedInsuranceFromPage') highlightSavedPlanCard();
             });
         });
 
@@ -803,9 +832,7 @@
 
                 const destSelect = document.getElementById('destination');
                 const prioritySelect = document.getElementById('priority');
-                const daysInput = document.getElementById('days');
-
-                daysInput.value = daysVal;
+                document.getElementById('days').value = daysVal;
 
                 if (/巴黎|法國|CDG|羅馬|義大利|德國|法蘭克福|FRA|荷蘭|阿姆斯特丹|AMS|瑞士|西班牙|奧地利|捷克|北歐|申根|倫敦|英國|LHR|紐約|美國|JFK|洛杉磯|LAX|舊金山|加拿大|溫哥華|雪梨|澳洲|紐西蘭/i.test(destStr)) {
                     destSelect.value = "eu_us";
@@ -821,7 +848,7 @@
                 const syncBar = document.getElementById('chatbotSyncBar');
                 const syncText = document.getElementById('chatbotSyncText');
                 if (syncBar && syncText) {
-                    syncText.innerHTML = `<i class="fas fa-magic" style="color: #9c7252; margin-right: 6px;"></i>已自動帶入 AI 隨行導遊行程：<strong>${destStr}</strong>（${trip.date ? trip.date + ' 出發 · ' : ''}${daysVal} 天 · ${trip.travelers || 2} 位成人）`;
+                    syncText.innerHTML = `當前連動旅程：<strong>${destStr}</strong>（${trip.date ? trip.date + ' 出發 · ' : ''}${daysVal} 天 · ${trip.travelers || 2} 位成人）`;
                     syncBar.style.display = 'flex';
                 }
 
@@ -842,15 +869,15 @@
             if (dest === "eu_us" || priority === "medical") {
                 currentRecommendedPlanId = "chubb";
                 const estTotal = INSURANCE_PLANS.chubb.dailyRate * days * pax;
-                recommendation = `針對您前往高醫療費用地區（${days} 天行程${pax > 1 ? ` / ${pax} 位成人` : ''}），建議優先選擇【安達產險 - 醫療強化型】（預估約 NT$ ${estTotal.toLocaleString()}）。其提供最高 150 萬元的海外突發疾病與傳染病保障，能極大化降低醫療負擔。`;
+                recommendation = `針對高醫療費用地區（${days} 天行程${pax > 1 ? ` · ${pax} 位成人` : ''}），建議配置【安達產險 · 醫療強化型】，預估保費約 NT$ ${estTotal.toLocaleString()}。其提供最高 150 萬元海外突發疾病與法定傳染病保障，並支援急難醫療轉送諮詢。`;
             } else if (priority === "delay") {
                 currentRecommendedPlanId = "cathay";
                 const estTotal = INSURANCE_PLANS.cathay.dailyRate * days * pax;
-                recommendation = `針對您偏好班機與行李延誤保障（${days} 天行程${pax > 1 ? ` / ${pax} 位成人` : ''}），建議選擇【國泰產險 - 智能海外旅平】或【富邦產險】（預估約 NT$ ${estTotal.toLocaleString()}）。其延誤滿 4 小時即提供定額補償，且理賠申請流程簡便。`;
+                recommendation = `針對班機與行李延誤補償需求（${days} 天行程${pax > 1 ? ` · ${pax} 位成人` : ''}），建議配置【國泰產險 · 海外旅平專案】或【富邦產險】，預估保費約 NT$ ${estTotal.toLocaleString()}，延誤滿 4 小時即達定額給付標準。`;
             } else {
                 currentRecommendedPlanId = "fubon";
                 const estTotal = INSURANCE_PLANS.fubon.dailyRate * days * pax;
-                recommendation = `根據您的 ${days} 天綜合旅遊需求${pax > 1 ? `（${pax} 位成人）` : ''}，推薦選擇【富邦產險 - 快樂旅平險】（預估約 NT$ ${estTotal.toLocaleString()}），兼具醫療、不便險與財物保障，保障全面且極具 CP 值。`;
+                recommendation = `依您的 ${days} 天綜合旅遊需求${pax > 1 ? `（${pax} 位成人）` : ''}，建議配置【富邦產險 · 快樂旅平險】，預估保費約 NT$ ${estTotal.toLocaleString()}，兼顧海外突發疾病、班機延誤與旅行文件保障。`;
             }
 
             resultText.innerText = recommendation;
@@ -867,11 +894,7 @@
 
             const days = Math.min(60, Math.max(1, parseInt(document.getElementById('days').value, 10) || 5));
             const destSelect = document.getElementById('destination').value;
-            const destLabelMap = {
-                asia: "日韓 / 東南亞地區",
-                eu_us: "美加 / 歐洲高醫療區",
-                other: "其他海外地區"
-            };
+            const destLabelMap = { asia: "日韓 / 東南亞地區", eu_us: "美加 / 歐洲高醫療區", other: "其他海外地區" };
 
             const payload = {
                 id: plan.id,
@@ -908,13 +931,8 @@
                     card.classList.toggle('synced-selected', isMatch);
                     const btn = card.querySelector('.btn-select-plan');
                     if (btn) {
-                        if (isMatch) {
-                            btn.classList.add('selected');
-                            btn.innerHTML = `<i class="fas fa-check-circle"></i> 已同步至 AI 導遊（點擊返回檢視）`;
-                        } else {
-                            btn.classList.remove('selected');
-                            btn.innerHTML = `<i class="fas fa-robot"></i> 選擇並同步至 AI 導遊`;
-                        }
+                        btn.classList.toggle('selected', isMatch);
+                        btn.innerText = isMatch ? '已納入旅程規劃（前往檢視）' : '納入旅程規劃';
                     }
                 });
             } catch (e) {}
