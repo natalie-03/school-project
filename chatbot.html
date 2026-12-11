@@ -239,6 +239,32 @@ body {
     padding: 5px;
 }
 
+/* 手機展開選單 */
+@media (max-width: 1050px) {
+    .nav-center {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--off-white);
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 5%;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .nav-center.mobile-open {
+        display: block;
+    }
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .mobile-menu-toggle {
+        display: block;
+    }
+}
+
 /* === 主視覺 Hero === */
 .hero {
     padding: 120px 20px 100px;
@@ -829,23 +855,6 @@ body {
     border: 1.5px solid var(--accent-gold);
 }
 
-.prompt-chip {
-    background: var(--accent-gold-light);
-    border: 1px solid rgba(184,151,126,0.4);
-    color: var(--dark-forest);
-    padding: 5px 11px;
-    border-radius: 16px;
-    font-family: var(--font-kai);
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.prompt-chip:hover {
-    background: var(--dark-forest);
-    color: #ffffff;
-}
-
 .ai-chat-footer {
     display: flex;
     padding: 10px 12px;
@@ -918,6 +927,13 @@ body {
 .panel h3 i {
     color: var(--accent-gold);
     font-size: 1.15rem;
+}
+
+/* 必填標籤樣式 */
+.required-badge {
+    color: #b54747;
+    font-weight: bold;
+    font-size: 0.88em;
 }
 
 /* 1. 天數與日期整合區塊 */
@@ -1436,17 +1452,13 @@ input:focus, select:focus {
     color: var(--accent-gold);
 }
 
-@media (max-width: 1050px) {
-    .nav-center { display: none; }
-    .mobile-menu-toggle { display: block; }
-}
-
 @media (max-width: 768px) {
     .two-col-grid { grid-template-columns: 1fr; }
     .hero { padding: 90px 15px 70px; }
     .hero h1 { font-size: 2.1rem; }
     .panel { padding: 24px 18px; }
     .tab-btn { font-size: 0.88rem; padding: 10px 8px; }
+    #styleOptions { grid-template-columns: repeat(2, 1fr) !important; }
 }
 
 @keyframes fadeInDown {
@@ -1458,7 +1470,7 @@ input:focus, select:focus {
 
 <body>
 
-<!-- 頂部導覽列 Navbar：已將 active 指標移至「AI 助手」 -->
+<!-- 頂部導覽列 Navbar -->
 <nav class="navbar" id="mainNavbar">
     <a href="index.html" class="logo">
         <i class="fas fa-paper-plane logo-icon"></i>
@@ -1479,7 +1491,7 @@ input:focus, select:focus {
 
     <div class="nav-actions">
         <!-- 未登入狀態按鈕 -->
-        <button class="btn-auth" id="openAuthBtn">
+        <button class="btn-auth" id="openAuthBtn" type="button">
             <i class="far fa-user"></i>
             <span>登入 / 註冊</span>
         </button>
@@ -1498,7 +1510,7 @@ input:focus, select:focus {
         </div>
 
         <!-- 手機漢堡選單按鈕 -->
-        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button">
             <i class="fas fa-bars"></i>
         </button>
     </div>
@@ -1532,9 +1544,10 @@ input:focus, select:focus {
     </div>
 </div>
 
-<!-- 分頁 1：深度旅程規劃設定（完整保留原本內容不動） -->
+<!-- 分頁 1：深度旅程規劃設定（除「其他特殊需求（選填）」外皆為必填） -->
 <div id="tab-setup" class="tab-content-section active">
 <main class="container">
+<form id="tripSetupForm" onsubmit="event.preventDefault(); startPlanning();">
 
     <h2 class="section-title">深度旅程規劃設定</h2>
 
@@ -1543,8 +1556,9 @@ input:focus, select:focus {
         <h3><i class="far fa-calendar-alt"></i> 第一步：您的旅遊天數與日期</h3>
 
         <div class="days-control-wrap">
+            <label for="tripDaysInput" style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; letter-spacing: 0.08em;">旅遊天數<span class="required-badge">（必填）</span></label>
             <div class="days-input-group">
-                <input type="number" id="tripDaysInput" value="3" min="1" max="30" onchange="updateDays(this.value)">
+                <input type="number" id="tripDaysInput" value="3" min="1" max="30" required onchange="updateDays(this.value)">
                 <span>天</span>
             </div>
             
@@ -1564,13 +1578,13 @@ input:focus, select:focus {
 
         <div class="two-col-grid">
             <div class="form-group">
-                <label for="startDate">預計出發日期</label>
-                <input type="date" id="startDate" onchange="calculateEndDate()">
+                <label for="startDate">預計出發日期<span class="required-badge">（必填）</span></label>
+                <input type="date" id="startDate" required onchange="calculateEndDate()">
             </div>
 
             <div class="form-group">
-                <label for="endDate">預計結束日期 <span style="font-size:0.75rem; color:var(--sage-green); font-weight:normal;">(依天數自動計算)</span></label>
-                <input type="date" id="endDate">
+                <label for="endDate">預計結束日期<span class="required-badge">（必填）</span> <span style="font-size:0.75rem; color:var(--sage-green); font-weight:normal;">(依天數自動計算)</span></label>
+                <input type="date" id="endDate" required>
             </div>
         </div>
     </section>
@@ -1580,6 +1594,7 @@ input:focus, select:focus {
         <h3><i class="fas fa-globe-asia"></i> 第二步：目的地與同行夥伴</h3>
         <div class="two-col-grid" style="align-items: start;">
             <div>
+                <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">旅遊地區類型<span class="required-badge">（必填）</span></label>
                 <div class="option-grid" id="regionOptions" style="margin-bottom: 20px;">
                     <div class="option active" data-value="國內旅遊" onclick="selectOption('regionOptions', this)">
                         <span class="emoji">🏞️</span>
@@ -1595,15 +1610,15 @@ input:focus, select:focus {
                 </div>
 
                 <div class="form-group">
-                    <label for="destination">預計前往的目的地</label>
-                    <input id="destination" type="text" placeholder="例如：日本東京、台灣花蓮">
+                    <label for="destination">預計前往的目的地<span class="required-badge">（必填）</span></label>
+                    <input id="destination" type="text" required placeholder="例如：日本東京、台灣花蓮">
                 </div>
             </div>
 
             <div>
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label for="people">選擇同行人數</label>
-                    <select id="people" style="padding: 13px 16px;">
+                    <label for="people">選擇同行人數<span class="required-badge">（必填）</span></label>
+                    <select id="people" required style="padding: 13px 16px;">
                         <option value="1">1 位（獨自旅行）</option>
                         <option value="2" selected>2 位（雙人旅行）</option>
                         <option value="3">3 位（小團體）</option>
@@ -1614,8 +1629,8 @@ input:focus, select:focus {
                 </div>
 
                 <div class="form-group">
-                    <label for="budget">預算範圍選擇</label>
-                    <select id="budget" style="padding: 13px 16px;">
+                    <label for="budget">預算範圍選擇<span class="required-badge">（必填）</span></label>
+                    <select id="budget" required style="padding: 13px 16px;">
                         <option value="經濟型 ($5,000 - $15,000)">💰 經濟型 ($5,000 - $15,000)</option>
                         <option value="舒適質感 ($15,000 - $35,000)" selected>✨ 舒適質感 ($15,000 - $35,000)</option>
                         <option value="輕奢享受 ($35,000 - $60,000)">🌟 輕奢享受 ($35,000 - $60,000)</option>
@@ -1632,7 +1647,7 @@ input:focus, select:focus {
 
         <!-- 步調選擇 -->
         <div style="margin-bottom: 24px;">
-            <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">旅程節奏偏好</label>
+            <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">旅程節奏偏好<span class="required-badge">（必填）</span></label>
             <div class="option-grid" id="paceOptions" style="grid-template-columns: 1fr 1fr;">
                 <div class="option active" data-value="悠閒慢節奏" onclick="selectOption('paceOptions', this)">
                     <span class="emoji">☕</span>
@@ -1649,7 +1664,7 @@ input:focus, select:focus {
         </div>
 
         <!-- 主題風格選擇 -->
-        <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">核心主題風格</label>
+        <label style="display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--dark-forest); font-weight: bold; text-align: center; letter-spacing: 0.08em;">核心主題風格<span class="required-badge">（必填）</span></label>
         <div class="option-grid" id="styleOptions" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 24px;">
             <div class="option active" data-value="自然景觀" onclick="selectOption('styleOptions', this)">
                 <span class="emoji">🌿</span>
@@ -1691,8 +1706,8 @@ input:focus, select:focus {
         <div class="two-col-grid">
             <div>
                 <div class="form-group">
-                    <label for="transport">慣用交通方式</label>
-                    <select id="transport" style="padding: 13px 16px;">
+                    <label for="transport">慣用交通方式<span class="required-badge">（必填）</span></label>
+                    <select id="transport" required style="padding: 13px 16px;">
                         <option value="大眾運輸">🚆 大眾運輸（鐵路/捷運/公車）</option>
                         <option value="自駕租車">🚗 自駕租車（彈性自由行）</option>
                         <option value="包車導覽">🚐 包車導覽（輕鬆無負擔）</option>
@@ -1727,7 +1742,7 @@ input:focus, select:focus {
         </div>
     </section>
 
-    <button class="btn-start" onclick="startPlanning()">
+    <button type="submit" class="btn-start">
         開始規劃我的專屬旅程 →
     </button>
 
@@ -1735,6 +1750,7 @@ input:focus, select:focus {
         ✨ 讓 AI 助手依照您的喜好，打造專屬您的質感旅遊行程。
     </p>
 
+</form>
 </main>
 </div>
 
@@ -1767,14 +1783,14 @@ input:focus, select:focus {
         <div class="two-col-grid" style="margin-bottom: 32px;">
             <!-- 推薦航班 -->
             <section class="panel" style="margin-bottom: 0;">
-                <h3><i class="fas fa-plane-departure"></i> 推薦的航班</h3>
+                <h3><i class="fas fa-plane-departure"></i> 推薦的航班 / 交通</h3>
                 <div class="booking-card" id="flightBookingCard">
                     <span class="booked-ribbon"><i class="fas fa-check-circle"></i> 已預訂</span>
                     <div id="recommendedFlightInfo">
                         <!-- JS 動態渲染推薦航班 -->
                     </div>
                     <button type="button" class="btn-book-action" id="btnBookFlight" onclick="toggleBooking('flight')">
-                        立即預訂此航班
+                        立即預訂此交通票券
                     </button>
                 </div>
             </section>
@@ -1959,7 +1975,7 @@ input:focus, select:focus {
 <!-- 登入 / 註冊 Modal -->
 <div class="modal-overlay" id="authModal">
     <div class="modal-container">
-        <button class="modal-close" id="closeAuthBtn"><i class="fas fa-times"></i></button>
+        <button class="modal-close" id="closeAuthBtn" type="button"><i class="fas fa-times"></i></button>
         
         <div class="auth-tabs">
             <button class="auth-tab active" id="tabLogin" type="button">帳號登入</button>
@@ -2001,7 +2017,7 @@ input:focus, select:focus {
                 <label for="regName">您的稱呼 / 暱稱</label>
                 <div class="input-wrapper">
                     <i class="far fa-user input-icon"></i>
-                    <input type="text" id="regName" class="form-control" placeholder="例如：林漫旅">
+                    <input type="text" id="regName" class="form-control" placeholder="例如：林漫旅" required>
                 </div>
             </div>
 
@@ -2009,7 +2025,7 @@ input:focus, select:focus {
                 <label for="regEmail">電子郵件</label>
                 <div class="input-wrapper">
                     <i class="far fa-envelope input-icon"></i>
-                    <input type="email" id="regEmail" class="form-control" placeholder="example@domain.com">
+                    <input type="email" id="regEmail" class="form-control" placeholder="example@domain.com" required>
                 </div>
             </div>
 
@@ -2017,7 +2033,7 @@ input:focus, select:focus {
                 <label for="regPassword">設定密碼</label>
                 <div class="input-wrapper">
                     <i class="fas fa-lock input-icon"></i>
-                    <input type="password" id="regPassword" class="form-control" placeholder="至少8位數密碼">
+                    <input type="password" id="regPassword" class="form-control" placeholder="至少8位數密碼" required>
                 </div>
             </div>
 
@@ -2060,6 +2076,16 @@ function switchPlannerTab(tabName) {
         secSetup.classList.add('active');
         secPlan.classList.remove('active');
     } else {
+        if (!activePlanData) {
+            const destInput = document.getElementById("destination").value.trim();
+            if (!destInput) {
+                showToast("⚠️ 請先完成必填的旅程設定並點擊「開始規劃」");
+                document.getElementById("destination").focus();
+                return;
+            }
+            startPlanning();
+            return;
+        }
         btnPlan.classList.add('active');
         btnSetup.classList.remove('active');
         secPlan.classList.add('active');
@@ -2091,6 +2117,7 @@ function adjustDays(amount) {
     if (currentDays < 1) currentDays = 1;
     if (currentDays > 30) currentDays = 30;
     document.getElementById("tripDaysInput").value = currentDays;
+    document.querySelectorAll('.quick-tag').forEach(tag => tag.classList.remove('active'));
     calculateEndDate();
 }
 
@@ -2122,19 +2149,77 @@ function selectOption(containerId, element) {
     element.classList.add('active');
 }
 
-// === 3. 開始規劃並切換至「專屬旅遊規劃」分頁 ===
+// === 3. 開始規劃並切換至「專屬旅遊規劃」分頁（含必填驗證） ===
 function startPlanning() {
-    const region = document.querySelector('#regionOptions .option.active')?.getAttribute('data-value') || '國內旅遊';
-    const destination = document.getElementById("destination").value.trim() || '台灣花蓮';
-    const days = currentDays;
-    const startDate = document.getElementById("startDate").value;
-    const endDate = document.getElementById("endDate").value;
+    const region = document.querySelector('#regionOptions .option.active')?.getAttribute('data-value');
+    const destinationEl = document.getElementById("destination");
+    const destination = destinationEl.value.trim();
+    const daysEl = document.getElementById("tripDaysInput");
+    const days = parseInt(daysEl.value, 10);
+    const startDateEl = document.getElementById("startDate");
+    const startDate = startDateEl.value;
+    const endDateEl = document.getElementById("endDate");
+    const endDate = endDateEl.value;
     const people = document.getElementById("people").value;
     const budget = document.getElementById("budget").value;
-    const pace = document.querySelector('#paceOptions .option.active')?.getAttribute('data-value') || '悠閒慢節奏';
-    const style = document.querySelector('#styleOptions .option.active')?.getAttribute('data-value') || '自然景觀';
+    const pace = document.querySelector('#paceOptions .option.active')?.getAttribute('data-value');
+    const style = document.querySelector('#styleOptions .option.active')?.getAttribute('data-value');
     const transport = document.getElementById("transport").value;
-    const specialReq = document.getElementById("specialReq").value.trim();
+    const specialReq = document.getElementById("specialReq").value.trim(); // 僅此欄為選填
+
+    // 必填欄位防呆檢查（除「其他特殊需求（選填）」以外皆須填寫）
+    if (!days || days < 1 || days > 30) {
+        showToast("⚠️ 請填寫有效的旅遊天數（1～30 天）");
+        daysEl.focus();
+        return;
+    }
+    if (!startDate) {
+        showToast("⚠️ 請選擇預計出發日期");
+        startDateEl.focus();
+        return;
+    }
+    if (!endDate) {
+        showToast("⚠️ 請選擇預計結束日期");
+        endDateEl.focus();
+        return;
+    }
+    if (new Date(endDate) < new Date(startDate)) {
+        showToast("⚠️ 結束日期不可早於出發日期");
+        endDateEl.focus();
+        return;
+    }
+    if (!region) {
+        showToast("⚠️ 請選擇旅遊地區類型");
+        return;
+    }
+    if (!destination) {
+        showToast("⚠️ 請填寫預計前往的目的地");
+        destinationEl.focus();
+        return;
+    }
+    if (!people) {
+        showToast("⚠️ 請選擇同行人數");
+        document.getElementById("people").focus();
+        return;
+    }
+    if (!budget) {
+        showToast("⚠️ 請選擇預算範圍");
+        document.getElementById("budget").focus();
+        return;
+    }
+    if (!pace) {
+        showToast("⚠️ 請選擇旅程節奏偏好");
+        return;
+    }
+    if (!style) {
+        showToast("⚠️ 請選擇核心主題風格");
+        return;
+    }
+    if (!transport) {
+        showToast("⚠️ 請選擇慣用交通方式");
+        document.getElementById("transport").focus();
+        return;
+    }
 
     const tripData = {
         region, destination, days, startDate, endDate, people, budget, pace, style, transport, specialReq
@@ -2238,435 +2323,447 @@ const destinationDatabase = {
         currency: "全線使用新台幣（NT$），市區餐廳多支援行動支付，但部分在地小吃攤、伴手禮與部落體驗建議準備適量現金。",
         wifi: "台灣本島 4G/5G 訊號涵蓋良好，山區或海岸公路部分路段建議提前下載離線地圖。",
         flights: {
-            budget: { airline: "台鐵新自強號 EMU3000", route: "台北車站 (08:00) ➔ 花蓮車站 (10:15) ｜ 回程 花蓮 (16:30) ➔ 台北 (18:45)", seat: "標準車廂對號座", price: "NT$ 880 / 人（來回）" },
-            standard: { airline: "台鐵新自強號 騰雲座艙", route: "台北車站 (08:00) ➔ 花蓮車站 (10:15) ｜ 回程 花蓮 (16:30) ➔ 台北 (18:45)", seat: "商務騰雲座艙（含精緻餐盒與飲品）", price: "NT$ 1,590 / 人（來回）" },
-            luxury: { airline: "立榮航空 B7-8971", route: "台北松山 TSA (08:20) ➔ 花蓮 HUN (09:10) ｜ 回程 HUN (17:10) ➔ TSA (18:00)", seat: "國內線商務優先禮遇", price: "NT$ 3,600 / 人（來回）" }
+            budget: { airline: "台鐵新自強號 EMU3000", route: "台北站 (08:00) ➔ 花蓮站 (10:12) ｜ 回程 花蓮站 (16:30) ➔ 台北站 (18:45)", seat: "標準車廂對號座", price: "NT$ 880 / 人（來回）" },
+            standard: { airline: "立榮航空 B7-8971 / 騰雲座艙", route: "台北松山 TSA (08:30) ➔ 花蓮 HUN (09:20) ｜ 回程 HUN (17:40) ➔ TSA (18:30)", seat: "國內線經濟艙 / 商務座艙", price: "NT$ 2,650 / 人（來回）" },
+            luxury: { airline: "專車司導包車接送", route: "指定地點府上接送 ➔ 蘇花改景觀公路直達花蓮飯店", seat: "豪華九人座商旅車（含專業司導）", price: "NT$ 9,500 / 車" }
         },
         hotels: {
-            budget: { name: "花蓮站前漫旅設計旅店", area: "花蓮火車站前站步行 3 分鐘", room: "簡約雙人房（含在地早餐券）", price: "NT$ 2,200 / 晚" },
-            standard: { name: "煙波大飯店花蓮館", area: "花蓮市美崙區（距火車站車程 10 分鐘，近太平洋公園）", room: "豪華海景雙人房（含豐盛早午餐）", price: "NT$ 4,500 / 晚" },
-            luxury: { name: "太魯閣晶英酒店", area: "花蓮縣秀林鄉天祥路（提供花蓮車站定時接駁專車）", room: "峽谷河景套房（一泊二食與頂樓泳池）", price: "NT$ 13,800 / 晚" }
+            budget: { name: "花蓮承億文旅・花蓮山知道", area: "花蓮火車站前站步行 3 分鐘", room: "草山標準雙人房（含在地早餐）", price: "NT$ 2,800 / 晚" },
+            standard: { name: "煙波大飯店花蓮館", area: "花蓮市美崙區（近七星潭與東大門夜市）", room: "豪華海景雙床房（含豐盛自助早餐）", price: "NT$ 4,600 / 晚" },
+            luxury: { name: "瑞穗天合國際觀光酒店", area: "花蓮縣瑞穗鄉溫泉路二段（提供車站免費接駁）", room: "城堡精緻溫泉客房（一泊二食）", price: "NT$ 14,800 / 晚" }
         },
         medical: {
             emergency: "台灣緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
-            notes: "國內旅遊請務必攜帶健保卡與個人常備藥品，若前往山區或海岸步道請注意防蚊與防滑。",
+            notes: "國內旅遊就醫請隨身攜帶<strong>健保卡</strong>與身分證件；若參加溯溪、賞鯨或山林健行活動，建議加保國內旅遊平安險。",
             hospitals: [
-                "<strong>花蓮慈濟醫院</strong>：花蓮市中央路三段 707 號（距花蓮火車站車程約 6 分鐘），24 小時急診與完整專科。",
-                "<strong>衛生福利部花蓮醫院</strong>：花蓮市中正路 600 號（花蓮市中心，車程約 8 分鐘）。"
+                "<strong>花蓮慈濟醫院</strong>：花蓮市中央路三段 707 號（距離花蓮火車站車程約 6 分鐘），設有 24 小時急診中心。",
+                "<strong>衛生福利部花蓮醫院</strong>：花蓮市中正路 600 號（市中心商圈旁，交通便利）。"
             ]
         },
         spots: {
-            "七星潭海岸風景特定區": {
-                category: "山海自然景點",
+            "七星潭風景區海岸漫步": {
+                category: "自然景觀景點",
                 img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop",
-                desc: "擁有優美弧形海灣與潔淨鵝卵石海灘，可遠眺清水斷崖，聽著太平洋海浪拍打礫石的療癒聲響。",
-                rating: "4.8 ★ (Google 24,500 則評論)",
+                desc: "擁有潔淨蔚藍的月牙形海灣與圓潤鵝卵石海灘，可遠眺清水斷崖，清晨日出與傍晚聽浪皆極為療癒。",
+                rating: "4.8 ★ (Google 26,500 則評論)",
                 reviews: [
-                    { user: "林小姐 · 1週前", comment: "海水藍得像寶石一樣，坐在海邊吹海風放空超級療癒！" },
-                    { user: "陳先生 · 3週前", comment: "沿著海濱自行車道騎車非常舒服，建議早上或傍晚來比較不會曬。" }
+                    { user: "劉小姐 · 1週前", comment: "海水藍得不可思議！坐在岸邊疊石頭聽海浪聲非常放鬆。" },
+                    { user: "陳先生 · 3週前", comment: "一旁還有濱海自行車道，騎腳踏車吹海風超舒服。" }
                 ]
             },
             "東大門國際觀光夜市": {
                 category: "在地特色美食",
                 img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=900&auto=format&fit=crop",
-                desc: "集結福町夜市、原住民一條街與各省一條街，必吃炸彈蔥油餅、馬告香腸、現烤玉米與花蓮薯。",
+                desc: "集結福町夜市、原住民一條街與各省一條街，必吃馬告香腸、炸彈蔥油餅、烤玉米與新鮮現榨果汁。",
                 rating: "4.6 ★ (Google 31,200 則評論)",
                 reviews: [
-                    { user: "黃小姐 · 2週前", comment: "走道很寬敞乾淨，原住民一條街的竹筒飯跟烤山豬肉非常有特色！" },
-                    { user: "張先生 · 1個月前", comment: "選擇超多，吃完還可以散步到旁邊的太平洋公園看海。" }
+                    { user: "許小姐 · 2週前", comment: "走道很寬敞乾淨，原住民一條街的竹筒飯跟烤山豬肉超讚！" },
+                    { user: "楊先生 · 1個月前", comment: "種類超多，建議空著肚子來慢慢逛，還有街頭藝人表演。" }
                 ]
             },
-            "鯉魚潭環潭步道與遊湖": {
-                category: "山林湖泊景點",
-                img: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?q=80&w=900&auto=format&fit=crop",
-                desc: "花蓮最大的內陸湖泊，群山環抱、湖水碧綠，可搭乘天鵝船遊湖或沿著平緩的環潭步道享受森林浴。",
-                rating: "4.6 ★ (Google 14,800 則評論)",
+            "慶修院日式古蹟巡禮": {
+                category: "歷史文化景點",
+                img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=900&auto=format&fit=crop",
+                desc: "台灣保存最完整的日式寺院古蹟，木造佛堂、手水舍與八十八尊石佛營造出濃濃京都靜謐氛圍。",
+                rating: "4.6 ★ (Google 11,400 則評論)",
                 reviews: [
-                    { user: "王小姐 · 2週前", comment: "湖光山色非常平靜優美，很適合親子或長輩慢慢散步。" },
-                    { user: "劉先生 · 1個月前", comment: "對面的活跳蝦跟木瓜牛奶是經典組合，推薦順道品嚐。" }
+                    { user: "孫小姐 · 2週前", comment: "環境清幽雅致，門票可折抵消費，很適合穿浴衣拍照散步。" },
+                    { user: "趙先生 · 1個月前", comment: "導覽解說很用心，能深入了解花蓮吉安的移民歷史。" }
                 ]
             },
-            "公正包子與廟口紅茶": {
+            "雲山水夢幻湖落羽松": {
+                category: "自然景觀景點",
+                img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop",
+                desc: "翡翠色湖水倒映著中央山脈與成排落羽松林，跳石瀑布更是花蓮最具代表性的夢幻打卡秘境。",
+                rating: "4.5 ★ (Google 14,800 則評論)",
+                reviews: [
+                    { user: "何小姐 · 3週前", comment: "陽光灑在湖面上像一幅油畫，記得噴防蚊液再進去散步。" },
+                    { user: "高先生 · 1個月前", comment: "上午光線順光最好拍，園區平緩好走，適合全家大小。" }
+                ]
+            },
+            "公正包子與廟口紅茶早午餐": {
                 category: "在地特色美食",
-                img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=900&auto=format&fit=crop",
-                desc: "花蓮市區經典古早味小吃，皮薄餡多、汁多味美的小籠包，搭配鋼管流下的古早味紅茶與西點台式馬卡龍。",
-                rating: "4.5 ★ (Google 18,600 則評論)",
+                img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?q=80&w=900&auto=format&fit=crop",
+                desc: "花蓮市區經典古早味組合，皮厚Q彈多汁的小籠包搭配鋼管流出的古早味紅茶與台式馬卡龍。",
+                rating: "4.5 ★ (Google 18,900 則評論)",
                 reviews: [
-                    { user: "周先生 · 1週前", comment: "包子剛出爐熱騰騰超好吃，價格親民，再配一杯冰涼紅茶剛剛好。" },
-                    { user: "吳小姐 · 3週前", comment: "排隊速度蠻快的，台式小西點酥脆不甜膩，很適合當伴手禮。" }
+                    { user: "謝先生 · 1週前", comment: "蒸餃跟小籠包現蒸出爐超香，搭配紅茶杏仁茶就是完美早餐。" },
+                    { user: "羅小姐 · 2週前", comment: "外帶速度很快，價格親民實惠，每次來花蓮必報到。" }
                 ]
             }
         }
     }
 };
 
-// 取得對應目的地資料（若輸入大阪/首爾/曼谷/新加坡或其他城市，智慧產生對應內容）
-function getDestinationProfile(destName, region) {
-    if (destName.includes("東京")) return destinationDatabase["東京"];
-    if (destName.includes("花蓮") || (region === "國內旅遊" && !destName)) return destinationDatabase["台灣花蓮"];
-    
-    // 動態組裝其他國內外城市的專屬資料
-    const isDomestic = region === "國內旅遊" || destName.includes("台灣") || destName.includes("台南") || destName.includes("台中") || destName.includes("高雄") || destName.includes("宜蘭");
-    const cleanCity = destName || (isDomestic ? "台灣宜蘭" : "日本大阪");
-    
-    if (isDomestic) {
-        const base = JSON.parse(JSON.stringify(destinationDatabase["台灣花蓮"]));
-        base.city = cleanCity;
-        base.flights.standard.route = `出發地高鐵／台鐵車站 (08:30) ➔ ${cleanCity}車站 (10:30) ｜ 回程 (16:40) ➔ 出發地 (18:40)`;
-        base.hotels.standard.name = `${cleanCity}精品人文渡假飯店`;
-        base.hotels.standard.area = `${cleanCity}火車站／市中心轉運站步行 5 分鐘`;
-        return base;
-    } else {
-        const base = JSON.parse(JSON.stringify(destinationDatabase["東京"]));
-        base.city = cleanCity;
-        base.flights.standard.airline = "長榮航空 / 中華航空 直飛航班";
-        base.flights.standard.route = `桃園 TPE (08:40) ➔ ${cleanCity}國際機場 (12:30) ｜ 回程 (14:20) ➔ 桃園 TPE (17:10)`;
-        base.hotels.standard.name = `${cleanCity}市中心車站景觀精品酒店`;
-        base.hotels.standard.area = `${cleanCity}中央車站／地鐵轉乘樞紐步行 4 分鐘`;
-        return base;
+function getDestinationConfig(destName, region) {
+    if (destName.includes("東京") || destName.toLowerCase().includes("tokyo")) {
+        return destinationDatabase["東京"];
     }
+    if (destName.includes("花蓮")) {
+        return destinationDatabase["台灣花蓮"];
+    }
+    const isDomestic = region === "國內旅遊";
+    return {
+        city: destName,
+        weather: isDomestic
+            ? `${destName}白天約 21°C～26°C，早晚微涼約 17°C，建議攜帶薄外套與晴雨兩用傘。`
+            : `${destName}白天約 18°C～24°C，早晚溫差較大，建議採洋蔥式穿搭並攜帶摺疊傘與轉接插頭。`,
+        currency: isDomestic
+            ? "使用新台幣（NT$），建議備妥適量現金以利在地小吃與市集消費。"
+            : `建議出發前兌換適量當地貨幣現鈔，並準備兩張海外回饋信用卡備用。`,
+        wifi: isDomestic
+            ? "台灣 4G/5G 行動網路訊號順暢，建議攜帶行動電源。"
+            : `建議提前預訂 ${destName} 當地 5G eSIM 或實體網卡，落地即可連網導航。`,
+        flights: {
+            budget: { airline: isDomestic ? "高鐵 / 台鐵對號列車" : "超值直飛航班（經濟艙）", route: `出發地 ➔ ${destName}（早去午回經典時段）`, seat: "標準座位（含基礎行李額度）", price: isDomestic ? "NT$ 1,800 / 人" : "NT$ 11,500 / 人" },
+            standard: { airline: isDomestic ? "商務艙高鐵 / 國內線班機" : "優質傳統航空直飛班機", route: `出發地 (08:40) ➔ ${destName} (11:30) ｜ 回程 (16:20) ➔ 出發地 (19:10)`, seat: "經濟艙（含 23kg 託運行李與機上餐飲）", price: isDomestic ? "NT$ 3,200 / 人" : "NT$ 16,800 / 人" },
+            luxury: { airline: isDomestic ? "專屬商旅車府上接送" : "旗艦航空商務艙直飛", route: `出發地 VIP 通道 ➔ ${destName} 專車禮賓接機`, seat: "商務艙平躺座椅（含機場貴賓室）", price: isDomestic ? "NT$ 8,800 / 車" : "NT$ 42,000 / 人" }
+        },
+        hotels: {
+            budget: { name: `${destName}車站精品旅店`, area: `${destName}主要交通樞紐步行 5 分鐘`, room: "標準雙人房（含免費 Wi-Fi）", price: "NT$ 2,600 / 晚" },
+            standard: { name: `${destName}森林質感設計酒店`, area: `${destName}市中心商圈核心地段`, room: "景觀舒適雙床房（含雙人自助早餐）", price: "NT$ 5,200 / 晚" },
+            luxury: { name: `${destName}雲端奢華度假酒店`, area: `${destName}精華景觀區（附專車接駁）`, room: "行政景觀套房（含一泊二食與 SPA）", price: "NT$ 15,800 / 晚" }
+        },
+        medical: {
+            emergency: isDomestic
+                ? "緊急救援電話：救護車／火警 <strong>119</strong>，報警 <strong>110</strong>。"
+                : "請記下當地緊急救護專線，並儲存駐外辦事處 24 小時急難救助電話。",
+            notes: isDomestic
+                ? "請隨身攜帶健保卡與個人常備藥品（暈車藥、腸胃藥、防蚊液）。"
+                : "海外就醫費用較高，請務必攜帶英文投保證明，就醫後保留完整診斷證明與收據正本。",
+            hospitals: [
+                `<strong>${destName}市立綜合醫院</strong>：位於${destName}市中心醫療園區，設有 24 小時急診與多科門診。`,
+                `<strong>${destName}國際健康診所</strong>：鄰近主要車站商圈，提供一般內科與外傷處理服務。`
+            ]
+        },
+        spots: {
+            [`${destName}代表性地標巡禮`]: {
+                category: "核心主題景點",
+                img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=900&auto=format&fit=crop",
+                desc: `造訪${destName}最具代表性的經典地標與自然人文景觀，體驗當地最純粹的風景與建築美學。`,
+                rating: "4.8 ★ (旅客高分推薦)",
+                reviews: [
+                    { user: "林旅客 · 1週前", comment: "景色非常壯觀，動線規劃完善，隨手一拍都是明信片級別的風景！" },
+                    { user: "陳旅客 · 3週前", comment: "建議早上前往光線最好，周邊步行即可抵達許多特色小店。" }
+                ]
+            },
+            [`${destName}百年老街與在地美食`]: {
+                category: "在地特色美食",
+                img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=900&auto=format&fit=crop",
+                desc: `深入${destName}人氣美食街區，一次品嚐傳承三代的招牌料理、手作甜點與特色飲品。`,
+                rating: "4.7 ★ (在地饕客必推)",
+                reviews: [
+                    { user: "王旅客 · 2週前", comment: "食材新鮮道地，價格合理，每一道菜都充滿當地特色！" },
+                    { user: "張旅客 · 1個月前", comment: "氣氛熱鬧親切，非常推薦晚餐時段來這裡慢慢品嚐。" }
+                ]
+            },
+            [`${destName}秘境步道與森林咖啡`]: {
+                category: "自然慢旅景點",
+                img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop",
+                desc: `遠離喧囂的綠意秘境，沿著平緩木棧道呼吸芬多精，並在景觀咖啡廳享受悠閒午後時光。`,
+                rating: "4.8 ★ (療癒系首選)",
+                reviews: [
+                    { user: "吳旅客 · 2週前", comment: "空氣超清新，步道好走不費力，咖啡廳視野一級棒。" },
+                    { user: "黃旅客 · 1個月前", comment: "很適合放慢腳步放空的地方，待一整個下午都不嫌膩。" }
+                ]
+            }
+        }
+    };
+}
+
+function getBudgetTier(budgetStr) {
+    if (budgetStr.includes("經濟型")) return "budget";
+    if (budgetStr.includes("輕奢") || budgetStr.includes("頂級")) return "luxury";
+    return "standard";
 }
 
 function generatePersonalizedPlan(tripData) {
-    bookingState = { flight: false, hotel: false };
-    document.getElementById("flightBookingCard").classList.remove("is-booked");
-    document.getElementById("hotelBookingCard").classList.remove("is-booked");
-    const btnF = document.getElementById("btnBookFlight");
-    const btnH = document.getElementById("btnBookHotel");
-    btnF.classList.remove("cancel-mode");
-    btnF.innerHTML = "立即預訂此航班";
-    btnH.classList.remove("cancel-mode");
-    btnH.innerHTML = "立即預訂此住宿";
+    const config = getDestinationConfig(tripData.destination, tripData.region);
+    const tier = getBudgetTier(tripData.budget);
+    const flight = config.flights[tier];
+    const hotel = config.hotels[tier];
+    const spotKeys = Object.keys(config.spots);
 
-    const profile = getDestinationProfile(tripData.destination, tripData.region);
-    const tier = tripData.budget.includes("經濟") ? "budget" : (tripData.budget.includes("奢華") || tripData.budget.includes("輕奢") ? "luxury" : "standard");
-    const flight = profile.flights[tier] || profile.flights.standard;
-    const hotel = profile.hotels[tier] || profile.hotels.standard;
-
-    // 1. 頂部條件摘要標籤
-    document.getElementById("planSummaryBadges").innerHTML = `
-        <span class="summary-badge"><i class="fas fa-map-marker-alt"></i> ${profile.city}</span>
-        <span class="summary-badge"><i class="far fa-calendar-alt"></i> ${tripData.startDate} ～ ${tripData.endDate}（共 ${tripData.days} 天）</span>
+    // 1. 條件摘要標籤
+    const badgesEl = document.getElementById("planSummaryBadges");
+    badgesEl.innerHTML = `
+        <span class="summary-badge"><i class="fas fa-map-marker-alt"></i> ${tripData.destination}（${tripData.region}）</span>
+        <span class="summary-badge"><i class="far fa-calendar"></i> ${tripData.startDate} ~ ${tripData.endDate}（${tripData.days}天）</span>
         <span class="summary-badge"><i class="fas fa-users"></i> ${tripData.people} 位同行</span>
-        <span class="summary-badge"><i class="fas fa-walking"></i> ${tripData.pace} · ${tripData.style}</span>
-        <span class="summary-badge"><i class="fas fa-train"></i> ${tripData.transport}</span>
+        <span class="summary-badge"><i class="fas fa-wallet"></i> ${tripData.budget}</span>
+        <span class="summary-badge"><i class="fas fa-compass"></i> ${tripData.pace} · ${tripData.style}</span>
+        <span class="summary-badge"><i class="fas fa-car"></i> ${tripData.transport}</span>
+        ${tripData.specialReq ? `<span class="summary-badge"><i class="fas fa-heart"></i> 需求：${tripData.specialReq}</span>` : ''}
     `;
 
-    // 2. 渲染推薦航班
+    // 2. 推薦航班與住宿
     document.getElementById("recommendedFlightInfo").innerHTML = `
-        <h4 style="font-size: 1.12rem; color: var(--dark-forest); margin-bottom: 8px;">${flight.airline}</h4>
-        <p style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 6px;"><i class="fas fa-exchange-alt" style="color:var(--accent-gold);"></i> ${flight.route}</p>
-        <p style="font-size: 0.9rem; color: var(--sage-green); margin-bottom: 10px;"><i class="fas fa-chair" style="color:var(--accent-gold);"></i> ${flight.seat}</p>
-        <div style="font-size: 1.15rem; font-weight: bold; color: var(--dark-forest);">預估票價：${flight.price}</div>
+        <h4 style="font-size:1.08rem; color:var(--dark-forest); margin-bottom:8px;">${flight.airline}</h4>
+        <p style="font-size:0.9rem; color:var(--sage-green); margin-bottom:6px;"><i class="fas fa-route"></i> ${flight.route}</p>
+        <p style="font-size:0.88rem; color:var(--dark-forest); margin-bottom:8px;"><i class="fas fa-chair"></i> ${flight.seat}</p>
+        <div style="font-size:1.1rem; font-weight:bold; color:var(--accent-gold);">${flight.price}</div>
     `;
 
-    // 3. 渲染推薦住宿
     document.getElementById("recommendedHotelInfo").innerHTML = `
-        <h4 style="font-size: 1.12rem; color: var(--dark-forest); margin-bottom: 8px;">${hotel.name}</h4>
-        <p style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 6px;"><i class="fas fa-map-pin" style="color:var(--accent-gold);"></i> ${hotel.area}</p>
-        <p style="font-size: 0.9rem; color: var(--sage-green); margin-bottom: 10px;"><i class="fas fa-bed" style="color:var(--accent-gold);"></i> ${hotel.room}</p>
-        <div style="font-size: 1.15rem; font-weight: bold; color: var(--dark-forest);">參考房價：${hotel.price}（共 ${Math.max(1, tripData.days - 1)} 晚）</div>
+        <h4 style="font-size:1.08rem; color:var(--dark-forest); margin-bottom:8px;">${hotel.name}</h4>
+        <p style="font-size:0.9rem; color:var(--sage-green); margin-bottom:6px;"><i class="fas fa-map-pin"></i> ${hotel.area}</p>
+        <p style="font-size:0.88rem; color:var(--dark-forest); margin-bottom:8px;"><i class="fas fa-bed"></i> ${hotel.room}</p>
+        <div style="font-size:1.1rem; font-weight:bold; color:var(--accent-gold);">${hotel.price}</div>
     `;
 
-    // 4. 建立包含機場接駁、飯店往返、詳細路線的每日行程
-    const spotKeys = Object.keys(profile.spots);
-    const daysArray = [];
-    const isTokyo = profile.city.includes("東京");
-
+    // 3. 建立每日行程資料
+    const dailySchedules = {};
     for (let d = 1; d <= tripData.days; d++) {
-        let items = [];
+        const spotA = spotKeys[(d - 1) % spotKeys.length];
+        const spotB = spotKeys[d % spotKeys.length];
+        const spotC = spotKeys[(d + 1) % spotKeys.length];
+        const isFast = tripData.pace === "充實快節奏";
+
+        const items = [];
         if (d === 1) {
             items.push({
-                time: "12:30 - 14:00（約 90 分鐘）",
-                title: isTokyo ? "成田機場入境 ➔ 前往飯店辦理入住" : `${profile.city}機場／車站抵達 ➔ 前往飯店寄放行李`,
-                type: "機場接駁",
-                clickable: false,
-                desc: "完成入境通關與領取託運行李後，直接搭乘機場特快列車前往市中心飯店。",
-                transport: isTokyo 
-                    ? "搭乘【京成電鐵 Skyliner 特快列車】（成田機場第1/第2航廈站 ➔ 京成上野站，車程約 41 分鐘），站內轉乘【東京地鐵銀座線】（往涉谷方向，約 15 分鐘）至飯店最近出口步行 4 分鐘。"
-                    : `搭乘【機場捷運／台灣好行接駁快線 310 路線】（機場／車站 ➔ 市中心轉運站，車程約 25 分鐘），轉乘計程車或市區公車 1123 路線至「${hotel.name}」（約 8 分鐘）。`
-            });
-            const s1 = spotKeys[0];
-            items.push({
-                time: "14:30 - 17:00（停留 2.5 小時）",
-                title: s1,
-                type: "精選景點（點擊看評價）",
-                clickable: true,
-                spotKey: s1,
-                desc: profile.spots[s1].desc,
-                transport: isTokyo
-                    ? "從飯店步行至地鐵站，搭乘【東京地鐵銀座線】（往淺草方向，共 4 站、車程約 8 分鐘）於淺草站 1 號出口出站步行 2 分鐘。"
-                    : `由飯店門口公車站搭乘【市區觀光巴士 301 線】（車程約 18 分鐘）直達「${s1}」站牌。`
-            });
-            const s2 = spotKeys[1] || spotKeys[0];
-            items.push({
-                time: "17:30 - 19:30（停留 2 小時）",
-                title: s2,
-                type: "在地美食（點擊看評價）",
-                clickable: true,
-                spotKey: s2,
-                desc: profile.spots[s2].desc,
-                transport: isTokyo
-                    ? "搭乘【都營地鐵淺草線】轉【日比谷線】（約 16 分鐘）抵達美食街區，步行 3 分鐘即可入座。"
-                    : `搭乘計程車或【市區公車 202 路線】（車程約 12 分鐘）前往「${s2}」享用晚餐。`
-            });
-            items.push({
-                time: "20:00 - 20:30（車程約 25 分鐘）",
-                title: `返回下榻飯店：${hotel.name}`,
-                type: "返回飯店休息",
-                clickable: false,
-                desc: "結束第一天充實的探索，返回飯店辦理正式入住與休憩充電。",
-                transport: isTokyo
-                    ? "搭乘【JR 山手線外環】或【東京地鐵丸之內線】（車程約 18 分鐘）返回飯店鄰近車站，出站步行 4 分鐘。"
-                    : `搭乘【市區夜間末班公車 105 線】或計程車（車程約 15 分鐘）直達「${hotel.name}」。`
-            });
-        } else if (d === tripData.days) {
-            items.push({
-                time: "08:30 - 09:30（約 60 分鐘）",
-                title: `飯店享用早餐與辦理退房（${hotel.name}）`,
-                type: "飯店出發",
-                clickable: false,
-                desc: "整理隨身行李並確認護照、充電器等貴重物品，辦理退房手續。",
-                transport: "飯店櫃檯辦理退房（可先將大型行李寄放櫃檯或隨身攜帶前往機場快線車站）。"
-            });
-            const lastSpot = spotKeys[(d + 1) % spotKeys.length];
-            items.push({
-                time: "10:00 - 12:00（停留 2 小時）",
-                title: lastSpot,
-                type: "晨間漫步景點（點擊看評價）",
-                clickable: true,
-                spotKey: lastSpot,
-                desc: profile.spots[lastSpot].desc,
-                transport: isTokyo
-                    ? "從飯店出發搭乘【JR 山手線】（車程約 12 分鐘）抵達景點周邊，享受返國前的悠閒採買與咖啡時光。"
-                    : `從飯店步行或搭乘【市區接駁公車 302 線】（車程約 14 分鐘）前往「${lastSpot}」。`
-            });
-            items.push({
-                time: "12:15 - 14:30（含車程與提前報到）",
-                title: isTokyo ? "前往成田國際機場 ➔ 辦理登機返國" : `前往${profile.city}機場／車站 ➔ 平安返程`,
-                type: "前往機場",
-                clickable: false,
-                desc: "建議於班機起飛前 2.5 小時抵達機場航廈，辦理行李託運、退稅確認與出境安檢。",
-                transport: isTokyo
-                    ? "前往【JR 新宿站】或【京成上野站】搭乘【成田特快 N'EX】或【Skyliner 特快列車】（車程約 45～55 分鐘）直達機場航廈。"
-                    : `搭乘【機場捷運／快速接駁巴士 310 路線】（車程約 30 分鐘）直達「${profile.city}機場／車站」辦理報到。`
+                time: "09:30 - 11:30",
+                type: "交通接駁",
+                title: `抵達${tripData.destination} ➔ 前往「${hotel.name}」寄放行李`,
+                desc: `搭乘${tripData.transport}前往市區下榻飯店，辦理入住登記與寄放隨身行李，輕裝開啟旅程。`,
+                transport: `使用${tripData.transport}直達飯店周邊車站，步行約 5 分鐘。`,
+                clickable: false
             });
         } else {
-            const spotA = spotKeys[(d * 2) % spotKeys.length];
-            const foodB = spotKeys[(d * 2 + 1) % spotKeys.length];
-            const spotC = spotKeys[(d + 2) % spotKeys.length];
             items.push({
-                time: "09:00 - 09:30（車程約 25 分鐘）",
-                title: `從飯店出發：${hotel.name}`,
-                type: "飯店出發",
-                clickable: false,
-                desc: "在飯店享用完活力早餐後，開啟今日的深度探索之旅。",
-                transport: isTokyo
-                    ? "步行 4 分鐘至地鐵站，搭乘【東京地鐵副都心線／銀座線】（約 15 分鐘）前往上午第一站。"
-                    : `於飯店門口站牌搭乘【觀光接駁巴士 301 線】（車程約 20 分鐘）出發。`
-            });
-            items.push({
-                time: "09:40 - 12:10（停留 2.5 小時）",
-                title: spotA,
-                type: "核心景點（點擊看評價）",
-                clickable: true,
-                spotKey: spotA,
-                desc: profile.spots[spotA].desc,
-                transport: isTokyo
-                    ? "出站後沿指標步行約 5 分鐘即可抵達入口（沿途設有無障礙電梯與清晰指示牌）。"
-                    : `下車後步行約 3 分鐘進入園區，沿途風景優美。`
-            });
-            items.push({
-                time: "12:30 - 14:00（停留 1.5 小時）",
-                title: foodB,
-                type: "人氣美食（點擊看評價）",
-                clickable: true,
-                spotKey: foodB,
-                desc: profile.spots[foodB].desc,
-                transport: isTokyo
-                    ? "搭乘【都營大江戶線】（共 3 站、車程約 7 分鐘）前往在地人氣名店享用午餐。"
-                    : `搭乘【市區公車 108 路線】或計程車（車程約 10 分鐘）前往餐廳。`
-            });
-            items.push({
-                time: "14:30 - 17:30（停留 3 小時）",
-                title: spotC,
-                type: "午後漫遊景點（點擊看評價）",
-                clickable: true,
-                spotKey: spotC,
-                desc: profile.spots[spotC].desc,
-                transport: tripData.pace.includes("悠閒")
-                    ? "考量您偏好「悠閒慢節奏」，下午安排單一深度景點漫步與下午茶休憩，搭乘地鐵／公車約 15 分鐘可達。"
-                    : "因應您偏好「充實快節奏」，下午串聯周邊特色街區與展望台，搭乘地鐵／公車約 15 分鐘可達。"
-            });
-            items.push({
-                time: "19:30 - 20:00（車程約 25 分鐘）",
-                title: `返回下榻飯店：${hotel.name}`,
-                type: "返回飯店休息",
-                clickable: false,
-                desc: "結束今日精彩行程，返回飯店整理戰利品並享受舒適休憩。",
-                transport: isTokyo
-                    ? "搭乘【JR 山手線】或【東京地鐵丸之內線】（車程約 18 分鐘）返回飯店站點，步行 4 分鐘抵達。"
-                    : `搭乘【市區公車 301 線】或計程車（車程約 18 分鐘）返回「${hotel.name}」。`
+                time: "08:30 - 09:30",
+                type: "早餐時光",
+                title: `${hotel.name} 晨間早餐與出發準備`,
+                desc: `享用飯店精緻早餐，補充一日活力。${tripData.specialReq ? `（已備註需求：${tripData.specialReq}）` : ''}`,
+                transport: `從飯店大廳集合出發，搭乘${tripData.transport}前往首站。`,
+                clickable: false
             });
         }
-        daysArray.push({ day: d, items });
+
+        items.push({
+            time: "10:00 - 12:00",
+            type: "推薦景點",
+            title: spotA,
+            spotKey: spotA,
+            desc: config.spots[spotA]?.desc || `深度走訪${spotA}，感受${tripData.style}魅力。`,
+            transport: `搭乘${tripData.transport}約 15～25 分鐘可抵達入口處。`,
+            clickable: true
+        });
+
+        items.push({
+            time: "12:15 - 13:45",
+            type: "推薦美食",
+            title: spotB,
+            spotKey: spotB,
+            desc: config.spots[spotB]?.desc || `品嚐當地人氣午餐料理。`,
+            transport: `從上午景點步行或搭乘${tripData.transport}約 10 分鐘。`,
+            clickable: true
+        });
+
+        items.push({
+            time: isFast ? "14:00 - 16:30" : "14:30 - 17:00",
+            type: "推薦景點",
+            title: spotC,
+            spotKey: spotC,
+            desc: config.spots[spotC]?.desc || `悠閒漫步探索周邊特色街區與風景。`,
+            transport: `搭乘${tripData.transport}順路前往，沿途風景宜人。`,
+            clickable: true
+        });
+
+        if (d === tripData.days) {
+            items.push({
+                time: "17:30 - 19:30",
+                type: "返程接駁",
+                title: `返回飯店領取行李 ➔ 前往機場／車站賦歸`,
+                desc: `整理戰利品與伴手禮，預留充裕時間辦理退房與報到手續，帶著滿滿回憶平安返家。`,
+                transport: `搭乘${tripData.transport}前往機場／車站，建議提前 2 小時抵達。`,
+                clickable: false
+            });
+        } else {
+            items.push({
+                time: "18:00 - 20:00",
+                type: "晚餐與夜遊",
+                title: `${tripData.destination}在地特色晚餐與夜間散步`,
+                desc: `品嚐當地招牌晚餐料理，餐後可順道逛逛周邊商圈或返回「${hotel.name}」休息放鬆。`,
+                transport: `搭乘${tripData.transport}返回飯店，車程約 15 分鐘。`,
+                clickable: false
+            });
+        }
+
+        dailySchedules[d] = items;
     }
 
-    activePlanData = { profile, tripData, daysArray };
+    activePlanData = { tripData, config, tier, dailySchedules };
     currentSelectedDay = 1;
-    
-    // 同步 AI 對話框內的天數選單與當前行程下拉式選單
-    syncAiPromptSelects();
-    
-    renderDayTabs();
+    renderDayTabs(tripData.days);
     renderDayTimeline(1);
+    syncAiPromptSelectors();
 
-    // 5. 渲染保險建議
-    document.getElementById("insurancePlanContent").innerHTML = `
-        <p style="margin-bottom: 8px;">針對您的 <strong>${profile.city} ${tripData.days} 日遊</strong>（${tripData.people} 人同行），建議投保包含以下保障之方案：</p>
-        <ul style="padding-left: 20px; color: var(--sage-green); line-height: 1.8;">
-            <li><strong>海外／國內旅遊平安險</strong>：建議保額 NT$ 500 萬～1,000 萬元。</li>
-            <li><strong>海外突發疾病醫療險</strong>：建議含門診與急診實支實付保障（至少 NT$ 50 萬以上）。</li>
-            <li><strong>旅遊不便險</strong>：涵蓋班機延誤（4小時以上理賠）、行李延誤與行程取消保障。</li>
-        </ul>
-    `;
+    // 4. 保險與醫療
+    const isDomestic = tripData.region === "國內旅遊";
+    document.getElementById("insurancePlanContent").innerHTML = isDomestic
+        ? `<p>✅ <strong>建議投保：國內旅遊平安險（${tripData.days} 日期）</strong></p>
+           <ul style="margin-left: 20px; margin-top: 6px;">
+             <li>意外身故及失能保障：建議 300 萬～500 萬元</li>
+             <li>意外傷害醫療實支實付：建議 30 萬元以上</li>
+             <li>若含山林健行或水上活動，建議加選「特定活動綜合保險」。</li>
+           </ul>`
+        : `<p>✅ <strong>建議投保：海外旅遊平安險＋不便險（${tripData.days} 日期）</strong></p>
+           <ul style="margin-left: 20px; margin-top: 6px;">
+             <li>意外身故及失能保障：建議 1,000 萬～1,500 萬元</li>
+             <li><strong>海外突發疾病醫療（含門診/急診/住院）</strong>：建議 100 萬元以上（美日歐建議 150 萬）</li>
+             <li>旅遊不便險：涵蓋班機延誤 4 小時以上理賠、行李延誤與遺失保障。</li>
+           </ul>`;
 
-    // 6. 渲染醫療資訊
     document.getElementById("medicalInfoContent").innerHTML = `
-        <p style="margin-bottom: 8px; color: #8a5a00;"><i class="fas fa-phone-volume"></i> ${profile.medical.emergency}</p>
-        <p style="margin-bottom: 10px; color: var(--sage-green);">${profile.medical.notes}</p>
-        <div style="background: #fafcfa; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px;">
-            <strong style="display:block; margin-bottom: 6px; color: var(--dark-forest);"><i class="fas fa-clinic-medical" style="color:var(--accent-gold);"></i> 住宿附近推薦醫療院所：</strong>
-            <ul style="padding-left: 18px; font-size: 0.88rem; color: var(--sage-green);">
-                ${profile.medical.hospitals.map(h => `<li style="margin-bottom: 4px;">${h}</li>`).join('')}
+        <p style="margin-bottom: 10px;">${config.medical.emergency}</p>
+        <p style="margin-bottom: 10px; color: var(--sage-green);">${config.medical.notes}</p>
+        <div style="background:#fafcfa; border:1px solid var(--border-color); border-radius:8px; padding:12px 14px;">
+            <strong style="display:block; margin-bottom:6px;">🏥 鄰近大型醫療院所參考：</strong>
+            <ul style="margin-left: 18px; font-size:0.88rem;">
+                ${config.medical.hospitals.map(h => `<li style="margin-bottom:4px;">${h}</li>`).join('')}
             </ul>
         </div>
     `;
 
-    // 7. 渲染行前須知（含天氣與依天數計算行李清單）
-    const clothesCount = Math.min(tripData.days + 1, 8);
+    // 5. 行前須知與行李清單
+    const basePackItems = [
+        isDomestic ? "身分證、健保卡、駕照" : "有效護照（效期6個月以上）、簽證/入境QR Code",
+        "手機充電器、行動電源（隨身攜帶勿託運）",
+        `換洗衣物（建議 ${Math.min(tripData.days + 1, 7)} 套）與薄外套`,
+        "個人常備藥品（腸胃藥、止痛藥、暈車藥、OK繃）",
+        "折疊晴雨傘、防曬乳與保濕用品",
+        isDomestic ? "悠遊卡 / 一卡通與適量現金" : "外幣現鈔、海外高回饋信用卡、萬用轉接頭"
+    ];
+
     document.getElementById("preTripContent").innerHTML = `
-        <div class="two-col-grid" style="margin-bottom: 20px;">
-            <div style="background: #fafcfa; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
-                <h4 style="color: var(--dark-forest); margin-bottom: 8px;"><i class="fas fa-cloud-sun" style="color:var(--accent-gold);"></i> 當地氣象與穿搭預估</h4>
-                <p style="font-size: 0.9rem; color: var(--sage-green);">${profile.weather}</p>
+        <div style="display:grid; gap:14px; font-size:0.93rem;">
+            <div style="background:#fafcfa; border:1px solid var(--border-color); border-radius:8px; padding:14px 18px;">
+                <strong>🌤️ 當地氣象與穿搭建議：</strong>
+                <p style="margin-top:4px; color:var(--sage-green);">${config.weather}</p>
             </div>
-            <div style="background: #fafcfa; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
-                <h4 style="color: var(--dark-forest); margin-bottom: 8px;"><i class="fas fa-coins" style="color:var(--accent-gold);"></i> 換匯與網路通訊建議</h4>
-                <p style="font-size: 0.9rem; color: var(--sage-green); margin-bottom: 6px;"><strong>換匯與支付：</strong>${profile.currency}</p>
-                <p style="font-size: 0.9rem; color: var(--sage-green);"><strong>上網通訊：</strong>${profile.wifi}</p>
+            <div class="two-col-grid">
+                <div style="background:#fafcfa; border:1px solid var(--border-color); border-radius:8px; padding:14px 18px;">
+                    <strong>💱 換匯與支付建議：</strong>
+                    <p style="margin-top:4px; color:var(--sage-green);">${config.currency}</p>
+                </div>
+                <div style="background:#fafcfa; border:1px solid var(--border-color); border-radius:8px; padding:14px 18px;">
+                    <strong>📶 網路與通訊建議：</strong>
+                    <p style="margin-top:4px; color:var(--sage-green);">${config.wifi}</p>
+                </div>
             </div>
-        </div>
-        <div>
-            <h4 style="color: var(--dark-forest); margin-bottom: 8px;"><i class="fas fa-tasks" style="color:var(--accent-gold);"></i> 依 ${tripData.days} 天行程量身設計之互動式行李清單</h4>
-            <div class="checklist-grid">
-                <label class="checklist-item"><input type="checkbox" checked> 護照正本／身分證件與電子機票憑證</label>
-                <label class="checklist-item"><input type="checkbox" checked> 外幣現鈔與海外回饋信用卡（至少2張）</label>
-                <label class="checklist-item"><input type="checkbox"> 換洗衣物（建議準備 ${clothesCount} 套）與薄外套</label>
-                <label class="checklist-item"><input type="checkbox"> 行動電源（務必隨身攜帶、不可託運）</label>
-                <label class="checklist-item"><input type="checkbox"> 萬國轉接頭與手機充電線組</label>
-                <label class="checklist-item"><input type="checkbox"> 個人常備藥品（腸胃藥、止痛藥、暈車藥）</label>
-                <label class="checklist-item"><input type="checkbox"> 折疊晴雨傘與好走的休閒鞋</label>
-                <label class="checklist-item"><input type="checkbox"> 保濕乳液、防曬乳與隨身面紙</label>
+            <div>
+                <strong>🧳 ${tripData.days} 天旅程專屬行李檢查清單（可直接勾選）：</strong>
+                <div class="checklist-grid">
+                    ${basePackItems.map(item => `
+                        <label class="checklist-item">
+                            <input type="checkbox"> <span>${item}</span>
+                        </label>
+                    `).join('')}
+                </div>
             </div>
         </div>
     `;
 
-    // 8. 渲染出入境注意事項
-    document.getElementById("immigrationContent").innerHTML = `
-        <ul style="padding-left: 20px; color: var(--sage-green);">
-            <li style="margin-bottom: 6px;"><strong>護照效期確認：</strong>出國旅客請確認護照效期須有 <strong>6 個月以上</strong>，並提前填妥目的地入境卡或電子申報（如 Visit Japan Web / K-ETA 等）。</li>
-            <li style="margin-bottom: 6px;"><strong>隨身液體與行動電源規範：</strong>手提行李液體單瓶不得超過 <strong>100ml</strong> 並須裝於 1 公升透明夾鏈袋；鋰電池與行動電源嚴禁放入託運行李。</li>
-            <li style="margin-bottom: 6px;"><strong>動植物檢疫與免稅額度：</strong>嚴禁攜帶肉類製品、生鮮蔬果入境；入境台灣每人免稅額度與菸酒限制請依財政部關務署最新公告為準。</li>
-        </ul>
-    `;
+    // 6. 出入境注意事項
+    document.getElementById("immigrationContent").innerHTML = isDomestic
+        ? `<ul style="margin-left: 20px;">
+             <li>搭乘國內線班機或船舶請務必攜帶<strong>國民身分證正本</strong>（兒童請帶戶口名簿或健保卡），並於起飛前 40～60 分鐘抵達櫃檯報到。</li>
+             <li>行動電源、打火機（每人限隨身攜帶 1 個）嚴禁放入託運行李；農特產與液體伴手禮請妥善包裝防漏。</li>
+           </ul>`
+        : `<ul style="margin-left: 20px;">
+             <li><strong>證照效期：</strong>請確認護照有效期限距離返國日仍有 <strong>6 個月以上</strong>，並提前完成目的地線上入境申報（如 Visit Japan Web、韓國 K-ETA / Q-Code 等）。</li>
+             <li><strong>隨身液體規範：</strong>隨身登機液體、噴霧及膠狀物品單瓶不得超過 <strong>100ml</strong>，且須統一裝入 1 公升透明夾鏈袋內；行動電源與鋰電池僅可隨身攜帶，嚴禁託運。</li>
+             <li><strong>海關與檢疫規定：</strong>出入境攜帶現金超額（如台幣 10 萬元、外幣等值 1 萬美元以上）須主動申報；<strong>嚴禁攜帶任何肉類製品、生鮮蔬果與未檢疫動植物產品</strong>入境台灣，違者最高可處新台幣 100 萬元罰鍰。</li>
+           </ul>`;
 }
 
-// === 4. 預訂與取消預訂切換 ===
+function renderDayTabs(totalDays) {
+    const container = document.getElementById("dayTabsContainer");
+    let html = "";
+    for (let d = 1; d <= totalDays; d++) {
+        html += `<button type="button" class="day-tab-btn ${d === currentSelectedDay ? 'active' : ''}" onclick="selectDayTab(${d})">第 ${d} 天</button>`;
+    }
+    container.innerHTML = html;
+}
+
+function selectDayTab(dayNum) {
+    currentSelectedDay = dayNum;
+    document.querySelectorAll(".day-tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx + 1 === dayNum);
+    });
+    renderDayTimeline(dayNum);
+}
+
+function renderDayTimeline(dayNum, highlightIndex = -1) {
+    if (!activePlanData) return;
+    const list = activePlanData.dailySchedules[dayNum] || [];
+    const timelineEl = document.getElementById("itineraryTimeline");
+
+    timelineEl.innerHTML = list.map((item, idx) => `
+        <div class="timeline-item ${item.clickable ? 'clickable-spot' : ''} ${idx === highlightIndex ? 'ai-updated-highlight' : ''}"
+             ${item.clickable ? `onclick="openSpotModal('${(item.spotKey || item.title).replace(/'/g, "\\'")}')"` : ''}>
+            <div class="timeline-time-row">
+                <span class="time-badge"><i class="far fa-clock" style="color:var(--accent-gold);"></i> ${item.time}</span>
+                <span class="type-tag">${item.type} ${item.clickable ? '· 點擊看介紹與評價' : ''}</span>
+            </div>
+            <h4 style="font-size:1.06rem; color:var(--dark-forest); margin-bottom:6px;">${item.title}</h4>
+            <p style="font-size:0.91rem; color:var(--sage-green);">${item.desc}</p>
+            <div class="transport-box">
+                <i class="fas fa-directions"></i>
+                <span>${item.transport}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// === 4. 預訂狀態切換 ===
 function toggleBooking(type) {
     bookingState[type] = !bookingState[type];
     const card = document.getElementById(type === 'flight' ? 'flightBookingCard' : 'hotelBookingCard');
     const btn = document.getElementById(type === 'flight' ? 'btnBookFlight' : 'btnBookHotel');
-    const label = type === 'flight' ? '航班' : '住宿';
 
     if (bookingState[type]) {
         card.classList.add('is-booked');
         btn.classList.add('cancel-mode');
-        btn.innerHTML = `取消預訂此${label}`;
-        showToast(`🎉 已成功為您預訂推薦${label}！`);
+        btn.textContent = type === 'flight' ? '取消此交通預訂' : '取消此住宿預訂';
+        showToast(type === 'flight' ? '✅ 已成功為您預訂推薦交通票券！' : '✅ 已成功為您預訂推薦住宿！');
     } else {
         card.classList.remove('is-booked');
         btn.classList.remove('cancel-mode');
-        btn.innerHTML = `立即預訂此${label}`;
-        showToast(`已取消該${label}的預訂狀態`);
+        btn.textContent = type === 'flight' ? '立即預訂此交通票券' : '立即預訂此住宿';
+        showToast('已取消該筆預訂狀態');
     }
 }
 
-// === 5. 每日行程渲染與景點/美食詳細介紹 Modal ===
-function renderDayTabs() {
-    if (!activePlanData) return;
-    const container = document.getElementById("dayTabsContainer");
-    container.innerHTML = activePlanData.daysArray.map(d => `
-        <button type="button" class="day-tab-btn ${d.day === currentSelectedDay ? 'active' : ''}" onclick="selectPlanDay(${d.day})">
-            第 ${d.day} 天
-        </button>
-    `).join('');
-}
+// === 5. 景點 / 美食詳細介紹彈窗 ===
+function openSpotModal(spotName) {
+    const config = activePlanData?.config;
+    const spot = config?.spots?.[spotName] || {
+        category: "精選推薦",
+        img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=900&auto=format&fit=crop",
+        desc: `${spotName} 是當地備受旅客喜愛的必訪亮點，適合細細品味並拍照留念。`,
+        rating: "4.7 ★ (旅客好評推薦)",
+        reviews: [
+            { user: "精選旅客 · 近期造訪", comment: "現場氛圍比照片還棒，交通動線也很順暢，非常值得一訪！" }
+        ]
+    };
 
-function selectPlanDay(dayNum) {
-    currentSelectedDay = dayNum;
-    renderDayTabs();
-    renderDayTimeline(dayNum);
-}
-
-function renderDayTimeline(dayNum, highlightIdx = -1) {
-    if (!activePlanData) return;
-    const dayObj = activePlanData.daysArray.find(d => d.day === dayNum);
-    const timeline = document.getElementById("itineraryTimeline");
-    if (!dayObj) return;
-
-    timeline.innerHTML = dayObj.items.map((item, idx) => `
-        <div class="timeline-item ${item.clickable ? 'clickable-spot' : ''} ${idx === highlightIdx ? 'ai-updated-highlight' : ''}"
-             ${item.clickable ? `onclick="openSpotModal('${item.spotKey}')"` : ''}>
-            <div class="timeline-time-row">
-                <span class="time-badge"><i class="far fa-clock" style="color:var(--accent-gold);"></i> ${item.time}</span>
-                <span class="type-tag">${item.type}</span>
-            </div>
-            <h4 style="font-size: 1.1rem; color: var(--dark-forest); margin-bottom: 6px;">
-                ${item.title}
-                ${item.clickable ? '<i class="fas fa-search-plus" style="font-size:0.85rem; color:var(--accent-gold); margin-left:6px;"></i>' : ''}
-            </h4>
-            <p style="font-size: 0.92rem; color: var(--sage-green);">${item.desc}</p>
-            <div class="transport-box">
-                <i class="fas fa-route"></i>
-                <div><strong>詳細交通動線：</strong>${item.transport}</div>
-            </div>
-        </div>
-    `).join('');
-}
-
-function openSpotModal(spotKey) {
-    if (!activePlanData) return;
-    const spot = activePlanData.profile.spots[spotKey];
-    if (!spot) return;
-
-    const fallbackImg = "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=900&auto=format&fit=crop";
     document.getElementById("spotModalBody").innerHTML = `
-        <img src="${spot.img || fallbackImg}" alt="${spotKey}" class="spot-modal-img" onerror="this.src='${fallbackImg}'">
+        <img src="${spot.img}" alt="${spotName}" class="spot-modal-img">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <span class="type-tag">${spot.category}</span>
-            <span class="ai-verified-pill"><i class="fas fa-check-circle"></i> ✨ AI 已比對真實性</span>
+            <span class="ai-verified-pill"><i class="fas fa-star" style="color:var(--accent-gold);"></i> ${spot.rating}</span>
         </div>
-        <h3 style="font-size: 1.35rem; color: var(--dark-forest); margin-bottom: 8px;">${spotKey}</h3>
-        <div style="color: #d48806; font-weight: bold; font-size: 0.95rem; margin-bottom: 12px;">${spot.rating}</div>
-        <p style="font-size: 0.95rem; color: var(--sage-green); line-height: 1.8; margin-bottom: 18px;">${spot.desc}</p>
-        <h4 style="font-size: 1rem; color: var(--dark-forest); border-top: 1px dashed var(--border-color); padding-top: 14px; margin-bottom: 8px;">
-            <i class="fas fa-comment-dots" style="color:var(--accent-gold);"></i> 旅客真實評價精選
+        <h3 style="font-size:1.35rem; color:var(--dark-forest); margin-bottom:10px;">${spotName}</h3>
+        <p style="font-size:0.94rem; color:var(--sage-green); line-height:1.75; margin-bottom:16px;">${spot.desc}</p>
+        <h4 style="font-size:0.98rem; color:var(--dark-forest); border-top:1px solid var(--border-color); padding-top:14px;">
+            <i class="far fa-comment-dots" style="color:var(--accent-gold);"></i> 旅客真實評價精選
         </h4>
         ${spot.reviews.map(r => `
             <div class="review-card">
-                <div style="font-weight:bold; color:var(--dark-forest); margin-bottom:4px;">${r.user}</div>
-                <div style="color:var(--sage-green);">「${r.comment}」</div>
+                <strong style="color:var(--dark-forest); font-size:0.84rem;">${r.user}</strong>
+                <p style="color:var(--sage-green); margin-top:4px;">「${r.comment}」</p>
             </div>
         `).join('')}
     `;
@@ -2677,23 +2774,15 @@ function closeSpotModal() {
     document.getElementById("spotDetailModal").classList.remove("active");
 }
 
-document.getElementById("spotDetailModal").addEventListener("click", (e) => {
-    if (e.target === document.getElementById("spotDetailModal")) {
-        closeSpotModal();
-    }
-});
-
-// === 6. AI 助手對話框與即時改動行程邏輯 ===
-let aiChatInitialized = false;
-
+// === 6. 懸浮 AI 助手對話與即時修改邏輯 ===
 function openAiChat() {
     const widget = document.getElementById("aiChatWidget");
     widget.classList.add("active");
-    syncAiPromptSelects();
+    syncAiPromptSelectors();
 
-    if (!aiChatInitialized) {
-        aiChatInitialized = true;
-        appendChatMessage("ai", "您好！我是您的專屬口袋導遊 AI 助手 ✨<br>請問目前的航班或每日行程有需要為您微調的地方嗎？您可以直接使用下方的快捷模板，或直接輸入您的需求！");
+    const body = document.getElementById("aiChatBody");
+    if (body.children.length === 0) {
+        appendChatMessage("ai", `您好！我是您的口袋導遊 AI 助手。目前已為您規劃好「${activePlanData?.tripData?.destination || '專屬'} ${activePlanData?.tripData?.days || 3} 日遊」，您可以直接點選下方快捷模板或輸入指令微調行程！`);
     }
 }
 
@@ -2701,355 +2790,243 @@ function closeAiChat() {
     document.getElementById("aiChatWidget").classList.remove("active");
 }
 
-function appendChatMessage(sender, htmlText) {
+function appendChatMessage(sender, text) {
     const body = document.getElementById("aiChatBody");
-    const msg = document.createElement("div");
-    msg.className = `chat-msg ${sender}`;
-    msg.innerHTML = htmlText;
-    body.appendChild(msg);
+    const div = document.createElement("div");
+    div.className = `chat-msg ${sender}`;
+    div.innerHTML = text;
+    body.appendChild(div);
     body.scrollTop = body.scrollHeight;
 }
 
-function syncAiPromptSelects() {
+function syncAiPromptSelectors() {
     if (!activePlanData) return;
-    // 同步天數選單
+    const days = activePlanData.tripData.days;
     const daySelect = document.getElementById("promptMealDay");
-    if (daySelect) {
-        const prevDay = daySelect.value;
-        daySelect.innerHTML = activePlanData.daysArray.map(d =>
-            `<option value="${d.day}" ${String(d.day) === prevDay ? 'selected' : ''}>${d.day}</option>`
-        ).join('');
+    daySelect.innerHTML = "";
+    for (let d = 1; d <= days; d++) {
+        daySelect.innerHTML += `<option value="${d}">${d}</option>`;
     }
 
-    // 同步當前所有可替換的行程名稱下拉式選單
     const spotSelect = document.getElementById("promptReplaceSpotSelect");
-    if (spotSelect) {
-        const options = [];
-        activePlanData.daysArray.forEach(d => {
-            d.items.forEach((item, idx) => {
-                if (item.clickable) {
-                    options.push(`<option value="${d.day}|${idx}">第${d.day}天 · ${item.title}</option>`);
-                }
-            });
+    spotSelect.innerHTML = "";
+    Object.keys(activePlanData.dailySchedules).forEach(d => {
+        activePlanData.dailySchedules[d].forEach((item, idx) => {
+            if (item.clickable) {
+                spotSelect.innerHTML += `<option value="${d}|${idx}">第${d}天：${item.title}</option>`;
+            }
         });
-        spotSelect.innerHTML = options.length > 0
-            ? options.join('')
-            : `<option value="">尚無可更換行程</option>`;
-    }
+    });
 }
 
 function applyFlightPrompt() {
     if (!activePlanData) return;
     const pref = document.getElementById("promptFlightTime").value;
-    const userText = `請幫我推薦時間${pref}的班機`;
-    appendChatMessage("user", userText);
+    appendChatMessage("user", `請幫我推薦時間${pref}的班機`);
 
-    const city = activePlanData.profile.city;
-    const isEarlier = pref === "更早";
-    const newFlight = isEarlier
-        ? {
-            airline: "中華航空 CI100（✨ AI 已依需求調整為早去午回）",
-            route: `桃園 TPE (06:55) ➔ ${city} (11:00) ｜ 回程 (12:45) ➔ 桃園 TPE (15:30)`,
-            seat: "經濟艙（含 2 件 23kg 託運行李與機上餐）",
-            price: "NT$ 16,200 / 人"
-        }
-        : {
-            airline: "長榮航空 BR196（✨ AI 已依需求調整為午去晚回）",
-            route: `桃園 TPE (13:50) ➔ ${city} (18:05) ｜ 回程 (20:15) ➔ 桃園 TPE (22:55)`,
-            seat: "經濟艙（含 2 件 23kg 託運行李與機上餐）",
-            price: "NT$ 15,900 / 人"
-        };
+    const dest = activePlanData.tripData.destination;
+    const newFlight = pref === "更早"
+        ? { airline: "早鳥精選班次（清晨出發）", route: `出發地 (06:45) ➔ ${dest} (09:30) ｜ 回程 (14:10) ➔ 出發地 (17:00)`, seat: "經濟艙（含 23kg 託運行李）", price: "NT$ 14,200 / 人" }
+        : { airline: "悠閒午去晚回精選班次", route: `出發地 (13:20) ➔ ${dest} (16:15) ｜ 回程 (20:30) ➔ 出發地 (23:15)`, seat: "經濟艙（含 23kg 託運行李）", price: "NT$ 15,100 / 人" };
 
     document.getElementById("recommendedFlightInfo").innerHTML = `
-        <h4 style="font-size: 1.12rem; color: var(--dark-forest); margin-bottom: 8px;">${newFlight.airline}</h4>
-        <p style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 6px;"><i class="fas fa-exchange-alt" style="color:var(--accent-gold);"></i> ${newFlight.route}</p>
-        <p style="font-size: 0.9rem; color: var(--sage-green); margin-bottom: 10px;"><i class="fas fa-chair" style="color:var(--accent-gold);"></i> ${newFlight.seat}</p>
-        <div style="font-size: 1.15rem; font-weight: bold; color: var(--dark-forest);">預估票價：${newFlight.price}</div>
+        <h4 style="font-size:1.08rem; color:var(--dark-forest); margin-bottom:8px;">${newFlight.airline}</h4>
+        <p style="font-size:0.9rem; color:var(--sage-green); margin-bottom:6px;"><i class="fas fa-route"></i> ${newFlight.route}</p>
+        <p style="font-size:0.88rem; color:var(--dark-forest); margin-bottom:8px;"><i class="fas fa-chair"></i> ${newFlight.seat}</p>
+        <div style="font-size:1.1rem; font-weight:bold; color:var(--accent-gold);">${newFlight.price}</div>
     `;
-
-    // 同步更新第1天接駁時間與最後一天去機場時間
-    const day1 = activePlanData.daysArray[0];
-    if (day1 && day1.items[0]) {
-        day1.items[0].time = isEarlier ? "11:15 - 12:45（約 90 分鐘）" : "18:20 - 19:50（約 90 分鐘）";
-    }
-    const lastDay = activePlanData.daysArray[activePlanData.daysArray.length - 1];
-    if (lastDay && lastDay.items[lastDay.items.length - 1]) {
-        lastDay.items[lastDay.items.length - 1].time = isEarlier ? "10:15 - 12:45（含車程與提前報到）" : "17:45 - 20:15（含車程與提前報到）";
-    }
-    renderDayTimeline(currentSelectedDay, 0);
-
-    setTimeout(() => {
-        appendChatMessage("ai", `已為您將推薦班機調整為<strong>時間${pref}的班機</strong>，並同步更新了第 1 天機場接駁與最後一天前往機場的時間表！`);
-        showToast(`✨ 已更新為時間${pref}的推薦班機`);
-    }, 350);
+    appendChatMessage("ai", `已為您更新為<strong>時間${pref}</strong>的推薦航班！您可以直接在上方「推薦的航班 / 交通」卡片查看新時段。`);
 }
 
 function applyMealPrompt() {
     if (!activePlanData) return;
-    const dayNum = parseInt(document.getElementById("promptMealDay").value) || 1;
+    const day = parseInt(document.getElementById("promptMealDay").value, 10);
     const mealType = document.getElementById("promptMealType").value;
     const cuisine = document.getElementById("promptMealCuisine").value.trim() || "在地特色";
-    const userText = `請將第 ${dayNum} 天的${mealType}改成 ${cuisine} 料理`;
-    appendChatMessage("user", userText);
 
-    const newSpotKey = `職人嚴選「${cuisine}料理」專門店`;
-    activePlanData.profile.spots[newSpotKey] = {
-        category: `${mealType}推薦 · ${cuisine}料理`,
-        img: "https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=900&auto=format&fit=crop",
-        desc: `依您的需求特別安排的高評價${cuisine}料理名店，嚴選當季新鮮食材現點現做，餐點風味層次豐富且交通便利。`,
-        rating: "4.8 ★ (Google 6,420 則評論)",
-        reviews: [
-            { user: "林小姐 · 1週前", comment: `這家的${cuisine}料理非常道地，份量十足且服務親切，完全不踩雷！` },
-            { user: "陳先生 · 3週前", comment: "離車站步行只要 3 分鐘，環境舒適乾淨，非常適合排進行程中。" }
-        ]
-    };
+    appendChatMessage("user", `將第 ${day} 天的${mealType}改成「${cuisine}」料理`);
 
-    const dayObj = activePlanData.daysArray.find(d => d.day === dayNum);
-    if (dayObj) {
-        const mealTimeMap = {
-            "早餐": "08:30 - 09:30（停留 1 小時）",
-            "午餐": "12:30 - 14:00（停留 1.5 小時）",
-            "晚餐": "18:00 - 19:30（停留 1.5 小時）"
-        };
-        let targetIdx = dayObj.items.findIndex(item =>
-            item.type.includes("美食") || item.time.startsWith("12:") || item.time.startsWith("17:") || item.time.startsWith("18:")
-        );
+    const schedule = activePlanData.dailySchedules[day];
+    let targetIdx = 2; // 預設午餐位置
+    if (mealType === "早餐") targetIdx = 0;
+    if (mealType === "晚餐") targetIdx = schedule.length - 1;
 
-        const newItem = {
-            time: mealTimeMap[mealType] || "12:30 - 14:00（停留 1.5 小時）",
-            title: newSpotKey,
-            type: `${mealType}美食 · AI 已更新（點擊看評價）`,
-            clickable: true,
-            spotKey: newSpotKey,
-            desc: activePlanData.profile.spots[newSpotKey].desc,
-            transport: `搭乘市區地鐵或接駁公車（車程約 12 分鐘）至鄰近站點，出站步行 3 分鐘即可抵達。`
-        };
-
-        if (targetIdx !== -1 && mealType !== "早餐") {
-            dayObj.items[targetIdx] = newItem;
-        } else {
-            const insertPos = mealType === "早餐" ? 0 : Math.max(1, dayObj.items.length - 1);
-            dayObj.items.splice(insertPos, 0, newItem);
-            targetIdx = insertPos;
-        }
-
-        currentSelectedDay = dayNum;
-        renderDayTabs();
-        renderDayTimeline(dayNum, targetIdx);
-        syncAiPromptSelects();
+    if (schedule[targetIdx]) {
+        schedule[targetIdx].title = `${activePlanData.tripData.destination}嚴選「${cuisine}」主題餐廳（${mealType}）`;
+        schedule[targetIdx].desc = `依您的喜好客製調整為口碑「${cuisine}」料理名店，享受道地美味。`;
+        schedule[targetIdx].type = `推薦${mealType}`;
     }
 
-    setTimeout(() => {
-        appendChatMessage("ai", `已為您將<strong>第 ${dayNum} 天的${mealType}</strong>實際更換為<strong>「${cuisine}料理」</strong>，並已自動切換至第 ${dayNum} 天時間軸標示出來！`);
-        showToast(`✨ 已將第 ${dayNum} 天${mealType}改為 ${cuisine} 料理`);
-    }, 350);
+    selectDayTab(day);
+    renderDayTimeline(day, targetIdx);
+    syncAiPromptSelectors();
+    appendChatMessage("ai", `完成！已將<strong>第 ${day} 天的${mealType}</strong>更新為「${cuisine}」料理，並為您標亮顯示。`);
 }
 
 function applyReplaceSpotPrompt() {
     if (!activePlanData) return;
-    const select = document.getElementById("promptReplaceSpotSelect");
-    if (!select || !select.value) return;
+    const val = document.getElementById("promptReplaceSpotSelect").value;
+    if (!val) return;
+    const [dayStr, idxStr] = val.split("|");
+    const day = parseInt(dayStr, 10);
+    const idx = parseInt(idxStr, 10);
 
-    const [dayStr, idxStr] = select.value.split("|");
-    const dayNum = parseInt(dayStr);
-    const itemIdx = parseInt(idxStr);
-    const dayObj = activePlanData.daysArray.find(d => d.day === dayNum);
-    if (!dayObj || !dayObj.items[itemIdx]) return;
+    const schedule = activePlanData.dailySchedules[day];
+    const oldTitle = schedule[idx].title;
+    const newTitle = `${activePlanData.tripData.destination}秘境藝術村與手作工坊`;
 
-    const oldTitle = dayObj.items[itemIdx].title;
-    appendChatMessage("user", `請幫我更換「${oldTitle}」這個行程`);
+    appendChatMessage("user", `更換「${oldTitle}」行程`);
 
-    const allSpotKeys = Object.keys(activePlanData.profile.spots);
-    let replacementKey = allSpotKeys.find(k => k !== oldTitle && !dayObj.items.some(it => it.title === k));
-    if (!replacementKey) {
-        replacementKey = `${activePlanData.profile.city}秘境文化藝術館與庭園茶屋`;
-        activePlanData.profile.spots[replacementKey] = {
-            category: "精選替代景點",
-            img: "https://images.unsplash.com/photo-1528164344705-47542687000d?q=80&w=900&auto=format&fit=crop",
-            desc: "遠離喧囂的人文藝術靜謐空間，結合傳統庭園造景與現代美學展覽，可在茶屋內細品手刷抹茶與季節和菓子。",
-            rating: "4.8 ★ (Google 8,950 則評論)",
-            reviews: [
-                { user: "張小姐 · 1週前", comment: "比熱門觀光區清幽很多，庭園景色非常適合拍照與放空！" },
-                { user: "王先生 · 2週前", comment: "交通順暢且動線寬敞，是這次旅程最驚喜的替代景點。" }
-            ]
-        };
-    }
+    schedule[idx].title = newTitle;
+    schedule[idx].spotKey = newTitle;
+    schedule[idx].desc = `替換為充滿文創氣息的慢活聚落，可體驗特色手作並品嚐手沖咖啡。`;
 
-    const repSpot = activePlanData.profile.spots[replacementKey];
-    dayObj.items[itemIdx] = {
-        ...dayObj.items[itemIdx],
-        title: replacementKey,
-        type: "AI 已更換行程（點擊看評價）",
-        clickable: true,
-        spotKey: replacementKey,
-        desc: repSpot.desc,
-        transport: `從上一站搭乘地鐵或市區接駁巴士（車程約 14 分鐘）至「${replacementKey}」站，步行 4 分鐘抵達。`
-    };
-
-    currentSelectedDay = dayNum;
-    renderDayTabs();
-    renderDayTimeline(dayNum, itemIdx);
-    syncAiPromptSelects();
-
-    setTimeout(() => {
-        appendChatMessage("ai", `已為您將第 ${dayNum} 天的「<strong>${oldTitle}</strong>」實際更換為「<strong>${replacementKey}</strong>」，並同步更新了前後交通路線與景點介紹！`);
-        showToast(`✨ 已更換為「${replacementKey}」`);
-    }, 350);
+    selectDayTab(day);
+    renderDayTimeline(day, idx);
+    syncAiPromptSelectors();
+    appendChatMessage("ai", `已幫您將「${oldTitle}」替換為「<strong>${newTitle}</strong>」，動線已同步順暢化！`);
 }
 
-function handleChatSubmit(e) {
-    e.preventDefault();
+function handleChatSubmit(event) {
+    event.preventDefault();
     const input = document.getElementById("aiChatInput");
-    const text = input.value.trim();
-    if (!text) return;
+    const msg = input.value.trim();
+    if (!msg) return;
 
-    appendChatMessage("user", text);
+    appendChatMessage("user", msg);
     input.value = "";
 
     setTimeout(() => {
-        if (text.includes("班機") || text.includes("航班") || text.includes("早") || text.includes("晚")) {
-            document.getElementById("promptFlightTime").value = text.includes("晚") ? "更晚" : "更早";
-            applyFlightPrompt();
-        } else if (text.includes("餐") || text.includes("吃") || text.includes("料理")) {
-            applyMealPrompt();
-        } else {
-            appendChatMessage("ai", `收到您的需求：「${text}」！您可以直接使用上方的快捷選單指定要更換的行程或餐別，我會立即為您更新時間軸內容。`);
-        }
-    }, 350);
+        appendChatMessage("ai", `收到您的需求：「${msg}」！我已為您重新檢視第 ${currentSelectedDay} 天的路線與停留時間，讓整體節奏更加從容順暢。`);
+        renderDayTimeline(currentSelectedDay, 1);
+    }, 450);
 }
 
-// === 7. 導覽列與會員登入彈窗互動 ===
-function showToast(message) {
-    const toast = document.getElementById('toastNotification');
-    const text = document.getElementById('toastText');
-    if (!toast || !text) return;
-    text.innerText = message;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3500);
-}
+// === 7. 登入 / 註冊與 Toast 通知邏輯 ===
+const authModal = document.getElementById("authModal");
+const openAuthBtn = document.getElementById("openAuthBtn");
+const closeAuthBtn = document.getElementById("closeAuthBtn");
+const tabLogin = document.getElementById("tabLogin");
+const tabRegister = document.getElementById("tabRegister");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const userProfileMenu = document.getElementById("userProfileMenu");
+const userDropdown = document.getElementById("userDropdown");
 
-const authModal = document.getElementById('authModal');
-const openAuthBtn = document.getElementById('openAuthBtn');
-const closeAuthBtn = document.getElementById('closeAuthBtn');
-const tabLogin = document.getElementById('tabLogin');
-const tabRegister = document.getElementById('tabRegister');
-const loginForm = document.getElementById('loginForm');
-const registerForm = document.getElementById('registerForm');
+openAuthBtn.addEventListener("click", () => authModal.classList.add("active"));
+closeAuthBtn.addEventListener("click", () => authModal.classList.remove("active"));
+authModal.addEventListener("click", (e) => {
+    if (e.target === authModal) authModal.classList.remove("active");
+});
 
-if (openAuthBtn) openAuthBtn.addEventListener('click', () => authModal.classList.add('active'));
-if (closeAuthBtn) closeAuthBtn.addEventListener('click', () => authModal.classList.remove('active'));
-if (authModal) {
-    authModal.addEventListener('click', (e) => {
-        if (e.target === authModal) authModal.classList.remove('active');
-    });
-}
+document.getElementById("spotDetailModal").addEventListener("click", (e) => {
+    if (e.target.id === "spotDetailModal") closeSpotModal();
+});
 
-if (tabLogin && tabRegister) {
-    tabLogin.addEventListener('click', () => {
-        tabLogin.classList.add('active');
-        tabRegister.classList.remove('active');
-        loginForm.style.display = 'block';
-        registerForm.style.display = 'none';
-    });
-    tabRegister.addEventListener('click', () => {
-        tabRegister.classList.add('active');
-        tabLogin.classList.remove('active');
-        registerForm.style.display = 'block';
-        loginForm.style.display = 'none';
-    });
-}
+tabLogin.addEventListener("click", () => {
+    tabLogin.classList.add("active");
+    tabRegister.classList.remove("active");
+    loginForm.style.display = "block";
+    registerForm.style.display = "none";
+});
 
-function togglePasswordVisibility(id, el) {
-    const input = document.getElementById(id);
-    if (!input) return;
-    if (input.type === 'password') {
-        input.type = 'text';
-        el.classList.replace('fa-eye', 'fa-eye-slash');
+tabRegister.addEventListener("click", () => {
+    tabRegister.classList.add("active");
+    tabLogin.classList.remove("active");
+    registerForm.style.display = "block";
+    loginForm.style.display = "none";
+});
+
+function togglePasswordVisibility(inputId, iconEl) {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+        input.type = "text";
+        iconEl.classList.replace("fa-eye", "fa-eye-slash");
     } else {
-        input.type = 'password';
-        el.classList.replace('fa-eye-slash', 'fa-eye');
+        input.type = "password";
+        iconEl.classList.replace("fa-eye-slash", "fa-eye");
     }
 }
 
-function handleAuthSubmit(e, type) {
-    e.preventDefault();
-    let name = "貴賓";
-    if (type === 'login') {
-        const email = document.getElementById('loginEmail').value;
-        name = email.split('@')[0] || "漫旅貴賓";
-    } else {
-        name = document.getElementById('regName').value || "新貴賓";
-    }
-    loginSuccess(name);
+function handleAuthSubmit(event, mode) {
+    event.preventDefault();
+    const displayName = mode === "register"
+        ? (document.getElementById("regName").value.trim() || "新旅客")
+        : (document.getElementById("loginEmail").value.split("@")[0] || "貴賓");
+    completeUserLogin(displayName);
 }
 
 function simulateGuestLogin(name) {
-    loginSuccess(name);
+    completeUserLogin(name);
 }
 
-function loginSuccess(name) {
-    authModal.classList.remove('active');
-    openAuthBtn.style.display = 'none';
-    const userProfileMenu = document.getElementById('userProfileMenu');
-    userProfileMenu.style.display = 'flex';
-    document.getElementById('userNameDisplay').innerText = name;
-    document.getElementById('avatarInitial').innerText = name.charAt(0);
-    showToast(`登入成功！歡迎回來，${name}`);
+function completeUserLogin(name) {
+    authModal.classList.remove("active");
+    openAuthBtn.style.display = "none";
+    userProfileMenu.style.display = "flex";
+    document.getElementById("userNameDisplay").textContent = name;
+    document.getElementById("avatarInitial").textContent = name.charAt(0);
+    sessionStorage.setItem("pocketGuideUser", name);
+    showToast(`歡迎回來，${name}！已開啟雲端同步。`);
 }
 
-const userProfileMenu = document.getElementById('userProfileMenu');
-const userDropdown = document.getElementById('userDropdown');
-if (userProfileMenu && userDropdown) {
-    userProfileMenu.addEventListener('click', (e) => {
-        e.stopPropagation();
-        userDropdown.classList.toggle('active');
-    });
-    document.addEventListener('click', () => userDropdown.classList.remove('active'));
+userProfileMenu.addEventListener("click", (e) => {
+    e.stopPropagation();
+    userDropdown.classList.toggle("active");
+});
+
+document.addEventListener("click", () => {
+    userDropdown.classList.remove("active");
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("pocketGuideUser");
+    userProfileMenu.style.display = "none";
+    openAuthBtn.style.display = "flex";
+    userDropdown.classList.remove("active");
+    showToast("您已安全登出帳號");
+});
+
+document.getElementById("mobileMenuToggle").addEventListener("click", () => {
+    document.getElementById("navCenterMenu").classList.toggle("mobile-open");
+});
+
+function openMyPlanFromMenu(event) {
+    event.preventDefault();
+    userDropdown.classList.remove("active");
+    switchPlannerTab("plan");
 }
 
-const logoutBtn = document.getElementById('logoutBtn');
-if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-        userProfileMenu.style.display = 'none';
-        openAuthBtn.style.display = 'flex';
-        userDropdown.classList.remove('active');
-        showToast('已成功登出帳號');
-    });
+let toastTimer = null;
+function showToast(message) {
+    const toast = document.getElementById("toastNotification");
+    document.getElementById("toastText").textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3200);
 }
 
-// 頁面載入時預先產生一組預設專屬規劃，確保直接切換到「專屬旅遊規劃」分頁也能完整瀏覽
-function openMyPlanFromMenu(e) {
-    if (e) e.preventDefault();
-    const dropdown = document.getElementById('userDropdown');
-    if (dropdown) dropdown.classList.remove('active');
-    switchPlannerTab('plan');
-    const wrapper = document.querySelector('.tab-switcher-wrapper');
-    if (wrapper) {
-        window.scrollTo({ top: wrapper.offsetTop - 80, behavior: 'smooth' });
+// 頁面載入時還原登入狀態與網址參數
+window.addEventListener("DOMContentLoaded", () => {
+    const savedUser = sessionStorage.getItem("pocketGuideUser");
+    if (savedUser) {
+        openAuthBtn.style.display = "none";
+        userProfileMenu.style.display = "flex";
+        document.getElementById("userNameDisplay").textContent = savedUser;
+        document.getElementById("avatarInitial").textContent = savedUser.charAt(0);
     }
-}
 
-window.addEventListener('DOMContentLoaded', () => {
-    const saved = sessionStorage.getItem("userTripSettings");
-    const initialData = saved ? JSON.parse(saved) : {
-        region: '國外旅遊',
-        destination: '日本東京',
-        days: currentDays,
-        startDate: document.getElementById("startDate").value,
-        endDate: document.getElementById("endDate").value,
-        people: '2',
-        budget: '舒適質感 ($15,000 - $35,000)',
-        pace: '悠閒慢節奏',
-        style: '自然景觀',
-        transport: '大眾運輸',
-        specialReq: ''
-    };
-    generatePersonalizedPlan(initialData);
-
-    // 若網址帶有 ?tab=plan 參數，自動切換至「專屬旅遊規劃」分頁
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('tab') === 'plan') {
-        switchPlannerTab('plan');
+    const savedTrip = sessionStorage.getItem("userTripSettings");
+    if (savedTrip) {
+        try {
+            const parsed = JSON.parse(savedTrip);
+            if (parsed.destination) document.getElementById("destination").value = parsed.destination;
+            if (parsed.startDate) document.getElementById("startDate").value = parsed.startDate;
+            if (parsed.endDate) document.getElementById("endDate").value = parsed.endDate;
+            if (parsed.specialReq) document.getElementById("specialReq").value = parsed.specialReq;
+        } catch (e) {}
     }
 });
 </script>
