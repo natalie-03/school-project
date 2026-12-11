@@ -239,7 +239,6 @@ body {
     padding: 5px;
 }
 
-/* 手機展開選單 */
 @media (max-width: 1050px) {
     .nav-center {
         display: none;
@@ -936,6 +935,15 @@ body {
     font-size: 0.88em;
 }
 
+/* 自動偵測提示小字 */
+.auto-detect-hint {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--sage-green);
+    margin-top: 6px;
+}
+
 /* 1. 天數與日期整合區塊 */
 .days-control-wrap {
     background: var(--accent-gold-light);
@@ -1599,7 +1607,7 @@ input:focus, select:focus {
                     <div class="option active" data-value="國內旅遊" onclick="selectOption('regionOptions', this)">
                         <span class="emoji">🏞️</span>
                         <strong>國內旅遊</strong>
-                        <small>探索台灣之美</small>
+                        <small>台灣本島及離島</small>
                     </div>
 
                     <div class="option" data-value="國外旅遊" onclick="selectOption('regionOptions', this)">
@@ -1611,7 +1619,8 @@ input:focus, select:focus {
 
                 <div class="form-group">
                     <label for="destination">預計前往的目的地<span class="required-badge">（必填）</span></label>
-                    <input id="destination" type="text" required placeholder="例如：日本東京、台灣花蓮">
+                    <input id="destination" type="text" required placeholder="例如：日本東京、京都、北海道、台灣花蓮" oninput="autoDetectRegionByDestination(this.value)">
+                    <span class="auto-detect-hint" id="regionAutoHint">💡 輸入地點後將自動為您切換「國內／國外」設定</span>
                 </div>
             </div>
 
@@ -1783,7 +1792,7 @@ input:focus, select:focus {
         <div class="two-col-grid" style="margin-bottom: 32px;">
             <!-- 推薦航班 -->
             <section class="panel" style="margin-bottom: 0;">
-                <h3><i class="fas fa-plane-departure"></i> 推薦的航班 / 交通</h3>
+                <h3 id="flightPanelTitle"><i class="fas fa-plane-departure"></i> 推薦的航班 / 交通</h3>
                 <div class="booking-card" id="flightBookingCard">
                     <span class="booked-ribbon"><i class="fas fa-check-circle"></i> 已預訂</span>
                     <div id="recommendedFlightInfo">
@@ -1814,7 +1823,7 @@ input:focus, select:focus {
         <section class="panel">
             <h3><i class="fas fa-route"></i> 每日詳細行程安排規劃表</h3>
             <p style="text-align: center; color: var(--sage-green); font-size: 0.9rem; margin-top: -14px; margin-bottom: 22px;">
-                💡 包含機場接駁、每日飯店往返動線與詳細路線；點擊「景點」或「美食」可查看簡要介紹與旅客真實評價
+                💡 包含機場／車站接駁、每日飯店往返動線與詳細路線；點擊「景點」或「美食」可查看簡要介紹與旅客真實評價
             </p>
 
             <div class="day-tabs" id="dayTabsContainer">
@@ -1838,13 +1847,8 @@ input:focus, select:focus {
                 <div id="insurancePlanContent" style="font-size: 0.93rem; color: var(--dark-forest); line-height: 1.8;">
                     <!-- JS 動態產生保險建議 -->
                 </div>
-                <div class="ext-link-list">
-                    <a href="https://www.cathay-ins.com.tw/cathayins/personal/travel/" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
-                        <i class="fas fa-external-link-alt"></i> 國泰產險旅平險試算
-                    </a>
-                    <a href="https://www.fubon.com/insurance/b2c/content/travel/index.html" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
-                        <i class="fas fa-external-link-alt"></i> 富邦產險海外旅平險
-                    </a>
+                <div class="ext-link-list" id="insuranceLinksContainer">
+                    <!-- JS 依國內/國外動態產生產險連結 -->
                 </div>
             </section>
 
@@ -1867,7 +1871,7 @@ input:focus, select:focus {
 
         <!-- 7. 機場出入境注意事項（含查證提醒與官方連結） -->
         <section class="panel">
-            <h3><i class="fas fa-passport"></i> 機場出入境注意事項與官方查證</h3>
+            <h3 id="immigrationPanelTitle"><i class="fas fa-passport"></i> 機場出入境注意事項與官方查證</h3>
             <div class="ai-verify-alert">
                 <i class="fas fa-info-circle"></i>
                 <span>⚠️ 重要查證提醒：各國簽證、海關申報與檢疫規定可能隨時調整，出發前請務必點擊下方官方連結進行最終確認。</span>
@@ -1932,7 +1936,7 @@ input:focus, select:focus {
                 <option value="更早">更早</option>
                 <option value="更晚">更晚</option>
             </select>
-            <span>的班機</span>
+            <span>的班機／車次</span>
             <button type="button" class="prompt-apply-btn" onclick="applyFlightPrompt()">套用修改</button>
         </div>
 
@@ -2142,18 +2146,61 @@ function calculateEndDate() {
     document.getElementById("endDate").value = endStr;
 }
 
-// === 2. 選項卡片點擊切換邏輯 ===
+// === 2. 選項卡片點擊切換 & 目的地自動辨識國內/國外 ===
 function selectOption(containerId, element) {
     const container = document.getElementById(containerId);
     container.querySelectorAll('.option').forEach(opt => opt.classList.remove('active'));
     element.classList.add('active');
 }
 
+const taiwanLocationKeywords = [
+    "台灣", "臺灣", "台北", "臺北", "新北", "基隆", "桃園", "新竹", "苗栗",
+    "台中", "臺中", "彰化", "南投", "雲林", "嘉義", "台南", "臺南", "高雄",
+    "屏東", "宜蘭", "花蓮", "台東", "臺東", "澎湖", "金門", "馬祖", "綠島",
+    "蘭嶼", "小琉球", "墾丁", "阿里山", "日月潭", "九份", "淡水", "北投",
+    "陽明山", "清境", "合歡山", "太魯閣", "鹿港", "安平", "旗津", "西子灣",
+    "礁溪", "羅東", "蘇澳", "池上", "關山", "知本", "七星潭", "武陵", "福壽山",
+    "taiwan", "taipei", "taichung", "tainan", "kaohsiung", "hualien", "taitung", "kenting", "penghu", "kinmen"
+];
+
+function detectRegionFromText(destText) {
+    const cleaned = destText.trim().toLowerCase();
+    if (!cleaned) return null;
+    const isTaiwan = taiwanLocationKeywords.some(kw => cleaned.includes(kw.toLowerCase()));
+    return isTaiwan ? "國內旅遊" : "國外旅遊";
+}
+
+function autoDetectRegionByDestination(val) {
+    const detected = detectRegionFromText(val);
+    const hintEl = document.getElementById("regionAutoHint");
+    if (!detected) {
+        if (hintEl) hintEl.textContent = "💡 輸入地點後將自動為您切換「國內／國外」設定";
+        return;
+    }
+
+    const regionContainer = document.getElementById("regionOptions");
+    const targetCard = regionContainer.querySelector(`.option[data-value="${detected}"]`);
+    if (targetCard && !targetCard.classList.contains("active")) {
+        selectOption("regionOptions", targetCard);
+    }
+    if (hintEl) {
+        hintEl.innerHTML = detected === "國內旅遊"
+            ? `✅ 已依地點自動辨識為：<strong>國內旅遊（台灣地區）</strong>`
+            : `✅ 已依地點自動辨識為：<strong>國外旅遊（海外地區）</strong>`;
+    }
+}
+
 // === 3. 開始規劃並切換至「專屬旅遊規劃」分頁（含必填驗證） ===
 function startPlanning() {
-    const region = document.querySelector('#regionOptions .option.active')?.getAttribute('data-value');
     const destinationEl = document.getElementById("destination");
     const destination = destinationEl.value.trim();
+
+    // 送出前再次依據地點自動同步「國內旅遊 / 國外旅遊」
+    if (destination) {
+        autoDetectRegionByDestination(destination);
+    }
+
+    const region = document.querySelector('#regionOptions .option.active')?.getAttribute('data-value');
     const daysEl = document.getElementById("tripDaysInput");
     const days = parseInt(daysEl.value, 10);
     const startDateEl = document.getElementById("startDate");
@@ -2226,7 +2273,7 @@ function startPlanning() {
     };
     sessionStorage.setItem("userTripSettings", JSON.stringify(tripData));
 
-    showToast(`已儲存您的 ${days} 天旅程設定，正在切換至專屬旅遊規劃...`);
+    showToast(`已依「${destination}（${region}）」生成 ${days} 天專屬規劃...`);
     
     setTimeout(() => {
         generatePersonalizedPlan(tripData);
@@ -2235,7 +2282,7 @@ function startPlanning() {
     }, 500);
 }
 
-// === 3.5 專屬旅遊規劃動態資料庫與渲染邏輯 ===
+// === 3.5 專屬旅遊規劃動態資料庫（含完整日本各地區與台灣資料） ===
 let bookingState = { flight: false, hotel: false };
 let activePlanData = null;
 let currentSelectedDay = 1;
@@ -2317,6 +2364,306 @@ const destinationDatabase = {
             }
         }
     },
+    "大阪": {
+        city: "日本大阪",
+        weather: "關西地區白天約 18°C～23°C，早晚約 13°C，氣候宜人。建議攜帶好走的休閒鞋（大阪逛街步數多）與薄長袖外套。",
+        currency: "建議攜帶日圓現鈔（黑門市場與屋台小吃多收現金），藥妝店與百貨可使用信用卡並出示護照享現場退稅。",
+        wifi: "推薦日本 5G eSIM（Docomo / SoftBank 雙網自動切換），在環球影城或地下街排隊時連線也相當流暢。",
+        flights: {
+            budget: { airline: "樂桃航空 MM024", route: "桃園 TPE (09:15) ➔ 關西 KIX (12:55) ｜ 回程 KIX (16:05) ➔ TPE (18:15)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 10,200 / 人" },
+            standard: { airline: "長榮航空 BR132", route: "桃園 TPE (08:30) ➔ 關西 KIX (12:10) ｜ 回程 KIX (13:10) ➔ TPE (15:05)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 14,900 / 人" },
+            luxury: { airline: "星宇航空 JX820", route: "桃園 TPE (07:40) ➔ 關西 KIX (11:15) ｜ 回程 KIX (12:25) ➔ TPE (14:25)", seat: "商務艙（專屬貴賓室與優先行李）", price: "NT$ 36,800 / 人" }
+        },
+        hotels: {
+            budget: { name: "難波大國町日和飯店", area: "地鐵大國町站步行 1 分鐘 / 難波商圈步行 10 分鐘", room: "和洋風舒適雙人房（含免費宵夜茶泡飯）", price: "NT$ 3,200 / 晚" },
+            standard: { name: "十字酒店大阪 (Cross Hotel Osaka)", area: "心齋橋筋與道頓堀固力果跑跑人看板步行 2 分鐘", room: "時尚設計雙床房（獨立浴缸與衛浴）", price: "NT$ 5,600 / 晚" },
+            luxury: { name: "大阪康萊德酒店 (Conrad Osaka)", area: "肥後橋站直通（高空全景視野俯瞰中之島）", room: "豪華天際線景觀客房（含行政酒廊禮遇）", price: "NT$ 17,200 / 晚" }
+        },
+        medical: {
+            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>（可要求英文或中文翻譯協助）。",
+            notes: "大阪市區大型醫院設有國際診療窗口，就診時請攜帶護照與海外突發疾病險英文投保證明，並索取完整收據。",
+            hospitals: [
+                "<strong>大阪市立綜合醫療中心</strong>：大阪市都島區都島本通 2-13-22（地鐵谷町線都島站步行 3 分鐘），24 小時急診中心。",
+                "<strong>住友病院</strong>：大阪市北區中之島 5-3-20（京阪中之島線中之島站步行 3 分鐘），鄰近梅田與難波。"
+            ]
+        },
+        spots: {
+            "道頓堀與心齋橋美食購物巡禮": {
+                category: "購物與美食地標",
+                img: "https://images.unsplash.com/photo-1590559899731-a382839e5549?q=80&w=900&auto=format&fit=crop",
+                desc: "大阪最具代表性的不夜城運河商圈，必拍固力果跑跑人看板，品嚐章魚燒、大阪燒、串炸與金龍拉麵，藥妝與服飾一次購足。",
+                rating: "4.8 ★ (Google 42,100 則評論)",
+                reviews: [
+                    { user: "陳先生 · 1週前", comment: "晚上運河兩岸霓虹燈倒映超美，章魚燒跟一蘭拉麵就在旁邊，逛到半夜都很熱鬧！" },
+                    { user: "林小姐 · 3週前", comment: "心齋橋商店街有遮雨棚，下雨天也完全不影響逛街血拼。" }
+                ]
+            },
+            "大阪城天守閣與西之丸庭園": {
+                category: "歷史文化景點",
+                img: "https://images.unsplash.com/photo-1590253230532-a67f6bc61c9e?q=80&w=900&auto=format&fit=crop",
+                desc: "日本三名城之一，金碧輝煌的天守閣矗立於護城河與巨石城牆之上，登頂展望台可 360 度俯瞰大阪市景。",
+                rating: "4.7 ★ (Google 35,600 則評論)",
+                reviews: [
+                    { user: "黃小姐 · 2週前", comment: "城堡外觀非常氣派，護城河散步很舒服，建議先在網路買好電子門票免排隊。" },
+                    { user: "吳先生 · 1個月前", comment: "天守閣內部展示了豐臣秀吉的歷史文物，很有看頭。" }
+                ]
+            },
+            "黑門市場現烤和牛與海產": {
+                category: "在地特色美食",
+                img: "https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=900&auto=format&fit=crop",
+                desc: "被譽為「大阪人的廚房」，超過 150 家店鋪林立，可現場品嚐炭烤神戶牛串、肥美大干貝、海膽與現切黑鮪魚。",
+                rating: "4.5 ★ (Google 19,800 則評論)",
+                reviews: [
+                    { user: "張先生 · 2週前", comment: "現煎和牛入口即化、肉汁超甜！上午 10 點左右來食材最齊全。" },
+                    { user: "李小姐 · 1個月前", comment: "豆漿跟現剖海膽超新鮮，邊走邊吃非常過癮。" }
+                ]
+            },
+            "阿倍野 HARUKAS 300 高空展望台": {
+                category: "地標景觀景點",
+                img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=900&auto=format&fit=crop",
+                desc: "高達 300 公尺的摩天大樓頂層全落地玻璃展望台，天氣晴朗時可遠眺明石海峽大橋與京都方向，夜景璀璨迷人。",
+                rating: "4.8 ★ (Google 14,500 則評論)",
+                reviews: [
+                    { user: "周小姐 · 1週前", comment: "夕陽西下時的金色大阪無敵美，樓下就是近鐵百貨，吃飯逛街很順路。" },
+                    { user: "王先生 · 3週前", comment: "電梯上升速度超快，58樓空中庭園吹風看夜景非常浪漫。" }
+                ]
+            }
+        }
+    },
+    "京都": {
+        city: "日本京都",
+        weather: "盆地氣候早晚溫差較明顯，白天約 16°C～22°C，清晨與傍晚約 10°C～13°C。建議攜帶輕便防風外套與好穿脫的襪子（部分古蹟需脫鞋入內）。",
+        currency: "京都寺廟參拜門票、御守及公車／小店多數僅收日圓現金，建議隨身備妥充足日圓紙鈔與零錢。",
+        wifi: "推薦日本 5G eSIM，方便隨時使用 Google Maps 查詢京都市營巴士與阪急／京阪電車轉乘。",
+        flights: {
+            budget: { airline: "台灣虎航 IT210（飛關西轉 HARUKA 特急）", route: "桃園 TPE (06:40) ➔ 關西 KIX (10:25) ➔ JR HARUKA 75分鐘直達京都站", seat: "經濟艙＋JR 關西機場特快車票", price: "NT$ 11,200 / 人" },
+            standard: { airline: "中華航空 CI156（飛關西轉 HARUKA 特急）", route: "桃園 TPE (08:10) ➔ 關西 KIX (11:50) ➔ JR HARUKA 直達京都車站", seat: "經濟艙（含 23kg 行李）＋HARUKA 指定席", price: "NT$ 15,800 / 人" },
+            luxury: { airline: "星宇航空 JX820（含機場專車直達京都飯店）", route: "桃園 TPE (07:40) ➔ 關西 KIX (11:15) ➔ 專屬商旅車直達京都下榻處", seat: "商務艙＋專車禮賓接送", price: "NT$ 39,500 / 人" }
+        },
+        hotels: {
+            budget: { name: "京都四條烏丸相鐵 Fresa Inn", area: "地鐵四條站／阪急烏丸站步行 2 分鐘（近錦市場）", room: "和風現代雙人房（含免費咖啡吧）", price: "NT$ 3,500 / 晚" },
+            standard: { name: "京都十字飯店 (Cross Hotel Kyoto)", area: "河原町三條核心地段（步行至鴨川 2 分鐘、祇園 7 分鐘）", room: "京町家風格舒適雙床房", price: "NT$ 6,400 / 晚" },
+            luxury: { name: "京都麗思卡爾頓酒店 (The Ritz-Carlton Kyoto)", area: "鴨川二條大橋畔（坐擁東山連峰絕景）", room: "鴨川河景尊榮客房（含精緻日式早餐）", price: "NT$ 24,000 / 晚" }
+        },
+        medical: {
+            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
+            notes: "京都市區公車班次多但上下班時段易塞車，緊急就醫建議直接搭乘計程車前往大型綜合醫院，並保留收據申請海外醫療險理賠。",
+            hospitals: [
+                "<strong>京都市立病院</strong>：京都市中京區壬生東高田町 1-2（阪急西院站步行 10 分鐘），設有急診與多專科門診。",
+                "<strong>日本紅十字會京都第一紅十字醫院</strong>：京都市東山區本町 15-749（京阪東福寺站步行 3 分鐘），鄰近清水寺與伏見稻荷。"
+            ]
+        },
+        spots: {
+            "清水寺與二年坂・三年坂古街散步": {
+                category: "世界遺產古蹟",
+                img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=900&auto=format&fit=crop",
+                desc: "懸空木造「清水舞台」俯瞰京都市景與四季山林，沿著石板坡道二年坂、三年坂漫步，兩旁盡是百年町家茶屋與伴手禮店。",
+                rating: "4.8 ★ (Google 45,200 則評論)",
+                reviews: [
+                    { user: "林小姐 · 1週前", comment: "清晨 7 點多來人很少，陽光灑在清水舞台上美得像畫，走下來順便喝杯宇治抹茶！" },
+                    { user: "陳先生 · 2週前", comment: "二年坂的星巴克町家店非常有特色，穿和服在這一帶拍照超級出片。" }
+                ]
+            },
+            "伏見稻荷大社千本鳥居": {
+                category: "歷史文化景點",
+                img: "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?q=80&w=900&auto=format&fit=crop",
+                desc: "延綿山頭的數千座朱紅色鳥居隧道震撼無比，是祈求商業繁盛與旅途平安的總本宮，沿途還有可愛的狐狸繪馬。",
+                rating: "4.8 ★ (Google 49,800 則評論)",
+                reviews: [
+                    { user: "王小姐 · 2週前", comment: "往山上多走 15 分鐘過了奧社奉拜所後人少很多，可以拍到完全無人的千本鳥居！" },
+                    { user: "吳先生 · 1個月前", comment: "JR 稻荷站一出來就到門口，交通超級方便。" }
+                ]
+            },
+            "錦市場京料理與抹茶甜點探索": {
+                category: "在地特色美食",
+                img: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?q=80&w=900&auto=format&fit=crop",
+                desc: "擁有四百年歷史的「京都廚房」，品嚐京漬物、現煎高湯玉子燒、豆乳甜甜圈、鮮烤海產與濃郁宇治抹茶冰淇淋。",
+                rating: "4.5 ★ (Google 24,300 則評論)",
+                reviews: [
+                    { user: "張小姐 · 1週前", comment: "玉子燒跟史努比茶屋太可愛了，注意市場內要站在店家指定區域吃完再走喔！" },
+                    { user: "李先生 · 3週前", comment: "就在四條河原町旁邊，逛完街順便來吃午餐剛剛好。" }
+                ]
+            },
+            "嵐山竹林小徑與渡月橋": {
+                category: "自然景觀景點",
+                img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=900&auto=format&fit=crop",
+                desc: "漫步在高聳入雲的翠綠竹林步道聆聽風吹竹葉聲，隨後前往渡月橋欣賞保津川山水美景，並品嚐在地湯豆腐料理。",
+                rating: "4.7 ★ (Google 33,100 則評論)",
+                reviews: [
+                    { user: "蔡先生 · 2週前", comment: "竹林光影非常迷人，推薦搭乘嵐山小火車順遊保津川峽谷。" },
+                    { user: "鄭小姐 · 1個月前", comment: "渡月橋旁的 % Arabica 咖啡配山景超級愜意！" }
+                ]
+            }
+        }
+    },
+    "北海道": {
+        city: "日本北海道（札幌・小樽）",
+        weather: "氣候涼爽乾燥，白天約 10°C～18°C，夜晚較冷約 4°C～10°C（冬季需備羽絨衣與防滑雪靴）。建議採洋蔥式保暖穿搭並加強保濕。",
+        currency: "札幌市區與百貨刷卡便利，但小樽運河周邊小店、二條市場海鮮攤與部分拉麵店需準備日圓現鈔。",
+        wifi: "北海道幅員遼闊，強烈建議選擇 Docomo 基地台覆蓋率最高的 5G eSIM，郊區自駕或搭 JR 訊號最穩定。",
+        flights: {
+            budget: { airline: "酷航 TR892 / 台灣虎航 IT234", route: "桃園 TPE (06:20) ➔ 新千歲 CTS (11:05) ｜ 回程 CTS (12:05) ➔ TPE (15:35)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 13,500 / 人" },
+            standard: { airline: "長榮航空 BR116", route: "桃園 TPE (09:30) ➔ 新千歲 CTS (14:05) ｜ 回程 CTS (15:20) ➔ TPE (19:00)", seat: "經濟艙（含 2 件 23kg 行李與機上餐）", price: "NT$ 18,900 / 人" },
+            luxury: { airline: "星宇航空 JX850", route: "桃園 TPE (09:25) ➔ 新千歲 CTS (14:00) ｜ 回程 CTS (15:15) ➔ TPE (18:55)", seat: "商務艙（專屬貴賓室與優先登機）", price: "NT$ 43,000 / 人" }
+        },
+        hotels: {
+            budget: { name: "札幌站前 Richmond 飯店", area: "JR 札幌站南口步行 7 分鐘 / 地鐵大通站步行 5 分鐘", room: "舒適雙人房（含加濕空氣清淨機）", price: "NT$ 3,600 / 晚" },
+            standard: { name: "JR 東日本札幌 METS 飯店", area: "JR 札幌站北口步行 2 分鐘（新千歲機場快線直達）", room: "高級雙床房（獨立衛浴與泡澡浴缸）", price: "NT$ 5,900 / 晚" },
+            luxury: { name: "小樽銀鱗莊 / 札幌 JR Tower 日航酒店", area: "JR 札幌站直通高空景觀飯店（含天然溫泉 SPA）", room: "高樓層全景雙床套房（含北海道鮮乳早餐）", price: "NT$ 15,800 / 晚" }
+        },
+        medical: {
+            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
+            notes: "北海道冬季路面易結冰濕滑，行走請放慢腳步；若感不適請攜帶護照與海外突發疾病險證明前往札幌市區大型醫院。",
+            hospitals: [
+                "<strong>札幌市立病院</strong>：札幌市中央區北 11 條西 13 丁目（JR 桑園站步行 3 分鐘），北海道核心急診醫療機構。",
+                "<strong>NTT 東日本札幌醫院</strong>：札幌市中央區南 1 條西 15 丁目（地鐵西 18 丁目站步行 3 分鐘）。"
+            ]
+        },
+        spots: {
+            "小樽運河浪漫漫步與堺町通甜點": {
+                category: "經典浪漫景點",
+                img: "https://images.unsplash.com/photo-1542640244-7e672d6cef4e?q=80&w=900&auto=format&fit=crop",
+                desc: "紅磚倉庫群沿著靜謐運河排列，傍晚煤氣燈亮起極具異國風情；一旁的堺町通聚集北一硝子玻璃館、八音盒堂與 LeTAO 雙層起司蛋糕。",
+                rating: "4.8 ★ (Google 28,900 則評論)",
+                reviews: [
+                    { user: "陳小姐 · 1週前", comment: "傍晚藍調時刻的小樽運河真的超級浪漫！LeTAO 總店的現做起司蛋糕必吃。" },
+                    { user: "林先生 · 3週前", comment: "從札幌搭 JR 只要 35 分鐘，沿途海岸線風景也很美。" }
+                ]
+            },
+            "札幌二條市場帝王蟹海鮮丼": {
+                category: "在地特色美食",
+                img: "https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=900&auto=format&fit=crop",
+                desc: "擁有百年歷史的札幌海鮮市場，滿載北海道直送毛蟹、帝王蟹腳、厚切干貝、甜蝦與爆量鮭魚卵丼飯。",
+                rating: "4.6 ★ (Google 13,400 則評論)",
+                reviews: [
+                    { user: "王先生 · 2週前", comment: "海膽跟鮭魚卵鮮甜到不行，現蒸帝王蟹腳肉質飽滿超滿足！" },
+                    { user: "黃小姐 · 1個月前", comment: "離大通公園跟狸小路很近，當早午餐吃最棒。" }
+                ]
+            },
+            "札幌大通公園與狸小路商店街": {
+                category: "城市漫遊與購物",
+                img: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?q=80&w=900&auto=format&fit=crop",
+                desc: "橫貫札幌市中心的綠意大道與電視塔地標，步行即可抵達擁有百年歷史、全天候有頂棚的狸小路商店街與札幌湯咖哩名店。",
+                rating: "4.7 ★ (Google 22,500 則評論)",
+                reviews: [
+                    { user: "吳小姐 · 1週前", comment: "大通公園的烤玉米超甜！晚上去狸小路吃湯咖哩跟買伴手禮超方便。" },
+                    { user: "張先生 · 2週前", comment: "街道寬敞整潔，散步起來非常舒服。" }
+                ]
+            }
+        }
+    },
+    "沖繩": {
+        city: "日本沖繩（那霸）",
+        weather: "亞熱帶海島氣候，白天約 23°C～29°C，海風徐徐、紫外線較強。建議穿著輕便透氣夏裝，攜帶防曬乳、太陽眼鏡與薄防風外套。",
+        currency: "那霸市區與大型商場可刷卡，但沖繩北部海邊咖啡廳、古宇利島蝦蝦飯餐車與部分停車場僅收日圓現金。",
+        wifi: "推薦日本 5G eSIM，若規劃自駕前往北部美麗海水族館或古宇利島，導航連線穩定且省電。",
+        flights: {
+            budget: { airline: "台灣虎航 IT230", route: "桃園 TPE (06:50) ➔ 那霸 OKA (09:20) ｜ 回程 OKA (10:10) ➔ TPE (10:50)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 8,900 / 人" },
+            standard: { airline: "長榮航空 BR112 / 星宇航空 JX870", route: "桃園 TPE (08:35) ➔ 那霸 OKA (11:10) ｜ 回程 OKA (12:20) ➔ TPE (12:55)", seat: "經濟艙（含 23kg 行李與機上餐）", price: "NT$ 12,800 / 人" },
+            luxury: { airline: "星宇航空 JX870（商務艙）", route: "桃園 TPE (09:15) ➔ 那霸 OKA (11:50) ｜ 回程 OKA (13:05) ➔ TPE (13:40)", seat: "商務艙（專屬貴賓室與優先禮遇）", price: "NT$ 28,500 / 人" }
+        },
+        hotels: {
+            budget: { name: "那霸國際通 JR 九州 Blossom 飯店", area: "單軌電車美榮橋站步行 5 分鐘 / 國際通步行 1 分鐘", room: "南國陽光雙人房（大面落地窗設計）", price: "NT$ 3,300 / 晚" },
+            standard: { name: "沖繩嘉新酒店 (Hotel Collective)", area: "那霸國際通正中心（設有無邊際戶外泳池與三溫暖）", room: "豪華雙床客房（含沖繩特色自助早餐）", price: "NT$ 5,600 / 晚" },
+            luxury: { name: "沖繩海麗客蘭尼度假酒店 (Halekulani Okinawa)", area: "恩納村海岸線（坐擁翡翠藍私人沙灘）", room: "全海景尊榮露台套房（含雙人早餐）", price: "NT$ 19,800 / 晚" }
+        },
+        medical: {
+            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
+            notes: "從事浮潛、潛水等水上活動請留意防曬與安全指引；就醫時請攜帶護照與海外突發疾病險證明。",
+            hospitals: [
+                "<strong>沖繩縣立南部醫療中心</strong>：沖繩縣島尻郡南風原町新川 118-1（距離那霸市區車程約 12 分鐘），設有 24 小時急診。",
+                "<strong>那霸市立醫院</strong>：沖繩縣那霸市古島 2-31-1（單軌電車市立病院前站直通），交通極為便利。"
+            ]
+        },
+        spots: {
+            "沖繩美麗海水族館與翡翠海灘": {
+                category: "親子與海洋景點",
+                img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=900&auto=format&fit=crop",
+                desc: "擁有世界級巨型水槽「黑潮之海」，可近距離欣賞巨大鯨鯊與鬼蝠魟悠游，館外緊鄰潔白細緻的翡翠海灘與伊江島海景。",
+                rating: "4.8 ★ (Google 39,500 則評論)",
+                reviews: [
+                    { user: "林小姐 · 1週前", comment: "站在黑潮之海大水槽前看鯨鯊游過去真的超級感動！下午 3 點還有餵食解說。" },
+                    { user: "陳先生 · 2週前", comment: "園區很大很適合帶小孩散步，旁邊的海豚劇場免費又精彩。" }
+                ]
+            },
+            "那霸國際通屋台村與石垣牛燒肉": {
+                category: "在地特色美食",
+                img: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop",
+                desc: "沖繩最熱鬧的 1.6 公里大道，白天品嚐 Blue Seal 冰淇淋與豬肉蛋飯糰，晚上大啖炭火石垣牛燒肉與阿古豬涮涮鍋。",
+                rating: "4.7 ★ (Google 27,800 則評論)",
+                reviews: [
+                    { user: "王先生 · 2週前", comment: "石垣牛油脂分布超美、入口即化！國際通伴手禮店紅芋塔一次買齊。" },
+                    { user: "張小姐 · 3週前", comment: "屋台村很有沖繩熱情氣氛，邊吃串燒邊聽三線琴演奏超放鬆。" }
+                ]
+            },
+            "古宇利島跨海大橋與蝦蝦飯": {
+                category: "海島景觀與美食",
+                img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop",
+                desc: "筆直跨越漸層「古宇利藍」大海的絕美跨海大橋，登島後必吃人氣蒜香奶油蝦蝦飯，並造訪心形岩海灘。",
+                rating: "4.8 ★ (Google 18,600 則評論)",
+                reviews: [
+                    { user: "吳小姐 · 1週前", comment: "開車過橋時兩邊海水藍得像寶石一樣！蒜香蝦蝦飯配海景無敵。" },
+                    { user: "黃先生 · 1個月前", comment: "建議中午左右光線最亮時來，海水顏色層次最分明。" }
+                ]
+            }
+        }
+    },
+    "福岡": {
+        city: "日本福岡（九州）",
+        weather: "氣候溫和舒適，白天約 18°C～23°C，早晚微涼約 13°C。福岡機場距離市區僅 10 分鐘車程，非常適合輕鬆慢旅。",
+        currency: "博多車站與天神百貨刷卡便利，但中洲屋台路邊攤與太宰府表參道小吃建議準備日圓現鈔。",
+        wifi: "推薦日本 5G eSIM，無論在博多市區或搭乘由布院之森前往九州近郊皆連線順暢。",
+        flights: {
+            budget: { airline: "台灣虎航 IT240", route: "桃園 TPE (06:45) ➔ 福岡 FUK (10:00) ｜ 回程 FUK (10:55) ➔ TPE (12:30)", seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 9,600 / 人" },
+            standard: { airline: "長榮航空 BR106 / 星宇航空 JX840", route: "桃園 TPE (08:10) ➔ 福岡 FUK (11:20) ｜ 回程 FUK (12:20) ➔ TPE (13:50)", seat: "經濟艙（含 23kg 行李與機上餐）", price: "NT$ 13,800 / 人" },
+            luxury: { airline: "星宇航空 JX840（商務艙）", route: "桃園 TPE (10:30) ➔ 福岡 FUK (13:45) ｜ 回程 FUK (14:55) ➔ TPE (16:30)", seat: "商務艙（專屬貴賓室與優先登機）", price: "NT$ 31,500 / 人" }
+        },
+        hotels: {
+            budget: { name: "博多站筑紫口 Forza 飯店", area: "JR 博多站筑紫口步行 1 分鐘（機場地鐵 2 站直達）", room: "精緻雙人房（附按摩枕與免費咖啡）", price: "NT$ 3,100 / 晚" },
+            standard: { name: "福岡天神光芒飯店 (Candeo Hotels)", area: "西鐵福岡天神站步行 5 分鐘（頂樓附設露天展望大浴場）", room: "景觀舒適雙床房", price: "NT$ 5,200 / 晚" },
+            luxury: { name: "福岡麗思卡爾頓酒店 (The Ritz-Carlton Fukuoka)", area: "天神大名花園城高樓層（俯瞰博多灣）", room: "博多灣海景尊榮客房（含精緻早餐）", price: "NT$ 18,800 / 晚" }
+        },
+        medical: {
+            emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>。",
+            notes: "福岡市區交通密集、計程車車程短，就醫請攜帶護照與海外突發疾病險證明。",
+            hospitals: [
+                "<strong>九州大學病院</strong>：福岡市東區馬出 3-1-1（地鐵馬出九大病院前站直通），九州頂級綜合醫療中心。",
+                "<strong>福岡山王病院</strong>：福岡市早良區百道濱 3-6-45（鄰近福岡塔），設有國際醫療支援窗口。"
+            ]
+        },
+        spots: {
+            "太宰府天滿宮與表參道梅枝餅": {
+                category: "歷史文化景點",
+                img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=900&auto=format&fit=crop",
+                desc: "日本全國天滿宮總本宮，供奉學問之神菅原道真；表參道兩旁有隈研吾設計的木條星巴克，必吃現烤熱騰騰紅豆梅枝餅。",
+                rating: "4.8 ★ (Google 25,400 則評論)",
+                reviews: [
+                    { user: "陳小姐 · 1週前", comment: "表參道氛圍超棒，現烤梅枝餅外酥內軟不甜膩，一定要摸摸御神牛祈福！" },
+                    { user: "林先生 · 3週前", comment: "從天神搭西鐵電車直達只要半小時，非常輕鬆的半日遊。" }
+                ]
+            },
+            "中洲屋台街豚骨拉麵與串燒": {
+                category: "在地特色美食",
+                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=900&auto=format&fit=crop",
+                desc: "那珂川河畔一整排極具特色的日式路邊攤屋台，品嚐濃郁博多豚骨拉麵、明太子玉子燒、關東煮與炭火烤雞串。",
+                rating: "4.6 ★ (Google 14,200 則評論)",
+                reviews: [
+                    { user: "王先生 · 2週前", comment: "坐在屋台裡跟老闆和旁邊旅客一起吃拉麵喝生啤，是福岡最難忘的體驗！" },
+                    { user: "張小姐 · 1個月前", comment: "明太子玉子燒超級好吃，晚上河邊微風吹來很舒服。" }
+                ]
+            },
+            "博多運河城與天神商圈購物": {
+                category: "購物與美食地標",
+                img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=900&auto=format&fit=crop",
+                desc: "集結購物中心、拉麵競技場、音樂噴泉水舞秀與各大藥妝品牌的複合式地標，一路延伸至天神地下街非常好逛。",
+                rating: "4.6 ★ (Google 28,900 則評論)",
+                reviews: [
+                    { user: "吳小姐 · 1週前", comment: "整點的水舞秀很精彩，五樓拉麵競技場可以一次吃到九州各地名店。" },
+                    { user: "黃先生 · 2週前", comment: "動線集中又好買，從博多站散步過來只要 10 分鐘。" }
+                ]
+            }
+        }
+    },
     "台灣花蓮": {
         city: "台灣花蓮",
         weather: "白天約 22°C～27°C，夜晚約 18°C～21°C，山區與海邊風稍大，午後偶有短暫陣雨。建議穿著透氣棉質上衣，隨身攜帶薄外套與防曬用品。",
@@ -2380,29 +2727,89 @@ const destinationDatabase = {
                     { user: "何小姐 · 3週前", comment: "陽光灑在湖面上像一幅油畫，記得噴防蚊液再進去散步。" },
                     { user: "高先生 · 1個月前", comment: "上午光線順光最好拍，園區平緩好走，適合全家大小。" }
                 ]
-            },
-            "公正包子與廟口紅茶早午餐": {
-                category: "在地特色美食",
-                img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?q=80&w=900&auto=format&fit=crop",
-                desc: "花蓮市區經典古早味組合，皮厚Q彈多汁的小籠包搭配鋼管流出的古早味紅茶與台式馬卡龍。",
-                rating: "4.5 ★ (Google 18,900 則評論)",
-                reviews: [
-                    { user: "謝先生 · 1週前", comment: "蒸餃跟小籠包現蒸出爐超香，搭配紅茶杏仁茶就是完美早餐。" },
-                    { user: "羅小姐 · 2週前", comment: "外帶速度很快，價格親民實惠，每次來花蓮必報到。" }
-                ]
             }
         }
     }
 };
 
+function isJapanDestination(destName) {
+    const kw = ["日本", "東京", "大阪", "京都", "北海道", "札幌", "小樽", "函館", "富良野", "美瑛", "沖繩", "那霸", "石垣", "宮古", "福岡", "九州", "熊本", "由布院", "湯布院", "別府", "長崎", "鹿兒島", "名古屋", "奈良", "神戶", "箱根", "富士山", "河口湖", "輕井澤", "橫濱", "廣島", "仙台", "青森", "金澤", "合掌村", "白川鄉", "高山", "japan", "tokyo", "osaka", "kyoto", "hokkaido", "okinawa", "fukuoka", "nagoya"];
+    const lower = destName.toLowerCase();
+    return kw.some(k => lower.includes(k));
+}
+
 function getDestinationConfig(destName, region) {
-    if (destName.includes("東京") || destName.toLowerCase().includes("tokyo")) {
-        return destinationDatabase["東京"];
-    }
-    if (destName.includes("花蓮")) {
-        return destinationDatabase["台灣花蓮"];
-    }
+    const lower = destName.toLowerCase();
+    if (destName.includes("東京") || lower.includes("tokyo")) return destinationDatabase["東京"];
+    if (destName.includes("大阪") || lower.includes("osaka")) return destinationDatabase["大阪"];
+    if (destName.includes("京都") || lower.includes("kyoto")) return destinationDatabase["京都"];
+    if (destName.includes("北海道") || destName.includes("札幌") || destName.includes("小樽") || destName.includes("函館") || lower.includes("hokkaido")) return destinationDatabase["北海道"];
+    if (destName.includes("沖繩") || destName.includes("那霸") || lower.includes("okinawa")) return destinationDatabase["沖繩"];
+    if (destName.includes("福岡") || destName.includes("九州") || destName.includes("由布院") || lower.includes("fukuoka")) return destinationDatabase["福岡"];
+    if (destName.includes("花蓮")) return destinationDatabase["台灣花蓮"];
+
     const isDomestic = region === "國內旅遊";
+    const isJapanOther = !isDomestic && isJapanDestination(destName);
+
+    if (isJapanOther) {
+        return {
+            city: destName,
+            weather: `${destName}白天約 16°C～22°C，早晚溫差較大，建議採洋蔥式穿搭並攜帶折疊晴雨傘與好走的步行鞋。`,
+            currency: "建議在台灣先兌換適量日圓現鈔（約每人每日 ¥8,000～¥12,000），便利商店與車站可使用 Suica / ICOCA 交通卡感應消費。",
+            wifi: "推薦提前購買日本 5G 雙電信（SoftBank / Docomo）eSIM，搭乘 JR 與地鐵查詢轉乘時刻最穩定。",
+            flights: {
+                budget: { airline: "台灣虎航 / 樂桃航空直飛日本", route: `桃園 TPE ➔ ${destName}鄰近國際機場（早去午回時段）`, seat: "經濟艙（含 20kg 託運行李）", price: "NT$ 11,500 / 人" },
+                standard: { airline: "長榮航空 / 中華航空直飛班機", route: `桃園 TPE (08:40) ➔ ${destName}鄰近機場 ｜ 含 JR 特急接駁`, seat: "經濟艙（含 23kg 託運行李與機上餐）", price: "NT$ 15,800 / 人" },
+                luxury: { airline: "星宇航空 / 日本航空商務艙", route: `桃園 TPE VIP 登機 ➔ ${destName} 專車接送至下榻旅館`, seat: "商務艙（含機場貴賓室禮遇）", price: "NT$ 38,000 / 人" }
+            },
+            hotels: {
+                budget: { name: `${destName}站前相鐵 Fresa Inn / 商務旅店`, area: `JR ${destName}站步行 4 分鐘（交通樞紐旁）`, room: "精緻雙人房（含免費備品吧與 Wi-Fi）", price: "NT$ 3,300 / 晚" },
+                standard: { name: `${destName}大和魯內 / 日和質感飯店`, area: `${destName}市中心商圈核心地段`, room: "舒適雙床房（獨立衛浴乾濕分離）", price: "NT$ 5,600 / 晚" },
+                luxury: { name: `${destName}日式溫泉懷石頂級旅館`, area: `${destName}精華景觀溫泉區（附車站接駁）`, room: "露天風呂付和洋式套房（一泊二食）", price: "NT$ 16,800 / 晚" }
+            },
+            medical: {
+                emergency: "日本緊急救援：救護車／火警請撥 <strong>119</strong>，警察局請撥 <strong>110</strong>（可要求英文或中文翻譯協助）。",
+                notes: "日本醫療費用較高且多數診所採預約制，就醫時請務必攜帶護照與海外突發疾病醫療險英文投保證明，並索取詳細診斷書與收據。",
+                hospitals: [
+                    `<strong>${destName}市立綜合醫院</strong>：位於${destName}市中心醫療園區，設有 24 小時急診與多專科門診。`,
+                    `<strong>${destName}赤十字醫院</strong>：鄰近主要 JR 車站商圈，提供緊急醫療諮詢服務。`
+                ]
+            },
+            spots: {
+                [`${destName}百年神社與歷史老街漫步`]: {
+                    category: "歷史文化景點",
+                    img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=900&auto=format&fit=crop",
+                    desc: `走訪${destName}最具代表性的古蹟神社與保存完好的江戶風情老街，品嚐現烤仙貝與宇治抹茶小點。`,
+                    rating: "4.8 ★ (旅客高分推薦)",
+                    reviews: [
+                        { user: "林旅客 · 1週前", comment: "古色古香的街道非常適合散步拍照，老街里的和菓子店超好吃！" },
+                        { user: "陳旅客 · 3週前", comment: "交通標示清楚，上午前往人潮適中、氣氛非常清幽。" }
+                    ]
+                },
+                [`${destName}在地市場海鮮丼與和牛料理`]: {
+                    category: "在地特色美食",
+                    img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=900&auto=format&fit=crop",
+                    desc: `深入${destName}人氣美食街區，品嚐產地直送的新鮮生魚片丼飯、炭火燒肉與職人手打拉麵。`,
+                    rating: "4.7 ★ (在地饕客必推)",
+                    reviews: [
+                        { user: "王旅客 · 2週前", comment: "海鮮新鮮度滿分，價格比大都市更實惠，老闆也非常親切！" },
+                        { user: "張旅客 · 1個月前", comment: "餐點份量十足，非常推薦午餐時段來品嚐。" }
+                    ]
+                },
+                [`${destName}四季庭園與展望台夜景`]: {
+                    category: "自然與景觀景點",
+                    img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=900&auto=format&fit=crop",
+                    desc: `欣賞${destName}四季分明的山水庭園景致，傍晚登上高處展望台俯瞰整座城市的燈火美景。`,
+                    rating: "4.8 ★ (療癒系首選)",
+                    reviews: [
+                        { user: "吳旅客 · 2週前", comment: "黃昏到入夜的景色變化超級美，吹著晚風非常愜意。" },
+                        { user: "黃旅客 · 1個月前", comment: "園區規劃平緩好走，拍照角度很多。" }
+                    ]
+                }
+            }
+        };
+    }
+
     return {
         city: destName,
         weather: isDomestic
@@ -2426,10 +2833,10 @@ function getDestinationConfig(destName, region) {
         },
         medical: {
             emergency: isDomestic
-                ? "緊急救援電話：救護車／火警 <strong>119</strong>，報警 <strong>110</strong>。"
+                ? "台灣緊急救援電話：救護車／火警 <strong>119</strong>，報警 <strong>110</strong>。"
                 : "請記下當地緊急救護專線，並儲存駐外辦事處 24 小時急難救助電話。",
             notes: isDomestic
-                ? "請隨身攜帶健保卡與個人常備藥品（暈車藥、腸胃藥、防蚊液）。"
+                ? "請隨身攜帶<strong>健保卡</strong>與個人常備藥品（暈車藥、腸胃藥、防蚊液）。"
                 : "海外就醫費用較高，請務必攜帶英文投保證明，就醫後保留完整診斷證明與收據正本。",
             hospitals: [
                 `<strong>${destName}市立綜合醫院</strong>：位於${destName}市中心醫療園區，設有 24 小時急診與多科門診。`,
@@ -2483,6 +2890,7 @@ function generatePersonalizedPlan(tripData) {
     const flight = config.flights[tier];
     const hotel = config.hotels[tier];
     const spotKeys = Object.keys(config.spots);
+    const isDomestic = tripData.region === "國內旅遊";
 
     // 1. 條件摘要標籤
     const badgesEl = document.getElementById("planSummaryBadges");
@@ -2496,7 +2904,11 @@ function generatePersonalizedPlan(tripData) {
         ${tripData.specialReq ? `<span class="summary-badge"><i class="fas fa-heart"></i> 需求：${tripData.specialReq}</span>` : ''}
     `;
 
-    // 2. 推薦航班與住宿
+    // 2. 推薦航班 / 國內交通與住宿
+    document.getElementById("flightPanelTitle").innerHTML = isDomestic
+        ? `<i class="fas fa-train"></i> 推薦的國內交通 / 航班`
+        : `<i class="fas fa-plane-departure"></i> 推薦的國際航班`;
+
     document.getElementById("recommendedFlightInfo").innerHTML = `
         <h4 style="font-size:1.08rem; color:var(--dark-forest); margin-bottom:8px;">${flight.airline}</h4>
         <p style="font-size:0.9rem; color:var(--sage-green); margin-bottom:6px;"><i class="fas fa-route"></i> ${flight.route}</p>
@@ -2574,9 +2986,9 @@ function generatePersonalizedPlan(tripData) {
             items.push({
                 time: "17:30 - 19:30",
                 type: "返程接駁",
-                title: `返回飯店領取行李 ➔ 前往機場／車站賦歸`,
+                title: `返回飯店領取行李 ➔ 前往${isDomestic ? '車站／機場' : '國際機場'}賦歸`,
                 desc: `整理戰利品與伴手禮，預留充裕時間辦理退房與報到手續，帶著滿滿回憶平安返家。`,
-                transport: `搭乘${tripData.transport}前往機場／車站，建議提前 2 小時抵達。`,
+                transport: `搭乘${tripData.transport}前往${isDomestic ? '車站／機場，建議提前 40～60 分鐘抵達' : '機場，建議提前 2.5 小時抵達辦理登機與退稅'}。`,
                 clickable: false
             });
         } else {
@@ -2599,21 +3011,34 @@ function generatePersonalizedPlan(tripData) {
     renderDayTimeline(1);
     syncAiPromptSelectors();
 
-    // 4. 保險與醫療
-    const isDomestic = tripData.region === "國內旅遊";
+    // 4. 保險與按鈕依「國內 / 國外」自動切換
     document.getElementById("insurancePlanContent").innerHTML = isDomestic
-        ? `<p>✅ <strong>建議投保：國內旅遊平安險（${tripData.days} 日期）</strong></p>
+        ? `<p>✅ <strong>建議投保：國內旅遊平安險（${tripData.days} 日期 · 台灣地區適用）</strong></p>
            <ul style="margin-left: 20px; margin-top: 6px;">
              <li>意外身故及失能保障：建議 300 萬～500 萬元</li>
              <li>意外傷害醫療實支實付：建議 30 萬元以上</li>
-             <li>若含山林健行或水上活動，建議加選「特定活動綜合保險」。</li>
+             <li>若含山林健行、浮潛或水上活動，建議加選「特定活動綜合保險」。</li>
            </ul>`
-        : `<p>✅ <strong>建議投保：海外旅遊平安險＋不便險（${tripData.days} 日期）</strong></p>
+        : `<p>✅ <strong>建議投保：海外旅遊平安險＋不便險（${tripData.days} 日期 · ${tripData.destination}適用）</strong></p>
            <ul style="margin-left: 20px; margin-top: 6px;">
              <li>意外身故及失能保障：建議 1,000 萬～1,500 萬元</li>
              <li><strong>海外突發疾病醫療（含門診/急診/住院）</strong>：建議 100 萬元以上（美日歐建議 150 萬）</li>
              <li>旅遊不便險：涵蓋班機延誤 4 小時以上理賠、行李延誤與遺失保障。</li>
            </ul>`;
+
+    document.getElementById("insuranceLinksContainer").innerHTML = isDomestic
+        ? `<a href="https://www.cathay-ins.com.tw/cathayins/personal/travel/" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+               <i class="fas fa-external-link-alt"></i> 國泰產險國內旅平險試算
+           </a>
+           <a href="https://www.fubon.com/insurance/b2c/content/travel/index.html" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+               <i class="fas fa-external-link-alt"></i> 富邦產險國內旅平險試算
+           </a>`
+        : `<a href="https://www.cathay-ins.com.tw/cathayins/personal/travel/" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+               <i class="fas fa-external-link-alt"></i> 國泰產險海外旅平險試算
+           </a>
+           <a href="https://www.fubon.com/insurance/b2c/content/travel/index.html" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+               <i class="fas fa-external-link-alt"></i> 富邦產險海外旅平險試算
+           </a>`;
 
     document.getElementById("medicalInfoContent").innerHTML = `
         <p style="margin-bottom: 10px;">${config.medical.emergency}</p>
@@ -2628,12 +3053,12 @@ function generatePersonalizedPlan(tripData) {
 
     // 5. 行前須知與行李清單
     const basePackItems = [
-        isDomestic ? "身分證、健保卡、駕照" : "有效護照（效期6個月以上）、簽證/入境QR Code",
+        isDomestic ? "身分證、健保卡、駕照" : "有效護照（效期6個月以上）、入境申報 QR Code",
         "手機充電器、行動電源（隨身攜帶勿託運）",
         `換洗衣物（建議 ${Math.min(tripData.days + 1, 7)} 套）與薄外套`,
         "個人常備藥品（腸胃藥、止痛藥、暈車藥、OK繃）",
         "折疊晴雨傘、防曬乳與保濕用品",
-        isDomestic ? "悠遊卡 / 一卡通與適量現金" : "外幣現鈔、海外高回饋信用卡、萬用轉接頭"
+        isDomestic ? "悠遊卡 / 一卡通與適量新台幣現金" : "外幣現鈔、海外高回饋信用卡、萬用轉接頭"
     ];
 
     document.getElementById("preTripContent").innerHTML = `
@@ -2665,14 +3090,18 @@ function generatePersonalizedPlan(tripData) {
         </div>
     `;
 
-    // 6. 出入境注意事項
+    // 6. 出入境 / 國內搭乘注意事項
+    document.getElementById("immigrationPanelTitle").innerHTML = isDomestic
+        ? `<i class="fas fa-id-card"></i> 國內搭機／乘船與安全注意事項`
+        : `<i class="fas fa-passport"></i> 機場出入境注意事項與官方查證`;
+
     document.getElementById("immigrationContent").innerHTML = isDomestic
         ? `<ul style="margin-left: 20px;">
-             <li>搭乘國內線班機或船舶請務必攜帶<strong>國民身分證正本</strong>（兒童請帶戶口名簿或健保卡），並於起飛前 40～60 分鐘抵達櫃檯報到。</li>
-             <li>行動電源、打火機（每人限隨身攜帶 1 個）嚴禁放入託運行李；農特產與液體伴手禮請妥善包裝防漏。</li>
+             <li><strong>證件查驗：</strong>搭乘國內線班機或離島交通船請務必攜帶<strong>國民身分證正本</strong>（兒童請帶戶口名簿或健保卡），並於起飛／開船前 40～60 分鐘抵達櫃檯報到。</li>
+             <li><strong>隨身與託運規範：</strong>行動電源、備用鋰電池及打火機（每人限隨身攜帶 1 個）嚴禁放入託運行李；農特產與液體伴手禮請妥善包裝防漏。</li>
            </ul>`
         : `<ul style="margin-left: 20px;">
-             <li><strong>證照效期：</strong>請確認護照有效期限距離返國日仍有 <strong>6 個月以上</strong>，並提前完成目的地線上入境申報（如 Visit Japan Web、韓國 K-ETA / Q-Code 等）。</li>
+             <li><strong>證照效期：</strong>請確認護照有效期限距離返國日仍有 <strong>6 個月以上</strong>，並提前完成目的地線上入境申報（如日本 Visit Japan Web、韓國 K-ETA / Q-Code 等）。</li>
              <li><strong>隨身液體規範：</strong>隨身登機液體、噴霧及膠狀物品單瓶不得超過 <strong>100ml</strong>，且須統一裝入 1 公升透明夾鏈袋內；行動電源與鋰電池僅可隨身攜帶，嚴禁託運。</li>
              <li><strong>海關與檢疫規定：</strong>出入境攜帶現金超額（如台幣 10 萬元、外幣等值 1 萬美元以上）須主動申報；<strong>嚴禁攜帶任何肉類製品、生鮮蔬果與未檢疫動植物產品</strong>入境台灣，違者最高可處新台幣 100 萬元罰鍰。</li>
            </ul>`;
@@ -2822,12 +3251,13 @@ function syncAiPromptSelectors() {
 function applyFlightPrompt() {
     if (!activePlanData) return;
     const pref = document.getElementById("promptFlightTime").value;
-    appendChatMessage("user", `請幫我推薦時間${pref}的班機`);
+    appendChatMessage("user", `請幫我推薦時間${pref}的班機／車次`);
 
     const dest = activePlanData.tripData.destination;
+    const isDom = activePlanData.tripData.region === "國內旅遊";
     const newFlight = pref === "更早"
-        ? { airline: "早鳥精選班次（清晨出發）", route: `出發地 (06:45) ➔ ${dest} (09:30) ｜ 回程 (14:10) ➔ 出發地 (17:00)`, seat: "經濟艙（含 23kg 託運行李）", price: "NT$ 14,200 / 人" }
-        : { airline: "悠閒午去晚回精選班次", route: `出發地 (13:20) ➔ ${dest} (16:15) ｜ 回程 (20:30) ➔ 出發地 (23:15)`, seat: "經濟艙（含 23kg 託運行李）", price: "NT$ 15,100 / 人" };
+        ? { airline: isDom ? "早鳥首發班次（清晨出發）" : "早鳥精選直飛班次（清晨出發）", route: `出發地 (06:45) ➔ ${dest} (09:30) ｜ 回程 (14:10) ➔ 出發地 (17:00)`, seat: isDom ? "標準對號座" : "經濟艙（含 23kg 託運行李）", price: isDom ? "NT$ 1,750 / 人" : "NT$ 14,200 / 人" }
+        : { airline: isDom ? "悠閒午去晚回精選班次" : "悠閒午去晚回精選班次", route: `出發地 (13:20) ➔ ${dest} (16:15) ｜ 回程 (20:30) ➔ 出發地 (23:15)`, seat: isDom ? "標準對號座" : "經濟艙（含 23kg 託運行李）", price: isDom ? "NT$ 1,880 / 人" : "NT$ 15,100 / 人" };
 
     document.getElementById("recommendedFlightInfo").innerHTML = `
         <h4 style="font-size:1.08rem; color:var(--dark-forest); margin-bottom:8px;">${newFlight.airline}</h4>
@@ -2835,7 +3265,7 @@ function applyFlightPrompt() {
         <p style="font-size:0.88rem; color:var(--dark-forest); margin-bottom:8px;"><i class="fas fa-chair"></i> ${newFlight.seat}</p>
         <div style="font-size:1.1rem; font-weight:bold; color:var(--accent-gold);">${newFlight.price}</div>
     `;
-    appendChatMessage("ai", `已為您更新為<strong>時間${pref}</strong>的推薦航班！您可以直接在上方「推薦的航班 / 交通」卡片查看新時段。`);
+    appendChatMessage("ai", `已為您更新為<strong>時間${pref}</strong>的推薦班次！您可以直接在上方卡片查看新時段。`);
 }
 
 function applyMealPrompt() {
@@ -2847,7 +3277,7 @@ function applyMealPrompt() {
     appendChatMessage("user", `將第 ${day} 天的${mealType}改成「${cuisine}」料理`);
 
     const schedule = activePlanData.dailySchedules[day];
-    let targetIdx = 2; // 預設午餐位置
+    let targetIdx = 2;
     if (mealType === "早餐") targetIdx = 0;
     if (mealType === "晚餐") targetIdx = schedule.length - 1;
 
@@ -3008,7 +3438,7 @@ function showToast(message) {
     }, 3200);
 }
 
-// 頁面載入時還原登入狀態與網址參數
+// 頁面載入時還原登入狀態與上次設定
 window.addEventListener("DOMContentLoaded", () => {
     const savedUser = sessionStorage.getItem("pocketGuideUser");
     if (savedUser) {
@@ -3022,7 +3452,10 @@ window.addEventListener("DOMContentLoaded", () => {
     if (savedTrip) {
         try {
             const parsed = JSON.parse(savedTrip);
-            if (parsed.destination) document.getElementById("destination").value = parsed.destination;
+            if (parsed.destination) {
+                document.getElementById("destination").value = parsed.destination;
+                autoDetectRegionByDestination(parsed.destination);
+            }
             if (parsed.startDate) document.getElementById("startDate").value = parsed.startDate;
             if (parsed.endDate) document.getElementById("endDate").value = parsed.endDate;
             if (parsed.specialReq) document.getElementById("specialReq").value = parsed.specialReq;
