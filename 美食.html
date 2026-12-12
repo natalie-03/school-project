@@ -328,7 +328,7 @@
             margin: 14px auto 0;
         }
 
-        /* === 殿堂級必嚐美饌圖鑑（雜誌雙欄大圖設計） === */
+        /* === 殿堂級必嚐美饌圖鑑 === */
         .signature-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -445,7 +445,7 @@
             padding: 12px 16px;
             font-size: 0.85rem;
             color: var(--dark-forest);
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
@@ -456,13 +456,35 @@
             margin-right: 5px;
         }
 
+        .dish-slot-picker {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .dish-slot-picker select {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            font-family: var(--font-kai);
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .dish-slot-picker select:focus {
+            border-color: var(--accent-gold);
+        }
+
         .dish-actions-row {
             display: flex;
             gap: 12px;
         }
 
         .btn-detail {
-            flex: 0.8;
+            flex: 0.72;
             background: transparent;
             color: var(--sage-green);
             border: 1px solid var(--border-color);
@@ -481,7 +503,7 @@
         }
 
         .btn-sync-food {
-            flex: 1.2;
+            flex: 1.28;
             background: var(--dark-forest);
             color: #ffffff;
             border: 1px solid var(--dark-forest);
@@ -508,7 +530,7 @@
             color: #ffffff;
         }
 
-        /* === 私房街區 × 在地餐桌禮儀（雙欄精品禮賓指南） === */
+        /* === 私房街區 × 在地餐桌禮儀 === */
         .concierge-grid {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
@@ -652,7 +674,7 @@
         }
 
         .modal-img-banner {
-            height: 280px;
+            height: 260px;
             position: relative;
         }
 
@@ -677,7 +699,7 @@
         }
 
         .modal-content-body {
-            padding: 28px 32px;
+            padding: 26px 32px;
         }
 
         /* === 頁尾 === */
@@ -722,11 +744,11 @@
             position: fixed;
             bottom: 26px;
             right: 26px;
-            padding: 13px 22px;
+            padding: 14px 22px;
             background: var(--dark-forest);
             color: var(--off-white);
             border-radius: 10px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
             transform: translateY(180%);
             transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 3000;
@@ -742,11 +764,6 @@
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 960px) {
@@ -792,7 +809,7 @@
                 <a href="美食.html" class="active"><i class="fas fa-utensils"></i> 美食 Dining</a>
                 <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
                 <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-                <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+                <a href="chatbot.html?tab=plan" class="nav-btn-ai"><i class="fas fa-concierge-bell"></i> 行程管家</a>
             </div>
         </div>
 
@@ -885,10 +902,16 @@
                 <h3 id="modalDishTitle" style="font-size: 1.5rem; color: var(--dark-forest); margin: 4px 0 2px;"></h3>
                 <div id="modalDishLocal" style="font-size: 0.88rem; color: var(--sage-green); font-style: italic; margin-bottom: 14px;"></div>
                 <p id="modalDishStory" style="font-size: 0.96rem; color: var(--dark-forest); line-height: 1.9; margin-bottom: 18px;"></p>
-                <div style="background: var(--off-white); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; font-size: 0.88rem; line-height: 1.8;">
+                <div style="background: var(--off-white); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; font-size: 0.88rem; line-height: 1.8; margin-bottom: 18px;">
                     <div><i class="fas fa-map-pin" style="color: var(--accent-gold); width: 18px;"></i> <strong>必訪聚落：</strong><span id="modalDishArea"></span></div>
                     <div><i class="fas fa-wine-glass-alt" style="color: var(--accent-gold); width: 18px;"></i> <strong>行家絕配：</strong><span id="modalDishPairing"></span></div>
                     <div><i class="fas fa-tag" style="color: var(--accent-gold); width: 18px;"></i> <strong>參考價位：</strong><span id="modalDishPrice"></span></div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn-detail" style="flex: none; padding: 10px 20px;" onclick="closeDishModal()">關閉</button>
+                    <button type="button" class="btn-sync-food" id="modalSyncBtn" style="flex: none; padding: 10px 22px;">
+                        <i class="fas fa-calendar-check"></i> 加入行程並返回管家
+                    </button>
                 </div>
             </div>
         </div>
@@ -912,7 +935,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle" style="color: var(--accent-gold);"></i>
-        <span id="notificationText">已收入隨行導遊必吃清單</span>
+        <span id="notificationText">已排入行程並返回行程管家...</span>
     </div>
 
     <script>
@@ -932,6 +955,18 @@
             </svg>`;
             imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
+
+        const countryToDefaultCityMap = {
+            taiwan: { cityKey: "台北", fullDest: "台灣台北" },
+            japan: { cityKey: "東京", fullDest: "日本東京" },
+            korea: { cityKey: "首爾", fullDest: "韓國首爾" },
+            thailand: { cityKey: "曼谷", fullDest: "泰國曼谷" },
+            italy: { cityKey: "羅馬", fullDest: "義大利羅馬" },
+            france: { cityKey: "巴黎", fullDest: "法國巴黎" },
+            usa: { cityKey: "紐約", fullDest: "美國紐約" },
+            singapore: { cityKey: "新加坡", fullDest: "新加坡" },
+            spain: { cityKey: "巴塞隆納", fullDest: "西班牙巴塞隆納" }
+        };
 
         const globalGastronomyGuide = {
             "taiwan": {
@@ -962,623 +997,639 @@
                         badge: "世界級匠心名點",
                         price: "NT$ 260 - 420",
                         img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80",
-                        desc: "精準 5 克麵皮與 16 克黑毛豬肉餡揉合十八道細膩摺痕，輕咬即湧出清甜高湯。",
-                        story: "每一顆皆由師傅手工現桿現包，皮薄透光卻能穩穩鎖住老母雞凍高湯。放上湯匙輕咬小口吸吮湯汁，佐以鎮江香醋與嫩薑絲最為優雅。",
-                        area: "台北信義商圈 · 東門永康街",
-                        pairing: "凍頂烏龍熱茶 ＆ 涼拌小黃瓜"
+                        desc: "精準 5 克麵皮與 16 克黑毛豬肉餡揉合十八道細膩摺痕，輕咬即湧出清甜高湯與鮮肉脂香。",
+                        story: "職人現擀薄如蟬翼的外皮，蒸籠掀蓋瞬間白煙氤氳。行家吃法為「一夾、二移、三開窗、四喝湯」，佐以 1:3 比例的鎮江烏醋與細薑絲。",
+                        area: "信義商圈 · 東門永康商圈",
+                        pairing: "熱東方美人茶 · 涼拌雲耳"
                     },
                     {
-                        name: "古早味手切滷肉飯",
-                        localName: "Braised Pork Rice",
-                        badge: "台灣靈魂國飯",
-                        price: "NT$ 65 - 140",
+                        name: "府城現燙溫體牛肉湯",
+                        localName: "Tainan Fresh Beef Soup",
+                        badge: "台南晨曦限定美味",
+                        price: "NT$ 150 - 250",
+                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+                        desc: "當日清晨直送的現宰台灣黃牛肉薄片，沖入蔬果牛骨熬製的滾燙高湯，呈現粉嫩如櫻花的鮮甜口感。",
+                        story: "台南善化牧場直送牛肉不經冷凍，保留肌肉纖維的甘甜彈性。上桌後五秒內夾起牛肉品嚐原味最為鮮嫩，再沾取台南甜醬油膏與薑絲。",
+                        area: "台南中西區 · 安平老街周邊",
+                        pairing: "肉燥飯 · 芥蘭炒牛肉"
+                    },
+                    {
+                        name: "炭烤烏魚子與台式酒家宴",
+                        localName: "Roasted Mullet Roe & Taiwanese Banquet",
+                        badge: "米其林星級宴席",
+                        price: "NT$ 880 - 1,680",
                         img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
-                        desc: "嚴選帶皮五花肉手切細丁煸出油脂，佐以紅蔥頭與純釀黑豆醬油滷至膠質黏唇。",
-                        story: "台南派偏甘甜醇厚、北部派講究醬香與紅蔥層次。一碗好滷肉飯的關鍵在於米粒分明飽滿，讓每一粒白米都均勻裹上琥珀色肉汁。",
-                        area: "台南國華街 · 台北寧夏夜市",
-                        pairing: "半熟滷鴨蛋 ＆ 蒜泥白肉"
-                    },
-                    {
-                        name: "黑糖琥珀珍珠鮮奶茶",
-                        localName: "Brown Sugar Boba Milk",
-                        badge: "風靡全球茶飲美學",
-                        price: "NT$ 75 - 110",
-                        img: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=800&q=80",
-                        desc: "手工慢炒黑糖蜜浸潤 Q 彈木薯粉圓，融合台灣高山紅茶與香醇小農鮮乳，層次溫潤。",
-                        story: "台灣茶飲工藝的代表作，選用南投魚池鄉阿薩姆與紅玉紅茶為基底，茶韻厚實回甘，即使無糖或微糖也能展現迷人花果蜜香。",
-                        area: "台中發源地 · 台北大稻埕",
-                        pairing: "現炸九層塔鹽酥雞"
+                        desc: "高粱酒炙燒野生烏魚子外酥內綿，搭配佛跳牆、紅蟳米糕等講究繁複刀工的經典台菜料理。",
+                        story: "源自日治時期大稻埕江山樓酒家菜文化，融合閩南、粵菜與和風擺盤美學，展現台灣宴客料理的細膩底蘊。",
+                        area: "大稻埕迪化街 · 中山區台菜名店",
+                        pairing: "凍頂烏龍茶 · 台灣精釀桂花艾爾"
                     }
                 ],
                 quarters: [
-                    { name: "台北大稻埕與永康街", tag: "百年商埠 · 星級老舖", desc: "紅磚巴洛克街屋裡藏著百年茶行、烏魚子老舖與米其林必比登麵點，適合午後漫步品茗。" },
-                    { name: "台南中西區與國華街", tag: "府城古都 · 小吃殿堂", desc: "清晨六點的溫體牛肉湯、現煎虱目魚肚與百年碗粿，完整保留三百年的飲食生活節奏。" },
-                    { name: "台中公益路與審計新村", tag: "旗艦美學 · 職人烘焙", desc: "以大氣庭園建築聞名的頂級燒肉、鍋物旗艦店與老宿舍改建精品咖啡聚落。" }
+                    { name: "台北大稻埕與永康街", tag: "百年老舖 × 精緻茶館", desc: "匯聚南北貨乾貨老街、米其林推薦牛肉麵與高質感台灣茶沙龍，適合午後漫步尋味。" },
+                    { name: "台南中西區國華街", tag: "府城小吃一級戰區", desc: "從清晨牛肉湯、碗粿到百年青草茶，步行五分鐘即可嚐遍三代傳承的職人手藝。" },
+                    { name: "台中美術館綠園道", tag: "當代風土創意料理", desc: "林蔭大道旁聚集多間結合在地小農食材的私廚與歐陸風格餐酒館。" }
                 ],
                 etiquette: [
-                    { title: "夜市分食與少量多樣哲學", desc: "造訪寧夏或花園夜市時，建議每攤點一份招牌共享，才能一次品嚐十餘種在地老字號。" },
-                    { title: "原葉茶飲的黃金甜度比例", desc: "台灣高山烏龍與紅玉紅茶本身帶有天然蜜香，點選「無糖或一分糖」最能喝出茶葉底蘊。" },
-                    { title: "早市溫體牛的最佳賞味時段", desc: "台南溫體牛肉湯以每日清晨與傍晚屠宰直送最為鮮甜，建議避開正午時段前往。" }
+                    { title: "小籠包品湯比例", desc: "先將小籠包移至湯匙輕咬小口吸吮原湯，再佐以一份醬油配三份烏醋的細薑絲入口。" },
+                    { title: "熱炒與宴席共食文化", desc: "合菜餐桌通常備有公筷母匙，先為同桌長輩夾取主菜再動筷是台灣餐桌的溫暖禮數。" },
+                    { title: "夜市點餐動線訣竅", desc: "熱門老攤多採「內用先找位、外帶排右側」，備妥百元小鈔與環保餐具更顯從容。" }
                 ]
             },
             "japan": {
                 countryName: "日本",
-                eyebrow: "JAPAN · 旬味職人與板前美學",
-                title: "日本旬味職人圖鑑",
-                subtitle: "遵循「不時不食」的四季律動，領略江戶前壽司、懷石料理與 A5 和牛的極致工藝",
+                eyebrow: "JAPAN · 旬味美學與職人一期一會",
+                title: "日本旬味美饌圖鑑",
+                subtitle: "順應春櫻、夏鮎、秋楓、冬蟹的四時更迭，感受板前職人的極致專注",
                 heroImg: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1920&q=80",
-                quote: "日本料理是對季節最虔誠的禮讚。從主廚指尖捏製的赤醋舍利溫度，到石臼慢磨的宇治一番茶，處處展現「一期一會」的款待之心。",
-                flavor: "極致生鮮 · 昆布柴魚高湯 · 霜降和牛",
-                pairing: "純米大吟釀清酒 · 宇治玉露",
-                budget: "¥ 3,500 - 15,000 / 餐",
+                quote: "日本料理的核心在於「旬」與「割主烹從」，不過度雕琢食材原味，而是以精準的刀工、熟成時間與高湯旨味，引出山海最純粹的季節表情。",
+                flavor: "昆布柴魚旨味 · 炭火脂香 · 熟成甘甜",
+                pairing: "純米大吟釀 · 京都宇治煎茶",
+                budget: "NT$ 500 - 2,800 / 餐",
                 dishes: [
                     {
-                        name: "江戶前主廚握壽司 Omakase",
-                        localName: "Edomae Sushi Omakase",
-                        badge: "米其林板前藝術",
-                        price: "¥ 8,000 - 22,000",
-                        img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
-                        desc: "嚴選豐洲市場清晨競標黑鮪魚大腹、北海道馬糞海膽與星鰻，搭配陳年赤醋飯呈現極致鮮甜。",
-                        story: "江戶前壽司講究熟成、昆布漬與煮切醬油調味，無需額外沾醬。主廚依當日漁獲節奏逐貫遞上，建議於壽司上桌後五秒內入口，感受魚脂與微溫醋飯的完美交融。",
-                        area: "東京銀座 · 築地場外市場",
-                        pairing: "獺祭或十四代純米大吟釀"
+                        name: "銀座濃郁雞白湯松露拉麵",
+                        localName: "Ginza Tori Paitan Ramen",
+                        badge: "米其林必比登推薦",
+                        price: "NT$ 420 - 580",
+                        img: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80",
+                        desc: "整隻走地雞慢火熬煮八小時成乳白濃湯，佐以低溫舒肥雞叉燒、季節時蔬與現刨黑松露醬。",
+                        story: "打破傳統豚骨拉麵的厚重印象，湯頭宛如法式濃湯般絲滑醇厚，附上的薑泥與炸洋蔥酥可讓後半段風味層次再升級。",
+                        area: "東京銀座 · 澀谷巷弄",
+                        pairing: "冰鎮生啤酒 · 柚子氣泡飲"
                     },
                     {
-                        name: "A5 黑毛和牛炭火燒肉",
-                        localName: "A5 Wagyu Yakiniku",
-                        badge: "極致大理石霜降",
-                        price: "¥ 6,500 - 14,000",
+                        name: "A5 黑毛和牛炭火燒肉盛合",
+                        localName: "A5 Wagyu Charcoal Yakiniku",
+                        badge: "頂級脂香饗宴",
+                        price: "NT$ 1,800 - 3,200",
                         img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-                        desc: "特選松阪牛與神戶牛沙朗芯、厚切牛舌，以紀州備長炭高溫鎖住豐沛肉汁，入口即化。",
-                        story: "頂級和牛脂肪熔點極低，輕炙表面微焦即可享用。搭配現磨山葵、淡雪鹽或壽喜燒生蛋黃沾醬，能引出截然不同的甘甜層次。",
-                        area: "東京六本木 · 大阪北新地",
-                        pairing: "生啤酒 ＆ 紀州梅酒蘇打"
+                        desc: "嚴選松阪、神戶或宮崎 A5 等級和牛沙朗與厚切牛舌，備長炭高溫鎖住如大理石紋般的豐沛肉汁。",
+                        story: "入口即化的油花帶著淡淡堅果甜香，薄切沙朗單面炙烤五秒後捲起生蛋黃與越光米飯一同享用，是東京夜色最奢華的享受。",
+                        area: "東京新宿 · 大阪難波",
+                        pairing: "山崎威士忌 Highball · 冰梅酒"
                     },
                     {
-                        name: "濃厚豚骨魚介職人拉麵",
-                        localName: "Artisan Tonkotsu Ramen",
-                        badge: "排隊名店指標",
-                        price: "¥ 1,200 - 1,800",
-                        img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
-                        desc: "豚骨與乾物高湯乳化熬煮出絲滑醇厚湯底，搭配低溫舒肥叉燒與流心半熟玉子。",
-                        story: "日本拉麵講究湯頭、著味醬汁（Tare）與自家製麵條的三位一體。從札幌味噌、東京醬油到博多極細豚骨，每座城市都有引以為傲的代表流派。",
-                        area: "東京新宿 · 福岡博多中洲",
-                        pairing: "一口煎餃 ＆ 冰焙茶"
+                        name: "江戶前職人熟成握壽司",
+                        localName: "Edomae Omakase Sushi",
+                        badge: "板前一期一會",
+                        price: "NT$ 1,600 - 4,500",
+                        img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
+                        desc: "赤醋溫熱舍利搭配昆布漬鯛魚、炙燒黑鮪魚大腹與北海道馬糞海膽，由職人刷上煮切醬油直送掌心。",
+                        story: "江戶前壽司講究魚料熟成與醋飯溫度的黃金平衡，每貫壽司上桌後三秒內入口，能感受魚脂在舌尖瞬間化開的震撼。",
+                        area: "築地場外市場 · 銀座板前名店",
+                        pairing: "辛口純米吟釀 · 熱焙茶"
                     },
                     {
-                        name: "宇治手刷濃抹茶與四季和菓子",
-                        localName: "Uji Matcha & Wagashi",
-                        badge: "京都百年茶道美學",
-                        price: "¥ 1,400 - 2,500",
-                        img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80",
-                        desc: "石臼慢磨京都宇治一番茶手刷濃茶，微苦回甘，佐以白豆沙雕琢的四季造型上生菓子。",
-                        story: "茶道美學中先品嚐和菓子的細膩清甜，再飲用現刷宇治抹茶，茶湯的鮮味（Umami）與海苔香氣在口中久久不散。",
-                        area: "京都宇治平等院表參道 · 祇園",
-                        pairing: "季節櫻餅 ＆ 栗子羊羹"
+                        name: "京都祇園季節京懷石御膳",
+                        localName: "Kyoto Seasonal Kaiseki",
+                        badge: "千年古都美學",
+                        price: "NT$ 2,400 - 4,800",
+                        img: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=800&q=80",
+                        desc: "依循先付、椀物、向付、八寸至水物的傳統序曲，將楓葉、竹葉與清水燒器皿化為盤中風景。",
+                        story: "京懷石重視湯頭「一番出汁」的清澈純淨，以利尻昆布與本枯節現刨柴魚片萃取，展現平安京傳承千年的靜謐飲食哲學。",
+                        area: "京都祇園花見小路 · 嵐山",
+                        pairing: "伏見名水清酒 · 宇治玉露"
                     }
                 ],
                 quarters: [
-                    { name: "東京銀座與築地場外市場", tag: "星級板前 · 清晨海味", desc: "銀座匯聚全球最多米其林星級壽司與天婦羅名店，築地則是體驗現剖海膽與玉子燒的活力早市。" },
-                    { name: "京都祇園花見小路與錦市場", tag: "京懷石 · 百年茶屋", desc: "町家木格窗後藏著講究器皿美學的懷石料理，錦市場則被譽為「京都的廚房」，漬物與豆乳甜甜圈極具人氣。" },
-                    { name: "大阪道頓堀與北新地", tag: "天下廚房 · 深夜食堂", desc: "從庶民章魚燒、串炸到北新地高級割烹與河豚料理，展現關西熱情豪邁的飲食文化。" }
+                    { name: "東京銀座與築地場外", tag: "星級板前 × 晨間海鮮", desc: "早晨於築地品嚐現剖海膽丼，夜晚走進銀座隱密大樓內的米其林壽司與天婦羅名店。" },
+                    { name: "京都先斗町與錦市場", tag: "鴨川納涼 × 古都京料理", desc: "沿著鴨川水岸的木造町家林立，從百年湯豆腐、京懷石到宇治抹茶甜點一應俱全。" },
+                    { name: "大阪道頓堀與法善寺橫丁", tag: "天下廚房 × 職人串炸", desc: "熱鬧霓虹背後的石板小巷藏著創業數十年的大阪燒、法善寺串炸與河豚料理老舖。" }
                 ],
                 etiquette: [
-                    { title: "板前壽司避免使用濃烈香水", desc: "品嚐高級壽司與懷石料理時，請避免噴灑香水，以免干擾主廚與鄰座客人對醋飯與魚生香氣的鑑賞。" },
-                    { title: "米其林午間套餐高性價比攻略", desc: "許多東京與京都星級餐廳提供午間限定套餐，內容與晚餐相近但價格僅約三分之一，建議提前一個月預約。" },
-                    { title: "居酒屋的開胃小菜（お通し）文化", desc: "晚間造訪日本居酒屋時，店家會先送上精緻開胃小菜作為座位費，屬於當地正常餐飲禮儀。" }
+                    { title: "握壽司入口方式", desc: "可用手或筷子夾取，蘸醬油時將魚料朝下輕沾即可，避免米飯吸飽醬油散開，並一口完食。" },
+                    { title: "拉麵吸麵聲響", desc: "品嚐拉麵時發出吸麵聲代表對湯頭與麵條的讚賞，也能將熱湯香氣一同帶入口中。" },
+                    { title: "板前禁忌香水", desc: "造訪高階壽司或懷石料理時請避免噴灑濃烈香水，以免干擾食材與高湯細微的香氣。" }
                 ]
             },
             "korea": {
                 countryName: "韓國",
-                eyebrow: "KOREA · 炭火炙香與發酵美學",
-                title: "韓國炭火美饌圖鑑",
-                subtitle: "感受低溫熟成黑毛豬五花的炭火香氣、宮廷人參滋補湯膳與首爾潮流咖啡文化",
+                eyebrow: "KOREA · 炭火豪情與發酵食養",
+                title: "韓國風土美饌圖鑑",
+                subtitle: "從朝鮮宮廷滋補湯膳到首爾街頭熱氣騰騰的炭火烤肉與醬蟹名店",
                 heroImg: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1920&q=80",
-                quote: "韓國餐桌是一場色彩與層次的豐盛交響。從深埋陶甕熟成的百年泡菜，到炭火上滋滋作響的熟成五花肉，展現熱情而溫暖的分享文化。",
-                flavor: "炭火焦香 · 發酵醬韻 · 蒜香麻油",
-                pairing: "冰鎮真露燒酒 · 傳統馬格利米酒",
-                budget: "₩ 18,000 - 45,000 / 餐",
+                quote: "韓國料理以時間醞釀出深邃的醬香——大醬、辣椒醬與泡菜在陶甕中呼吸發酵，遇上熾熱炭火烤肉與人參雞湯的溫潤，交織出熱烈而細膩的餐桌風景。",
+                flavor: "炭火焦香 · 陶甕發酵 · 蒜香麻油",
+                pairing: "傳統生米酒馬格利 · 燒酒",
+                budget: "NT$ 450 - 1,500 / 餐",
                 dishes: [
                     {
                         name: "熟成濟州黑毛豬五花烤肉",
-                        localName: "Aged Jeju Samgyeopsal",
-                        badge: "首爾排隊名店首選",
-                        price: "₩ 18,000 - 28,000",
+                        localName: "Jeju Aged Samgyeopsal",
+                        badge: "首爾排隊名店必點",
+                        price: "NT$ 580 - 850",
                         img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80",
-                        desc: "低溫濕式熟成厚切三層肉，由專人炭火烤至金黃酥脆，包入紫蘇葉、烤蒜片與老泡菜。",
-                        story: "韓國高級烤肉店均採 14 天以上濕式熟成並配備桌邊代烤服務，精準鎖住肉汁。推薦沾取安東粗海鹽或蝦醬，再以新鮮生菜與芝麻葉包裹享用。",
-                        area: "首爾聖水洞 · 弘大 · 狎鷗亭",
-                        pairing: "冰鎮燒酒 ＆ 滾燙大醬湯"
+                        desc: "低溫濕式熟成十四天的厚切黑毛豬五花，由專人代烤至外皮金黃酥脆、內裡多汁彈牙。",
+                        story: "搭配紫蘇葉、生菜、烤泡菜、蒜片與大醬包成一口大小享用，最後再點一份鍋巴炒飯收尾才算完整。",
+                        area: "首爾弘大 · 聖水洞商圈",
+                        pairing: "冰鎮真露燒酒 · 濟州柑橘氣泡酒"
                     },
                     {
-                        name: "全州傳統石鍋五色拌飯",
+                        name: "景福宮百年高麗人參雞湯",
+                        localName: "Ginseng Chicken Soup (Samgyetang)",
+                        badge: "朝鮮宮廷滋補名膳",
+                        price: "NT$ 520 - 680",
+                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+                        desc: "精選童子雞腹中填入糯米、四年根錦山高麗人參、紅棗與栗子，高壓慢燉至骨肉輕撥即離。",
+                        story: "乳白色湯頭溫潤回甘，附贈一小杯人參酒可依喜好倒入湯中提香，並沾取粗鹽與黑胡椒品嚐嫩雞肉。",
+                        area: "景福宮西村 · 明洞老街",
+                        pairing: "隨餐人參酒 · 蘿蔔塊泡菜"
+                    },
+                    {
+                        name: "新沙洞招牌生醃醬油花蟹",
+                        localName: "Ganjang Gejang (Soy Marinated Crab)",
+                        badge: "白飯小偷美譽",
+                        price: "NT$ 1,280 - 1,750",
+                        img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
+                        desc: "嚴選春季飽滿抱卵母梭子蟹，浸漬於數十種蔬果與漢方熬製的秘製醬油中低溫熟成。",
+                        story: "蟹肉呈現如布丁般的透明果凍質感，毫無腥味且鮮甜回甘，將熱騰騰的白飯拌入蟹黃蟹膏蟹殼中堪稱人間絕味。",
+                        area: "江南新沙洞 · 麻浦區名店",
+                        pairing: "韓國傳統清酒 · 鍋巴湯"
+                    },
+                    {
+                        name: "全州傳統石鍋拌飯與韓定食",
                         localName: "Jeonju Dolsot Bibimbap",
-                        badge: "韓國宮廷御膳傳承",
-                        price: "₩ 13,000 - 18,000",
+                        badge: "五色五行美學",
+                        price: "NT$ 380 - 620",
                         img: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=80",
-                        desc: "滾燙花崗岩石鍋鋪滿五色山野菜、牛絞肉與生蛋黃，拌入太陽草辣椒醬結出香脆鍋巴。",
-                        story: "遵循五行五色飲食哲學，上桌後靜待兩分鐘讓鍋底米飯形成金黃鍋巴，再與紫蘇油及醇厚辣椒醬徹底拌勻，香氣撲鼻。",
-                        area: "首爾仁寺洞 · 全州韓屋村",
-                        pairing: "海帶冷湯 ＆ 涼拌黃豆芽"
-                    },
-                    {
-                        name: "宮廷高麗人參糯米雞湯",
-                        localName: "Samgyetang Ginseng Chicken",
-                        badge: "米其林必比登滋補名湯",
-                        price: "₩ 18,000 - 24,000",
-                        img: "https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=800&q=80",
-                        desc: "整隻童子雞腹中填入錦山六年根高麗人參、紅棗、栗子與糯米慢燉，湯頭清甜滋補。",
-                        story: "韓國人講究「以熱治熱」，無論盛夏三伏天或冬日寒流皆愛享用人參雞湯。將隨餐附贈的小杯人參酒倒入熱湯中，更能提升甘醇藥膳香氣。",
-                        area: "首爾景福宮西村 · 三清洞",
-                        pairing: "人參酒 ＆ 爽脆蘿蔔泡菜"
-                    },
-                    {
-                        name: "韓式蜂蜜蒜香酥脆雙拼炸雞",
-                        localName: "Honey Garlic & Yangnyeom Chicken",
-                        badge: "漢江畔靈魂美食",
-                        price: "₩ 21,000 - 25,000",
-                        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
-                        desc: "雙重油炸工藝打造薄脆外皮，裹上蜂蜜蒜香與秘製甜辣醬汁，配酸甜醃蘿蔔解膩。",
-                        story: "韓劇經典「雞啤（Chimaek）」文化代表，酥脆外皮在淋醬後依然保持咔滋口感，最適合傍晚在漢江公園野餐或飯店宵夜享用。",
-                        area: "首爾東大門 · 汝矣島漢江公園",
-                        pairing: "冰涼韓式生啤酒"
+                        desc: "燒得滾燙的花崗岩石鍋鋪上蕨菜、桔梗、黃豆芽、生牛肉與太陽蛋，拌入醇厚太陽草辣椒醬。",
+                        story: "遵循韓國傳統「五方色」飲食哲學，靜待三十秒讓底部形成香脆金黃鍋巴再均勻拌開。",
+                        area: "仁寺洞傳統街 · 三清洞韓屋",
+                        pairing: "松子茶 · 冰鎮水正果"
                     }
                 ],
                 quarters: [
-                    { name: "首爾聖水洞與狎鷗亭羅德奧", tag: "設計咖啡 · 頂級韓牛", desc: "紅磚舊工廠改建的精品烘焙咖啡廳林立，與米其林推薦韓牛烤肉店交織出首爾最時髦的味覺地圖。" },
-                    { name: "首爾鐘路廣藏市場與西村韓屋", tag: "百年市集 · 宮廷御膳", desc: "現煎綠豆煎餅、麻藥紫菜飯捲與景福宮旁的百年人參雞湯老店，完整保留韓國傳統市井溫度。" },
-                    { name: "釜山海雲台與札嘎其海港", tag: "現撈海味 · 豬肉湯飯", desc: "面向蔚藍東海品嚐現撈活章魚、碳烤盲鰻與暖胃醇厚的釜山豬肉湯飯。" }
+                    { name: "首爾益善洞與仁寺洞", tag: "韓屋茶室 × 傳統定食", desc: "百年韓屋群改建而成的精緻餐廳與茶室聚落，能在古色古香木窗旁享用韓定食與年糕甜點。" },
+                    { name: "江南新沙洞與清潭洞", tag: "頂級醬蟹 × 現代韓食", desc: "匯集多間米其林星級現代韓食餐廳與數十年歷史的醬油螃蟹名店。" },
+                    { name: "鐘路廣藏市場", tag: "百年市集 × 庶民美饌", desc: "現磨綠豆煎餅、麻藥紫菜飯捲與生拌牛肉攤位熱氣騰騰，最能感受首爾真實生活溫度。" }
                 ],
                 etiquette: [
-                    { title: "韓式餐桌的扁筷與長柄湯匙禮儀", desc: "在韓國用餐習慣以湯匙舀飯與喝湯，扁筷則專用於夾取小菜與肉類，端起飯碗吃飯反而被視為不禮貌。" },
-                    { title: "小菜（반찬）免費續加與惜食原則", desc: "隨餐附贈的多碟泡菜與涼拌小菜皆可免費續加，建議依食量請店員適量補充，避免浪費。" },
-                    { title: "善用 CatchTable 線上預約排隊名店", desc: "首爾人氣烤肉與咖啡廳多採用 CatchTable 系統候位，提前線上取號可省去現場一小時以上等待。" }
+                    { title: "不端起飯碗就口", desc: "韓國餐桌習慣將金屬飯碗與湯碗置於桌面，以長柄湯匙舀飯喝湯，端起碗反而不合禮儀。" },
+                    { title: "長輩先動匙筷", desc: "同桌有長輩時，需等最年長者拿起湯匙動口後，晚輩才能開始用餐。" },
+                    { title: "小菜免費續加文化", desc: "桌上的泡菜與涼拌小菜（Banchan）吃完皆可請店員免費續加，酌量取用避免浪費。" }
                 ]
             },
             "thailand": {
                 countryName: "泰國",
-                eyebrow: "THAILAND · 南洋香料與宮廷酸辣",
-                title: "泰國香料美饌圖鑑",
-                subtitle: "在香茅、南薑與青檸的芬芳中，領略暹羅宮廷料理與昭披耶河畔的南洋風情",
+                eyebrow: "THAILAND · 暹羅香料與皇家宮廷美學",
+                title: "泰國風土美饌圖鑑",
+                subtitle: "香茅、南薑、卡菲爾萊姆葉與椰漿的華麗二重奏，喚醒熱帶感官記憶",
                 heroImg: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1920&q=80",
-                quote: "泰國料理是一門精妙的味覺平衡藝術，將酸、辣、鹹、甜與草本芬芳揉合得淋漓盡致，每一口都喚醒熱帶陽光的熱情記憶。",
-                flavor: "香茅南薑 · 青檸酸辣 · 頭道椰漿",
-                pairing: "手標泰式冰奶茶 · 香水椰子汁",
-                budget: "฿ 350 - 1,500 / 餐",
+                quote: "泰國料理是一場精密的味覺交響樂——酸、辣、鹹、甜與草本芬芳在石臼現搗的香料醬中達成微妙平衡，既有街頭熱炒的奔放，也有皇家宮廷菜的繁複雕琢。",
+                flavor: "香茅萊姆清香 · 濃郁椰漿 · 魚露鮮鹹",
+                pairing: "手標泰式奶茶 · 香茅斑蘭冰茶",
+                budget: "NT$ 300 - 1,400 / 餐",
                 dishes: [
                     {
-                        name: "皇家大頭蝦冬蔭功酸辣湯",
-                        localName: "Tom Yum Goong",
-                        badge: "世界三大名湯之首",
-                        price: "฿ 320 - 580",
-                        img: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=800&q=80",
-                        desc: "新鮮香茅、南薑、箭葉橙葉與朝天椒熬出紅亮湯底，融入肥美大頭蝦膏，酸香開胃。",
-                        story: "分為加入淡奶或椰奶的濃湯版（Nam Khon）與清澈爽口的清湯版（Nam Sai），肥美河蝦的蝦膏融化在湯中，造就無與倫比的鮮甜厚度。",
-                        area: "曼谷昭披耶河畔 · 暹羅商圈",
-                        pairing: "泰國茉莉香米飯"
-                    },
-                    {
-                        name: "炭火鑊氣大蝦泰式炒河粉",
-                        localName: "Pad Thai Goong Sod",
-                        badge: "米其林必比登經典",
-                        price: "฿ 140 - 280",
+                        name: "昭披耶河畔泰式咖哩螃蟹",
+                        localName: "Poo Pad Pong Karee",
+                        badge: "曼谷經典海鮮名菜",
+                        price: "NT$ 780 - 1,250",
                         img: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80",
-                        desc: "尖竹汶府彈牙米線佐羅望子酸甜醬汁大火快炒，撒上碎花生、韭菜與新鮮青檸汁。",
-                        story: "道地的 Pad Thai 講究高溫快炒出的鍋氣與羅望子果酸平衡，上桌後擠上新鮮青檸汁並拌入桌邊乾辣椒碎，風味層次瞬間躍升。",
-                        area: "曼谷老城區 · 考山路名店",
-                        pairing: "現調羅望子汁 ＆ 泰式奶茶"
+                        desc: "肥美大沙公搭配黃咖哩粉、鮮奶蛋液與紅椒油大火快炒，金黃滑嫩的蛋花裹滿鮮甜蟹肉。",
+                        story: "起源於曼谷華人潮州廚師的創意料理，溫潤不嗆辣的咖哩蛋汁淋在泰國茉莉香米上，讓人忍不住連添兩碗飯。",
+                        area: "曼谷河濱商圈 · 暹羅百麗宮",
+                        pairing: "冰鎮勝獅啤酒 · 椰子冰沙"
                     },
                     {
-                        name: "椰香甜羅勒青咖哩嫩雞",
-                        localName: "Gaeng Keow Wan Gai",
-                        badge: "泰式宮廷香料工藝",
-                        price: "฿ 240 - 420",
-                        img: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80",
-                        desc: "綠辣椒、青檸皮與甜羅勒石臼現搗咖哩醬，與濃醇頭道椰漿慢燉，辣中帶甜香氣迷人。",
-                        story: "正宗泰式咖哩堅持以石臼手工搗碎新鮮香草而非乾燥咖哩粉，加入泰國圓茄與甜羅勒葉，醬汁淋在熱騰騰香米飯上令人欲罷不能。",
-                        area: "曼谷素坤逸通羅區 · 清邁古城",
-                        pairing: "香酥印度抓餅 Roti"
+                        name: "皇家冬蔭功酸辣大頭蝦湯",
+                        localName: "Tom Yum Goong",
+                        badge: "世界三大名湯",
+                        price: "NT$ 420 - 650",
+                        img: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=800&q=80",
+                        desc: "新鮮香茅、南薑、檸檬葉與朝天椒熬出紅亮湯底，加入飽滿大頭蝦膏與淡奶增添絲滑層次。",
+                        story: "蝦頭中濃郁的橙紅蝦膏融入酸辣湯汁，入口先是萊姆的清新果酸，隨後湧上溫暖香料尾韻。",
+                        area: "曼谷老城區 · 素坤逸路名店",
+                        pairing: "香蘭葉包雞 · 泰式奶茶"
                     },
                     {
-                        name: "水仙芒金黃椰漿糯米飯",
-                        localName: "Khao Niao Mamuang",
-                        badge: "南洋殿堂級甜點",
-                        price: "฿ 150 - 240",
+                        name: "百年老舖船麵與炭烤豬頸肉",
+                        localName: "Boat Noodles & Grilled Pork Neck",
+                        badge: "米其林必比登街頭魂",
+                        price: "NT$ 220 - 380",
+                        img: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=800&q=80",
+                        desc: "八角、肉桂與豬骨慢熬的深褐色濃郁藥膳湯底，搭配彈牙細河粉與焦香軟嫩的炭烤松阪豬。",
+                        story: "昔日水上市場船夫在搖晃小船上盛裝的小碗麵食，濃縮了整鍋精華，佐以魚露、花生碎與炸豬皮更添酥脆。",
+                        area: "勝利紀念碑 · 吞武里老街",
+                        pairing: "洛神花冰飲 · 炸豬皮"
+                    },
+                    {
+                        name: "曼谷金枕頭芒果糯米飯",
+                        localName: "Mango Sticky Rice (Khao Niao Mamuang)",
+                        badge: "熱帶皇室甜點",
+                        price: "NT$ 180 - 280",
                         img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-                        desc: "當季完熟甜美水仙芒果，搭配斑蘭葉蒸煮的鹹甜椰漿糯米與酥脆綠豆仁。",
-                        story: "選用泰國北部清萊長糯米以斑蘭葉蒸熟，吸飽微鹹椰漿後與冰涼香甜的金黃芒果同食，鹹甜交織出南洋午後最療癒的滋味。",
-                        area: "曼谷通羅百年老店 · 恰圖恰",
-                        pairing: "現剖冰鎮香水椰子"
+                        desc: "清萊長糯米以斑蘭葉與椰漿蒸煮至晶瑩飽滿，搭配現切香甜金枕頭芒果與微鹹椰奶醬。",
+                        story: "灑上金黃酥脆的烤綠豆仁，椰漿的微鹹恰好襯托出芒果的極致蜜甜，是曼谷午後最療癒的收尾。",
+                        area: "通羅區老字號 · 暹羅天地",
+                        pairing: "熱茉莉花茶 · 冰泰式咖啡"
                     }
                 ],
                 quarters: [
-                    { name: "曼谷昭披耶河畔與老城區", tag: "皇宮夜景 · 米其林河畔", desc: "黃昏時分坐在鄭王廟對岸的河畔露台餐廳，在金色夕陽與微風中品嚐精緻皇家泰菜。" },
-                    { name: "曼谷耀華力路唐人街", tag: "米其林街頭 · 炭烤海鮮", desc: "霓虹閃爍的百年美食街，聚集多家榮獲米其林必比登的炭烤大頭蝦、胡椒豬雜湯與燕窩老店。" },
-                    { name: "清邁古城與寧曼路", tag: "泰北山城 · 咖哩金麵", desc: "步調悠閒的蘭納古都，必嚐濃郁醇厚的清邁咖哩金麵（Khao Soi）與森林系手沖咖啡館。" }
+                    { name: "曼谷唐人街耀華力路", tag: "百年潮泰融合 × 夜市燈火", desc: "夜幕低垂後化身為霓虹美食長廊，炭烤海鮮、魚翅燕窩老舖與米其林街頭小店比鄰而居。" },
+                    { name: "通羅與伊卡邁區 (Thonglor)", tag: "當代精緻泰菜 × 設計餐酒", desc: "曼谷最具品味的潮流生活圈，聚集多間主廚主理的創新泰式料理與精品咖啡館。" },
+                    { name: "昭披耶河畔老城區", tag: "鄭王廟夜景 × 河岸盛宴", desc: "坐在河畔露台眺望對岸鄭王廟金色尖塔點燈，細品經典宮廷泰式料理。" }
                 ],
                 etiquette: [
-                    { title: "泰式餐桌的「湯匙為主、叉子為輔」", desc: "在泰國用餐時右手持湯匙進食，左手持叉子將食物輕推入湯匙中，通常不直接以叉子送入口中。" },
-                    { title: "高空景觀餐廳（Sky Bar）服裝禮儀", desc: "曼谷河畔與高空景觀餐廳多要求 Smart Casual 穿著，男士請避免穿著無袖背心、短褲或拖鞋。" },
-                    { title: "香料辣度客製化溝通密語", desc: "若不嗜辣，點餐時可向服務人員說「Mai Phet（不辣）」或「Phet Nit Noi（微辣）」，依然保有完整香料芬芳。" }
+                    { title: "湯匙為主、叉子為輔", desc: "泰式正餐以右手持湯匙進食，左手拿叉子將食物輕推入湯匙中，叉子不直接送入口中。" },
+                    { title: "辣度客製密語", desc: "點餐時可說「Mai Phet（不辣）」或「Phet Nit Noi（微辣）」，尊重當地現搗香料的真實風味。" },
+                    { title: "共享點餐原則", desc: "泰菜講究酸辣鹹甜互補，點一道咖哩、一道清炒時蔬與一碗清湯最能平衡味蕾。" }
                 ]
             },
             "italy": {
                 countryName: "義大利",
-                eyebrow: "ITALY · 地中海慢食與麥香工藝",
+                eyebrow: "ITALY · 地中海陽光與慢食哲學",
                 title: "義大利風土美饌圖鑑",
-                subtitle: "漫步托斯卡納陽光與千年古城石板路，品嚐火山石窯披薩、手工義麵與醇厚佳釀",
-                heroImg: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1920&q=80",
-                quote: "義大利美食是對土地與家族記憶的深情告白。無須繁複醬汁掩蓋，僅以初榨橄欖油、熟成帕瑪森起司與陽光番茄，便成就永恆經典。",
-                flavor: "初榨橄欖油 · 熟成乾酪 · 麥香麵心",
-                pairing: "托斯卡納 Chianti 紅酒 · Espresso",
-                budget: "€ 22 - 55 / 餐",
+                subtitle: "從托斯卡納橄欖園到拿坡里火山窯烤，體驗崇尚風土原味的「慢食運動」発源地",
+                heroImg: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80",
+                quote: "義大利料理沒有統一的國菜，只有二十個大區各自驕傲的風土記憶——北部濃郁的奶油松露、中部粗獷的炭烤牛排，以及南部陽光飽滿的聖馬札諾番茄。",
+                flavor: "特級初榨橄欖油 · 陳年巴薩米克醋 · 麥香",
+                pairing: "托斯卡納奇揚第紅酒 · 義式濃縮咖啡",
+                budget: "NT$ 750 - 2,600 / 餐",
                 dishes: [
                     {
-                        name: "拿坡里火山石窯瑪格麗特披薩",
-                        localName: "Pizza Margherita Verace",
-                        badge: "聯合國非物質文化遺產",
-                        price: "€ 10 - 16",
-                        img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80",
-                        desc: "長時低溫發酵麵糰於 485°C 火山石窯烘烤 90 秒，鋪滿水牛莫札瑞拉起司與聖馬札諾番茄。",
-                        story: "1889 年為致敬瑪格麗特王后而創，紅番茄、白水牛起司與綠羅勒葉象徵義大利國旗。正統拿坡里披薩邊緣蓬鬆帶豹紋焦斑，中心柔軟多汁。",
-                        area: "拿坡里老城百年老店 · 羅馬",
-                        pairing: "南義氣泡酒 Prosecco"
-                    },
-                    {
-                        name: "羅馬傳統風乾豬頰培根蛋黃麵",
-                        localName: "Spaghetti alla Carbonara",
-                        badge: "羅馬四大經典義麵之首",
-                        price: "€ 14 - 20",
-                        img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80",
-                        desc: "絕不加鮮奶油的正統古法，僅以熟成羊奶起司、新鮮蛋黃、黑胡椒與酥脆風乾豬頰肉乳化拌勻。",
-                        story: "運用煮麵水澱粉與蛋黃在餘溫中乳化成絲絨般金黃醬汁，搭配羅馬 Pecorino Romano 羊奶起司的鹹香與 Guanciale 豬頰肉的油脂香氣。",
-                        area: "羅馬特拉斯提弗列區 · 萬神殿",
-                        pairing: "拉齊奧 Frascati 干白酒"
-                    },
-                    {
-                        name: "威尼斯手指餅乾馬斯卡彭提拉米蘇",
-                        localName: "Tiramisù Classico",
-                        badge: "義式甜點靈魂代表",
-                        price: "€ 7 - 12",
-                        img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
-                        desc: "浸潤現萃義式濃縮咖啡與瑪薩拉甜酒的手指餅乾，層層疊入綿密馬斯卡彭乳酪慕斯。",
-                        story: "「Tiramisù」在義大利文中意為「帶我走」，微苦可可粉、濃郁咖啡酒香與輕盈如雲朵的馬斯卡彭起司達到完美平衡。",
-                        area: "威尼斯 · 特雷維索發源地",
-                        pairing: "義式濃縮咖啡 Espresso"
-                    },
-                    {
-                        name: "佛羅倫斯西西里開心果手工冰淇淋",
-                        localName: "Gelato Artigianale",
-                        badge: "天然低脂慢速攪打",
-                        price: "€ 4 - 7",
-                        img: "https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=800&q=80",
-                        desc: "嚴選西西里島埃特納火山綠開心果與皮埃蒙特榛果每日現做，質地絲滑濃郁不甜膩。",
-                        story: "正統手工 Gelato 空氣含量低、乳脂較美式冰淇淋更清爽，能更直接傳遞堅果與當季水果的天然原味。",
+                        name: "佛羅倫斯丁骨牛排炭火饗宴",
+                        localName: "Bistecca alla Fiorentina",
+                        badge: "托斯卡納傳奇名菜",
+                        price: "NT$ 1,900 - 3,200",
+                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+                        desc: "厚達三指幅的契安尼娜白牛丁骨，僅以橡木炭火炙烤至外焦內紅，淋上托斯卡納初榨橄欖油與海鹽。",
+                        story: "正統佛羅倫斯牛排堅持三分熟度以保留菲力與紐約客雙重肉汁，不加多餘醬汁，純粹展現牛肉與木炭的原始香氣。",
                         area: "佛羅倫斯聖母百花大教堂周邊",
-                        pairing: "現烤脆皮甜筒 ＆ 鮮奶油"
+                        pairing: "經典奇揚第紅酒 (Chianti Classico)"
+                    },
+                    {
+                        name: "羅馬經典佩科里諾黑胡椒培根麵",
+                        localName: "Spaghetti alla Carbonara",
+                        badge: "永恆之城靈魂麵食",
+                        price: "NT$ 580 - 780",
+                        img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80",
+                        desc: "嚴選風乾豬頰肉 (Guanciale)、羅馬羊奶起司、新鮮蛋黃與現磨黑胡椒乳化成金黃絲絨醬汁。",
+                        story: "正宗羅馬做法絕不添加鮮奶油，全憑主廚精準掌控餘溫，讓蛋黃與起司在手工粗麵條上化為濃郁金黃包覆。",
+                        area: "羅馬特拉斯提弗列區",
+                        pairing: "弗拉斯卡蒂白葡萄酒"
+                    },
+                    {
+                        name: "拿坡里窯烤瑪格麗特披薩",
+                        localName: "Pizza Napoletana Margherita",
+                        badge: "聯合國非物質文化遺產",
+                        price: "NT$ 420 - 580",
+                        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
+                        desc: "低溫發酵麵團鋪上維蘇威火山番茄泥、水牛莫札瑞拉起司與羅勒葉，於 485 度柴火磚窯 90 秒烤成。",
+                        story: "餅皮邊緣鼓起帶著豹紋焦香，中心柔軟濕潤，紅、白、綠三色象徵義大利國旗的純粹優雅。",
+                        area: "拿坡里老城區 · 米蘭運河區",
+                        pairing: "南義氣泡酒 · 冰鎮檸檬酒"
+                    },
+                    {
+                        name: "帕爾瑪陳年火腿與布拉塔起司",
+                        localName: "Prosciutto di Parma & Burrata",
+                        badge: "北義匠心冷盤",
+                        price: "NT$ 550 - 820",
+                        img: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80",
+                        desc: "風乾二十四個月的粉紅帕爾瑪生火腿，搭配切開即湧出絲滑奶芯的普利亞新鮮布拉塔起司。",
+                        story: "火腿的鹹香油脂與起司的清甜乳香在口中交融，佐以無花果或手工義式脆餅，是開啟義式晚宴的最佳序曲。",
+                        area: "波隆那美食谷 · 米蘭布雷拉區",
+                        pairing: "普羅賽克氣泡酒 (Prosecco)"
                     }
                 ],
                 quarters: [
-                    { name: "羅馬特拉斯提弗列區（Trastevere）", tag: "石板巷弄 · 百年小餐館", desc: "台伯河西岸充滿波希米亞風情的古老街區，爬滿常春藤的家族小餐館（Trattoria）提供最道地的羅馬義麵。" },
-                    { name: "佛羅倫斯中央市場與老橋周邊", tag: "文藝復興 · 丁骨牛排", desc: "品嚐炭烤三分熟的佛羅倫斯丁骨牛排、百年牛肚包，並佐以托斯卡納山丘產出的經典基安蒂紅酒。" },
-                    { name: "波隆那與帕爾馬美食谷", tag: "火腿起司 · 手工寬蛋麵", desc: "帕瑪森乾酪、帕爾馬火腿與摩德納傳統巴薩米克醋的原產地，被譽為義大利的美食心臟。" }
+                    { name: "羅馬特拉斯提弗列區", tag: "石板巷弄 × 百年家庭餐館", desc: "藤蔓垂掛的赭紅色老建築間藏著最道地的羅馬麵食小館，夜晚廣場充滿音樂與酒杯碰擊聲。" },
+                    { name: "佛羅倫斯奧爾特拉諾區", tag: "文藝復興工匠 × 丁骨牛排", desc: "跨過阿諾河老橋的左岸街區，是當地人尋找正統炭火牛排與托斯卡納酒莊直營吧的秘密基地。" },
+                    { name: "波隆那四方市場 (Quadrilatero)", tag: "義大利美食之都心臟", desc: "中世紀窄巷兩旁擺滿新鮮手工蛋麵、帕瑪森起司輪與陳年摩德納黑醋專賣店。" }
                 ],
                 etiquette: [
-                    { title: "義式咖啡的晨昏飲用潛規則", desc: "義大利人僅在上午 11 點前飲用卡布奇諾（Cappuccino）搭配可頌，午餐與晚餐後則習慣以濃縮咖啡（Espresso）助消化。" },
-                    { title: "菜單上的「桌布費（Coperto）」說明", desc: "義大利餐廳帳單中每人 €2～€4 的 Coperto 為包含餐前麵包與桌布服務的合法傳統費用，無須額外高額小費。" },
-                    { title: "分辨天然手工 Gelato 的秘訣", desc: "優先選擇將冰淇淋保存在不鏽鋼圓蓋桶中、且開心果呈現自然橄欖綠褐色的店家，避開堆成彩色小山的觀光店。" }
+                    { title: "不以湯匙輔助捲麵", desc: "正統義式吃法僅用叉子抵住盤緣旋轉捲起麵條，不使用湯匙輔助，也不將長麵條切斷。" },
+                    { title: "上午十一點後不點卡布奇諾", desc: "義大利人將含大量牛奶的卡布奇諾視為早餐飲品，午晚餐後通常點一杯濃縮咖啡 (Espresso) 助消化。" },
+                    { title: "桌費 (Coperto) 文化", desc: "餐廳帳單上每人約 2-4 歐元的 Coperto 為合法的餐具與手工麵包服務費，並非額外小費。" }
                 ]
             },
             "france": {
                 countryName: "法國",
-                eyebrow: "FRANCE · 高級餐飲與左岸餐酒美學",
-                title: "法國殿堂美饌圖鑑",
-                subtitle: "沉浸於巴黎左岸文學咖啡館、米其林星級醬汁工藝與百年烘焙沙龍的優雅時光",
-                heroImg: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80",
-                quote: "在法國，美食是一門被列入世界文化遺產的生活藝術。從波爾多酒莊的風土佳釀，到早晨剛出爐的發酵奶油可頌，皆是對優雅的執著。",
-                flavor: "發酵奶油 · 紅酒慢燉 · 松露鵝肝",
-                pairing: "波爾多與勃根地佳釀 · 香檳",
-                budget: "€ 35 - 95 / 餐",
+                eyebrow: "FRANCE · 高訂烹飪藝術與沙龍文化",
+                title: "法國風土美饌圖鑑",
+                subtitle: "從左岸百年咖啡沙龍到勃艮第紅酒慢燉，品味列入世界遺產的法式餐桌儀式",
+                heroImg: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80",
+                quote: "法式料理是一門將醬汁熬成詩篇的藝術。從清晨剛出爐的發酵奶油可頌，到深夜小酒館裡琥珀色的洋蔥湯與紅酒燉肉，法國人用味蕾定義生活的從容。",
+                flavor: "發酵奶油層次 · 紅酒高湯醬汁 · 松露菌菇",
+                pairing: "波爾多與勃艮第佳釀 · 香檳",
+                budget: "NT$ 950 - 3,600 / 餐",
                 dishes: [
                     {
-                        name: "西南法傳統油封鴨腿佐松露薯塊",
+                        name: "左岸百年油封鴨腿與松露薯泥",
                         localName: "Confit de Canard",
-                        badge: "法式小酒館不敗經典",
-                        price: "€ 24 - 38",
-                        img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
-                        desc: "精選肥美鴨腿以海鹽與百里香醃漬後低溫鴨油慢浸，煎至外皮薄脆焦香、肉質一撥即化。",
-                        story: "源自法國西南部的古老保存工藝，鴨腿在自體油脂中低溫熟化，上桌前煎至金黃酥脆，搭配鴨油煎製的蒜香莎拉特薯塊（Pommes Sarladaises）堪稱絕配。",
-                        area: "巴黎瑪黑區 · 聖日耳曼德佩",
-                        pairing: "西南法 Cahors 或波爾多紅酒"
+                        badge: "法式小酒館鎮店經典",
+                        price: "NT$ 980 - 1,380",
+                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+                        desc: "西南法肥美鴨腿以海鹽與百里香醃漬後浸於鴨油低溫慢煮，上桌前煎至外皮如薄脆琥珀。",
+                        story: "刀叉輕劃即骨肉分離，鴨肉軟嫩多汁毫不乾柴，搭配吸飽鴨油香氣的薩拉小馬鈴薯與黑松露泥。",
+                        area: "巴黎聖日耳曼德佩 · 瑪黑區",
+                        pairing: "西南法卡奧爾馬爾貝克紅酒"
                     },
                     {
-                        name: "夏朗德AOP發酵奶油千層可頌",
-                        localName: "Croissant au Beurre AOP",
-                        badge: "巴黎烘焙大賽金獎",
-                        price: "€ 2.5 - 4.5",
-                        img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
-                        desc: "使用法國頂級 AOP 發酵奶油摺疊二十七層蜂巢結構，出爐時散發濃郁榛果奶香與酥脆聲響。",
-                        story: "巴黎每年皆舉辦最佳可頌大賽，真正頂級的純奶油可頌呈直形（非彎月形），切開可見均勻如蜂巢般的氣孔與金黃酥脆外殼。",
-                        area: "巴黎蒙馬特 · 左岸花神咖啡",
-                        pairing: "法式歐蕾咖啡 Café Crème"
-                    },
-                    {
-                        name: "巴黎百年沙龍手工馬卡龍禮盒",
-                        localName: "Macarons Parisiens",
-                        badge: "法式高級訂製甜點",
-                        price: "€ 20 - 38",
-                        img: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=800&q=80",
-                        desc: "杏仁蛋白霜外殼薄脆內軟，夾入大溪地香草、伊斯法罕玫瑰荔枝與海鹽焦糖甘納許。",
-                        story: "宛如珠寶般陳列於巴黎甜點沙龍櫥窗，一咬下先感受「少女的酥胸」般薄脆蕾絲裙邊，隨即與濃郁果泥或甘納許內餡融為一體。",
-                        area: "巴黎香榭麗舍大道 · 芳登廣場",
-                        pairing: "瑪黑兄弟伯爵薰香茶"
-                    },
-                    {
-                        name: "勃根地紅酒慢燉和牛頰",
-                        localName: "Bœuf Bourguignon",
-                        badge: "法國國寶級燉菜",
-                        price: "€ 28 - 45",
+                        name: "勃艮第紅酒慢燉和牛頰",
+                        localName: "Boeuf Bourguignon",
+                        badge: "時間淬鍊的法式靈魂",
+                        price: "NT$ 1,150 - 1,680",
                         img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
-                        desc: "以勃根地黑皮諾紅酒、珍珠洋蔥、煙燻培根與蘑菇慢火燉煮牛頰肉，醬汁絲滑醇厚。",
-                        story: "展現法式醬汁濃縮藝術的經典名菜，牛肉在紅酒與高湯中慢燉數小時至入口即化，最後以法式長棍麵包沾取盤底醬汁是最高敬意。",
-                        area: "里昂老城 · 巴黎拉丁區",
-                        pairing: "勃根地 Pinot Noir 紅酒"
+                        desc: "整瓶勃艮第黑皮諾紅酒與牛骨高湯慢火煨煮六小時，融合煙燻培根、珍珠洋蔥與褐蘑菇精華。",
+                        story: "深紫紅色的絲綢醬汁閃耀光澤，牛肉軟糯入口即化，佐以酥脆法棍麵包沾取盤底醬汁最為道地。",
+                        area: "巴黎左岸老字號 · 里昂老城",
+                        pairing: "勃艮第黑皮諾紅酒 (Pinot Noir)"
+                    },
+                    {
+                        name: "巴黎花神咖啡館可頌早午餐",
+                        localName: "Croissant & Chocolat Chaud",
+                        badge: "左岸文藝沙龍日常",
+                        price: "NT$ 650 - 980",
+                        img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+                        desc: "夏朗德產區 AOP 發酵奶油摺疊二十七層烘焙的蜂巢可頌，搭配濃郁如絲絨的法式熱巧克力。",
+                        story: "坐在藤編椅上迎著晨光，將酥脆可頌輕輕沾入熱可可中，感受海明威與沙特筆下的巴黎左岸晨間儀式。",
+                        area: "巴黎六區聖日耳曼大道",
+                        pairing: "雙倍歐蕾咖啡 · 鮮榨柳橙汁"
+                    },
+                    {
+                        name: "塞納河畔生蠔海鮮冷盤塔",
+                        localName: "Plateau de Fruits de Mer",
+                        badge: "布列塔尼海洋珍饈",
+                        price: "NT$ 1,580 - 2,600",
+                        img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
+                        desc: "碎冰銀盤上層層堆疊吉拉多生蠔、布列塔尼藍龍蝦與海螺，佐以紅蔥頭紅酒醋與有鹽奶油。",
+                        story: "生蠔帶著清脆海水礦物感與榛果尾韻，擠上幾滴黃檸檬汁後搭配涂滿諾曼第奶油的黑麥麵包。",
+                        area: "巴黎蒙帕納斯百年海鮮酒館",
+                        pairing: "夏布利白葡萄酒 (Chablis) · 香檳"
                     }
                 ],
                 quarters: [
-                    { name: "巴黎瑪黑區與聖日耳曼德佩", tag: "左岸沙龍 · 百年酒館", desc: "文豪海明威與沙特流連的左岸咖啡館，以及瑪黑區隱密庭院裡的精緻法式小酒館（Bistro）。" },
-                    { name: "里昂老城與保羅博古斯市場", tag: "法國美食之都 · 肉食小館", desc: "匯聚法國最頂級起司熟成師、生蠔吧與傳統里昂小館（Bouchon），是老饕朝聖的美食聖殿。" },
-                    { name: "波爾多與香檳區酒莊之路", tag: "列級名莊 · 餐酒私宴", desc: "造訪百年地下酒窖品鑑陳年香檳與五大酒莊佳釀，享受酒莊主廚定制的季節午宴。" }
+                    { name: "巴黎聖日耳曼德佩 (左岸)", tag: "百年咖啡沙龍 × 經典酒館", desc: "花神與雙叟咖啡館比鄰而居，周邊巷弄藏有自 1686 年開業至今的歷史法式餐廳。" },
+                    { name: "瑪黑區與孚日廣場 (Le Marais)", tag: "貴族宅邸 × 精品甜點店", desc: "石板路兩旁聚集法國最頂尖的閃電泡芙、馬卡龍工坊與時尚法式小酒館。" },
+                    { name: "里昂老城區 (Vieux Lyon)", tag: "法國美食之都 × 傳統肉館", desc: "被譽為法國烹飪心臟，以傳統 Bouchon 小館裡豐盛的里昂沙拉、魚丸與內臟料理聞名。" }
                 ],
                 etiquette: [
-                    { title: "進店先說「Bonjour」的黃金禮貌", desc: "踏入法國任何餐廳、麵包店或咖啡館時，務必先微笑道聲「Bonjour（日安）」，這是開啟優雅款待的第一步。" },
-                    { title: "法式長棍麵包的正確享用方式", desc: "法國人不會用刀切餐前麵包，而是直接用手掰成一口大小，並用來沾取醬汁，麵包直接放在桌布上而非餐盤裡。" },
-                    { title: "點選「Carafe d'eau」免費冰水", desc: "在法國餐廳若不點礦泉水，可向侍者說「Une carafe d'eau, s'il vous plaît」，即可享用免費的過濾飲用水。" }
+                    { title: "麵包置於桌面而非餐盤", desc: "法式正式餐桌上，撕成小塊的麵包直接放在左側桌面（或專用麵包碟）上，不用刀切也不整顆啃咬。" },
+                    { title: "雙手輕置桌緣", desc: "用餐過程中雙手手腕可輕靠於餐桌邊緣，避免將雙手放在桌下膝蓋處。" },
+                    { title: "飲用礦泉水選項", desc: "服務生詢問水種時，氣泡水為 Gazeuse，無氣泡礦泉水為 Plate，免費自來水瓶則為 Carafe d'eau。" }
                 ]
             },
             "usa": {
                 countryName: "美國",
-                eyebrow: "USA · 乾式熟成工藝與海岸鮮味",
-                title: "美國經典美饌圖鑑",
-                subtitle: "從紐約百年牛排館的乾式熟成紅屋牛排，到新英格蘭海岸的溫熱奶油龍蝦捲",
-                heroImg: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1920&q=80",
-                quote: "美國飲食文化以大器豪邁與多元創新著稱。無論是恆溫熟成 28 天的頂級 Prime 牛排，還是納帕谷陽光孕育的醇厚紅酒，都充滿自信與活力。",
-                flavor: "28天乾式熟成 · 大西洋龍蝦 · 橡木煙燻",
-                pairing: "納帕谷 Cabernet Sauvignon · 精釀IPA",
-                budget: "$ 30 - 95 / 餐",
+                eyebrow: "USA · 跨州風土與極致職人火候",
+                title: "美國風土美饌圖鑑",
+                subtitle: "從紐約乾式熟成牛排館到新英格蘭現蒸龍蝦堡，探索多元移民文化交融的豪邁美味",
+                heroImg: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80",
+                quote: "當代美國料理早已超越速食印象——在紐約百年牛排館的乾式熟成室、緬因州冷冽海域的捕蝦船，以及德州十六小時低溫果木煙燻爐中，展現對食材與火候的極致執著。",
+                flavor: "乾式熟成堅果香 · 核桃木煙燻 · 奶油海味",
+                pairing: "納帕谷卡本內紅酒 · 西岸精釀 IPA",
+                budget: "NT$ 850 - 3,200 / 餐",
                 dishes: [
                     {
-                        name: "28天乾式熟成頂級紅屋牛排",
-                        localName: "Dry-Aged Porterhouse Steak",
-                        badge: "紐約百年牛排館傳奇",
-                        price: "$ 80 - 130",
-                        img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
-                        desc: "Prime 等級牛肉經 28 天恆溫熟成濃縮堅果肉香，高溫炙烤呈現外焦裡嫩的粉紅切面。",
-                        story: "一次盡享菲力的軟嫩與紐約客的嚼勁，上桌時滋滋作響的焦化奶油香氣撲鼻，搭配奶油菠菜與厚切培根是紐約百年牛排館的標準儀式。",
+                        name: "紐約乾式熟成肋眼牛排",
+                        localName: "NYC Dry-Aged Ribeye Steak",
+                        badge: "曼哈頓百年牛排館傳奇",
+                        price: "NT$ 2,200 - 3,600",
+                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+                        desc: "Prime 級牛肉於恒溫濕熟成室靜置三十五天，高溫炙烤出焦脆外殼與濃郁藍紋起司般的熟成肉香。",
+                        story: "切開瞬間呈現均勻櫻桃紅切面，搭配奶油波菜與厚切培根，是體驗紐約經典商業晚宴的象徵。",
                         area: "紐約布魯克林 · 曼哈頓中城",
-                        pairing: "加州納帕谷 Cabernet Sauvignon"
+                        pairing: "加州納帕谷卡本內蘇維濃紅酒"
                     },
                     {
-                        name: "布里歐奶油麵包雙層熟成牛肉堡",
-                        localName: "Artisan Smash Burger",
-                        badge: "美式靈魂美食巔峰",
-                        price: "$ 16 - 24",
-                        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
-                        desc: "手打安格斯牛肉排鐵板焦化鎖汁，搭配熟成切達起司、焦糖洋蔥與烘烤奶油布里歐麵包。",
-                        story: "精選牛肩胛與牛胸肉黃金比例現絞，鐵板高溫壓煎出焦脆蕾絲邊，一口咬下肉汁與濃郁起司在口中迸發。",
-                        area: "洛杉磯 · 紐約麥迪遜廣場",
-                        pairing: "現炸松露薯條 ＆ 香草奶昔"
-                    },
-                    {
-                        name: "波士頓溫熱奶油大西洋龍蝦捲",
-                        localName: "Maine Warm Butter Lobster Roll",
-                        badge: "美東海岸必嚐鮮味",
-                        price: "$ 28 - 40",
+                        name: "緬因州現蒸整隻龍蝦堡",
+                        localName: "Maine Butter Lobster Roll",
+                        badge: "新英格蘭海岸鮮味",
+                        price: "NT$ 950 - 1,350",
                         img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
-                        desc: "整隻新鮮緬因龍蝦大塊螯肉淋上溫熱澄清奶油與檸檬汁，塞滿香烤奶油熱狗堡麵包。",
-                        story: "康乃狄克溫奶油式做法最能凸顯北大西洋冷水龍蝦的清甜彈牙，外酥內軟的香烤麵包吸滿金黃奶油與海味。",
+                        desc: "兩整隻冷冽北大西洋硬殼龍蝦現剝大塊螯肉，拌入溫熱澄清奶油與海鹽，塞滿煎至金黃的布里歐麵包。",
+                        story: "每一口都能咬到彈牙飽滿的龍蝦肉塊，佐以檸檬角與微辣卡宴辣椒粉，海風氣息撲面而來。",
                         area: "波士頓昆西市場 · 紐約雀兒喜市場",
-                        pairing: "新英格蘭蛤蜊濃湯"
+                        pairing: "新英格蘭渾濁型 IPA 精釀啤酒"
                     },
                     {
-                        name: "紐約第五大道經典重乳酪蛋糕",
-                        localName: "New York Style Cheesecake",
-                        badge: "百年烘焙經典傳奇",
-                        price: "$ 9 - 14",
-                        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
-                        desc: "高比例費城奶油乳酪與酸奶油低溫水浴烘烤，口感極致綿密醇厚，帶有淡淡香草檸檬清香。",
-                        story: "摒棄過多花俏裝飾，以純粹高濃度的乳酪與微酥消化餅乾底取勝，質地如絲緞般滑順濃郁。",
-                        area: "紐約曼哈頓 · 布魯克林老店",
-                        pairing: "美式手沖黑咖啡"
+                        name: "德州低溫煙燻牛胸肉拼盤",
+                        localName: "Texas Post-Oak Smoked Brisket",
+                        badge: "南方慢火烤肉藝術",
+                        price: "NT$ 680 - 980",
+                        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80",
+                        desc: "僅以粗粒黑胡椒與海鹽調味，於德州橡木煙燻爐低溫慢烤十六小時，形成深邃黑金煙燻環。",
+                        story: "肥瘦相間的胸肉切片輕輕一拉即斷，油潤肉汁在口中迸發，搭配酸黃瓜片與自製烤豆解膩。",
+                        area: "奧斯汀烤肉名店 · 洛杉磯老字號",
+                        pairing: "波本威士忌老時尚 (Old Fashioned)"
+                    },
+                    {
+                        name: "舊金山漁人碼頭酸麵包蛤蜊濃湯",
+                        localName: "San Francisco Clam Chowder Bread Bowl",
+                        badge: "西岸海港百年招牌",
+                        price: "NT$ 420 - 580",
+                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+                        desc: "自 1849 年傳承至今的天然酵母酸種麵包挖空成碗，盛入滿滿鮮甜蛤蜊與馬鈴薯奶油濃湯。",
+                        story: "酸麵包的微酸麥香恰好平衡濃湯的乳脂厚重，最後連同吸滿湯汁的麵包內壁一同享用最為過癮。",
+                        area: "舊金山漁人碼頭 39 號碼頭",
+                        pairing: "索諾瑪海岸夏多內白酒"
                     }
                 ],
                 quarters: [
-                    { name: "紐約曼哈頓與雀兒喜市場", tag: "百年牛排館 · 美食殿堂", desc: "從哈德遜河畔的百年老倉庫市集到第五大道米其林三星餐廳，集結全球最頂尖的餐飲創意。" },
-                    { name: "舊金山漁人碼頭與納帕酒鄉", tag: "酸麵包濃湯 · 世界級酒莊", desc: "品嚐現撈鄧傑內斯螃蟹與酸麵包蛤蜊濃湯，驅車一小時即達風景如畫的納帕谷葡萄酒莊園。" },
-                    { name: "洛杉磯聖塔莫尼卡與比佛利", tag: "加州陽光 · 產地直送", desc: "主打有機健康早午餐、海景生蠔吧與融合拉丁與亞洲風味的現代加州料理。" }
+                    { name: "紐約曼哈頓西村與雀兒喜", tag: "百年牛排館 × 室內美食市集", desc: "在歷史悠久的雀兒喜市場品嚐現開生蠔與龍蝦堡，夜晚轉往西村燭光餐酒館小酌。" },
+                    { name: "舊金山渡輪大廈農夫市集", tag: "加州有機風土 × 精品咖啡", desc: "面向海灣的地標建築內匯集加州最優質的手工起司、酸種麵包與有機小農料理。" },
+                    { name: "洛杉磯比佛利農夫市場", tag: "好萊塢星光 × 多元跨界美食", desc: "自 1934 年營運至今的露天美食聚落，從巴西窯烤到加州創意墨西哥捲餅一應俱全。" }
                 ],
                 etiquette: [
-                    { title: "美式餐廳小費（Tipping）標準禮儀", desc: "在美國坐下點餐的餐廳用餐，結帳時習慣支付稅前金額 18% 至 22% 作為服務小費（午餐約 18%、晚餐約 20%）。" },
-                    { title: "牛排熟度（Doneness）精準點法", desc: "頂級乾式熟成牛排強烈推薦點「Medium Rare（三分熟）」，中心呈現溫熱紅寶石色澤且肉汁最為豐沛。" },
-                    { title: "美式主餐份量豐盛的共享建議", desc: "美國餐廳單人份量往往相當於亞洲兩人份，點雙人份 Porterhouse 牛排或主餐時可請侍者提供分食盤（Share Plate）。" }
+                    { title: "小費 (Tipping) 比例規範", desc: "美國有桌邊服務的餐廳習慣支付稅前金額 18% 至 22% 作為小費，部分團體帳單已含 Gratuity 則無需重複支付。" },
+                    { title: "帶位入座禮儀", desc: "進入餐廳後請於門口「Please Wait to Be Seated」標示處等候帶位，切勿自行入座空桌。" },
+                    { title: "打包文化盛行", desc: "美式餐點份量普遍豐盛，未吃完主動請服務生提供 To-go box 打包在當地非常自然且受鼓勵。" }
                 ]
             },
             "singapore": {
                 countryName: "新加坡",
-                eyebrow: "SINGAPORE · 非遺小販與南洋星洲宴",
-                title: "新加坡星洲美饌圖鑑",
-                subtitle: "走進聯合國認證的百年小販中心與濱海灣星級餐廳，品味海南雞飯與辣椒螃蟹",
-                heroImg: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1920&q=80",
-                quote: "新加坡將華人、馬來、印度與土生華人（娘惹）的香料智慧融於一爐，讓街角小販攤位與米其林星級殿堂在獅城和諧共生。",
-                flavor: "斑蘭雞油香 · 酸辣蟹膏 · 白胡椒暖湯",
-                pairing: "南洋煉乳咖啡 Kopi · 虎牌生啤",
-                budget: "S$ 12 - 65 / 餐",
+                eyebrow: "SINGAPORE · 南洋娘惹與米其林熟食殿堂",
+                title: "新加坡風土美饌圖鑑",
+                subtitle: "世界唯一擁有米其林星級熟食攤的美食之都，凝聚華人、馬來與土生娘惹百年智慧",
+                heroImg: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=1920&q=80",
+                quote: "新加坡的餐桌是一部微縮的南洋航海史——海南雞飯的清雅、潮州肉骨茶的胡椒辛香，與娘惹叻沙濃郁的蝦膏椰漿在赤道陽光下和諧共鳴。",
+                flavor: "白胡椒辛香 · 斑蘭椰漿 · 參巴辣椒鮮味",
+                pairing: "南洋拉茶 Teh Tarik · 虎牌冰啤",
+                budget: "NT$ 260 - 1,650 / 餐",
                 dishes: [
                     {
-                        name: "文東風白切滑嫩海南雞飯",
-                        localName: "Hainanese Chicken Rice",
-                        badge: "米其林必比登國民國菜",
-                        price: "S$ 6 - 16",
-                        img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
-                        desc: "雞隻浸煮後冰鎮鎖住皮下水晶雞凍，搭配雞油斑蘭葉香飯與三色薑蓉辣醬。",
-                        story: "看似簡約卻極度考驗火候，雞皮爽滑彈牙、雞肉鮮嫩不柴，靈魂更在於吸飽雞湯與香茅雞油的粒粒分明香米飯。",
-                        area: "麥士威熟食中心 · 烏節路文華",
-                        pairing: "清熱薏米水 ＆ 菜心蠔油"
-                    },
-                    {
-                        name: "星洲招牌酸甜微辣辣椒螃蟹",
+                        name: "濱海灣國寶級辣椒螃蟹",
                         localName: "Singapore Chilli Crab",
-                        badge: "獅城國宴級海鮮",
-                        price: "S$ 68 - 115",
-                        img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
-                        desc: "碩大斯里蘭卡青蟹佐番茄辣椒蛋花濃醬大火快炒，蟹肉飽滿鮮甜、醬汁濃郁滑順。",
-                        story: "新加坡最具代表性的國宴海鮮，酸甜微辣的滑蛋濃醬完美襯托螃蟹海味，點一盤金黃炸小饅頭沾醬享用是行家必備。",
+                        badge: "獅城國宴級代表",
+                        price: "NT$ 1,450 - 2,200",
+                        img: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80",
+                        desc: "碩大斯里蘭卡大肉蟹佐以番茄醬、紅辣椒與蛋花熬煮的微辣酸甜濃汁，蟹肉飽滿彈牙。",
+                        story: "品嚐辣椒螃蟹的精髓在於點一盤金黃酥脆的「炸小饅頭」，沾滿濃郁辛香蟹汁入口，令人回味無窮。",
                         area: "克拉碼頭河畔 · 東海岸海鮮中心",
-                        pairing: "黃金炸小饅頭 ＆ 酸柑汁"
+                        pairing: "炸黃金饅頭 · 冰鎮酸柑汁"
                     },
                     {
-                        name: "炭烤班蘭咖椰吐司與半熟蛋",
-                        localName: "Kaya Toast & Kopi",
-                        badge: "新加坡百年國民早餐",
-                        price: "S$ 5 - 8",
-                        img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
-                        desc: "炭火烤至酥脆的薄吐司夾入香蘭椰子醬與冰冷牛油片，沾著黑醬油半熟蛋享用。",
-                        story: "熱吐司與冰牛油在口中形成冷熱交融的絕妙口感，將兩顆溫泉半熟蛋淋上老抽醬油與白胡椒粉攪勻，作為吐司沾醬風味無窮。",
-                        area: "牛車水總店 · 萊佛士坊",
-                        pairing: "南洋傳統拉茶 Teh Tarik"
+                        name: "麥士威天天嫩滑海南雞飯",
+                        localName: "Hainanese Chicken Rice",
+                        badge: "米其林必比登經典",
+                        price: "NT$ 180 - 280",
+                        img: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=800&q=80",
+                        desc: "文昌雞浸煮後迅速冰鎮形成晶瑩雞凍，搭配雞油與斑蘭葉蒸煮的粒粒分明泰國香米飯。",
+                        story: "三色沾醬缺一不可——鮮磨薑蓉、酸辣紅辣椒醬與濃稠黑醬油，與滑嫩雞肉堪稱絕配。",
+                        area: "牛車水麥士威熟食中心 · 文東記",
+                        pairing: "薏米水 · 清炒芽菜"
                     },
                     {
-                        name: "老巴剎深夜炭火沙嗲烤肉串",
-                        localName: "Lau Pa Sat Charcoal Satay",
-                        badge: "星光露天夜市傳奇",
-                        price: "S$ 16 - 30",
-                        img: "https://images.unsplash.com/photo-1529563021893-cc83c992d75d?auto=format&fit=crop&w=800&q=80",
-                        desc: "薑黃香料醃漬的雞肉、牛肉與大蝦炭火現烤，沾取濃郁微甜沙嗲花生醬。",
-                        story: "每晚七點後老巴剎旁的文達街封街變身露天沙嗲大道，在金融摩天大樓燈火下大啖炭火烤串，充滿獨特都市魅力。",
-                        area: "老巴剎美食廣場（夜晚封街）",
-                        pairing: "冰鎮甘蔗檸檬汁"
+                        name: "潮州白胡椒排骨肉骨茶",
+                        localName: "Teochew Bak Kut Teh",
+                        badge: "南洋晨間元氣湯膳",
+                        price: "NT$ 260 - 420",
+                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+                        desc: "砂拉越上等白胡椒粒與整顆帶皮大蒜熬煮的清澈排骨湯，辛香暖胃且可無限續加滾燙熱湯。",
+                        story: "點一盤現炸油條浸入胡椒高湯中吸飽精華，餐後再沖泡一壺功夫烏龍茶解膩，是新加坡人最愛的早午餐。",
+                        area: "克拉碼頭松發 · 仰光路老店",
+                        pairing: "脆皮油條 · 鹵豬腳與功夫茶"
+                    },
+                    {
+                        name: "加東濃郁椰漿叻沙與咖椰吐司",
+                        localName: "Katong Laksa & Kaya Toast",
+                        badge: "土生娘惹文化瑰寶",
+                        price: "NT$ 200 - 340",
+                        img: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=800&q=80",
+                        desc: "蝦米、南薑與椰漿熬製的橘紅濃湯盛著剪短粗米粉、鮮蝦與血蚶，直接以湯匙大口舀食。",
+                        story: "餐後再來一份炭烤酥脆咖椰斑蘭吐司夾冰牛油，沾取半熟養生蛋與黑醬油，體驗道地南洋咖啡店文化。",
+                        area: "加東如切路 · 亞坤老舖",
+                        pairing: "南洋煉乳咖啡 (Kopi) · 冰拉茶"
                     }
                 ],
                 quarters: [
-                    { name: "牛車水與麥士威熟食中心", tag: "非遺小販 · 必比登雲集", desc: "百年歷史的熟食中心聚集多攤米其林必比登推薦美食，天天海南雞飯與真真粥品皆在此發跡。" },
-                    { name: "加東與如切娘惹文化街區", tag: "土生華人 · 彩色老屋", desc: "粉彩娘惹洋房林立的優雅街區，品嚐濃郁蝦湯加東叻沙（Laksa）與精緻手工娘惹糕點。" },
-                    { name: "濱海灣與克拉碼頭河畔", tag: "星級景觀 · 海鮮盛宴", desc: "在璀璨城市天際線與新加坡河遊船燈影旁，享受辣椒螃蟹與現代亞洲創意料理。" }
+                    { name: "牛車水與麥士威熟食中心", tag: "聯合國非遺小販文化", desc: "乾淨明亮的熟食中心匯聚數十攤傳承三代的老字號，能以親民價格一次嚐遍米其林推薦小吃。" },
+                    { name: "加東與如切路 (Katong / Joo Chiat)", tag: "娘惹彩繪屋 × 傳統叻沙", desc: "粉彩雕花店屋林立的歷史街區，是品嚐正宗娘惹糕點、加東叻沙與娘惹私房菜的首選。" },
+                    { name: "克拉碼頭與濱海灣水岸", tag: "璀璨夜景 × 國寶螃蟹盛宴", desc: "傍晚沿著新加坡河畔露天餐桌吹風，在金沙酒店燈光映照下大啖辣椒螃蟹與黑胡椒蟹。" }
                 ],
                 etiquette: [
-                    { title: "小販中心的「紙巾佔位（Chope）」文化", desc: "在熟食中心看到桌上放著一包面紙，代表該座位已有客人佔位點餐，是新加坡獨特且受尊重的默契。" },
-                    { title: "南洋咖啡店（Kopitiam）點餐密語", desc: "「Kopi」為加煉乳咖啡、「Kopi O」為加糖黑咖啡、「Kopi C」為加淡奶與糖，加上「Peng」即為冰飲。" },
-                    { title: "潮州肉骨茶的免費續湯款待", desc: "新加坡白胡椒肉骨茶湯頭辛香暖胃，服務人員會主動提著茶壺為客人免費添加熱湯。" }
+                    { title: "熟食中心「紙巾佔位 (Chope)」", desc: "在新加坡熟食中心看到桌上放有一包紙巾或雨傘，代表該座位已被佔用，是當地約定俗成的有趣文化。" },
+                    { title: "餐盤回收規定", desc: "政府規定在熟食中心與美食廣場用餐完畢後，需自行將餐盤與碗筷送回指定的托盤回收架。" },
+                    { title: "咖啡店點飲密語", desc: "Kopi 為加煉乳咖啡、Kopi-O 為黑咖啡加糖、Kopi-C 為加淡奶，加上 Kosong 則代表無糖。" }
                 ]
             },
             "spain": {
                 countryName: "西班牙",
-                eyebrow: "SPAIN · 伊比利陽光與 Tapas 巡禮",
-                title: "西班牙熱情美饌圖鑑",
-                subtitle: "沐浴地中海與伊比利半島陽光，探索番紅花海鮮燉飯、橡果級火腿與深夜餐酒文化",
+                eyebrow: "SPAIN · 伊比利陽光與微醺分享餐桌",
+                title: "西班牙風土美饌圖鑑",
+                subtitle: "從聖塞巴斯提安米其林小酒館到瓦倫西亞海濱鐵鍋飯，享受熱情洋溢的 Tapas 夜生活",
                 heroImg: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=1920&q=80",
-                quote: "西班牙人懂得將生活過成一場永不落幕的嘉年華。傍晚從一家 Tapas 酒吧漫步到下一家，一杯雪莉酒配幾片橡果火腿，便是人間至樂。",
-                flavor: "番紅花海味 · 橡果生火腿 · 橄欖油蒜香",
-                pairing: "水果紅酒 Sangria · 雪莉酒 Sherry",
-                budget: "€ 20 - 50 / 餐",
+                quote: "西班牙人懂得把每一頓飯變成一場小型慶典——晚餐從晚上九點才優雅揭幕，人們端著雪莉酒在吧台間穿梭，用一道道精緻 Tapas 分享彼此的快樂。",
+                flavor: "番紅花海味 · 煙燻紅椒粉 · 伊比利橡果脂香",
+                pairing: "里奧哈陳年紅酒 · 桑格利亞水果酒",
+                budget: "NT$ 680 - 2,200 / 餐",
                 dishes: [
                     {
-                        name: "瓦倫西亞番紅花大蝦海鮮燉飯",
+                        name: "瓦倫西亞番紅花海鮮鐵鍋飯",
                         localName: "Paella de Mariscos",
-                        badge: "西班牙國寶級盛宴",
-                        price: "€ 18 - 28",
+                        badge: "地中海陽光國寶",
+                        price: "NT$ 850 - 1,350",
                         img: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
-                        desc: "圓短米粒吸飽龍蝦高湯與珍貴番紅花金黃香氣，鋪滿紅蝦、淡菜與花枝，鍋底帶有香脆鍋巴。",
-                        story: "源自瓦倫西亞的百年名菜，正統 Paella 使用平底雙耳鐵鍋慢煮，鍋底微焦香脆的米飯精華（Socarrat）更是老饕必爭的美味。",
-                        area: "瓦倫西亞海濱 · 巴塞隆納港口",
-                        pairing: "冰鎮水果紅酒 Sangria"
+                        desc: "西班牙短圓米吸飽龍蝦高湯與珍貴番紅花金黃香氣，鋪滿紅蝦、淡菜與花枝於淺鐵鍋明火慢烤。",
+                        story: "正統海鮮飯講究鍋底微焦香脆的鍋巴 (Socarrat)，擠上新鮮檸檬汁直接從大鐵鍋分食最具地中海風情。",
+                        area: "瓦倫西亞海濱 · 巴塞隆納海灘區",
+                        pairing: "冰鎮卡瓦氣泡酒 (Cava)"
                     },
                     {
-                        name: "36個月橡果級伊比利黑標火腿",
-                        localName: "Jamón Ibérico de Bellota",
-                        badge: "世界頂級火腿殿堂",
-                        price: "€ 24 - 40",
-                        img: "https://images.unsplash.com/photo-1515443961218-a51367888e4b?auto=format&fit=crop&w=800&q=80",
-                        desc: "純種伊比利黑毛豬放養食用橡果，經三年自然風乾熟成，手切薄片油脂在舌尖化出榛果甘香。",
-                        story: "火腿界最高等級「黑標（Bellota）」，大理石紋路油脂富含單元不飽和脂肪酸，建議直接以手拿取送入口中，感受體溫融化油脂的甘甜。",
-                        area: "馬德里聖米格爾市場 · 塞維亞",
-                        pairing: "安達魯西亞雪莉酒 Sherry"
+                        name: "聖塞巴斯提安炭烤章魚與 Pintxos",
+                        localName: "Pulpo a la Gallega & Pintxos",
+                        badge: "巴斯克美食聖殿",
+                        price: "NT$ 520 - 880",
+                        img: "https://images.unsplash.com/photo-1515443961218-a526678e12e4?auto=format&fit=crop&w=800&q=80",
+                        desc: "加利西亞章魚足慢煮至軟嫩彈牙，鋪於馬鈴薯片上灑滿煙燻紅椒粉與粗海鹽，搭配精緻串食小點。",
+                        story: "巴斯克地區的吧台擺滿宛如珠寶般的 Pintxos 小點，拿取時保留竹籤，結帳時店員依竹籤數量計算。",
+                        area: "聖塞巴斯提安老城 · 畢爾包",
+                        pairing: "巴斯克微氣泡白酒 (Txakoli)"
                     },
                     {
-                        name: "馬德里百年老店吉拿棒佐濃熱可可",
+                        name: "伊比利橡果等級黑標火腿",
+                        localName: "Jamon Iberico de Bellota",
+                        badge: "西班牙餐桌紅寶石",
+                        price: "NT$ 780 - 1,450",
+                        img: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80",
+                        desc: "放養於橡樹林食橡果長大的純種伊比利黑毛豬後腿，窖藏熟成三十六個月由侍肉師手工現片。",
+                        story: "晶瑩剔透的琥珀油脂在室溫下微微融化，散發濃郁榛果甜香，搭配番茄蒜香烤麵包是絕佳下酒菜。",
+                        area: "馬德里火腿博物館 · 塞維亞老城",
+                        pairing: "赫雷斯乾型雪莉酒 (Fino Sherry)"
+                    },
+                    {
+                        name: "馬德里百年老店現炸吉拿棒熱可可",
                         localName: "Churros con Chocolate",
-                        badge: "西班牙國民幸福點心",
-                        price: "€ 5 - 9",
+                        badge: "1894 傳奇甜品",
+                        price: "NT$ 220 - 340",
                         img: "https://images.unsplash.com/photo-1624371414361-e670edf4898d?auto=format&fit=crop&w=800&q=80",
-                        desc: "現炸金黃酥脆星形麵條，沾入絲絨般濃稠微苦的西班牙熱可可中享用。",
-                        story: "馬德里人無論清晨早餐或深夜派對結束後，總愛走進百年老店點一份現炸吉拿棒，沾取濃郁如布丁般的熱可可，溫暖又療癒。",
-                        area: "馬德里太陽門百年名店",
-                        pairing: "西班牙牛奶咖啡 Café con Leche"
-                    },
-                    {
-                        name: "巴斯克聖塞巴斯蒂安炙燒起司蛋糕",
-                        localName: "Tarta de Queso Vasca",
-                        badge: "席捲全球烘焙傳奇",
-                        price: "€ 6 - 10",
-                        img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
-                        desc: "源自北西聖塞巴斯蒂安小酒館，高溫烘烤出焦香深褐色外皮，切開呈現半熟流心乳酪餡。",
-                        story: "摒棄餅乾底與麵粉，以高比例奶油乳酪與鮮奶油高溫快烤，焦糖化外皮帶出微苦香氣，與中心半熟流心形成迷人反差。",
-                        area: "聖塞巴斯蒂安老城 · 巴塞隆納",
-                        pairing: "巴斯克微氣泡白葡萄酒 Txakoli"
+                        desc: "現擠星形麵團高溫炸至金黃酥脆不油膩，沾取濃稠如布丁般的西班牙式純黑熱巧克力。",
+                        story: "無論作為清晨活力早餐，或深夜逛完酒館後的甜蜜句點，都是馬德里街頭不變的百年風景。",
+                        area: "馬德里太陽門周邊百年老店",
+                        pairing: "雙份濃縮咖啡 (Cafe Solo)"
                     }
                 ],
                 quarters: [
-                    { name: "聖塞巴斯蒂安巴斯克老城", tag: "全球星級密度最高 · Pintxos", desc: "狹窄石板街巷內密布數十家精緻小食吧，吧檯上擺滿如藝術品般的串燒小點（Pintxos），搭配微氣泡白酒極為愜意。" },
-                    { name: "巴塞隆納哥德區與波蓋利亞市場", tag: "地中海鮮味 · 創意餐酒", desc: "色彩繽紛的百年市場提供現切生火腿與現開生蠔，哥德區百年酒館則是品嚐蒜片橄欖油蝦與墨魚燉飯的首選。" },
-                    { name: "馬德里聖米格爾市場與拉丁區", tag: "百年玻璃市集 · 烤乳豬", desc: "優雅的鐵藝玻璃穹頂市集內匯聚西班牙各地風土佳釀，近郊塞哥維亞更以皮脆肉嫩的傳統烤乳豬聞名。" }
+                    { name: "巴塞隆納波蓋利亞市場與哥德區", tag: "地中海海鮮吧 × 百年酒館", desc: "色彩繽紛的百年市場內設有多座環形海鮮吧台，現點現煎小魷魚與伊比利火腿杯隨手可得。" },
+                    { name: "馬德里拉丁區 (La Latina)", tag: "週日跳蚤市集 × Tapas 巡禮", desc: "狹窄古老的 Cava Baja 街道兩旁擠滿數十間傳統小酒館，適合逐間品嚐招牌小菜與紅酒。" },
+                    { name: "聖塞巴斯提安老城區 (Parte Vieja)", tag: "全球米其林星級密度之冠", desc: "僅數個街區便匯聚無數頂級 Pintxos 吧台，將西班牙街頭小吃提升至藝術殿堂境界。" }
                 ],
                 etiquette: [
-                    { title: "順應西班牙晚睡晚吃的用餐節奏", desc: "西班牙午餐多在下午 2 點開始，晚餐則於晚上 9 點後才熱鬧登場，傍晚 7 點可先來場「Tapas Bar Hopping」墊胃。" },
-                    { title: "海鮮燉飯（Paella）的傳統午餐習慣", desc: "在瓦倫西亞與西班牙各地，正統海鮮燉飯傳統上多於午餐時段享用，且通常需兩人份起點、現點現煮約 25 分鐘。" },
-                    { title: "吧檯立食文化與丟餐巾紙傳統", desc: "在熱鬧的傳統 Tapas 酒吧站著用餐往往比坐桌位更道地且經濟實惠，地上鋪滿用過的餐巾紙正是人氣名店的象徵。" }
+                    { title: "較晚的午晚餐作息", desc: "西班牙午餐通常於 14:00 開始，晚餐則在 21:00 後才熱鬧登場，傍晚 19:00 可先以 Tapas 墊胃。" },
+                    { title: "吧台站立用餐更超值", desc: "許多傳統酒館的吧台站立區 (Barra) 與戶外露天座價格略有不同，與當地人並肩立食氣氛最熱絡。" },
+                    { title: "鐵鍋海鮮飯點餐默契", desc: "道地 Paella 多為兩人份起現點現煮（約需 25 分鐘），通常作為午餐主食享用而非深夜宵夜。" }
                 ]
             }
         };
 
-        let currentCountry = 'taiwan';
-        let activeModalDish = null;
+        let currentCountryKey = "taiwan";
+        let activeModalDishIdx = 0;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            initNavigationAndEvents();
-            renderGastronomyGuide('taiwan');
-        });
-
-        function initNavigationAndEvents() {
-            window.addEventListener('scroll', () => {
-                const nav = document.getElementById('mainNavbar');
-                if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-            });
-
-            const toggleBtn = document.getElementById('mobileMenuToggle');
-            const navMenu = document.getElementById('navCenterMenu');
-            if (toggleBtn && navMenu) {
-                toggleBtn.addEventListener('click', () => {
-                    navMenu.classList.toggle('active');
-                });
-            }
-
-            document.querySelectorAll('.country-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const country = btn.getAttribute('data-country');
-                    if (country === currentCountry) return;
-
-                    document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    currentCountry = country;
-                    renderGastronomyGuide(country);
-                });
-            });
+        function parseDishPrice(priceStr) {
+            if (!priceStr) return 600;
+            const nums = priceStr.replace(/,/g, '').match(/\d+/g);
+            if (!nums || nums.length === 0) return 600;
+            if (nums.length === 1) return parseInt(nums[0], 10);
+            return Math.round((parseInt(nums[0], 10) + parseInt(nums[1], 10)) / 2);
         }
 
-        function renderGastronomyGuide(countryKey) {
-            const data = globalGastronomyGuide[countryKey] || globalGastronomyGuide['taiwan'];
+        function inferCountryKeyFromDestination(destStr) {
+            const d = (destStr || "").toUpperCase();
+            if (/日本|東京|大阪|京都|北海道|沖繩|福岡|TYO|KIX|CTS/.test(d)) return "japan";
+            if (/韓國|首爾|釜山|濟州|ICN|PUS/.test(d)) return "korea";
+            if (/泰國|曼谷|普吉|清邁|BKK/.test(d)) return "thailand";
+            if (/義大利|羅馬|佛羅倫斯|米蘭|威尼斯|FCO|MXP/.test(d)) return "italy";
+            if (/法國|巴黎|里昂|CDG/.test(d)) return "france";
+            if (/美國|紐約|洛杉磯|舊金山|波士頓|JFK|LAX|SFO/.test(d)) return "usa";
+            if (/新加坡|SIN/.test(d)) return "singapore";
+            if (/西班牙|巴塞隆納|馬德里|瓦倫西亞|BCN|MAD/.test(d)) return "spain";
+            if (/台灣|台北|台南|台中|高雄|花蓮|澎湖/.test(d)) return "taiwan";
+            return null;
+        }
 
-            // 1. 更新主視覺與風土引言
-            document.getElementById('heroBanner').style.backgroundImage = `url('${data.heroImg}')`;
+        function mapDestinationToShortCity(destStr, fallbackCity) {
+            const d = (destStr || "").toUpperCase();
+            if (/北海道|札幌|小樽|CTS/.test(d)) return "北海道";
+            if (/大阪|京都|關西|奈良|KIX/.test(d)) return "大阪";
+            if (/東京|淺草|銀座|新宿|TYO|NRT|HND/.test(d)) return "東京";
+            if (/首爾|ICN/.test(d)) return "首爾";
+            if (/釜山|PUS/.test(d)) return "釜山";
+            if (/曼谷|BKK/.test(d)) return "曼谷";
+            if (/新加坡|SIN/.test(d)) return "新加坡";
+            if (/巴黎|CDG/.test(d)) return "巴黎";
+            return fallbackCity;
+        }
+
+        function getTripDaysCount() {
+            try {
+                const raw = localStorage.getItem('pocketGuideTripState');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.daysCount) return Math.max(1, parseInt(parsed.daysCount, 10));
+                }
+            } catch (e) {}
+            return 5;
+        }
+
+        function renderGastronomyPage(countryKey) {
+            const data = globalGastronomyGuide[countryKey];
+            if (!data) return;
+            currentCountryKey = countryKey;
+
+            const hero = document.getElementById('heroBanner');
+            hero.style.backgroundImage = `url('${data.heroImg}')`;
             document.getElementById('heroEyebrow').innerText = data.eyebrow;
             document.getElementById('pageTitle').innerText = data.title;
             document.getElementById('pageSubtitle').innerText = data.subtitle;
@@ -1588,47 +1639,52 @@
             document.getElementById('pillarPairing').innerText = data.pairing;
             document.getElementById('pillarBudget').innerText = data.budget;
 
-            // 2. 渲染殿堂級必嚐美饌圖鑑
             document.getElementById('signatureSectionTitle').innerText = `${data.countryName}殿堂級必嚐美饌`;
-            const grid = document.getElementById('signatureDishesGrid');
-            const savedList = JSON.parse(localStorage.getItem('savedDiningFromPage') || '[]');
-
-            grid.innerHTML = data.dishes.map((dish, idx) => {
-                const isSaved = savedList.some(item => item.name === dish.name);
-                return `
-                    <article class="dish-card" style="animation: fadeInUp ${0.25 + idx * 0.08}s ease;">
-                        <div class="dish-img-wrap" onclick="openDishModal('${countryKey}', ${idx})">
-                            <img src="${dish.img}" alt="${dish.name}" loading="lazy" onerror="handleImgFallback(this, '${dish.name}')">
-                            <span class="dish-badge">${dish.badge}</span>
-                            <span class="dish-price-pill">${dish.price}</span>
-                        </div>
-                        <div class="dish-body">
-                            <div class="dish-title-row">
-                                <h3 class="dish-title">${dish.name}</h3>
-                                <span class="dish-local">${dish.localName}</span>
-                            </div>
-                            <p class="dish-desc">${dish.desc}</p>
-                            <div class="dish-meta-box">
-                                <div><i class="fas fa-map-pin"></i><strong>聚落：</strong>${dish.area}</div>
-                                <div><i class="fas fa-wine-glass-alt"></i><strong>絕配：</strong>${dish.pairing}</div>
-                            </div>
-                            <div class="dish-actions-row">
-                                <button type="button" class="btn-detail" onclick="openDishModal('${countryKey}', ${idx})">
-                                    品鑑故事
-                                </button>
-                                <button type="button" class="btn-sync-food ${isSaved ? 'saved' : ''}" onclick="syncDishToAiGuide(this, '${data.countryName}', '${dish.name}', '${dish.area}')">
-                                    <i class="fas ${isSaved ? 'fa-check' : 'fa-bookmark'}"></i>
-                                    ${isSaved ? '已收入必吃清單' : '收入隨行導遊清單'}
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            // 3. 渲染三大私房美食聚落
             document.getElementById('quartersHeading').innerHTML = `<i class="fas fa-map-marked-alt"></i> ${data.countryName}三大私房美食聚落`;
-            document.getElementById('quartersList').innerHTML = data.quarters.map(q => `
+
+            const daysCount = getTripDaysCount();
+            let dayOptionsHtml = "";
+            for (let d = 1; d <= daysCount; d++) {
+                dayOptionsHtml += `<option value="${d}" ${d === 1 ? 'selected' : ''}>排入 Day ${d}</option>`;
+            }
+
+            const dishesGrid = document.getElementById('signatureDishesGrid');
+            dishesGrid.innerHTML = data.dishes.map((dish, idx) => `
+                <article class="dish-card">
+                    <div class="dish-img-wrap" onclick="openDishModal(${idx})">
+                        <img src="${dish.img}" alt="${dish.name}" onerror="handleImgFallback(this, '${dish.name}')">
+                        <span class="dish-badge">${dish.badge}</span>
+                        <span class="dish-price-pill">${dish.price}</span>
+                    </div>
+                    <div class="dish-body">
+                        <div class="dish-title-row">
+                            <h3 class="dish-title">${dish.name}</h3>
+                            <span class="dish-local">${dish.localName}</span>
+                        </div>
+                        <p class="dish-desc">${dish.desc}</p>
+                        <div class="dish-meta-box">
+                            <div><i class="fas fa-map-pin"></i>${dish.area}</div>
+                            <div><i class="fas fa-wine-glass-alt"></i>${dish.pairing}</div>
+                        </div>
+                        <div class="dish-slot-picker">
+                            <select id="dishDaySel-${idx}" aria-label="選擇行程天數">${dayOptionsHtml}</select>
+                            <select id="dishMealSel-${idx}" aria-label="選擇用餐時段">
+                                <option value="dinner" selected>晚餐時段（19:00）</option>
+                                <option value="lunch">午餐時段（12:30）</option>
+                            </select>
+                        </div>
+                        <div class="dish-actions-row">
+                            <button type="button" class="btn-detail" onclick="openDishModal(${idx})">品鑑故事</button>
+                            <button type="button" class="btn-sync-food" id="syncBtn-${idx}" onclick="addDishAndReturn(${idx})">
+                                <i class="fas fa-calendar-check"></i> 加入行程並返回管家
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            const quartersList = document.getElementById('quartersList');
+            quartersList.innerHTML = data.quarters.map(q => `
                 <div class="quarter-item">
                     <div class="quarter-title">
                         <span>${q.name}</span>
@@ -1638,11 +1694,10 @@
                 </div>
             `).join('');
 
-            // 4. 渲染在地餐桌禮儀與行家密語
-            document.getElementById('etiquetteHeading').innerHTML = `<i class="fas fa-concierge-bell"></i> ${data.countryName}餐桌禮儀與行家密語`;
-            document.getElementById('etiquetteList').innerHTML = data.etiquette.map((e, i) => `
+            const etiquetteList = document.getElementById('etiquetteList');
+            etiquetteList.innerHTML = data.etiquette.map((e, i) => `
                 <li>
-                    <span class="etiquette-num">0${i + 1}</span>
+                    <span class="etiquette-num">${i + 1}</span>
                     <div class="etiquette-text">
                         <strong>${e.title}</strong>
                         <span>${e.desc}</span>
@@ -1651,22 +1706,92 @@
             `).join('');
         }
 
-        function openDishModal(countryKey, dishIdx) {
-            const data = globalGastronomyGuide[countryKey];
-            if (!data || !data.dishes[dishIdx]) return;
-            const dish = data.dishes[dishIdx];
+        function addDishAndReturn(dishIdx) {
+            const data = globalGastronomyGuide[currentCountryKey];
+            const dish = data && data.dishes[dishIdx];
+            if (!dish) return;
+
+            const daySel = document.getElementById(`dishDaySel-${dishIdx}`);
+            const mealSel = document.getElementById(`dishMealSel-${dishIdx}`);
+            const targetDay = daySel ? parseInt(daySel.value, 10) || 1 : 1;
+            const mealSlot = mealSel ? mealSel.value : 'dinner';
+
+            const countryDefaults = countryToDefaultCityMap[currentCountryKey] || { cityKey: data.countryName, fullDest: data.countryName };
+            let targetCityKey = countryDefaults.cityKey;
+
+            // 若目前旅程已經在同一個國家（例如日本大阪或北海道），保留原城市；若跨國選餐廳則同步更新旅程目的地
+            try {
+                const tripRaw = localStorage.getItem('pocketGuideTripState');
+                let tripState = tripRaw ? JSON.parse(tripRaw) : {};
+                const currentInferredCountry = inferCountryKeyFromDestination(tripState.destination);
+
+                if (currentInferredCountry === currentCountryKey && tripState.destination) {
+                    targetCityKey = mapDestinationToShortCity(tripState.destination, countryDefaults.cityKey);
+                } else {
+                    tripState.destination = countryDefaults.fullDest;
+                    tripState.cityKey = countryDefaults.cityKey;
+                    localStorage.setItem('pocketGuideTripState', JSON.stringify(tripState));
+                }
+            } catch (e) {}
+
+            // 寫入 selectedDiningFromPage（對齊 chatbot.html 讀取欄位）
+            try {
+                const raw = localStorage.getItem('selectedDiningFromPage');
+                const existing = raw ? JSON.parse(raw) : [];
+                const filtered = Array.isArray(existing)
+                    ? existing.filter(item => !(item.city === targetCityKey && Number(item.targetDay) === targetDay && item.mealSlot === mealSlot))
+                    : [];
+
+                filtered.push({
+                    id: `dining-${currentCountryKey}-d${targetDay}-${mealSlot}-${Date.now()}`,
+                    city: targetCityKey,
+                    name: dish.name,
+                    category: dish.badge || "在地精選美饌",
+                    pricePerPax: parseDishPrice(dish.price),
+                    locationTag: dish.area,
+                    targetDay: targetDay,
+                    mealSlot: mealSlot
+                });
+
+                localStorage.setItem('selectedDiningFromPage', JSON.stringify(filtered));
+            } catch (e) {}
+
+            const btn = document.getElementById(`syncBtn-${dishIdx}`);
+            if (btn) {
+                btn.classList.add('saved');
+                btn.innerHTML = `<i class="fas fa-check"></i> 已排入 Day ${targetDay}，返回中...`;
+            }
+
+            const mealLabel = mealSlot === 'lunch' ? '午餐' : '晚餐';
+            showNotification(`已將「${dish.name}」排入 Day ${targetDay} ${mealLabel}，正在返回行程管家...`);
+
+            setTimeout(() => {
+                window.location.href = 'chatbot.html?tab=plan';
+            }, 600);
+        }
+
+        function openDishModal(dishIdx) {
+            const dish = globalGastronomyGuide[currentCountryKey].dishes[dishIdx];
+            if (!dish) return;
+            activeModalDishIdx = dishIdx;
 
             const modalImg = document.getElementById('modalDishImg');
             modalImg.src = dish.img;
-            modalImg.onerror = () => handleImgFallback(modalImg, dish.name);
+            modalImg.onerror = function() { handleImgFallback(this, dish.name); };
 
-            document.getElementById('modalDishBadge').innerText = `✦ ${dish.badge}`;
+            document.getElementById('modalDishBadge').innerText = dish.badge;
             document.getElementById('modalDishTitle').innerText = dish.name;
             document.getElementById('modalDishLocal').innerText = dish.localName;
             document.getElementById('modalDishStory').innerText = dish.story;
             document.getElementById('modalDishArea').innerText = dish.area;
             document.getElementById('modalDishPairing').innerText = dish.pairing;
             document.getElementById('modalDishPrice').innerText = dish.price;
+
+            const modalSyncBtn = document.getElementById('modalSyncBtn');
+            modalSyncBtn.onclick = () => {
+                closeDishModal();
+                addDishAndReturn(activeModalDishIdx);
+            };
 
             document.getElementById('dishDetailModal').classList.add('active');
         }
@@ -1675,34 +1800,56 @@
             document.getElementById('dishDetailModal').classList.remove('active');
         }
 
-        function syncDishToAiGuide(btnEl, countryName, dishName, area) {
-            let savedList = JSON.parse(localStorage.getItem('savedDiningFromPage') || '[]');
-            const existsIdx = savedList.findIndex(item => item.name === dishName);
-
-            if (existsIdx === -1) {
-                savedList.push({ country: countryName, name: dishName, area: area, savedAt: new Date().toISOString() });
-                localStorage.setItem('savedDiningFromPage', JSON.stringify(savedList));
-                btnEl.classList.add('saved');
-                btnEl.innerHTML = `<i class="fas fa-check"></i> 已收入必吃清單`;
-                showNotification(`已將「${countryName} · ${dishName}」收入隨行導遊必吃清單`);
-            } else {
-                savedList.splice(existsIdx, 1);
-                localStorage.setItem('savedDiningFromPage', JSON.stringify(savedList));
-                btnEl.classList.remove('saved');
-                btnEl.innerHTML = `<i class="fas fa-bookmark"></i> 收入隨行導遊清單`;
-                showNotification(`已從清單移除「${dishName}」`);
-            }
-        }
-
         function showNotification(msg) {
-            const el = document.getElementById('notification');
+            const toast = document.getElementById('notification');
             document.getElementById('notificationText').innerText = msg;
-            el.classList.add('show');
-            clearTimeout(window._notifTimer);
-            window._notifTimer = setTimeout(() => {
-                el.classList.remove('show');
-            }, 3000);
+            toast.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 導覽列滾動陰影
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('mainNavbar');
+                if (window.scrollY > 30) nav.classList.add('scrolled');
+                else nav.classList.remove('scrolled');
+            });
+
+            // 手機版漢堡選單
+            const toggleBtn = document.getElementById('mobileMenuToggle');
+            const navMenu = document.getElementById('navCenterMenu');
+            if (toggleBtn && navMenu) {
+                toggleBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
+            }
+
+            // 9 國切換按鈕
+            document.querySelectorAll('.country-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderGastronomyPage(btn.dataset.country);
+                });
+            });
+
+            // 自動根據行程管家的目的地切換對應國家
+            let initialCountry = "taiwan";
+            try {
+                const tripRaw = localStorage.getItem('pocketGuideTripState');
+                if (tripRaw) {
+                    const trip = JSON.parse(tripRaw);
+                    const matchedKey = inferCountryKeyFromDestination(trip.destination);
+                    if (matchedKey && globalGastronomyGuide[matchedKey]) {
+                        initialCountry = matchedKey;
+                    }
+                }
+            } catch (e) {}
+
+            document.querySelectorAll('.country-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.country === initialCountry);
+            });
+            renderGastronomyPage(initialCountry);
+        });
     </script>
 </body>
 </html>
