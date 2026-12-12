@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>專屬旅遊規劃與行程管家 | 我的口袋導遊</title>
+    <title>專屬旅遊規劃與 AI 隨行導遊 | 我的口袋導遊</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -62,15 +62,15 @@
         }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-        .nav-btn-concierge {
+        .nav-btn-ai {
             background: var(--dark-forest);
             color: var(--off-white) !important;
             padding: 6px 16px !important;
             border-radius: 25px;
             border: 1px solid var(--accent-gold);
         }
-        .nav-btn-concierge i { color: var(--accent-gold) !important; }
-        .nav-btn-concierge::after { display: none !important; }
+        .nav-btn-ai i { color: var(--accent-gold) !important; }
+        .nav-btn-ai::after { display: none !important; }
 
         .hero {
             padding: 64px 5% 60px;
@@ -259,6 +259,11 @@
             outline: none;
         }
         .qe-field input:focus, .qe-field select:focus { border-color: var(--accent-gold); }
+        .qe-sync-hint {
+            font-size: 0.78rem;
+            color: #8c6244;
+            margin-top: 3px;
+        }
         .qe-actions {
             display: flex;
             justify-content: flex-end;
@@ -462,7 +467,7 @@
 <body>
 
     <nav class="navbar">
-        <a href="index.html" class="logo">
+        <a href="index.html" class="logo" onclick="persistTripStateToStorage()">
             <i class="fas fa-paper-plane"></i> 我的口袋導遊
         </a>
         <div class="nav-links">
@@ -472,12 +477,12 @@
             <a href="美食.html" onclick="persistTripStateToStorage()"><i class="fas fa-utensils"></i> 美食 Dining</a>
             <a href="旅遊.html" onclick="persistTripStateToStorage()"><i class="fas fa-compass"></i> 旅遊 Travel</a>
             <a href="保險.html" onclick="persistTripStateToStorage()"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-            <a href="chatbot.html" class="nav-btn-concierge active"><i class="fas fa-concierge-bell"></i> 行程管家</a>
+            <a href="chatbot.html" class="nav-btn-ai active"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
     <header class="hero">
-        <h1>專屬旅遊規劃與行程管家</h1>
+        <h1>專屬旅遊規劃與 AI 隨行導遊</h1>
         <p>設定目的地與出發日期，從容安排航班、下榻旅宿、在地餐桌與旅途保障。</p>
     </header>
 
@@ -523,14 +528,14 @@
                         <i class="fas fa-compass" style="color: var(--accent-gold); margin-right: 8px;"></i> 填寫旅程基本資訊
                     </h2>
                     <span style="font-size: 0.83rem; color: var(--sage-green);" id="syncStatusLabel">
-                        <i class="fas fa-sync-alt" style="color: var(--accent-gold);"></i> 變更欄位後，右側行程與首頁紀錄皆會同步更新
+                        <i class="fas fa-sync-alt" style="color: var(--accent-gold);"></i> 變更欄位或航班目的地後，所有頁面皆會同步更新
                     </span>
                 </div>
 
                 <div class="setup-grid">
                     <div class="form-group">
                         <label><i class="fas fa-globe-asia"></i> 旅遊目的地（城市或國家）</label>
-                        <input type="text" id="setupDest" value="日本東京" placeholder="例如：日本東京、日本京都、冰島雷克雅維克、瑞士策馬特...">
+                        <input type="text" id="setupDest" value="日本東京" placeholder="例如：日本東京、日本北海道、韓國首爾、法國巴黎...">
                         <div class="region-detect-tag" id="liveRegionTag"></div>
                     </div>
 
@@ -615,7 +620,7 @@
 
                         <div class="quick-edit-drawer" id="flightQuickEditBox">
                             <div class="quick-edit-title">
-                                <span><i class="fas fa-plane" style="color: var(--accent-gold); margin-right: 6px;"></i>調整航班與票價</span>
+                                <span><i class="fas fa-plane" style="color: var(--accent-gold); margin-right: 6px;"></i>調整航班與目的地</span>
                                 <button type="button" class="btn-mini" onclick="toggleQuickEditPanel('flightQuickEditBox', false)">收合</button>
                             </div>
                             <div class="quick-edit-grid">
@@ -632,8 +637,9 @@
                                     <input type="number" id="editFlightPrice" min="1000" step="200" placeholder="例如：13800">
                                 </div>
                                 <div class="qe-field">
-                                    <label>抵達機場</label>
-                                    <input type="text" id="editFlightAirport" placeholder="例如：東京成田 (NRT)">
+                                    <label>抵達機場／航班目的地</label>
+                                    <input type="text" id="editFlightAirport" placeholder="例如：日本北海道新千歲 (CTS)、韓國首爾 (ICN)" oninput="previewFlightDestSync()">
+                                    <span class="qe-sync-hint" id="flightDestSyncHint">修改抵達機場時，將自動同步更新「旅遊目的地」</span>
                                 </div>
                                 <div class="qe-field">
                                     <label>首日落地時間</label>
@@ -642,7 +648,7 @@
                             </div>
                             <div class="qe-actions">
                                 <button type="button" class="btn-apply-edit" onclick="applyCustomFlightEdit()">
-                                    <i class="fas fa-check"></i> 套用航班變更
+                                    <i class="fas fa-check"></i> 套用航班與目的地變更
                                 </button>
                             </div>
                         </div>
@@ -843,13 +849,13 @@
                     </div>
                 </div>
 
-                <!-- ==================== 右側：專屬旅遊行程管家 ==================== -->
+                <!-- ==================== 右側：AI 隨行導遊 ==================== -->
                 <aside class="concierge-panel">
                     <div class="concierge-header">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-concierge-bell" style="color: var(--accent-gold); font-size: 1.15rem;"></i>
+                            <i class="fas fa-robot" style="color: var(--accent-gold); font-size: 1.2rem;"></i>
                             <div>
-                                <div style="font-weight: bold; font-size: 1rem;">專屬旅遊行程管家</div>
+                                <div style="font-weight: bold; font-size: 1rem;">AI 隨行導遊</div>
                                 <div style="font-size: 0.75rem; opacity: 0.85;">即時連動左側行程與總預算試算</div>
                             </div>
                         </div>
@@ -904,7 +910,7 @@
     </div>
 
     <footer class="footer">
-        <p>&copy; 2026 Aloha Travel · 我的口袋導遊. All rights reserved. 靜享質感旅遊的從容。</p>
+        <p>&copy; 2026 我的口袋導遊 Pocket Guide. All rights reserved. 靜享質感旅遊的從容。</p>
     </footer>
 
     <script>
@@ -952,7 +958,73 @@
                     ["08:00 洛北圓光寺與詩仙堂靜謐賞楓", "14:00 哲學之道銀閣寺・百年町家抹茶"],
                     ["09:30 宇治平等院鳳凰堂", "14:00 宇治百年茶莊手作石臼抹茶體驗"],
                     ["08:30 嵐山竹林小徑與天龍寺", "14:00 保津川溪谷遊船賞景"],
-                    ["09:30 錦市場京都厨房巡禮", "13:30 前往關西機場返程"]
+                    ["09:30 錦市場京都廚房巡禮", "13:30 前往關西機場返程"]
+                ]
+            },
+            "日本北海道": {
+                region: "東北亞 · 日本", currency: "日圓 (JPY)", visa: "免簽證（需填寫 Visit Japan Web）",
+                insType: "日本海外突發疾病醫療＋冬季大雪班機延誤險",
+                insAlert: "北海道冬季易遇暴風雪影響新千歲航班與 JR 停駛，強烈建議投保含班機延誤與雪地意外醫療保障。",
+                flights: [
+                    { airline: "星宇航空 JX850 / JX851", airport: "札幌新千歲 (CTS)", dep: "09:25", arr: "14:05", price: 18500 },
+                    { airline: "長榮航空 BR116 / BR115", airport: "札幌新千歲 (CTS)", dep: "09:30", arr: "14:15", price: 18900 }
+                ],
+                hotels: [
+                    { name: "札幌大通公園北歐風商旅", room: "舒適雙人房 · 地鐵大通站步行 3 分鐘", price: 4500, tier: "budget" },
+                    { name: "小樽運河畔古典精品溫泉飯店", room: "運河景觀雙人房（含海鮮丼自助早餐）", price: 7900, tier: "standard" },
+                    { name: "洞爺湖溫莎度假酒店", room: "湖景奢華套房（含懷石晚宴與露天風呂）", price: 24500, tier: "luxury" }
+                ],
+                defaultDining: [{ day: 1, meal: "晚餐", name: "札幌薄野成吉思汗炭火烤羊肉＆湯咖哩", price: 1650 }],
+                dailyTemplates: [
+                    ["15:30 搭乘 JR 快速 Airport 抵達札幌・大通公園散步"],
+                    ["09:30 小樽運河紅磚倉庫群・北一硝子工藝館", "15:00 天狗山纜車俯瞰小樽港夜景"],
+                    ["09:00 富良野精靈露台＆美瑛青池自然絕景", "16:00 旭川拉麵村品嚐正宗醬油拉麵"],
+                    ["09:30 北海道神宮森林參道・六花亭神宮茶屋", "14:30 狸小路商店街伴手禮採買"],
+                    ["09:30 札幌場外市場帝王蟹早餐", "12:30 前往新千歲機場國內線逛街返程"]
+                ]
+            },
+            "韓國首爾": {
+                region: "東北亞 · 韓國", currency: "韓元 (KRW)", visa: "免簽證（需填寫 K-ETA 或電子入境卡）",
+                insType: "東北亞海外醫療＋行李延誤旅遊不便險",
+                insAlert: "首爾冬季乾冷且早晚溫差大，建議投保海外突發疾病門診實支實付與行李延誤險。",
+                flights: [
+                    { airline: "大韓航空 KE186 / KE185", airport: "首爾仁川 (ICN)", dep: "08:15", arr: "11:45", price: 11800 },
+                    { airline: "長榮航空 BR172 / BR171", airport: "首爾仁川 (ICN)", dep: "08:50", arr: "12:20", price: 12200 }
+                ],
+                hotels: [
+                    { name: "明洞設計旅店 L7 Myeongdong", room: "標準雙人房 · 地鐵明洞站步行 1 分鐘", price: 3900, tier: "budget" },
+                    { name: "安國北村韓屋美學精品酒店", room: "庭院景觀雙人房（含韓式精緻早餐）", price: 6400, tier: "standard" },
+                    { name: "首爾新羅酒店 The Shilla Seoul", room: "南山塔全景行政套房", price: 19500, tier: "luxury" }
+                ],
+                defaultDining: [{ day: 1, meal: "晚餐", name: "首爾米其林推薦韓牛熟成烤肉", price: 1900 }],
+                dailyTemplates: [
+                    ["13:30 搭乘 AREX 機場快線進入首爾・益善洞韓屋咖啡街"],
+                    ["09:30 景福宮韓服漫步 ＆ 三清洞藝術畫廊街", "15:00 北村八景傳統韓屋聚落"],
+                    ["10:30 聖水洞潮流設計選品店 ＆ 工廠風咖啡廳", "17:30 漢江公園夕陽野餐與炸雞"],
+                    ["10:00 弘大延南洞文創小店散步", "16:00 南山首爾塔俯瞰漢江夜景"],
+                    ["09:30 廣藏市場綠豆煎餅與麻藥飯捲", "13:00 前往仁川機場免稅店返程"]
+                ]
+            },
+            "法國巴黎": {
+                region: "西歐 · 法國（申根區）", currency: "歐元 (EUR)", visa: "申根區免簽證",
+                insType: "歐洲申根高額醫療險（3萬歐元以上）＋隨身財物與班機延誤險",
+                insAlert: "法國為申根國家，建議攜帶英文版投保證明（醫療保額 3 萬歐元以上），並留意隨身財物與地鐵罷工延誤保障。",
+                flights: [
+                    { airline: "長榮航空 BR87 / BR88 直飛", airport: "巴黎戴高樂 (CDG)", dep: "23:40", arr: "07:35", price: 36800 },
+                    { airline: "法國航空 AF557 / AF552 直飛", airport: "巴黎戴高樂 (CDG)", dep: "23:55", arr: "07:50", price: 38200 }
+                ],
+                hotels: [
+                    { name: "巴黎瑪黑區藝術精品旅店", room: "法式經典雙人房 · 地鐵聖保羅站步行 3 分鐘", price: 6800, tier: "budget" },
+                    { name: "左岸聖日耳曼德佩設計酒店", room: "陽台雙人房（含法式可頌咖啡早餐）", price: 10800, tier: "standard" },
+                    { name: "巴黎香格里拉大酒店", room: "艾菲爾鐵塔正面景觀奢華套房", price: 36000, tier: "luxury" }
+                ],
+                defaultDining: [{ day: 1, meal: "晚餐", name: "左岸百年經典法式油封鴨與紅酒燉牛肉餐酒館", price: 2600 }],
+                dailyTemplates: [
+                    ["10:30 抵達巴黎市區・杜樂麗花園與羅浮宮玻璃金字塔"],
+                    ["09:30 奧塞美術館印象派大師巡禮", "15:00 塞納河左岸花神咖啡館午後時光"],
+                    ["09:30 凡爾賽宮鏡廳與皇家花園", "17:30 戰神廣場欣賞艾菲爾鐵塔整點閃燈"],
+                    ["10:00 蒙馬特聖心堂與畫家村漫步", "15:00 瑪黑區孚日廣場與香氛選品店"],
+                    ["09:30 塞納河畔書報攤散步", "13:30 前往戴高樂機場辦理退稅與登機"]
                 ]
             },
             "冰島雷克雅維克": {
@@ -960,8 +1032,8 @@
                 insType: "歐洲申根高額醫療險（3萬歐元以上）＋自駕旅遊不便險",
                 insAlert: "冰島冬季風雪易造成航班與道路封閉，務必投保高額申根醫療險與行程更改保障。",
                 flights: [
-                    { airline: "長榮航空＋冰島航空（倫敦轉機）", airport: "凱夫拉維克 (KEF)", dep: "23:30", arr: "14:20", price: 46500 },
-                    { airline: "華航＋芬蘭航空（赫爾辛基轉機）", airport: "凱夫拉維克 (KEF)", dep: "22:50", arr: "15:10", price: 48200 }
+                    { airline: "長榮航空＋冰島航空（倫敦轉機）", airport: "冰島凱夫拉維克 (KEF)", dep: "23:30", arr: "14:20", price: 46500 },
+                    { airline: "華航＋芬蘭航空（赫爾辛基轉機）", airport: "冰島凱夫拉維克 (KEF)", dep: "22:50", arr: "15:10", price: 48200 }
                 ],
                 hotels: [
                     { name: "雷克雅維克北歐極簡設計旅宿", room: "暖氣雙人房（含北歐自助早餐）", price: 6500, tier: "budget" },
@@ -982,8 +1054,8 @@
                 insType: "歐洲申根高額醫療＋高山健行救援保障",
                 insAlert: "瑞士醫療與直升機山難救援費用極高，請確認保單涵蓋高山健行與海外突發疾病。",
                 flights: [
-                    { airline: "瑞士國際航空 LX139（香港轉機）", airport: "蘇黎世 (ZRH)", dep: "23:15", arr: "06:10", price: 36800 },
-                    { airline: "長榮航空 BR65（維也納轉機）", airport: "蘇黎世 (ZRH)", dep: "23:30", arr: "09:45", price: 35200 }
+                    { airline: "瑞士國際航空 LX139（香港轉機）", airport: "瑞士蘇黎世 (ZRH)", dep: "23:15", arr: "06:10", price: 36800 },
+                    { airline: "長榮航空 BR65（維也納轉機）", airport: "瑞士蘇黎世 (ZRH)", dep: "23:30", arr: "09:45", price: 35200 }
                 ],
                 hotels: [
                     { name: "策馬特阿爾卑斯木屋旅店", room: "山景雙人房 · 火車站步行 4 分鐘", price: 7200, tier: "budget" },
@@ -1032,13 +1104,38 @@
             editedTimeline: {}
         };
 
+        /* ================= 智慧解析機場／航班目的地 -> 旅遊目的地 ================= */
+        function inferDestinationFromAirport(airportText) {
+            const raw = (airportText || "").trim();
+            if (!raw) return "";
+
+            if (raw.includes("東京") || raw.includes("成田") || raw.includes("羽田") || /NRT|HND/i.test(raw)) return "日本東京";
+            if (raw.includes("京都") || raw.includes("大阪") || raw.includes("關西") || /KIX/i.test(raw)) return "日本京都";
+            if (raw.includes("北海道") || raw.includes("新千歲") || raw.includes("札幌") || /CTS/i.test(raw)) return "日本北海道";
+            if (raw.includes("首爾") || raw.includes("仁川") || raw.includes("金浦") || /ICN|GMP/i.test(raw)) return "韓國首爾";
+            if (raw.includes("巴黎") || raw.includes("戴高樂") || /CDG|ORY/i.test(raw)) return "法國巴黎";
+            if (raw.includes("冰島") || raw.includes("凱夫拉維克") || raw.includes("雷克雅維克") || /KEF/i.test(raw)) return "冰島雷克雅維克";
+            if (raw.includes("瑞士") || raw.includes("蘇黎世") || raw.includes("策馬特") || /ZRH/i.test(raw)) return "瑞士策馬特";
+
+            // 通用清理：移除括號內機場代碼與「國際機場／機場」字樣
+            const cleaned = raw
+                .replace(/\([A-Z]{3}\)/gi, "")
+                .replace(/（[A-Z]{3}）/gi, "")
+                .replace(/國際機場|機場/g, "")
+                .trim();
+            return cleaned || raw;
+        }
+
         function getPresetForDest(destText) {
             const d = (destText || "").trim();
             if (d.includes("京都") || d.includes("大阪") || d.includes("關西")) return destinationPresets["日本京都"];
+            if (d.includes("北海道") || d.includes("札幌") || d.includes("新千歲")) return destinationPresets["日本北海道"];
+            if (d.includes("首爾") || d.includes("韓國") || d.includes("仁川")) return destinationPresets["韓國首爾"];
+            if (d.includes("巴黎") || d.includes("法國")) return destinationPresets["法國巴黎"];
             if (d.includes("冰島") || d.includes("雷克雅維克")) return destinationPresets["冰島雷克雅維克"];
             if (d.includes("瑞士") || d.includes("策馬特") || d.includes("少女峰")) return destinationPresets["瑞士策馬特"];
             if (destinationPresets[d]) return destinationPresets[d];
-            // 通用智慧生成
+
             return {
                 region: `精選國際航線 · ${d || "海外目的地"}`,
                 currency: "當地貨幣 / 國際信用卡",
@@ -1076,7 +1173,6 @@
             else if (type === "companion") item = companions.find(c => c.id === id);
             else if (type === "destination") item = dests.find(d => d.id === id);
 
-            // 若使用者直接開網址而尚未經過 index.html，提供內建後備對應
             if (!item) {
                 const fallbackMap = {
                     "g-kyoto": { title: "京都賞楓與私房茶屋漫步指南", location: "日本京都", defaultDate: "2026-11-18", defaultDays: 5, itinerary: "Day 1 抵達京都・鴨川納涼漫步\nDay 2 洛北圓光寺・詩仙堂・哲學之道\nDay 3 宇治平等院・百年茶莊手作抹茶\nDay 4 嵐山竹林小徑・保津川遊船\nDay 5 錦市場巡禮・關西機場返程" },
@@ -1118,11 +1214,10 @@
             return spots;
         }
 
-        /* ================= 儲存與同步到 localStorage（供首頁與各子頁讀取） ================= */
+        /* ================= 儲存與同步到 localStorage ================= */
         function persistTripStateToStorage() {
             localStorage.setItem("aloha_trip_state", JSON.stringify(tripState));
 
-            // 若此行程來自首頁某個項目，同步寫回 aloha_custom_trips 讓 index.html 顯示「已同步修改」
             if (tripState.sourceType && tripState.sourceId) {
                 const customTrips = JSON.parse(localStorage.getItem("aloha_custom_trips") || "{}");
                 const key = `${tripState.sourceType}_${tripState.sourceId}`;
@@ -1197,11 +1292,10 @@
             `;
             document.getElementById("flightSyncFootNote").textContent = `${tripState.travelers} 人機票小計：NT$ ${totalFlight.toLocaleString()}`;
 
-            // 更新 Setup 頁提示條
             const notice = document.getElementById("setupFlightNotice");
             if (tripState.flightCustomized) {
                 notice.style.display = "flex";
-                document.getElementById("setupFlightNoticeText").innerHTML = `<i class="fas fa-plane" style="color:var(--accent-gold); margin-right:6px;"></i>已自訂航班：<strong>${f.airline}</strong>（每人 NT$ ${Number(f.price).toLocaleString()}）`;
+                document.getElementById("setupFlightNoticeText").innerHTML = `<i class="fas fa-plane" style="color:var(--accent-gold); margin-right:6px;"></i>已自訂航班：<strong>${f.airline}</strong>（抵達 ${f.airport} · 每人 NT$ ${Number(f.price).toLocaleString()}）`;
             } else {
                 notice.style.display = "none";
             }
@@ -1311,7 +1405,6 @@
                     items.push({ time: tripState.flight.arr || "12:45", text: `抵達 ${tripState.flight.airport}（${tripState.flight.airline}）` });
                 }
 
-                // 預設模板
                 const tpl = preset.dailyTemplates[(day - 1) % preset.dailyTemplates.length] || [];
                 tpl.forEach(line => {
                     const spaceIdx = line.indexOf(" ");
@@ -1321,12 +1414,10 @@
                     });
                 });
 
-                // 加入自訂／首頁同步景點
                 tripState.customSpots.filter(s => Number(s.day) === day).forEach(s => {
                     items.push({ time: s.time, text: `【精選地標】${s.name}` });
                 });
 
-                // 加入指定餐廳
                 tripState.dining.filter(d => Number(d.day) === day).forEach(d => {
                     items.push({
                         time: d.meal === "午餐" ? "12:30" : "18:30",
@@ -1338,7 +1429,6 @@
                     items.push({ time: "21:00", text: `下榻：${tripState.hotel.name}` });
                 }
 
-                // 依時間排序
                 items.sort((a, b) => a.time.localeCompare(b.time));
 
                 html += `
@@ -1418,29 +1508,77 @@
         function openQuickFlightEdit() {
             const preset = getPresetForDest(tripState.destination);
             const sel = document.getElementById("editFlightPreset");
-            sel.innerHTML = preset.flights.map((f, idx) => `<option value="${idx}">${f.airline}（${f.dep}→${f.arr} · NT$ ${f.price.toLocaleString()}）</option>`).join("");
+            const presetOpts = preset.flights.map((f, idx) => `<option value="local_${idx}">${f.airline}（${f.airport} · NT$ ${f.price.toLocaleString()}）</option>`).join("");
+            const globalOpts = Object.keys(destinationPresets)
+                .filter(k => k !== tripState.destination)
+                .map(k => {
+                    const pf = destinationPresets[k].flights[0];
+                    return `<option value="dest_${k}">切換航線至【${k}】${pf.airline}（${pf.airport}）</option>`;
+                }).join("");
+            sel.innerHTML = presetOpts + globalOpts;
+
             document.getElementById("editFlightAirline").value = tripState.flight.airline;
             document.getElementById("editFlightPrice").value = tripState.flight.price;
             document.getElementById("editFlightAirport").value = tripState.flight.airport;
             document.getElementById("editFlightArrTime").value = tripState.flight.arr || "12:45";
+            previewFlightDestSync();
             toggleQuickEditPanel("flightQuickEditBox", true);
         }
 
         function onFlightPresetSelect() {
-            const preset = getPresetForDest(tripState.destination);
-            const f = preset.flights[Number(document.getElementById("editFlightPreset").value)];
-            if (!f) return;
-            document.getElementById("editFlightAirline").value = f.airline;
-            document.getElementById("editFlightPrice").value = f.price;
-            document.getElementById("editFlightAirport").value = f.airport;
-            document.getElementById("editFlightArrTime").value = f.arr;
+            const val = document.getElementById("editFlightPreset").value;
+            if (val.startsWith("local_")) {
+                const preset = getPresetForDest(tripState.destination);
+                const f = preset.flights[Number(val.replace("local_", ""))];
+                if (!f) return;
+                document.getElementById("editFlightAirline").value = f.airline;
+                document.getElementById("editFlightPrice").value = f.price;
+                document.getElementById("editFlightAirport").value = f.airport;
+                document.getElementById("editFlightArrTime").value = f.arr;
+            } else if (val.startsWith("dest_")) {
+                const destKey = val.replace("dest_", "");
+                const f = destinationPresets[destKey]?.flights[0];
+                if (!f) return;
+                document.getElementById("editFlightAirline").value = f.airline;
+                document.getElementById("editFlightPrice").value = f.price;
+                document.getElementById("editFlightAirport").value = f.airport;
+                document.getElementById("editFlightArrTime").value = f.arr;
+            }
+            previewFlightDestSync();
+        }
+
+        function previewFlightDestSync() {
+            const airportVal = document.getElementById("editFlightAirport").value.trim();
+            const inferred = inferDestinationFromAirport(airportVal);
+            const hint = document.getElementById("flightDestSyncHint");
+            if (!hint) return;
+            if (inferred && inferred !== tripState.destination) {
+                hint.innerHTML = `<i class="fas fa-sync-alt"></i> 偵測到新目的地，套用後「旅遊目的地」將同步改為 <strong>${inferred}</strong>`;
+            } else {
+                hint.textContent = "修改抵達機場時，將自動同步更新「旅遊目的地」";
+            }
         }
 
         function applyCustomFlightEdit() {
+            const newAirport = document.getElementById("editFlightAirport").value.trim() || `${tripState.destination} 機場`;
+            const inferredDest = inferDestinationFromAirport(newAirport);
+            const prevDest = tripState.destination;
+            const destChanged = Boolean(inferredDest && inferredDest !== prevDest);
+
+            // 若航班目的地改變，同步更新前面的「旅遊目的地（城市或國家）」與全套行程
+            if (destChanged) {
+                tripState.destination = inferredDest;
+                document.getElementById("setupDest").value = inferredDest;
+                tripState.hotelCustomized = false;
+                tripState.dining = [...getPresetForDest(inferredDest).defaultDining];
+                tripState.customSpots = [];
+                tripState.editedTimeline = {};
+            }
+
             tripState.flight = {
                 airline: document.getElementById("editFlightAirline").value.trim() || "自訂航班",
                 price: Number(document.getElementById("editFlightPrice").value) || 15000,
-                airport: document.getElementById("editFlightAirport").value.trim() || `${tripState.destination} 機場`,
+                airport: newAirport,
                 dep: tripState.flight?.dep || "08:30",
                 arr: document.getElementById("editFlightArrTime").value || "12:45"
             };
@@ -1448,7 +1586,18 @@
             toggleQuickEditPanel("flightQuickEditBox", false);
             renderAllWorkspaceSections();
             flashCard("syncedFlightCard");
-            appendConciergeMessage(`已同步更新航班為「${tripState.flight.airline}」，首日落地時間與機票總花費已即時重新計算。`);
+
+            if (destChanged) {
+                flashCard("syncedHotelCard");
+                flashCard("syncedDiningCard");
+                flashCard("syncedSpotsCard");
+                appendConciergeMessage(
+                    `已將航班目的地更新為「${newAirport}」，並同步將「旅遊目的地」切換為【${inferredDest}】！`,
+                    `已連動更新「1. 旅程參數設定」欄位，並為您重整當地旅宿、美饌、保險與每日動線`
+                );
+            } else {
+                appendConciergeMessage(`已同步更新航班為「${tripState.flight.airline}」，首日落地時間與機票總花費已即時重新計算。`);
+            }
         }
 
         function clearSyncedFlight() {
@@ -1575,7 +1724,7 @@
             renderAllWorkspaceSections();
         }
 
-        /* ================= 右側專屬旅遊行程管家對話 ================= */
+        /* ================= 右側 AI 隨行導遊對話 ================= */
         const chatBoxEl = document.getElementById("chatMessages");
 
         function appendConciergeMessage(text, footnote = "") {
@@ -1621,7 +1770,6 @@
         function processConciergeCommand(rawText) {
             const text = rawText.trim();
 
-            // 指令 1：自然語言直接修改第 X 天午餐/晚餐（例如：「第2天晚餐改湯咖哩」）
             const mealMatch = text.match(/第?\s*(\d+)\s*天\s*(午餐|晚餐)\s*(?:改為|改成|改|換成|換)\s*(.+)/);
             if (mealMatch) {
                 const day = Math.min(tripState.days, Math.max(1, Number(mealMatch[1])));
@@ -1632,12 +1780,11 @@
                 renderAllWorkspaceSections();
                 flashCard("syncedDiningCard");
                 return {
-                    reply: `好的！已為您將 Day ${day} 的${meal}同步更改為「${newDish}」，左側「在地美饌安排」與每日時刻表皆已即時更新。`,
+                    reply: `好的！AI 隨行導遊已為您將 Day ${day} 的${meal}同步更改為「${newDish}」，左側「在地美饌安排」與每日時刻表皆已即時更新。`,
                     note: "如需調整預估餐費，可點擊左側「更改美食」微調金額"
                 };
             }
 
-            // 指令 2：修改天數（例如：「改成 6 天」）
             const dayMatch = text.match(/(?:改為|改成|改|調整為)\s*(\d+)\s*天/);
             if (dayMatch) {
                 const newDays = Math.min(10, Math.max(3, Number(dayMatch[1])));
@@ -1649,7 +1796,6 @@
                 };
             }
 
-            // 指令 3：試算總花費
             if (text.includes("花費") || text.includes("預算") || text.includes("多少錢") || text.includes("費用")) {
                 return {
                     reply: calculateTotalCostSummary(),
@@ -1657,7 +1803,6 @@
                 };
             }
 
-            // 指令 4：悠閒慢旅節奏
             if (text.includes("悠閒") || text.includes("慢旅") || text.includes("輕鬆")) {
                 tripState.customSpots.push({ day: 2, time: "15:30", name: "在地百年老宅咖啡館・午後慢讀發呆時光" });
                 renderAllWorkspaceSections();
@@ -1667,14 +1812,12 @@
                 };
             }
 
-            // 指令 5：推薦美食
             if (text.includes("美食") || text.includes("餐廳") || text.includes("吃")) {
                 return {
                     reply: `針對【${tripState.destination}】與您偏好的「${tripState.cuisine || "在地美旬"}」，建議可直接在輸入框對我說「第2天晚餐改和牛燒肉」，我會直接幫您排進時刻表！`
                 };
             }
 
-            // 指令 6：保險與行李
             if (text.includes("保險") || text.includes("行李") || text.includes("注意")) {
                 const preset = getPresetForDest(tripState.destination);
                 return {
@@ -1683,7 +1826,7 @@
             }
 
             return {
-                reply: `收到您的指示：「${text}」！\n您可以試著對我說：\n• 「第2天晚餐改湯咖哩」（直接同步更新時刻表）\n• 「改成 6 天」（自動增減天數與住宿晚數）\n• 「幫我算總花費」（即時加總機酒餐飲與保險）`
+                reply: `收到您的指示：「${text}」！\n您可以試著對 AI 隨行導遊說：\n• 「第2天晚餐改湯咖哩」（直接同步更新時刻表）\n• 「改成 6 天」（自動增減天數與住宿晚數）\n• 「幫我算總花費」（即時加總機酒餐飲與保險）`
             };
         }
 
@@ -1707,17 +1850,16 @@
         function resetChatToCurrentTrip() {
             chatBoxEl.innerHTML = "";
             const intro = tripState.sourceTitle
-                ? `您好！已從首頁同步載入【${tripState.sourceTitle}】。\n目前目的地為「${tripState.destination}」（${tripState.startDate} 出發，共 ${tripState.days} 天），左側所有安排皆可隨時更改並同步回首頁！`
-                : `您好！歡迎使用專屬旅遊行程管家。\n目前已為您備妥「${tripState.destination} ${tripState.days} 日」行程與第一晚指定美饌，您可以直接修改左側卡片或對我輸入指令！`;
+                ? `您好！我是您的 AI 隨行導遊，已從首頁同步載入【${tripState.sourceTitle}】。\n目前目的地為「${tripState.destination}」（${tripState.startDate} 出發，共 ${tripState.days} 天），左側所有安排皆可隨時更改並同步！`
+                : `您好！歡迎使用 AI 隨行導遊。\n目前已為您備妥「${tripState.destination} ${tripState.days} 日」行程與第一晚指定美饌，若更改航班目的地，前面的旅遊目的地與全套行程也會自動同步更新！`;
             appendConciergeMessage(intro, "試試輸入：第2天晚餐改湯咖哩、幫我算總花費");
         }
 
-        /* ================= 初始化載入（支援首頁跳轉同步 & 本地紀錄還原） ================= */
+        /* ================= 初始化載入 ================= */
         document.addEventListener("DOMContentLoaded", () => {
             const itemFromIndex = resolveIndexCatalogItem(sourceType, sourceId);
 
             if (itemFromIndex) {
-                // 1. 優先同步首頁點選過來的攻略／旅伴／目的地
                 const dest = itemFromIndex.location || "日本東京";
                 const preset = getPresetForDest(dest);
                 tripState.sourceType = sourceType;
@@ -1733,17 +1875,20 @@
                 document.getElementById("setupSourceNotice").style.display = "flex";
                 document.getElementById("setupSourceNoticeText").innerHTML = `<i class="fas fa-link" style="color:var(--accent-gold); margin-right:6px;"></i>已從首頁同步載入：<strong>${itemFromIndex.title}</strong>`;
             } else {
-                // 2. 若未帶 URL 參數，嘗試還原上次編輯紀錄或載入預設東京行程
                 const saved = JSON.parse(localStorage.getItem("aloha_trip_state") || "null");
                 if (saved && saved.destination) {
                     tripState = { ...tripState, ...saved };
+                    // 若之前有自訂航班目的地，確保旅遊目的地一致
+                    if (tripState.flightCustomized && tripState.flight?.airport) {
+                        const syncedDest = inferDestinationFromAirport(tripState.flight.airport);
+                        if (syncedDest) tripState.destination = syncedDest;
+                    }
                 } else {
                     const preset = getPresetForDest(tripState.destination);
                     tripState.dining = [...preset.defaultDining];
                 }
             }
 
-            // 將 state 填入表單欄位
             document.getElementById("setupDest").value = tripState.destination;
             document.getElementById("setupDate").value = tripState.startDate;
             document.getElementById("setupDays").value = String(tripState.days);
@@ -1753,7 +1898,6 @@
             document.getElementById("setupCuisine").value = tripState.cuisine;
             document.getElementById("setupNotes").value = tripState.notes;
 
-            // 監聽基本參數即時同步
             ["setupDest", "setupDate", "setupDays", "setupTravelers", "setupRooms", "setupBudget", "setupCuisine", "setupNotes"].forEach(id => {
                 document.getElementById(id).addEventListener("change", () => {
                     const prevDest = tripState.destination;
@@ -1762,6 +1906,8 @@
                         tripState.flightCustomized = false;
                         tripState.hotelCustomized = false;
                         tripState.dining = [...getPresetForDest(tripState.destination).defaultDining];
+                        tripState.customSpots = [];
+                        tripState.editedTimeline = {};
                     }
                     renderAllWorkspaceSections();
                 });
@@ -1776,8 +1922,7 @@
             renderAllWorkspaceSections();
             resetChatToCurrentTrip();
 
-            // 若是從首頁點擊項目跳轉過來，直接展開「2. 每日行程與調整」方便立刻查看與修改
-            if (itemFromIndex) {
+            if (itemFromIndex || params.get("tab") === "plan") {
                 switchWorkspaceTab("plan");
             }
         });
