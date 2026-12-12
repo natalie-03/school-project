@@ -3,22 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全球殿堂美饌與風土圖鑑 | 我的口袋導遊</title>
+    <title>在地美饌與米其林餐桌精選 | 我的口袋導遊</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
         :root {
-            --dark-forest: #1A3021;     /* 墨綠 */
-            --forest-deep: #112116;     /* 深邃墨綠 */
-            --sage-green: #4A634E;      /* 鼠尾草綠 */
-            --light-sage: #E8EFE9;      /* 淺鼠尾草 */
-            --off-white: #F9FBF9;       /* 絲綢白背景 */
-            --accent-gold: #B8977E;     /* 柔銅金 */
+            --dark-forest: #1A3021;
+            --forest-deep: #112116;
+            --sage-green: #4A634E;
+            --light-sage: #E8EFE9;
+            --off-white: #F9FBF9;
+            --accent-gold: #B8977E;
             --accent-gold-light: #F4EFE9;
-            --border-color: #DCE7DD;    /* 質感邊框 */
-            --glass-bg: rgba(249, 251, 249, 0.93);
-            --shadow-soft: 0 12px 34px rgba(26, 48, 33, 0.05);
-            --shadow-hover: 0 22px 48px rgba(26, 48, 33, 0.12);
+            --border-color: #DCE7DD;
+            --card-bg: #FFFFFF;
+            --shadow-soft: 0 10px 30px rgba(26, 48, 33, 0.06);
+            --shadow-hover: 0 18px 40px rgba(26, 48, 33, 0.13);
             --font-kai: "標楷體", "BiauKai", "DFKai-SB", "STKaiti", "Kaiti SC", serif;
         }
 
@@ -28,84 +27,40 @@
             background-color: var(--off-white);
             color: var(--dark-forest);
             font-family: var(--font-kai);
-            line-height: 1.85;
-            letter-spacing: 0.07em;
+            line-height: 1.8;
+            letter-spacing: 0.06em;
             overflow-x: hidden;
-            min-height: 100vh;
         }
 
-        /* === 導覽列 Navbar === */
+        /* 導覽列（與 chatbot.html 完全一致） */
         .navbar {
             padding: 16px 6%;
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            position: sticky; 
-            top: 0; 
-            z-index: 1000;
-            background: var(--glass-bg);
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(249, 251, 249, 0.92);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
-            transition: all 0.35s ease;
-        }
-
-        .navbar.scrolled {
-            padding: 12px 6%;
-            box-shadow: 0 4px 22px rgba(26, 48, 33, 0.07);
         }
 
         .logo {
-            font-size: 1.38rem;
-            font-weight: bold;
-            letter-spacing: 0.16em;
-            color: var(--dark-forest);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 1.38rem; font-weight: bold;
+            letter-spacing: 0.16em; color: var(--dark-forest);
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
         }
+        .logo i { color: var(--accent-gold); }
 
-        .logo-icon {
-            color: var(--accent-gold);
-            font-size: 1.2rem;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .logo:hover .logo-icon {
-            transform: rotate(-12deg) scale(1.15);
-        }
-
-        .nav-center { display: flex; align-items: center; }
         .nav-links { display: flex; align-items: center; gap: 22px; }
-
         .nav-links a {
-            text-decoration: none; 
-            color: var(--dark-forest);
-            font-size: 0.92rem;
-            transition: 0.3s; 
-            position: relative;
-            display: flex; 
-            align-items: center; 
-            gap: 6px;
+            text-decoration: none; color: var(--dark-forest); font-size: 0.92rem;
+            transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
             padding: 4px 0;
         }
-
-        .nav-links a i {
-            color: var(--sage-green);
-            font-size: 0.85rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover i, .nav-links a.active i {
-            color: var(--accent-gold);
-        }
-
+        .nav-links a i { color: var(--sage-green); }
+        .nav-links a:hover i, .nav-links a.active i { color: var(--accent-gold); }
         .nav-links a::after {
             content: ''; position: absolute; bottom: 0; left: 0;
-            width: 0; height: 1.5px; background: var(--accent-gold);
-            transition: width 0.3s ease;
+            width: 0; height: 1.5px; background: var(--accent-gold); transition: 0.3s ease;
         }
-
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
         .nav-btn-ai {
@@ -117,1738 +72,1055 @@
         }
         .nav-btn-ai i { color: var(--accent-gold) !important; }
         .nav-btn-ai::after { display: none !important; }
-        .nav-btn-ai:hover { background: var(--sage-green); }
 
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.4rem;
-            color: var(--dark-forest);
-            cursor: pointer;
-            padding: 5px;
-        }
-
-        /* === 沉浸式雜誌主視覺 Hero === */
-        .gastronomy-hero {
-            position: relative;
-            padding: 92px 5% 84px;
+        /* Hero 橫幅 */
+        .hero {
+            padding: 64px 5% 68px;
             text-align: center;
             color: var(--off-white);
-            background-color: var(--forest-deep);
-            background-size: cover;
-            background-position: center;
-            transition: background-image 0.7s ease-in-out;
-            overflow: hidden;
+            background: linear-gradient(135deg, rgba(17, 33, 22, 0.93), rgba(26, 48, 33, 0.85)),
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
         }
-
-        .gastronomy-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(17, 33, 22, 0.86) 0%, rgba(26, 48, 33, 0.78) 60%, rgba(17, 33, 22, 0.92) 100%);
-            z-index: 1;
+        .hero h1 {
+            font-size: clamp(2rem, 3.8vw, 2.6rem);
+            font-weight: normal; letter-spacing: 0.2em; margin-bottom: 12px;
         }
+        .hero p { font-size: 1rem; color: #dce5dd; max-width: 720px; margin: 0 auto; }
 
-        .hero-inner {
-            position: relative;
-            z-index: 2;
-            max-width: 820px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1260px; margin: 0 auto; padding: 0 4% 90px; }
 
-        .hero-eyebrow {
-            display: inline-block;
-            color: var(--accent-gold);
-            font-size: 0.86rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(184, 151, 126, 0.45);
-        }
-
-        h1 {
-            font-size: clamp(2.3rem, 4.4vw, 3.35rem);
-            font-weight: normal;
-            letter-spacing: 0.24em;
-            margin-bottom: 16px;
-            color: #ffffff;
-        }
-
-        .subtitle {
-            font-size: 1.06rem;
-            color: #e2ebe3;
-            letter-spacing: 0.14em;
-            max-width: 680px;
-            margin: 0 auto;
-            line-height: 1.9;
-        }
-
-        /* === 主體容器 === */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 32px 80px;
-        }
-
-        /* === 懸浮國家選擇器列 === */
-        .country-selector-bar {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            background: #ffffff;
-            padding: 10px 16px;
-            border-radius: 50px;
+        /* 旅程餐桌即時連動看板 */
+        .trip-sync-board {
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            box-shadow: 0 14px 36px rgba(26, 48, 33, 0.09);
-            margin: -28px auto 48px;
-            position: relative;
-            z-index: 10;
-            max-width: fit-content;
-        }
-
-        .country-btn {
-            padding: 9px 20px;
-            border-radius: 30px;
-            background: transparent;
-            color: var(--dark-forest);
-            border: 1px solid transparent;
-            font-family: var(--font-kai);
-            font-size: 0.94rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .country-btn:hover {
-            background: var(--accent-gold-light);
-            color: var(--dark-forest);
-        }
-
-        .country-btn.active {
-            background: var(--dark-forest);
-            color: var(--off-white);
-            box-shadow: 0 6px 16px rgba(26, 48, 33, 0.18);
-        }
-
-        .country-btn.active i {
-            color: var(--accent-gold);
-        }
-
-        /* === 風土導言與三項品味指標 === */
-        .editorial-intro-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-gold);
             border-radius: 16px;
-            padding: 36px 44px;
-            margin-bottom: 52px;
+            padding: 24px 28px;
+            margin-top: -32px;
+            margin-bottom: 28px;
             box-shadow: var(--shadow-soft);
             position: relative;
+            z-index: 10;
         }
-
-        .editorial-intro-card::before {
-            content: '“';
-            position: absolute;
-            top: 14px;
-            left: 26px;
-            font-size: 4.2rem;
-            color: rgba(184, 151, 126, 0.25);
-            font-family: Georgia, serif;
-            line-height: 1;
+        .sync-board-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed var(--border-color);
         }
-
-        .editorial-quote {
-            font-size: 1.12rem;
+        .sync-trip-badge {
+            background: var(--light-sage);
             color: var(--dark-forest);
-            line-height: 2;
-            text-align: center;
-            max-width: 880px;
-            margin: 0 auto 28px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border-color);
+            border: 1px solid var(--border-color);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .sync-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 10px;
+        }
+        .sync-slot-item {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            transition: 0.25s;
+        }
+        .sync-slot-item.updated {
+            background: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+        }
+        .sync-slot-meta {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .sync-slot-day {
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: #9c7252;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sync-tag-pill {
+            font-size: 0.68rem;
+            padding: 1px 6px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--sage-green);
+            font-weight: normal;
+        }
+        .sync-slot-item.updated .sync-tag-pill {
+            background: var(--accent-gold);
+            color: #ffffff;
+            border-color: var(--accent-gold);
+        }
+        .sync-slot-dish {
+            font-size: 0.86rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sync-slot-price {
+            font-size: 0.76rem;
+            color: var(--sage-green);
         }
 
-        .terroir-pillars {
+        .btn-return-plan {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border: 1px solid var(--accent-gold);
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-return-plan:hover {
+            background: var(--sage-green);
+            transform: translateY(-1px);
+        }
+
+        /* 篩選與搜尋列 */
+        .filter-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-soft);
+        }
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .city-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .city-pill {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            color: var(--sage-green);
+            padding: 6px 15px;
+            border-radius: 22px;
+            font-family: var(--font-kai);
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .city-pill:hover, .city-pill.active {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border-color: var(--dark-forest);
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-controls input, .search-controls select {
+            padding: 9px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.9rem;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            outline: none;
+        }
+        .search-controls input:focus, .search-controls select:focus {
+            border-color: var(--accent-gold);
+            background: #ffffff;
+        }
+
+        /* 餐廳卡片網格 */
+        .dining-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
-            text-align: center;
         }
-
-        .pillar-item {
-            padding: 8px 16px;
-        }
-
-        .pillar-item:not(:last-child) {
-            border-right: 1px solid var(--border-color);
-        }
-
-        .pillar-label {
-            font-size: 0.82rem;
-            color: var(--accent-gold);
-            letter-spacing: 0.18em;
-            margin-bottom: 4px;
-        }
-
-        .pillar-value {
-            font-size: 1.05rem;
-            font-weight: bold;
-            color: var(--dark-forest);
-        }
-
-        /* === 區塊標題 === */
-        .section-header-center {
-            text-align: center;
-            margin-bottom: 34px;
-        }
-
-        .section-kicker {
-            font-size: 0.82rem;
-            color: var(--accent-gold);
-            letter-spacing: 0.25em;
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .section-title {
-            font-size: 1.75rem;
-            font-weight: normal;
-            color: var(--dark-forest);
-            letter-spacing: 0.18em;
-        }
-
-        .section-divider {
-            width: 56px;
-            height: 1.5px;
-            background: var(--accent-gold);
-            margin: 14px auto 0;
-        }
-
-        /* === 殿堂級必嚐美饌圖鑑 === */
-        .signature-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 32px;
-            margin-bottom: 64px;
-        }
-
-        .dish-card {
-            background: #ffffff;
+        .dining-card {
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             overflow: hidden;
             box-shadow: var(--shadow-soft);
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             display: flex;
             flex-direction: column;
+            transition: all 0.35s ease;
         }
-
-        .dish-card:hover {
-            transform: translateY(-6px);
+        .dining-card:hover {
+            transform: translateY(-5px);
             box-shadow: var(--shadow-hover);
             border-color: var(--accent-gold);
         }
-
-        .dish-img-wrap {
+        .card-img-wrap {
             position: relative;
-            height: 280px;
-            width: 100%;
+            height: 205px;
             overflow: hidden;
-            cursor: pointer;
-            background: linear-gradient(135deg, var(--dark-forest), var(--sage-green));
+            background: var(--light-sage);
         }
-
-        .dish-img-wrap img {
+        .card-img-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.7s ease;
+            transition: transform 0.5s ease;
         }
-
-        .dish-card:hover .dish-img-wrap img {
-            transform: scale(1.06);
+        .dining-card:hover .card-img-wrap img {
+            transform: scale(1.05);
         }
-
-        .dish-badge {
+        .card-city-badge {
             position: absolute;
-            top: 16px;
-            left: 16px;
+            top: 12px;
+            left: 12px;
             background: rgba(17, 33, 22, 0.86);
-            color: #f4e6d8;
-            border: 1px solid rgba(184, 151, 126, 0.65);
-            padding: 4px 14px;
+            color: #ffffff;
+            padding: 3px 12px;
             border-radius: 20px;
             font-size: 0.78rem;
-            letter-spacing: 0.1em;
-            backdrop-filter: blur(6px);
+            border: 1px solid rgba(184, 151, 126, 0.6);
         }
-
-        .dish-price-pill {
+        .card-meal-badge {
             position: absolute;
-            bottom: 16px;
-            right: 16px;
-            background: rgba(255, 255, 255, 0.94);
+            top: 12px;
+            right: 12px;
+            background: var(--accent-gold);
             color: var(--dark-forest);
             font-weight: bold;
-            padding: 3px 12px;
-            border-radius: 14px;
-            font-size: 0.82rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 0.78rem;
         }
-
-        .dish-body {
-            padding: 26px 28px 28px;
+        .card-body {
+            padding: 20px 22px;
             flex: 1;
             display: flex;
             flex-direction: column;
         }
-
-        .dish-title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 8px;
+        .card-honor {
+            font-size: 0.8rem;
+            color: #9c7252;
+            font-weight: bold;
             margin-bottom: 4px;
         }
-
-        .dish-title {
-            font-size: 1.32rem;
+        .card-title {
+            font-size: 1.14rem;
             font-weight: bold;
             color: var(--dark-forest);
-            letter-spacing: 0.08em;
+            margin-bottom: 8px;
         }
-
-        .dish-local {
-            font-size: 0.85rem;
-            color: var(--accent-gold);
-            font-style: italic;
-            letter-spacing: 0.04em;
-        }
-
-        .dish-desc {
-            font-size: 0.94rem;
+        .card-desc {
+            font-size: 0.88rem;
             color: var(--sage-green);
-            line-height: 1.85;
-            margin: 12px 0 18px;
-            flex: 1;
-        }
-
-        .dish-meta-box {
-            background: var(--off-white);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 16px;
-            font-size: 0.85rem;
-            color: var(--dark-forest);
+            line-height: 1.75;
             margin-bottom: 14px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .dish-meta-box i {
-            color: var(--accent-gold);
-            margin-right: 5px;
-        }
-
-        .dish-slot-picker {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .dish-slot-picker select {
             flex: 1;
-            padding: 7px 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+        }
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .card-tag {
             background: var(--off-white);
-            color: var(--dark-forest);
-            font-family: var(--font-kai);
-            font-size: 0.84rem;
-            outline: none;
-        }
-
-        .dish-slot-picker select:focus {
-            border-color: var(--accent-gold);
-        }
-
-        .dish-actions-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        .btn-detail {
-            flex: 0.72;
-            background: transparent;
+            border: 1px solid var(--border-color);
             color: var(--sage-green);
-            border: 1px solid var(--border-color);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-family: var(--font-kai);
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: 0.25s;
+            font-size: 0.76rem;
+            padding: 2px 9px;
+            border-radius: 6px;
         }
-
-        .btn-detail:hover {
-            border-color: var(--accent-gold);
-            color: var(--dark-forest);
-            background: var(--accent-gold-light);
-        }
-
-        .btn-sync-food {
-            flex: 1.28;
-            background: var(--dark-forest);
-            color: #ffffff;
-            border: 1px solid var(--dark-forest);
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-family: var(--font-kai);
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: 0.25s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-        }
-
-        .btn-sync-food:hover {
-            background: var(--sage-green);
-            border-color: var(--sage-green);
-        }
-
-        .btn-sync-food.saved {
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
-            color: #ffffff;
-        }
-
-        /* === 私房街區 × 在地餐桌禮儀 === */
-        .concierge-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 32px;
-            align-items: stretch;
-        }
-
-        .concierge-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-top: 3px solid var(--dark-forest);
-            border-radius: 16px;
-            padding: 32px 34px;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .concierge-card.gold-top {
-            border-top-color: var(--accent-gold);
-            background: linear-gradient(180deg, #ffffff 0%, #fcfaf8 100%);
-        }
-
-        .concierge-heading {
-            font-size: 1.32rem;
-            font-weight: normal;
-            color: var(--dark-forest);
-            margin-bottom: 22px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .concierge-heading i {
-            color: var(--accent-gold);
-        }
-
-        .quarter-item {
-            padding: 16px 0;
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .quarter-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .quarter-title {
-            font-size: 1.08rem;
-            font-weight: bold;
-            color: var(--dark-forest);
-            margin-bottom: 5px;
+        .card-footer {
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
-
-        .quarter-tag {
+        .card-price {
+            font-size: 0.96rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+        }
+        .card-price small {
             font-size: 0.76rem;
             font-weight: normal;
-            background: var(--light-sage);
-            color: var(--dark-forest);
-            padding: 2px 10px;
-            border-radius: 12px;
-        }
-
-        .quarter-desc {
-            font-size: 0.9rem;
             color: var(--sage-green);
-            line-height: 1.78;
         }
 
-        .etiquette-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .etiquette-list li {
-            display: flex;
-            gap: 14px;
-            align-items: flex-start;
-        }
-
-        .etiquette-num {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--accent-gold-light);
-            border: 1px solid var(--accent-gold);
-            color: var(--dark-forest);
-            font-size: 0.82rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 3px;
-        }
-
-        .etiquette-text strong {
-            display: block;
-            color: var(--dark-forest);
-            font-size: 1rem;
-            margin-bottom: 2px;
-        }
-
-        .etiquette-text span {
-            font-size: 0.89rem;
-            color: var(--sage-green);
-            line-height: 1.75;
-        }
-
-        /* === 品鑑詳情彈窗 Modal === */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(17, 33, 22, 0.68);
-            backdrop-filter: blur(6px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2500;
-            padding: 24px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-dialog {
-            background: #ffffff;
-            border-radius: 16px;
-            max-width: 680px;
-            width: 100%;
-            overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-            border: 1px solid var(--accent-gold);
-        }
-
-        .modal-img-banner {
-            height: 260px;
-            position: relative;
-        }
-
-        .modal-img-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .modal-close-btn {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(17, 33, 22, 0.82);
+        .btn-pick-dining {
+            background: var(--dark-forest);
             color: #ffffff;
-            border: 1px solid var(--accent-gold);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.86rem;
             cursor: pointer;
-            font-size: 1rem;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-pick-dining:hover {
+            background: var(--accent-gold);
+            color: var(--dark-forest);
         }
 
-        .modal-content-body {
-            padding: 26px 32px;
+        .btn-mini {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--sage-green);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: var(--font-kai);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-mini:hover {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border-color: var(--dark-forest);
         }
 
-        /* === 頁尾 === */
-        .footer {
-            background-color: var(--dark-forest);
-            color: var(--off-white);
-            padding: 48px 5% 40px;
-            text-align: center; 
-            font-size: 0.9rem;
-            letter-spacing: 0.12em;
+        /* Modal 彈窗 */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(17, 33, 22, 0.58);
+            backdrop-filter: blur(4px); display: none; align-items: center;
+            justify-content: center; z-index: 2000; padding: 20px;
         }
-
-        .footer-logo {
-            font-size: 1.35rem;
-            margin-bottom: 12px;
-            color: var(--accent-gold);
+        .modal-overlay.active { display: flex; }
+        .modal-card {
+            background: #ffffff;
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.25s ease;
         }
-
-        .footer-nav {
-            margin: 18px 0;
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 14px 0;
+        }
+        .form-field { display: flex; flex-direction: column; gap: 5px; }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-field label {
+            font-size: 0.84rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+        }
+        .form-field input, .form-field select {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.92rem;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            outline: none;
+        }
+        .form-field input:focus, .form-field select:focus {
+            border-color: var(--accent-gold);
+            background: #ffffff;
+        }
+        .replace-preview-box {
+            background: var(--accent-gold-light);
+            border-left: 3px solid var(--accent-gold);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--dark-forest);
+            margin-bottom: 18px;
+        }
+        .modal-actions {
             display: flex;
-            justify-content: center;
-            gap: 24px;
+            justify-content: flex-end;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        .footer-nav a {
-            color: var(--off-white);
-            opacity: 0.82;
-            text-decoration: none;
-            transition: 0.3s;
-            font-size: 0.88rem;
-        }
-
-        .footer-nav a:hover {
-            opacity: 1;
-            color: var(--accent-gold);
-        }
-
-        /* 通知提示 */
-        .notification {
+        /* 浮動提示 Toast */
+        .toast-banner {
             position: fixed;
             bottom: 26px;
             right: 26px;
-            padding: 14px 22px;
             background: var(--dark-forest);
-            color: var(--off-white);
-            border-radius: 10px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
-            transform: translateY(180%);
-            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 3000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            color: #ffffff;
             border: 1px solid var(--accent-gold);
-            font-size: 0.94rem;
+            padding: 14px 20px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+            font-size: 0.9rem;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
         }
-        
-        .notification.show { transform: translateY(0); }
+        .toast-banner.show { display: flex; }
+
+        .footer {
+            background-color: var(--dark-forest); color: var(--off-white);
+            padding: 38px 5%; text-align: center; font-size: 0.88rem;
+        }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 960px) {
-            .mobile-menu-toggle { display: block; }
-            .nav-center {
-                position: absolute;
-                top: 100%; left: 0; width: 100%;
-                background: var(--off-white);
-                border-bottom: 1px solid var(--border-color);
-                box-shadow: 0 10px 25px rgba(26, 48, 33, 0.08);
-                max-height: 0; overflow: hidden;
-                transition: max-height 0.35s ease-in-out;
-            }
-            .nav-center.active { max-height: 420px; }
-            .nav-links {
-                flex-direction: column; align-items: flex-start;
-                padding: 20px 7%; gap: 16px; width: 100%;
-            }
-            .nav-links a { font-size: 1rem; width: 100%; padding-bottom: 8px; border-bottom: 1px dashed var(--border-color); }
-            .nav-links a::after { display: none; }
-            .signature-grid, .concierge-grid { grid-template-columns: 1fr; }
-            .terroir-pillars { grid-template-columns: 1fr; gap: 14px; }
-            .pillar-item:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; }
-            .country-selector-bar { border-radius: 20px; margin-top: -22px; }
-            .dish-meta-box { grid-template-columns: 1fr; }
+        @media (max-width: 1024px) {
+            .dining-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 720px) {
+            .dining-grid { grid-template-columns: 1fr; }
+            .modal-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
-
 <body>
-    <!-- 導覽列 Navbar -->
-    <nav class="navbar" id="mainNavbar">
+
+    <nav class="navbar">
         <a href="index.html" class="logo">
-            <i class="fas fa-paper-plane logo-icon"></i>
-            <span>我的口袋導遊</span>
+            <i class="fas fa-paper-plane"></i> 我的口袋導遊
         </a>
-
-        <div class="nav-center" id="navCenterMenu">
-            <div class="nav-links">
-                <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
-                <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
-                <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-                <a href="美食.html" class="active"><i class="fas fa-utensils"></i> 美食 Dining</a>
-                <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
-                <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-                <a href="chatbot.html?tab=plan" class="nav-btn-ai"><i class="fas fa-concierge-bell"></i> 行程管家</a>
-            </div>
-        </div>
-
-        <div class="nav-actions">
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="切換選單">
-                <i class="fas fa-bars"></i>
-            </button>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
+            <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
+            <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
+            <a href="美食.html" class="active"><i class="fas fa-utensils"></i> 美食 Dining</a>
+            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
+            <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
+            <a href="chatbot.html" class="nav-btn-ai" onclick="goBackToPlanner(event)"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
-    <!-- 沉浸式雜誌主視覺 Hero -->
-    <header class="gastronomy-hero" id="heroBanner">
-        <div class="hero-inner">
-            <span class="hero-eyebrow" id="heroEyebrow">GASTRONOMY & TERROIR · 全球飲食美學</span>
-            <h1 id="pageTitle">台灣風土美饌圖鑑</h1>
-            <p class="subtitle" id="pageSubtitle">從百年府城老舖到米其林星級酒家菜，細品島嶼四時流轉的溫潤滋味</p>
-        </div>
+    <header class="hero">
+        <h1>在地美饌與米其林餐桌精選</h1>
+        <p>挑選心儀餐廳並指定排入的天數與餐期，系統將自動替換並同步更新您的每日行程表。</p>
     </header>
 
     <main class="container">
-        <!-- 9 國美食選擇按鈕列 -->
-        <div class="country-selector-bar" id="countrySelector">
-            <button class="country-btn active" data-country="taiwan"><i class="fas fa-flag"></i> 台灣</button>
-            <button class="country-btn" data-country="japan"><i class="fas fa-torii-gate"></i> 日本</button>
-            <button class="country-btn" data-country="korea"><i class="fas fa-fire"></i> 韓國</button>
-            <button class="country-btn" data-country="thailand"><i class="fas fa-pepper-hot"></i> 泰國</button>
-            <button class="country-btn" data-country="italy"><i class="fas fa-pizza-slice"></i> 義大利</button>
-            <button class="country-btn" data-country="france"><i class="fas fa-wine-glass-alt"></i> 法國</button>
-            <button class="country-btn" data-country="usa"><i class="fas fa-hamburger"></i> 美國</button>
-            <button class="country-btn" data-country="singapore"><i class="fas fa-utensils"></i> 新加坡</button>
-            <button class="country-btn" data-country="spain"><i class="fas fa-sun"></i> 西班牙</button>
-        </div>
-
-        <!-- 風土導言與三項品味指標 -->
-        <section class="editorial-intro-card">
-            <p class="editorial-quote" id="editorialQuote"></p>
-            <div class="terroir-pillars">
-                <div class="pillar-item">
-                    <div class="pillar-label">SIGNATURE FLAVOR · 味覺靈魂</div>
-                    <div class="pillar-value" id="pillarFlavor">-</div>
+        <!-- 旅程餐桌即時連動看板 -->
+        <section class="trip-sync-board">
+            <div class="sync-board-top">
+                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h2 style="font-size: 1.15rem; font-weight: bold; color: var(--dark-forest);">
+                        <i class="fas fa-calendar-alt" style="color: var(--accent-gold); margin-right: 6px;"></i> 目前旅程每日餐桌排程
+                    </h2>
+                    <span class="sync-trip-badge" id="currentTripBadge">日本東京 · 5 天 4 夜</span>
+                    <span style="font-size: 0.82rem; color: var(--sage-green);" id="syncModifiedCount"></span>
                 </div>
-                <div class="pillar-item">
-                    <div class="pillar-label">SOMMELIER & TEA · 餐酒茶韻</div>
-                    <div class="pillar-value" id="pillarPairing">-</div>
-                </div>
-                <div class="pillar-item">
-                    <div class="pillar-label">AVG. DINING · 禮賓餐飲預算</div>
-                    <div class="pillar-value" id="pillarBudget">-</div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn-mini" style="padding: 8px 14px; font-size: 0.86rem;" onclick="openCustomRestaurantModal()">
+                        <i class="fas fa-plus"></i> 自訂餐廳排入
+                    </button>
+                    <a href="chatbot.html?tab=plan" class="btn-return-plan" onclick="goBackToPlanner(event)">
+                        <i class="fas fa-check-circle" style="color: var(--accent-gold);"></i> 確認並返回 AI 行程表 ➔
+                    </a>
                 </div>
             </div>
+
+            <div class="sync-slots-grid" id="tripDiningSlotsGrid"></div>
         </section>
 
-        <!-- 殿堂級必嚐美饌圖鑑 -->
-        <section>
-            <div class="section-header-center">
-                <span class="section-kicker">CURATED SIGNATURE DISHES</span>
-                <h2 class="section-title" id="signatureSectionTitle">台灣殿堂級必嚐美饌</h2>
-                <div class="section-divider"></div>
+        <!-- 目的地與餐期篩選 -->
+        <section class="filter-panel">
+            <div class="filter-row">
+                <div class="city-pills" id="cityPillsContainer"></div>
+                <div class="search-controls">
+                    <select id="mealTypeFilter" onchange="renderRestaurantCards()">
+                        <option value="all">全部餐期（午餐／晚餐）</option>
+                        <option value="午餐">適合午餐</option>
+                        <option value="晚餐">適合晚餐</option>
+                    </select>
+                    <input type="text" id="keywordFilter" placeholder="搜尋和牛、拉麵、懷石、咖啡..." oninput="renderRestaurantCards()">
+                </div>
             </div>
-            <div class="signature-grid" id="signatureDishesGrid"></div>
+            <div style="font-size: 0.82rem; color: var(--sage-green);" id="filterResultHint"></div>
         </section>
 
-        <!-- 私房美食街區 × 在地餐桌禮儀 -->
-        <section class="concierge-grid">
-            <div class="concierge-card">
-                <h3 class="concierge-heading" id="quartersHeading">
-                    <i class="fas fa-map-marked-alt"></i> 台灣三大私房美食聚落
-                </h3>
-                <div id="quartersList"></div>
-            </div>
-
-            <div class="concierge-card gold-top">
-                <h3 class="concierge-heading" id="etiquetteHeading">
-                    <i class="fas fa-concierge-bell"></i> 在地餐桌禮儀與行家密語
-                </h3>
-                <ul class="etiquette-list" id="etiquetteList"></ul>
-            </div>
-        </section>
+        <!-- 精選餐廳卡片列表 -->
+        <section class="dining-grid" id="restaurantCardsGrid"></section>
     </main>
 
-    <!-- 品鑑詳情鑑賞彈窗 -->
-    <div class="modal-overlay" id="dishDetailModal" onclick="if(event.target === this) closeDishModal()">
-        <div class="modal-dialog">
-            <div class="modal-img-banner">
-                <img id="modalDishImg" src="" alt="">
-                <button type="button" class="modal-close-btn" onclick="closeDishModal()"><i class="fas fa-times"></i></button>
+    <!-- 排入行程／替換餐桌 Modal -->
+    <div class="modal-overlay" id="assignMealModal" onclick="if(event.target===this) closeAssignModal()">
+        <div class="modal-card">
+            <h3 style="font-size: 1.2rem; color: var(--dark-forest); margin-bottom: 6px;">
+                <i class="fas fa-utensils" style="color: var(--accent-gold); margin-right: 8px;"></i>
+                <span id="modalTitleText">排入每日行程餐桌</span>
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--sage-green);" id="modalSubtitleText">選擇要安排的天數與時段，將自動更新您的專屬行程表</p>
+
+            <div class="modal-grid">
+                <div class="form-field full">
+                    <label>餐廳／料理名稱</label>
+                    <input type="text" id="modalDishName" placeholder="輸入餐廳或料理名稱">
+                </div>
+                <div class="form-field">
+                    <label>排入第幾天</label>
+                    <select id="modalDaySelect" onchange="updateSlotReplacePreview()"></select>
+                </div>
+                <div class="form-field">
+                    <label>餐期時段</label>
+                    <select id="modalMealSelect" onchange="updateSlotReplacePreview()">
+                        <option value="午餐">午餐（12:30）</option>
+                        <option value="晚餐" selected>晚餐（18:30）</option>
+                    </select>
+                </div>
+                <div class="form-field full">
+                    <label>每人預估餐費（NT$）</label>
+                    <input type="number" id="modalDishPrice" min="100" step="50" value="1200">
+                </div>
             </div>
-            <div class="modal-content-body">
-                <span id="modalDishBadge" style="font-size: 0.8rem; color: var(--accent-gold); letter-spacing: 0.14em;"></span>
-                <h3 id="modalDishTitle" style="font-size: 1.5rem; color: var(--dark-forest); margin: 4px 0 2px;"></h3>
-                <div id="modalDishLocal" style="font-size: 0.88rem; color: var(--sage-green); font-style: italic; margin-bottom: 14px;"></div>
-                <p id="modalDishStory" style="font-size: 0.96rem; color: var(--dark-forest); line-height: 1.9; margin-bottom: 18px;"></p>
-                <div style="background: var(--off-white); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; font-size: 0.88rem; line-height: 1.8; margin-bottom: 18px;">
-                    <div><i class="fas fa-map-pin" style="color: var(--accent-gold); width: 18px;"></i> <strong>必訪聚落：</strong><span id="modalDishArea"></span></div>
-                    <div><i class="fas fa-wine-glass-alt" style="color: var(--accent-gold); width: 18px;"></i> <strong>行家絕配：</strong><span id="modalDishPairing"></span></div>
-                    <div><i class="fas fa-tag" style="color: var(--accent-gold); width: 18px;"></i> <strong>參考價位：</strong><span id="modalDishPrice"></span></div>
-                </div>
-                <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                    <button type="button" class="btn-detail" style="flex: none; padding: 10px 20px;" onclick="closeDishModal()">關閉</button>
-                    <button type="button" class="btn-sync-food" id="modalSyncBtn" style="flex: none; padding: 10px 22px;">
-                        <i class="fas fa-calendar-check"></i> 加入行程並返回管家
-                    </button>
-                </div>
+
+            <div class="replace-preview-box" id="slotReplacePreview"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-mini" style="padding: 9px 15px; font-size: 0.86rem;" onclick="closeAssignModal()">取消</button>
+                <button type="button" class="btn-mini" style="padding: 9px 16px; font-size: 0.86rem; border-color: var(--dark-forest); color: var(--dark-forest); font-weight: bold;" onclick="confirmAssignMeal(false)">
+                    排入並繼續挑選
+                </button>
+                <button type="button" class="btn-return-plan" style="padding: 9px 18px; font-size: 0.88rem;" onclick="confirmAssignMeal(true)">
+                    確認並立即返回行程表 ➔
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- 頁尾 -->
+    <!-- 浮動提示 Toast -->
+    <div class="toast-banner" id="toastBanner">
+        <i class="fas fa-check-circle" style="color: var(--accent-gold); font-size: 1.1rem;"></i>
+        <span id="toastText">已更新餐桌排程！</span>
+        <a href="chatbot.html?tab=plan" class="btn-mini" style="background: var(--accent-gold); color: var(--dark-forest); border: none; font-weight: bold;" onclick="goBackToPlanner(event)">立即回行程表 ➔</a>
+    </div>
+
     <footer class="footer">
-        <div class="footer-logo">
-            <i class="fas fa-paper-plane"></i> 我的口袋導遊 Pocket Guide
-        </div>
-        <div class="footer-nav">
-            <a href="index.html">首頁</a>
-            <a href="航班.html">航班搜尋</a>
-            <a href="住宿.html">嚴選住宿</a>
-            <a href="美食.html">在地美旬</a>
-            <a href="旅遊.html">深度旅遊</a>
-            <a href="保險.html">平安保障</a>
-        </div>
-        <p>&copy; 2026 我的口袋導遊 Pocket Guide. 靜享質感旅遊的溫潤與從容。</p>
+        <p>&copy; 2026 我的口袋導遊 Pocket Guide. All rights reserved. 靜享質感旅遊的從容。</p>
     </footer>
 
-    <div class="notification" id="notification">
-        <i class="fas fa-check-circle" style="color: var(--accent-gold);"></i>
-        <span id="notificationText">已排入行程並返回行程管家...</span>
-    </div>
-
     <script>
-        function handleImgFallback(imgEl, titleText) {
-            imgEl.onerror = null;
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#1A3021"/>
-                        <stop offset="100%" stop-color="#4A634E"/>
-                    </linearGradient>
-                </defs>
-                <rect width="800" height="500" fill="url(#g)"/>
-                <rect x="28" y="28" width="744" height="444" fill="none" stroke="#B8977E" stroke-width="2" stroke-opacity="0.6"/>
-                <text x="400" y="245" fill="#F4EFE9" font-size="34" font-family="serif" text-anchor="middle" letter-spacing="6">${titleText}</text>
-                <text x="400" y="292" fill="#B8977E" font-size="18" font-family="serif" text-anchor="middle" letter-spacing="4">GASTRONOMY COLLECTION</text>
-            </svg>`;
-            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-        }
+        /* ================= 各地精選餐廳資料庫 ================= */
+        const restaurantsDB = [
+            // 日本東京
+            {
+                city: "日本東京",
+                name: "銀座江戶前職人熟成握壽司",
+                honor: "銀座板前名店 · 旬魚熟成工藝",
+                meal: "晚餐",
+                price: 2400,
+                tags: ["板前料理", "季節旬魚", "需預約"],
+                desc: "嚴選豐洲市場每日直送漁獲，搭配赤醋飯呈現入口即化的江戶前握壽司十貫主廚套餐。",
+                img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "日本東京",
+                name: "六本木炭火 A5 和牛燒肉",
+                honor: "Tabelog 百名店 · 專人代烤",
+                meal: "晚餐",
+                price: 2600,
+                tags: ["A5和牛", "炭火燒肉", "包廂席位"],
+                desc: "採用備長炭直火炙烤日本產黑毛和牛沙朗與厚切牛舌，搭配松露壽喜燒沾醬。",
+                img: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "日本東京",
+                name: "表參道原宿系職人濃厚豚骨拉麵",
+                honor: "東京拉麵大賞 · 18小時熬製湯頭",
+                meal: "午餐",
+                price: 480,
+                tags: ["職人拉麵", "炙燒叉燒", "排隊名店"],
+                desc: "濃郁卻不膩口的乳化豚骨魚介雙湯頭，搭配低溫舒肥厚切叉燒與半熟溏心蛋。",
+                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "日本東京",
+                name: "築地場外市場・現流三色海鮮丼",
+                honor: "築地老字號 · 晨間現切漁獲",
+                meal: "午餐",
+                price: 980,
+                tags: ["海膽干貝", "黑鮪魚大腹", "市場巡禮"],
+                desc: "鋪滿北海道馬糞海膽、生食級大干貝與黑鮪魚中腹，附贈現煮鮮魚味噌湯。",
+                img: "https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=900&auto=format&fit=crop"
+            },
 
-        const countryToDefaultCityMap = {
-            taiwan: { cityKey: "台北", fullDest: "台灣台北" },
-            japan: { cityKey: "東京", fullDest: "日本東京" },
-            korea: { cityKey: "首爾", fullDest: "韓國首爾" },
-            thailand: { cityKey: "曼谷", fullDest: "泰國曼谷" },
-            italy: { cityKey: "羅馬", fullDest: "義大利羅馬" },
-            france: { cityKey: "巴黎", fullDest: "法國巴黎" },
-            usa: { cityKey: "紐約", fullDest: "美國紐約" },
-            singapore: { cityKey: "新加坡", fullDest: "新加坡" },
-            spain: { cityKey: "巴塞隆納", fullDest: "西班牙巴塞隆納" }
-        };
+            // 日本京都
+            {
+                city: "日本京都",
+                name: "先斗町鴨川納涼京懷石料理",
+                honor: "米其林一星 · 鴨川水畔町家",
+                meal: "晚餐",
+                price: 2800,
+                tags: ["京懷石", "鴨川景觀", "季節八寸"],
+                desc: "遵循京都二十四節氣入菜，從先付、椀物到釜飯皆展現京料理細膩優雅的器物美學。",
+                img: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "日本京都",
+                name: "南禪寺順正・京都百年湯豆腐御膳",
+                honor: "京都經典老舖 · 庭園景觀席",
+                meal: "午餐",
+                price: 1250,
+                tags: ["百年湯豆腐", "日式庭園", "蔬食友善"],
+                desc: "以京都名水製成的滑嫩手工豆腐，佐昆布高湯與季節京野菜天婦羅，清雅回甘。",
+                img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "日本京都",
+                name: "祇園花見小路・京都和牛壽喜燒",
+                honor: "明治創業老店 · 關西風砂糖煎烤",
+                meal: "晚餐",
+                price: 2400,
+                tags: ["關西風壽喜燒", "丹波和牛", "百年町家"],
+                desc: "由女將現場以牛脂與ザラメ砂糖煎香頂級和牛，沾取濃郁京都丹波紅卵享用。",
+                img: "https://images.unsplash.com/photo-1617196034183-421b4917c92d?q=80&w=900&auto=format&fit=crop"
+            },
 
-        const globalGastronomyGuide = {
-            "taiwan": {
-                countryName: "台灣",
-                eyebrow: "TAIWAN · 寶島風土與百年宴席",
-                title: "台灣風土美饌圖鑑",
-                subtitle: "從百年府城老舖到米其林星級酒家菜，細品島嶼四時流轉的溫潤滋味",
-                heroImg: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=1920&q=80",
-                quote: "台灣的飲食靈魂藏在晨光微曦的溫體牛清湯裡，也展現在紅蔥頭慢煸的滷肉醬香與十八摺薄皮小籠包的細膩火候之中，每一口都是人情與風土的凝鍊。",
-                flavor: "紅蔥油香 · 慢火老滷 · 山海鮮甜",
-                pairing: "阿里山高山烏龍 · 紅玉紅茶",
-                budget: "NT$ 350 - 1,200 / 餐",
-                dishes: [
-                    {
-                        name: "紅燒半筋半肉牛肉麵",
-                        localName: "Braised Beef Noodle Soup",
-                        badge: "米其林必比登經典",
-                        price: "NT$ 240 - 360",
-                        img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
-                        desc: "牛大骨與十餘種漢方香料慢火熬製十二小時的琥珀濃湯，搭配膠質豐潤的牛筋與彈牙手工拉麵。",
-                        story: "承襲眷村老兵手藝並融入台灣本地牛骨熬湯技法，湯頭濃郁卻不油膩。建議先品嚐一口原味清湯，再依喜好拌入主廚秘製牛油辣醬與老壇酸菜。",
-                        area: "台北永康街 · 西門町老字號",
-                        pairing: "老滷牛肚拼盤 ＆ 冰鎮酸梅湯"
-                    },
-                    {
-                        name: "十八摺黃金薄皮小籠包",
-                        localName: "Steamed Soup Dumplings",
-                        badge: "世界級匠心名點",
-                        price: "NT$ 260 - 420",
-                        img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80",
-                        desc: "精準 5 克麵皮與 16 克黑毛豬肉餡揉合十八道細膩摺痕，輕咬即湧出清甜高湯與鮮肉脂香。",
-                        story: "職人現擀薄如蟬翼的外皮，蒸籠掀蓋瞬間白煙氤氳。行家吃法為「一夾、二移、三開窗、四喝湯」，佐以 1:3 比例的鎮江烏醋與細薑絲。",
-                        area: "信義商圈 · 東門永康商圈",
-                        pairing: "熱東方美人茶 · 涼拌雲耳"
-                    },
-                    {
-                        name: "府城現燙溫體牛肉湯",
-                        localName: "Tainan Fresh Beef Soup",
-                        badge: "台南晨曦限定美味",
-                        price: "NT$ 150 - 250",
-                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
-                        desc: "當日清晨直送的現宰台灣黃牛肉薄片，沖入蔬果牛骨熬製的滾燙高湯，呈現粉嫩如櫻花的鮮甜口感。",
-                        story: "台南善化牧場直送牛肉不經冷凍，保留肌肉纖維的甘甜彈性。上桌後五秒內夾起牛肉品嚐原味最為鮮嫩，再沾取台南甜醬油膏與薑絲。",
-                        area: "台南中西區 · 安平老街周邊",
-                        pairing: "肉燥飯 · 芥蘭炒牛肉"
-                    },
-                    {
-                        name: "炭烤烏魚子與台式酒家宴",
-                        localName: "Roasted Mullet Roe & Taiwanese Banquet",
-                        badge: "米其林星級宴席",
-                        price: "NT$ 880 - 1,680",
-                        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
-                        desc: "高粱酒炙燒野生烏魚子外酥內綿，搭配佛跳牆、紅蟳米糕等講究繁複刀工的經典台菜料理。",
-                        story: "源自日治時期大稻埕江山樓酒家菜文化，融合閩南、粵菜與和風擺盤美學，展現台灣宴客料理的細膩底蘊。",
-                        area: "大稻埕迪化街 · 中山區台菜名店",
-                        pairing: "凍頂烏龍茶 · 台灣精釀桂花艾爾"
-                    }
-                ],
-                quarters: [
-                    { name: "台北大稻埕與永康街", tag: "百年老舖 × 精緻茶館", desc: "匯聚南北貨乾貨老街、米其林推薦牛肉麵與高質感台灣茶沙龍，適合午後漫步尋味。" },
-                    { name: "台南中西區國華街", tag: "府城小吃一級戰區", desc: "從清晨牛肉湯、碗粿到百年青草茶，步行五分鐘即可嚐遍三代傳承的職人手藝。" },
-                    { name: "台中美術館綠園道", tag: "當代風土創意料理", desc: "林蔭大道旁聚集多間結合在地小農食材的私廚與歐陸風格餐酒館。" }
-                ],
-                etiquette: [
-                    { title: "小籠包品湯比例", desc: "先將小籠包移至湯匙輕咬小口吸吮原湯，再佐以一份醬油配三份烏醋的細薑絲入口。" },
-                    { title: "熱炒與宴席共食文化", desc: "合菜餐桌通常備有公筷母匙，先為同桌長輩夾取主菜再動筷是台灣餐桌的溫暖禮數。" },
-                    { title: "夜市點餐動線訣竅", desc: "熱門老攤多採「內用先找位、外帶排右側」，備妥百元小鈔與環保餐具更顯從容。" }
-                ]
+            // 日本北海道
+            {
+                city: "日本北海道",
+                name: "北海道三大螃蟹（帝王蟹／毛蟹）懷石盛宴",
+                honor: "札幌薄野名店 · 活蟹現蒸炭烤",
+                meal: "晚餐",
+                price: 3200,
+                tags: ["帝王蟹腳", "松葉蟹", "海鮮痛風鍋"],
+                desc: "一次品嚐鮮甜飽滿的帝王蟹炭烤、毛蟹蟹膏與松葉蟹昆布涮涮鍋。",
+                img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?q=80&w=900&auto=format&fit=crop"
             },
-            "japan": {
-                countryName: "日本",
-                eyebrow: "JAPAN · 旬味美學與職人一期一會",
-                title: "日本旬味美饌圖鑑",
-                subtitle: "順應春櫻、夏鮎、秋楓、冬蟹的四時更迭，感受板前職人的極致專注",
-                heroImg: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1920&q=80",
-                quote: "日本料理的核心在於「旬」與「割主烹從」，不過度雕琢食材原味，而是以精準的刀工、熟成時間與高湯旨味，引出山海最純粹的季節表情。",
-                flavor: "昆布柴魚旨味 · 炭火脂香 · 熟成甘甜",
-                pairing: "純米大吟釀 · 京都宇治煎茶",
-                budget: "NT$ 500 - 2,800 / 餐",
-                dishes: [
-                    {
-                        name: "銀座濃郁雞白湯松露拉麵",
-                        localName: "Ginza Tori Paitan Ramen",
-                        badge: "米其林必比登推薦",
-                        price: "NT$ 420 - 580",
-                        img: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80",
-                        desc: "整隻走地雞慢火熬煮八小時成乳白濃湯，佐以低溫舒肥雞叉燒、季節時蔬與現刨黑松露醬。",
-                        story: "打破傳統豚骨拉麵的厚重印象，湯頭宛如法式濃湯般絲滑醇厚，附上的薑泥與炸洋蔥酥可讓後半段風味層次再升級。",
-                        area: "東京銀座 · 澀谷巷弄",
-                        pairing: "冰鎮生啤酒 · 柚子氣泡飲"
-                    },
-                    {
-                        name: "A5 黑毛和牛炭火燒肉盛合",
-                        localName: "A5 Wagyu Charcoal Yakiniku",
-                        badge: "頂級脂香饗宴",
-                        price: "NT$ 1,800 - 3,200",
-                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-                        desc: "嚴選松阪、神戶或宮崎 A5 等級和牛沙朗與厚切牛舌，備長炭高溫鎖住如大理石紋般的豐沛肉汁。",
-                        story: "入口即化的油花帶著淡淡堅果甜香，薄切沙朗單面炙烤五秒後捲起生蛋黃與越光米飯一同享用，是東京夜色最奢華的享受。",
-                        area: "東京新宿 · 大阪難波",
-                        pairing: "山崎威士忌 Highball · 冰梅酒"
-                    },
-                    {
-                        name: "江戶前職人熟成握壽司",
-                        localName: "Edomae Omakase Sushi",
-                        badge: "板前一期一會",
-                        price: "NT$ 1,600 - 4,500",
-                        img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
-                        desc: "赤醋溫熱舍利搭配昆布漬鯛魚、炙燒黑鮪魚大腹與北海道馬糞海膽，由職人刷上煮切醬油直送掌心。",
-                        story: "江戶前壽司講究魚料熟成與醋飯溫度的黃金平衡，每貫壽司上桌後三秒內入口，能感受魚脂在舌尖瞬間化開的震撼。",
-                        area: "築地場外市場 · 銀座板前名店",
-                        pairing: "辛口純米吟釀 · 熱焙茶"
-                    },
-                    {
-                        name: "京都祇園季節京懷石御膳",
-                        localName: "Kyoto Seasonal Kaiseki",
-                        badge: "千年古都美學",
-                        price: "NT$ 2,400 - 4,800",
-                        img: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=800&q=80",
-                        desc: "依循先付、椀物、向付、八寸至水物的傳統序曲，將楓葉、竹葉與清水燒器皿化為盤中風景。",
-                        story: "京懷石重視湯頭「一番出汁」的清澈純淨，以利尻昆布與本枯節現刨柴魚片萃取，展現平安京傳承千年的靜謐飲食哲學。",
-                        area: "京都祇園花見小路 · 嵐山",
-                        pairing: "伏見名水清酒 · 宇治玉露"
-                    }
-                ],
-                quarters: [
-                    { name: "東京銀座與築地場外", tag: "星級板前 × 晨間海鮮", desc: "早晨於築地品嚐現剖海膽丼，夜晚走進銀座隱密大樓內的米其林壽司與天婦羅名店。" },
-                    { name: "京都先斗町與錦市場", tag: "鴨川納涼 × 古都京料理", desc: "沿著鴨川水岸的木造町家林立，從百年湯豆腐、京懷石到宇治抹茶甜點一應俱全。" },
-                    { name: "大阪道頓堀與法善寺橫丁", tag: "天下廚房 × 職人串炸", desc: "熱鬧霓虹背後的石板小巷藏著創業數十年的大阪燒、法善寺串炸與河豚料理老舖。" }
-                ],
-                etiquette: [
-                    { title: "握壽司入口方式", desc: "可用手或筷子夾取，蘸醬油時將魚料朝下輕沾即可，避免米飯吸飽醬油散開，並一口完食。" },
-                    { title: "拉麵吸麵聲響", desc: "品嚐拉麵時發出吸麵聲代表對湯頭與麵條的讚賞，也能將熱湯香氣一同帶入口中。" },
-                    { title: "板前禁忌香水", desc: "造訪高階壽司或懷石料理時請避免噴灑濃烈香水，以免干擾食材與高湯細微的香氣。" }
-                ]
+            {
+                city: "日本北海道",
+                name: "札幌人氣名店 GARAKU 秘製湯咖哩",
+                honor: "札幌必吃代表 · 21種香料和風高湯",
+                meal: "晚餐",
+                price: 580,
+                tags: ["札幌湯咖哩", "知床嫩雞腿", "北海道十勝蔬菜"],
+                desc: "融合和風柴魚高湯與辛香料的醇厚湯咖哩，搭配炭烤知床雞腿與整顆甜美馬鈴薯。",
+                img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=900&auto=format&fit=crop"
             },
-            "korea": {
-                countryName: "韓國",
-                eyebrow: "KOREA · 炭火豪情與發酵食養",
-                title: "韓國風土美饌圖鑑",
-                subtitle: "從朝鮮宮廷滋補湯膳到首爾街頭熱氣騰騰的炭火烤肉與醬蟹名店",
-                heroImg: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1920&q=80",
-                quote: "韓國料理以時間醞釀出深邃的醬香——大醬、辣椒醬與泡菜在陶甕中呼吸發酵，遇上熾熱炭火烤肉與人參雞湯的溫潤，交織出熱烈而細膩的餐桌風景。",
-                flavor: "炭火焦香 · 陶甕發酵 · 蒜香麻油",
-                pairing: "傳統生米酒馬格利 · 燒酒",
-                budget: "NT$ 450 - 1,500 / 餐",
-                dishes: [
-                    {
-                        name: "熟成濟州黑毛豬五花烤肉",
-                        localName: "Jeju Aged Samgyeopsal",
-                        badge: "首爾排隊名店必點",
-                        price: "NT$ 580 - 850",
-                        img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80",
-                        desc: "低溫濕式熟成十四天的厚切黑毛豬五花，由專人代烤至外皮金黃酥脆、內裡多汁彈牙。",
-                        story: "搭配紫蘇葉、生菜、烤泡菜、蒜片與大醬包成一口大小享用，最後再點一份鍋巴炒飯收尾才算完整。",
-                        area: "首爾弘大 · 聖水洞商圈",
-                        pairing: "冰鎮真露燒酒 · 濟州柑橘氣泡酒"
-                    },
-                    {
-                        name: "景福宮百年高麗人參雞湯",
-                        localName: "Ginseng Chicken Soup (Samgyetang)",
-                        badge: "朝鮮宮廷滋補名膳",
-                        price: "NT$ 520 - 680",
-                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
-                        desc: "精選童子雞腹中填入糯米、四年根錦山高麗人參、紅棗與栗子，高壓慢燉至骨肉輕撥即離。",
-                        story: "乳白色湯頭溫潤回甘，附贈一小杯人參酒可依喜好倒入湯中提香，並沾取粗鹽與黑胡椒品嚐嫩雞肉。",
-                        area: "景福宮西村 · 明洞老街",
-                        pairing: "隨餐人參酒 · 蘿蔔塊泡菜"
-                    },
-                    {
-                        name: "新沙洞招牌生醃醬油花蟹",
-                        localName: "Ganjang Gejang (Soy Marinated Crab)",
-                        badge: "白飯小偷美譽",
-                        price: "NT$ 1,280 - 1,750",
-                        img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
-                        desc: "嚴選春季飽滿抱卵母梭子蟹，浸漬於數十種蔬果與漢方熬製的秘製醬油中低溫熟成。",
-                        story: "蟹肉呈現如布丁般的透明果凍質感，毫無腥味且鮮甜回甘，將熱騰騰的白飯拌入蟹黃蟹膏蟹殼中堪稱人間絕味。",
-                        area: "江南新沙洞 · 麻浦區名店",
-                        pairing: "韓國傳統清酒 · 鍋巴湯"
-                    },
-                    {
-                        name: "全州傳統石鍋拌飯與韓定食",
-                        localName: "Jeonju Dolsot Bibimbap",
-                        badge: "五色五行美學",
-                        price: "NT$ 380 - 620",
-                        img: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=80",
-                        desc: "燒得滾燙的花崗岩石鍋鋪上蕨菜、桔梗、黃豆芽、生牛肉與太陽蛋，拌入醇厚太陽草辣椒醬。",
-                        story: "遵循韓國傳統「五方色」飲食哲學，靜待三十秒讓底部形成香脆金黃鍋巴再均勻拌開。",
-                        area: "仁寺洞傳統街 · 三清洞韓屋",
-                        pairing: "松子茶 · 冰鎮水正果"
-                    }
-                ],
-                quarters: [
-                    { name: "首爾益善洞與仁寺洞", tag: "韓屋茶室 × 傳統定食", desc: "百年韓屋群改建而成的精緻餐廳與茶室聚落，能在古色古香木窗旁享用韓定食與年糕甜點。" },
-                    { name: "江南新沙洞與清潭洞", tag: "頂級醬蟹 × 現代韓食", desc: "匯集多間米其林星級現代韓食餐廳與數十年歷史的醬油螃蟹名店。" },
-                    { name: "鐘路廣藏市場", tag: "百年市集 × 庶民美饌", desc: "現磨綠豆煎餅、麻藥紫菜飯捲與生拌牛肉攤位熱氣騰騰，最能感受首爾真實生活溫度。" }
-                ],
-                etiquette: [
-                    { title: "不端起飯碗就口", desc: "韓國餐桌習慣將金屬飯碗與湯碗置於桌面，以長柄湯匙舀飯喝湯，端起碗反而不合禮儀。" },
-                    { title: "長輩先動匙筷", desc: "同桌有長輩時，需等最年長者拿起湯匙動口後，晚輩才能開始用餐。" },
-                    { title: "小菜免費續加文化", desc: "桌上的泡菜與涼拌小菜（Banchan）吃完皆可請店員免費續加，酌量取用避免浪費。" }
-                ]
+            {
+                city: "日本北海道",
+                name: "小樽三角市場・現剖海膽干貝海鮮丼",
+                honor: "小樽車站旁 · 漁港直送",
+                meal: "午餐",
+                price: 1380,
+                tags: ["積丹海膽", "鮭魚卵", "小樽運河"],
+                desc: "豪邁鋪滿無明礬新鮮海膽、爆漿醃漬鮭魚卵與甜蝦的北海道豪華海鮮蓋飯。",
+                img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=900&auto=format&fit=crop"
             },
-            "thailand": {
-                countryName: "泰國",
-                eyebrow: "THAILAND · 暹羅香料與皇家宮廷美學",
-                title: "泰國風土美饌圖鑑",
-                subtitle: "香茅、南薑、卡菲爾萊姆葉與椰漿的華麗二重奏，喚醒熱帶感官記憶",
-                heroImg: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1920&q=80",
-                quote: "泰國料理是一場精密的味覺交響樂——酸、辣、鹹、甜與草本芬芳在石臼現搗的香料醬中達成微妙平衡，既有街頭熱炒的奔放，也有皇家宮廷菜的繁複雕琢。",
-                flavor: "香茅萊姆清香 · 濃郁椰漿 · 魚露鮮鹹",
-                pairing: "手標泰式奶茶 · 香茅斑蘭冰茶",
-                budget: "NT$ 300 - 1,400 / 餐",
-                dishes: [
-                    {
-                        name: "昭披耶河畔泰式咖哩螃蟹",
-                        localName: "Poo Pad Pong Karee",
-                        badge: "曼谷經典海鮮名菜",
-                        price: "NT$ 780 - 1,250",
-                        img: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80",
-                        desc: "肥美大沙公搭配黃咖哩粉、鮮奶蛋液與紅椒油大火快炒，金黃滑嫩的蛋花裹滿鮮甜蟹肉。",
-                        story: "起源於曼谷華人潮州廚師的創意料理，溫潤不嗆辣的咖哩蛋汁淋在泰國茉莉香米上，讓人忍不住連添兩碗飯。",
-                        area: "曼谷河濱商圈 · 暹羅百麗宮",
-                        pairing: "冰鎮勝獅啤酒 · 椰子冰沙"
-                    },
-                    {
-                        name: "皇家冬蔭功酸辣大頭蝦湯",
-                        localName: "Tom Yum Goong",
-                        badge: "世界三大名湯",
-                        price: "NT$ 420 - 650",
-                        img: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=800&q=80",
-                        desc: "新鮮香茅、南薑、檸檬葉與朝天椒熬出紅亮湯底，加入飽滿大頭蝦膏與淡奶增添絲滑層次。",
-                        story: "蝦頭中濃郁的橙紅蝦膏融入酸辣湯汁，入口先是萊姆的清新果酸，隨後湧上溫暖香料尾韻。",
-                        area: "曼谷老城區 · 素坤逸路名店",
-                        pairing: "香蘭葉包雞 · 泰式奶茶"
-                    },
-                    {
-                        name: "百年老舖船麵與炭烤豬頸肉",
-                        localName: "Boat Noodles & Grilled Pork Neck",
-                        badge: "米其林必比登街頭魂",
-                        price: "NT$ 220 - 380",
-                        img: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=800&q=80",
-                        desc: "八角、肉桂與豬骨慢熬的深褐色濃郁藥膳湯底，搭配彈牙細河粉與焦香軟嫩的炭烤松阪豬。",
-                        story: "昔日水上市場船夫在搖晃小船上盛裝的小碗麵食，濃縮了整鍋精華，佐以魚露、花生碎與炸豬皮更添酥脆。",
-                        area: "勝利紀念碑 · 吞武里老街",
-                        pairing: "洛神花冰飲 · 炸豬皮"
-                    },
-                    {
-                        name: "曼谷金枕頭芒果糯米飯",
-                        localName: "Mango Sticky Rice (Khao Niao Mamuang)",
-                        badge: "熱帶皇室甜點",
-                        price: "NT$ 180 - 280",
-                        img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-                        desc: "清萊長糯米以斑蘭葉與椰漿蒸煮至晶瑩飽滿，搭配現切香甜金枕頭芒果與微鹹椰奶醬。",
-                        story: "灑上金黃酥脆的烤綠豆仁，椰漿的微鹹恰好襯托出芒果的極致蜜甜，是曼谷午後最療癒的收尾。",
-                        area: "通羅區老字號 · 暹羅天地",
-                        pairing: "熱茉莉花茶 · 冰泰式咖啡"
-                    }
-                ],
-                quarters: [
-                    { name: "曼谷唐人街耀華力路", tag: "百年潮泰融合 × 夜市燈火", desc: "夜幕低垂後化身為霓虹美食長廊，炭烤海鮮、魚翅燕窩老舖與米其林街頭小店比鄰而居。" },
-                    { name: "通羅與伊卡邁區 (Thonglor)", tag: "當代精緻泰菜 × 設計餐酒", desc: "曼谷最具品味的潮流生活圈，聚集多間主廚主理的創新泰式料理與精品咖啡館。" },
-                    { name: "昭披耶河畔老城區", tag: "鄭王廟夜景 × 河岸盛宴", desc: "坐在河畔露台眺望對岸鄭王廟金色尖塔點燈，細品經典宮廷泰式料理。" }
-                ],
-                etiquette: [
-                    { title: "湯匙為主、叉子為輔", desc: "泰式正餐以右手持湯匙進食，左手拿叉子將食物輕推入湯匙中，叉子不直接送入口中。" },
-                    { title: "辣度客製密語", desc: "點餐時可說「Mai Phet（不辣）」或「Phet Nit Noi（微辣）」，尊重當地現搗香料的真實風味。" },
-                    { title: "共享點餐原則", desc: "泰菜講究酸辣鹹甜互補，點一道咖哩、一道清炒時蔬與一碗清湯最能平衡味蕾。" }
-                ]
+
+            // 韓國首爾
+            {
+                city: "韓國首爾",
+                name: "首爾米其林推薦・1++韓牛熟成烤肉",
+                honor: "米其林必比登推薦 · 專人桌邊代烤",
+                meal: "晚餐",
+                price: 1950,
+                tags: ["1++頂級韓牛", "熟成雪花肉", "韓式小菜"],
+                desc: "低溫濕式熟成 21 天的頂級韓牛里肌與肋眼，外焦裡嫩鎖住豐沛肉汁。",
+                img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?q=80&w=900&auto=format&fit=crop"
             },
-            "italy": {
-                countryName: "義大利",
-                eyebrow: "ITALY · 地中海陽光與慢食哲學",
-                title: "義大利風土美饌圖鑑",
-                subtitle: "從托斯卡納橄欖園到拿坡里火山窯烤，體驗崇尚風土原味的「慢食運動」発源地",
-                heroImg: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80",
-                quote: "義大利料理沒有統一的國菜，只有二十個大區各自驕傲的風土記憶——北部濃郁的奶油松露、中部粗獷的炭烤牛排，以及南部陽光飽滿的聖馬札諾番茄。",
-                flavor: "特級初榨橄欖油 · 陳年巴薩米克醋 · 麥香",
-                pairing: "托斯卡納奇揚第紅酒 · 義式濃縮咖啡",
-                budget: "NT$ 750 - 2,600 / 餐",
-                dishes: [
-                    {
-                        name: "佛羅倫斯丁骨牛排炭火饗宴",
-                        localName: "Bistecca alla Fiorentina",
-                        badge: "托斯卡納傳奇名菜",
-                        price: "NT$ 1,900 - 3,200",
-                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-                        desc: "厚達三指幅的契安尼娜白牛丁骨，僅以橡木炭火炙烤至外焦內紅，淋上托斯卡納初榨橄欖油與海鹽。",
-                        story: "正統佛羅倫斯牛排堅持三分熟度以保留菲力與紐約客雙重肉汁，不加多餘醬汁，純粹展現牛肉與木炭的原始香氣。",
-                        area: "佛羅倫斯聖母百花大教堂周邊",
-                        pairing: "經典奇揚第紅酒 (Chianti Classico)"
-                    },
-                    {
-                        name: "羅馬經典佩科里諾黑胡椒培根麵",
-                        localName: "Spaghetti alla Carbonara",
-                        badge: "永恆之城靈魂麵食",
-                        price: "NT$ 580 - 780",
-                        img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80",
-                        desc: "嚴選風乾豬頰肉 (Guanciale)、羅馬羊奶起司、新鮮蛋黃與現磨黑胡椒乳化成金黃絲絨醬汁。",
-                        story: "正宗羅馬做法絕不添加鮮奶油，全憑主廚精準掌控餘溫，讓蛋黃與起司在手工粗麵條上化為濃郁金黃包覆。",
-                        area: "羅馬特拉斯提弗列區",
-                        pairing: "弗拉斯卡蒂白葡萄酒"
-                    },
-                    {
-                        name: "拿坡里窯烤瑪格麗特披薩",
-                        localName: "Pizza Napoletana Margherita",
-                        badge: "聯合國非物質文化遺產",
-                        price: "NT$ 420 - 580",
-                        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
-                        desc: "低溫發酵麵團鋪上維蘇威火山番茄泥、水牛莫札瑞拉起司與羅勒葉，於 485 度柴火磚窯 90 秒烤成。",
-                        story: "餅皮邊緣鼓起帶著豹紋焦香，中心柔軟濕潤，紅、白、綠三色象徵義大利國旗的純粹優雅。",
-                        area: "拿坡里老城區 · 米蘭運河區",
-                        pairing: "南義氣泡酒 · 冰鎮檸檬酒"
-                    },
-                    {
-                        name: "帕爾瑪陳年火腿與布拉塔起司",
-                        localName: "Prosciutto di Parma & Burrata",
-                        badge: "北義匠心冷盤",
-                        price: "NT$ 550 - 820",
-                        img: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80",
-                        desc: "風乾二十四個月的粉紅帕爾瑪生火腿，搭配切開即湧出絲滑奶芯的普利亞新鮮布拉塔起司。",
-                        story: "火腿的鹹香油脂與起司的清甜乳香在口中交融，佐以無花果或手工義式脆餅，是開啟義式晚宴的最佳序曲。",
-                        area: "波隆那美食谷 · 米蘭布雷拉區",
-                        pairing: "普羅賽克氣泡酒 (Prosecco)"
-                    }
-                ],
-                quarters: [
-                    { name: "羅馬特拉斯提弗列區", tag: "石板巷弄 × 百年家庭餐館", desc: "藤蔓垂掛的赭紅色老建築間藏著最道地的羅馬麵食小館，夜晚廣場充滿音樂與酒杯碰擊聲。" },
-                    { name: "佛羅倫斯奧爾特拉諾區", tag: "文藝復興工匠 × 丁骨牛排", desc: "跨過阿諾河老橋的左岸街區，是當地人尋找正統炭火牛排與托斯卡納酒莊直營吧的秘密基地。" },
-                    { name: "波隆那四方市場 (Quadrilatero)", tag: "義大利美食之都心臟", desc: "中世紀窄巷兩旁擺滿新鮮手工蛋麵、帕瑪森起司輪與陳年摩德納黑醋專賣店。" }
-                ],
-                etiquette: [
-                    { title: "不以湯匙輔助捲麵", desc: "正統義式吃法僅用叉子抵住盤緣旋轉捲起麵條，不使用湯匙輔助，也不將長麵條切斷。" },
-                    { title: "上午十一點後不點卡布奇諾", desc: "義大利人將含大量牛奶的卡布奇諾視為早餐飲品，午晚餐後通常點一杯濃縮咖啡 (Espresso) 助消化。" },
-                    { title: "桌費 (Coperto) 文化", desc: "餐廳帳單上每人約 2-4 歐元的 Coperto 為合法的餐具與手工麵包服務費，並非額外小費。" }
-                ]
+            {
+                city: "韓國首爾",
+                name: "景福宮土俗村・百年人蔘雞湯",
+                honor: "首爾經典元氣名店 · 傳統韓屋用餐",
+                meal: "午餐",
+                price: 680,
+                tags: ["四年根高麗蔘", "糯米童子雞", "景福宮旁"],
+                desc: "全隻嫩雞填入糯米、紅棗、栗子與高麗人蔘慢火燉煮，湯頭乳白濃郁滋補。",
+                img: "https://images.unsplash.com/photo-1547928576-a4a33237cbc3?q=80&w=900&auto=format&fit=crop"
             },
-            "france": {
-                countryName: "法國",
-                eyebrow: "FRANCE · 高訂烹飪藝術與沙龍文化",
-                title: "法國風土美饌圖鑑",
-                subtitle: "從左岸百年咖啡沙龍到勃艮第紅酒慢燉，品味列入世界遺產的法式餐桌儀式",
-                heroImg: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80",
-                quote: "法式料理是一門將醬汁熬成詩篇的藝術。從清晨剛出爐的發酵奶油可頌，到深夜小酒館裡琥珀色的洋蔥湯與紅酒燉肉，法國人用味蕾定義生活的從容。",
-                flavor: "發酵奶油層次 · 紅酒高湯醬汁 · 松露菌菇",
-                pairing: "波爾多與勃艮第佳釀 · 香檳",
-                budget: "NT$ 950 - 3,600 / 餐",
-                dishes: [
-                    {
-                        name: "左岸百年油封鴨腿與松露薯泥",
-                        localName: "Confit de Canard",
-                        badge: "法式小酒館鎮店經典",
-                        price: "NT$ 980 - 1,380",
-                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-                        desc: "西南法肥美鴨腿以海鹽與百里香醃漬後浸於鴨油低溫慢煮，上桌前煎至外皮如薄脆琥珀。",
-                        story: "刀叉輕劃即骨肉分離，鴨肉軟嫩多汁毫不乾柴，搭配吸飽鴨油香氣的薩拉小馬鈴薯與黑松露泥。",
-                        area: "巴黎聖日耳曼德佩 · 瑪黑區",
-                        pairing: "西南法卡奧爾馬爾貝克紅酒"
-                    },
-                    {
-                        name: "勃艮第紅酒慢燉和牛頰",
-                        localName: "Boeuf Bourguignon",
-                        badge: "時間淬鍊的法式靈魂",
-                        price: "NT$ 1,150 - 1,680",
-                        img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
-                        desc: "整瓶勃艮第黑皮諾紅酒與牛骨高湯慢火煨煮六小時，融合煙燻培根、珍珠洋蔥與褐蘑菇精華。",
-                        story: "深紫紅色的絲綢醬汁閃耀光澤，牛肉軟糯入口即化，佐以酥脆法棍麵包沾取盤底醬汁最為道地。",
-                        area: "巴黎左岸老字號 · 里昂老城",
-                        pairing: "勃艮第黑皮諾紅酒 (Pinot Noir)"
-                    },
-                    {
-                        name: "巴黎花神咖啡館可頌早午餐",
-                        localName: "Croissant & Chocolat Chaud",
-                        badge: "左岸文藝沙龍日常",
-                        price: "NT$ 650 - 980",
-                        img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
-                        desc: "夏朗德產區 AOP 發酵奶油摺疊二十七層烘焙的蜂巢可頌，搭配濃郁如絲絨的法式熱巧克力。",
-                        story: "坐在藤編椅上迎著晨光，將酥脆可頌輕輕沾入熱可可中，感受海明威與沙特筆下的巴黎左岸晨間儀式。",
-                        area: "巴黎六區聖日耳曼大道",
-                        pairing: "雙倍歐蕾咖啡 · 鮮榨柳橙汁"
-                    },
-                    {
-                        name: "塞納河畔生蠔海鮮冷盤塔",
-                        localName: "Plateau de Fruits de Mer",
-                        badge: "布列塔尼海洋珍饈",
-                        price: "NT$ 1,580 - 2,600",
-                        img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
-                        desc: "碎冰銀盤上層層堆疊吉拉多生蠔、布列塔尼藍龍蝦與海螺，佐以紅蔥頭紅酒醋與有鹽奶油。",
-                        story: "生蠔帶著清脆海水礦物感與榛果尾韻，擠上幾滴黃檸檬汁後搭配涂滿諾曼第奶油的黑麥麵包。",
-                        area: "巴黎蒙帕納斯百年海鮮酒館",
-                        pairing: "夏布利白葡萄酒 (Chablis) · 香檳"
-                    }
-                ],
-                quarters: [
-                    { name: "巴黎聖日耳曼德佩 (左岸)", tag: "百年咖啡沙龍 × 經典酒館", desc: "花神與雙叟咖啡館比鄰而居，周邊巷弄藏有自 1686 年開業至今的歷史法式餐廳。" },
-                    { name: "瑪黑區與孚日廣場 (Le Marais)", tag: "貴族宅邸 × 精品甜點店", desc: "石板路兩旁聚集法國最頂尖的閃電泡芙、馬卡龍工坊與時尚法式小酒館。" },
-                    { name: "里昂老城區 (Vieux Lyon)", tag: "法國美食之都 × 傳統肉館", desc: "被譽為法國烹飪心臟，以傳統 Bouchon 小館裡豐盛的里昂沙拉、魚丸與內臟料理聞名。" }
-                ],
-                etiquette: [
-                    { title: "麵包置於桌面而非餐盤", desc: "法式正式餐桌上，撕成小塊的麵包直接放在左側桌面（或專用麵包碟）上，不用刀切也不整顆啃咬。" },
-                    { title: "雙手輕置桌緣", desc: "用餐過程中雙手手腕可輕靠於餐桌邊緣，避免將雙手放在桌下膝蓋處。" },
-                    { title: "飲用礦泉水選項", desc: "服務生詢問水種時，氣泡水為 Gazeuse，無氣泡礦泉水為 Plate，免費自來水瓶則為 Carafe d'eau。" }
-                ]
+            {
+                city: "韓國首爾",
+                name: "新沙洞醬油螃蟹（普樂醬蟹）韓式定食",
+                honor: "首爾白飯小偷 · 延坪島母蟹",
+                meal: "晚餐",
+                price: 1680,
+                tags: ["生醃醬蟹", "蟹膏拌飯", "海苔包飯"],
+                desc: "祕製韓方醬油醃漬飽滿蟹黃母蟹，鹹香甘甜，將白飯拌入蟹殼中更是絕配。",
+                img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=900&auto=format&fit=crop"
             },
-            "usa": {
-                countryName: "美國",
-                eyebrow: "USA · 跨州風土與極致職人火候",
-                title: "美國風土美饌圖鑑",
-                subtitle: "從紐約乾式熟成牛排館到新英格蘭現蒸龍蝦堡，探索多元移民文化交融的豪邁美味",
-                heroImg: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80",
-                quote: "當代美國料理早已超越速食印象——在紐約百年牛排館的乾式熟成室、緬因州冷冽海域的捕蝦船，以及德州十六小時低溫果木煙燻爐中，展現對食材與火候的極致執著。",
-                flavor: "乾式熟成堅果香 · 核桃木煙燻 · 奶油海味",
-                pairing: "納帕谷卡本內紅酒 · 西岸精釀 IPA",
-                budget: "NT$ 850 - 3,200 / 餐",
-                dishes: [
-                    {
-                        name: "紐約乾式熟成肋眼牛排",
-                        localName: "NYC Dry-Aged Ribeye Steak",
-                        badge: "曼哈頓百年牛排館傳奇",
-                        price: "NT$ 2,200 - 3,600",
-                        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-                        desc: "Prime 級牛肉於恒溫濕熟成室靜置三十五天，高溫炙烤出焦脆外殼與濃郁藍紋起司般的熟成肉香。",
-                        story: "切開瞬間呈現均勻櫻桃紅切面，搭配奶油波菜與厚切培根，是體驗紐約經典商業晚宴的象徵。",
-                        area: "紐約布魯克林 · 曼哈頓中城",
-                        pairing: "加州納帕谷卡本內蘇維濃紅酒"
-                    },
-                    {
-                        name: "緬因州現蒸整隻龍蝦堡",
-                        localName: "Maine Butter Lobster Roll",
-                        badge: "新英格蘭海岸鮮味",
-                        price: "NT$ 950 - 1,350",
-                        img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80",
-                        desc: "兩整隻冷冽北大西洋硬殼龍蝦現剝大塊螯肉，拌入溫熱澄清奶油與海鹽，塞滿煎至金黃的布里歐麵包。",
-                        story: "每一口都能咬到彈牙飽滿的龍蝦肉塊，佐以檸檬角與微辣卡宴辣椒粉，海風氣息撲面而來。",
-                        area: "波士頓昆西市場 · 紐約雀兒喜市場",
-                        pairing: "新英格蘭渾濁型 IPA 精釀啤酒"
-                    },
-                    {
-                        name: "德州低溫煙燻牛胸肉拼盤",
-                        localName: "Texas Post-Oak Smoked Brisket",
-                        badge: "南方慢火烤肉藝術",
-                        price: "NT$ 680 - 980",
-                        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80",
-                        desc: "僅以粗粒黑胡椒與海鹽調味，於德州橡木煙燻爐低溫慢烤十六小時，形成深邃黑金煙燻環。",
-                        story: "肥瘦相間的胸肉切片輕輕一拉即斷，油潤肉汁在口中迸發，搭配酸黃瓜片與自製烤豆解膩。",
-                        area: "奧斯汀烤肉名店 · 洛杉磯老字號",
-                        pairing: "波本威士忌老時尚 (Old Fashioned)"
-                    },
-                    {
-                        name: "舊金山漁人碼頭酸麵包蛤蜊濃湯",
-                        localName: "San Francisco Clam Chowder Bread Bowl",
-                        badge: "西岸海港百年招牌",
-                        price: "NT$ 420 - 580",
-                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
-                        desc: "自 1849 年傳承至今的天然酵母酸種麵包挖空成碗，盛入滿滿鮮甜蛤蜊與馬鈴薯奶油濃湯。",
-                        story: "酸麵包的微酸麥香恰好平衡濃湯的乳脂厚重，最後連同吸滿湯汁的麵包內壁一同享用最為過癮。",
-                        area: "舊金山漁人碼頭 39 號碼頭",
-                        pairing: "索諾瑪海岸夏多內白酒"
-                    }
-                ],
-                quarters: [
-                    { name: "紐約曼哈頓西村與雀兒喜", tag: "百年牛排館 × 室內美食市集", desc: "在歷史悠久的雀兒喜市場品嚐現開生蠔與龍蝦堡，夜晚轉往西村燭光餐酒館小酌。" },
-                    { name: "舊金山渡輪大廈農夫市集", tag: "加州有機風土 × 精品咖啡", desc: "面向海灣的地標建築內匯集加州最優質的手工起司、酸種麵包與有機小農料理。" },
-                    { name: "洛杉磯比佛利農夫市場", tag: "好萊塢星光 × 多元跨界美食", desc: "自 1934 年營運至今的露天美食聚落，從巴西窯烤到加州創意墨西哥捲餅一應俱全。" }
-                ],
-                etiquette: [
-                    { title: "小費 (Tipping) 比例規範", desc: "美國有桌邊服務的餐廳習慣支付稅前金額 18% 至 22% 作為小費，部分團體帳單已含 Gratuity 則無需重複支付。" },
-                    { title: "帶位入座禮儀", desc: "進入餐廳後請於門口「Please Wait to Be Seated」標示處等候帶位，切勿自行入座空桌。" },
-                    { title: "打包文化盛行", desc: "美式餐點份量普遍豐盛，未吃完主動請服務生提供 To-go box 打包在當地非常自然且受鼓勵。" }
-                ]
+
+            // 法國巴黎
+            {
+                city: "法國巴黎",
+                name: "左岸百年經典餐酒館・油封鴨腿與紅酒燉牛肉",
+                honor: "聖日耳曼區名店 · 傳統法式小館",
+                meal: "晚餐",
+                price: 2400,
+                tags: ["油封鴨腿", "勃艮第紅酒", "法式餐酒館"],
+                desc: "外皮酥脆金黃的西南法油封鴨腿，搭配香煎馬鈴薯與侍酒師精選波爾多紅酒。",
+                img: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=900&auto=format&fit=crop"
             },
-            "singapore": {
-                countryName: "新加坡",
-                eyebrow: "SINGAPORE · 南洋娘惹與米其林熟食殿堂",
-                title: "新加坡風土美饌圖鑑",
-                subtitle: "世界唯一擁有米其林星級熟食攤的美食之都，凝聚華人、馬來與土生娘惹百年智慧",
-                heroImg: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=1920&q=80",
-                quote: "新加坡的餐桌是一部微縮的南洋航海史——海南雞飯的清雅、潮州肉骨茶的胡椒辛香，與娘惹叻沙濃郁的蝦膏椰漿在赤道陽光下和諧共鳴。",
-                flavor: "白胡椒辛香 · 斑蘭椰漿 · 參巴辣椒鮮味",
-                pairing: "南洋拉茶 Teh Tarik · 虎牌冰啤",
-                budget: "NT$ 260 - 1,650 / 餐",
-                dishes: [
-                    {
-                        name: "濱海灣國寶級辣椒螃蟹",
-                        localName: "Singapore Chilli Crab",
-                        badge: "獅城國宴級代表",
-                        price: "NT$ 1,450 - 2,200",
-                        img: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80",
-                        desc: "碩大斯里蘭卡大肉蟹佐以番茄醬、紅辣椒與蛋花熬煮的微辣酸甜濃汁，蟹肉飽滿彈牙。",
-                        story: "品嚐辣椒螃蟹的精髓在於點一盤金黃酥脆的「炸小饅頭」，沾滿濃郁辛香蟹汁入口，令人回味無窮。",
-                        area: "克拉碼頭河畔 · 東海岸海鮮中心",
-                        pairing: "炸黃金饅頭 · 冰鎮酸柑汁"
-                    },
-                    {
-                        name: "麥士威天天嫩滑海南雞飯",
-                        localName: "Hainanese Chicken Rice",
-                        badge: "米其林必比登經典",
-                        price: "NT$ 180 - 280",
-                        img: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=800&q=80",
-                        desc: "文昌雞浸煮後迅速冰鎮形成晶瑩雞凍，搭配雞油與斑蘭葉蒸煮的粒粒分明泰國香米飯。",
-                        story: "三色沾醬缺一不可——鮮磨薑蓉、酸辣紅辣椒醬與濃稠黑醬油，與滑嫩雞肉堪稱絕配。",
-                        area: "牛車水麥士威熟食中心 · 文東記",
-                        pairing: "薏米水 · 清炒芽菜"
-                    },
-                    {
-                        name: "潮州白胡椒排骨肉骨茶",
-                        localName: "Teochew Bak Kut Teh",
-                        badge: "南洋晨間元氣湯膳",
-                        price: "NT$ 260 - 420",
-                        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
-                        desc: "砂拉越上等白胡椒粒與整顆帶皮大蒜熬煮的清澈排骨湯，辛香暖胃且可無限續加滾燙熱湯。",
-                        story: "點一盤現炸油條浸入胡椒高湯中吸飽精華，餐後再沖泡一壺功夫烏龍茶解膩，是新加坡人最愛的早午餐。",
-                        area: "克拉碼頭松發 · 仰光路老店",
-                        pairing: "脆皮油條 · 鹵豬腳與功夫茶"
-                    },
-                    {
-                        name: "加東濃郁椰漿叻沙與咖椰吐司",
-                        localName: "Katong Laksa & Kaya Toast",
-                        badge: "土生娘惹文化瑰寶",
-                        price: "NT$ 200 - 340",
-                        img: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=800&q=80",
-                        desc: "蝦米、南薑與椰漿熬製的橘紅濃湯盛著剪短粗米粉、鮮蝦與血蚶，直接以湯匙大口舀食。",
-                        story: "餐後再來一份炭烤酥脆咖椰斑蘭吐司夾冰牛油，沾取半熟養生蛋與黑醬油，體驗道地南洋咖啡店文化。",
-                        area: "加東如切路 · 亞坤老舖",
-                        pairing: "南洋煉乳咖啡 (Kopi) · 冰拉茶"
-                    }
-                ],
-                quarters: [
-                    { name: "牛車水與麥士威熟食中心", tag: "聯合國非遺小販文化", desc: "乾淨明亮的熟食中心匯聚數十攤傳承三代的老字號，能以親民價格一次嚐遍米其林推薦小吃。" },
-                    { name: "加東與如切路 (Katong / Joo Chiat)", tag: "娘惹彩繪屋 × 傳統叻沙", desc: "粉彩雕花店屋林立的歷史街區，是品嚐正宗娘惹糕點、加東叻沙與娘惹私房菜的首選。" },
-                    { name: "克拉碼頭與濱海灣水岸", tag: "璀璨夜景 × 國寶螃蟹盛宴", desc: "傍晚沿著新加坡河畔露天餐桌吹風，在金沙酒店燈光映照下大啖辣椒螃蟹與黑胡椒蟹。" }
-                ],
-                etiquette: [
-                    { title: "熟食中心「紙巾佔位 (Chope)」", desc: "在新加坡熟食中心看到桌上放有一包紙巾或雨傘，代表該座位已被佔用，是當地約定俗成的有趣文化。" },
-                    { title: "餐盤回收規定", desc: "政府規定在熟食中心與美食廣場用餐完畢後，需自行將餐盤與碗筷送回指定的托盤回收架。" },
-                    { title: "咖啡店點飲密語", desc: "Kopi 為加煉乳咖啡、Kopi-O 為黑咖啡加糖、Kopi-C 為加淡奶，加上 Kosong 則代表無糖。" }
-                ]
+            {
+                city: "法國巴黎",
+                name: "左岸花神咖啡館・經典法式可頌與熱可可",
+                honor: "巴黎文藝地標 · 露天藤椅座位",
+                meal: "午餐",
+                price: 1100,
+                tags: ["百年咖啡館", "法式火腿歐姆蛋", "巴黎左岸"],
+                desc: "在海明威與沙特曾駐足的百年咖啡館，享用現烤奶油可頌、法式三明治與濃醇熱可可。",
+                img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop"
             },
-            "spain": {
-                countryName: "西班牙",
-                eyebrow: "SPAIN · 伊比利陽光與微醺分享餐桌",
-                title: "西班牙風土美饌圖鑑",
-                subtitle: "從聖塞巴斯提安米其林小酒館到瓦倫西亞海濱鐵鍋飯，享受熱情洋溢的 Tapas 夜生活",
-                heroImg: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=1920&q=80",
-                quote: "西班牙人懂得把每一頓飯變成一場小型慶典——晚餐從晚上九點才優雅揭幕，人們端著雪莉酒在吧台間穿梭，用一道道精緻 Tapas 分享彼此的快樂。",
-                flavor: "番紅花海味 · 煙燻紅椒粉 · 伊比利橡果脂香",
-                pairing: "里奧哈陳年紅酒 · 桑格利亞水果酒",
-                budget: "NT$ 680 - 2,200 / 餐",
-                dishes: [
-                    {
-                        name: "瓦倫西亞番紅花海鮮鐵鍋飯",
-                        localName: "Paella de Mariscos",
-                        badge: "地中海陽光國寶",
-                        price: "NT$ 850 - 1,350",
-                        img: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
-                        desc: "西班牙短圓米吸飽龍蝦高湯與珍貴番紅花金黃香氣，鋪滿紅蝦、淡菜與花枝於淺鐵鍋明火慢烤。",
-                        story: "正統海鮮飯講究鍋底微焦香脆的鍋巴 (Socarrat)，擠上新鮮檸檬汁直接從大鐵鍋分食最具地中海風情。",
-                        area: "瓦倫西亞海濱 · 巴塞隆納海灘區",
-                        pairing: "冰鎮卡瓦氣泡酒 (Cava)"
-                    },
-                    {
-                        name: "聖塞巴斯提安炭烤章魚與 Pintxos",
-                        localName: "Pulpo a la Gallega & Pintxos",
-                        badge: "巴斯克美食聖殿",
-                        price: "NT$ 520 - 880",
-                        img: "https://images.unsplash.com/photo-1515443961218-a526678e12e4?auto=format&fit=crop&w=800&q=80",
-                        desc: "加利西亞章魚足慢煮至軟嫩彈牙，鋪於馬鈴薯片上灑滿煙燻紅椒粉與粗海鹽，搭配精緻串食小點。",
-                        story: "巴斯克地區的吧台擺滿宛如珠寶般的 Pintxos 小點，拿取時保留竹籤，結帳時店員依竹籤數量計算。",
-                        area: "聖塞巴斯提安老城 · 畢爾包",
-                        pairing: "巴斯克微氣泡白酒 (Txakoli)"
-                    },
-                    {
-                        name: "伊比利橡果等級黑標火腿",
-                        localName: "Jamon Iberico de Bellota",
-                        badge: "西班牙餐桌紅寶石",
-                        price: "NT$ 780 - 1,450",
-                        img: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80",
-                        desc: "放養於橡樹林食橡果長大的純種伊比利黑毛豬後腿，窖藏熟成三十六個月由侍肉師手工現片。",
-                        story: "晶瑩剔透的琥珀油脂在室溫下微微融化，散發濃郁榛果甜香，搭配番茄蒜香烤麵包是絕佳下酒菜。",
-                        area: "馬德里火腿博物館 · 塞維亞老城",
-                        pairing: "赫雷斯乾型雪莉酒 (Fino Sherry)"
-                    },
-                    {
-                        name: "馬德里百年老店現炸吉拿棒熱可可",
-                        localName: "Churros con Chocolate",
-                        badge: "1894 傳奇甜品",
-                        price: "NT$ 220 - 340",
-                        img: "https://images.unsplash.com/photo-1624371414361-e670edf4898d?auto=format&fit=crop&w=800&q=80",
-                        desc: "現擠星形麵團高溫炸至金黃酥脆不油膩，沾取濃稠如布丁般的西班牙式純黑熱巧克力。",
-                        story: "無論作為清晨活力早餐，或深夜逛完酒館後的甜蜜句點，都是馬德里街頭不變的百年風景。",
-                        area: "馬德里太陽門周邊百年老店",
-                        pairing: "雙份濃縮咖啡 (Cafe Solo)"
-                    }
-                ],
-                quarters: [
-                    { name: "巴塞隆納波蓋利亞市場與哥德區", tag: "地中海海鮮吧 × 百年酒館", desc: "色彩繽紛的百年市場內設有多座環形海鮮吧台，現點現煎小魷魚與伊比利火腿杯隨手可得。" },
-                    { name: "馬德里拉丁區 (La Latina)", tag: "週日跳蚤市集 × Tapas 巡禮", desc: "狹窄古老的 Cava Baja 街道兩旁擠滿數十間傳統小酒館，適合逐間品嚐招牌小菜與紅酒。" },
-                    { name: "聖塞巴斯提安老城區 (Parte Vieja)", tag: "全球米其林星級密度之冠", desc: "僅數個街區便匯聚無數頂級 Pintxos 吧台，將西班牙街頭小吃提升至藝術殿堂境界。" }
-                ],
-                etiquette: [
-                    { title: "較晚的午晚餐作息", desc: "西班牙午餐通常於 14:00 開始，晚餐則在 21:00 後才熱鬧登場，傍晚 19:00 可先以 Tapas 墊胃。" },
-                    { title: "吧台站立用餐更超值", desc: "許多傳統酒館的吧台站立區 (Barra) 與戶外露天座價格略有不同，與當地人並肩立食氣氛最熱絡。" },
-                    { title: "鐵鍋海鮮飯點餐默契", desc: "道地 Paella 多為兩人份起現點現煮（約需 25 分鐘），通常作為午餐主食享用而非深夜宵夜。" }
-                ]
+
+            // 冰島雷克雅維克
+            {
+                city: "冰島雷克雅維克",
+                name: "雷克雅維克舊港・現撈海螯蝦濃湯與北極紅點鮭",
+                honor: "舊港海景第一排 · 冰島漁獲料理",
+                meal: "晚餐",
+                price: 2400,
+                tags: ["冰島海螯蝦", "北極紅點鮭", "舊港夜景"],
+                desc: "以北大西洋現捕海螯蝦熬製的香濃龍蝦湯，搭配香煎冰島野生北極紅點鮭。",
+                img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "冰島雷克雅維克",
+                name: "黃金圈溫室番茄農場 Friðheimar 現採番茄湯",
+                honor: "地熱溫室餐廳 · 無限續碗麵包",
+                meal: "午餐",
+                price: 1350,
+                tags: ["地熱溫室", "現採有機番茄", "黃金圈順遊"],
+                desc: "在滿室綠意的地熱玻璃溫室中，品嚐現摘番茄熬煮的濃湯與現烤黑麥麵包。",
+                img: "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=900&auto=format&fit=crop"
+            },
+
+            // 瑞士策馬特
+            {
+                city: "瑞士策馬特",
+                name: "策馬特百年木屋・阿爾卑斯傳統瑞士起司鍋",
+                honor: "馬特洪峰山城 · 百年原木餐廳",
+                meal: "晚餐",
+                price: 2200,
+                tags: ["格律耶爾起司", "阿爾卑斯木屋", "白酒起司鍋"],
+                desc: "融合格律耶爾與艾曼塔起司，佐以瑞士白葡萄酒慢煮，搭配歐式麵包與小馬鈴薯享用。",
+                img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=900&auto=format&fit=crop"
+            },
+            {
+                city: "瑞士策馬特",
+                name: "琉森湖畔露天餐廳・瑞士黃金薯餅 Rösti 與小牛肉",
+                honor: "琉森湖景餐廳 · 瑞士國民美食",
+                meal: "午餐",
+                price: 1650,
+                tags: ["黃金薯餅", "奶油蘑菇小牛肉", "琉森湖畔"],
+                desc: "金黃焦香的瑞士傳統馬鈴薯餅，搭配白葡萄酒奶油蘑菇醬汁燉小牛肉。",
+                img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop"
             }
+        ];
+
+        /* ================= 狀態讀取與同步管理 ================= */
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentCityFilter = "全部地區";
+        let pendingUpdates = []; // 記錄本頁新增／替換的餐次，確保返回時透過 URL + localStorage 100% 同步
+
+        let tripContext = {
+            destination: "日本東京",
+            days: 5,
+            startDate: "2026-05-15",
+            travelers: 2,
+            dining: []
         };
 
-        let currentCountryKey = "taiwan";
-        let activeModalDishIdx = 0;
+        function loadTripContext() {
+            const saved = JSON.parse(localStorage.getItem("aloha_trip_state") || "null");
+            if (saved && saved.destination) {
+                tripContext = { ...tripContext, ...saved };
+            }
+            if (urlParams.get("dest")) tripContext.destination = urlParams.get("dest");
+            if (urlParams.get("days")) tripContext.days = Math.max(1, Number(urlParams.get("days")) || 5);
+            if (urlParams.get("startDate")) tripContext.startDate = urlParams.get("startDate");
 
-        function parseDishPrice(priceStr) {
-            if (!priceStr) return 600;
-            const nums = priceStr.replace(/,/g, '').match(/\d+/g);
-            if (!nums || nums.length === 0) return 600;
-            if (nums.length === 1) return parseInt(nums[0], 10);
-            return Math.round((parseInt(nums[0], 10) + parseInt(nums[1], 10)) / 2);
-        }
-
-        function inferCountryKeyFromDestination(destStr) {
-            const d = (destStr || "").toUpperCase();
-            if (/日本|東京|大阪|京都|北海道|沖繩|福岡|TYO|KIX|CTS/.test(d)) return "japan";
-            if (/韓國|首爾|釜山|濟州|ICN|PUS/.test(d)) return "korea";
-            if (/泰國|曼谷|普吉|清邁|BKK/.test(d)) return "thailand";
-            if (/義大利|羅馬|佛羅倫斯|米蘭|威尼斯|FCO|MXP/.test(d)) return "italy";
-            if (/法國|巴黎|里昂|CDG/.test(d)) return "france";
-            if (/美國|紐約|洛杉磯|舊金山|波士頓|JFK|LAX|SFO/.test(d)) return "usa";
-            if (/新加坡|SIN/.test(d)) return "singapore";
-            if (/西班牙|巴塞隆納|馬德里|瓦倫西亞|BCN|MAD/.test(d)) return "spain";
-            if (/台灣|台北|台南|台中|高雄|花蓮|澎湖/.test(d)) return "taiwan";
-            return null;
-        }
-
-        function mapDestinationToShortCity(destStr, fallbackCity) {
-            const d = (destStr || "").toUpperCase();
-            if (/北海道|札幌|小樽|CTS/.test(d)) return "北海道";
-            if (/大阪|京都|關西|奈良|KIX/.test(d)) return "大阪";
-            if (/東京|淺草|銀座|新宿|TYO|NRT|HND/.test(d)) return "東京";
-            if (/首爾|ICN/.test(d)) return "首爾";
-            if (/釜山|PUS/.test(d)) return "釜山";
-            if (/曼谷|BKK/.test(d)) return "曼谷";
-            if (/新加坡|SIN/.test(d)) return "新加坡";
-            if (/巴黎|CDG/.test(d)) return "巴黎";
-            return fallbackCity;
-        }
-
-        function getTripDaysCount() {
-            try {
-                const raw = localStorage.getItem('pocketGuideTripState');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed.daysCount) return Math.max(1, parseInt(parsed.daysCount, 10));
+            // 若尚未有餐單，建立預設空槽位方便預覽
+            if (!Array.isArray(tripContext.dining) || tripContext.dining.length === 0) {
+                const slots = [];
+                for (let d = 1; d <= tripContext.days; d++) {
+                    if (d > 1) slots.push({ day: d, meal: "午餐", name: "待安排午餐（可於下方挑選）", price: 750, autoGenerated: true });
+                    if (d < tripContext.days || tripContext.days === 1) {
+                        slots.push({ day: d, meal: "晚餐", name: "待安排晚餐（可於下方挑選）", price: 1600, autoGenerated: true });
+                    }
                 }
-            } catch (e) {}
-            return 5;
-        }
-
-        function renderGastronomyPage(countryKey) {
-            const data = globalGastronomyGuide[countryKey];
-            if (!data) return;
-            currentCountryKey = countryKey;
-
-            const hero = document.getElementById('heroBanner');
-            hero.style.backgroundImage = `url('${data.heroImg}')`;
-            document.getElementById('heroEyebrow').innerText = data.eyebrow;
-            document.getElementById('pageTitle').innerText = data.title;
-            document.getElementById('pageSubtitle').innerText = data.subtitle;
-
-            document.getElementById('editorialQuote').innerText = data.quote;
-            document.getElementById('pillarFlavor').innerText = data.flavor;
-            document.getElementById('pillarPairing').innerText = data.pairing;
-            document.getElementById('pillarBudget').innerText = data.budget;
-
-            document.getElementById('signatureSectionTitle').innerText = `${data.countryName}殿堂級必嚐美饌`;
-            document.getElementById('quartersHeading').innerHTML = `<i class="fas fa-map-marked-alt"></i> ${data.countryName}三大私房美食聚落`;
-
-            const daysCount = getTripDaysCount();
-            let dayOptionsHtml = "";
-            for (let d = 1; d <= daysCount; d++) {
-                dayOptionsHtml += `<option value="${d}" ${d === 1 ? 'selected' : ''}>排入 Day ${d}</option>`;
+                tripContext.dining = slots;
             }
 
-            const dishesGrid = document.getElementById('signatureDishesGrid');
-            dishesGrid.innerHTML = data.dishes.map((dish, idx) => `
-                <article class="dish-card">
-                    <div class="dish-img-wrap" onclick="openDishModal(${idx})">
-                        <img src="${dish.img}" alt="${dish.name}" onerror="handleImgFallback(this, '${dish.name}')">
-                        <span class="dish-badge">${dish.badge}</span>
-                        <span class="dish-price-pill">${dish.price}</span>
+            // 自動匹配目的地城市標籤
+            const matchedCity = Object.keys(groupCities()).find(c =>
+                tripContext.destination.includes(c) || c.includes(tripContext.destination)
+            );
+            if (matchedCity) {
+                currentCityFilter = matchedCity;
+            }
+        }
+
+        function groupCities() {
+            const map = {};
+            restaurantsDB.forEach(r => { map[r.city] = true; });
+            return map;
+        }
+
+        /* ================= 渲染上方「目前旅程餐桌排程」 ================= */
+        function renderTripSyncBoard() {
+            const badge = document.getElementById("currentTripBadge");
+            badge.textContent = `${tripContext.destination} · ${tripContext.days} 天 ${Math.max(1, tripContext.days - 1)} 夜`;
+
+            const countEl = document.getElementById("syncModifiedCount");
+            countEl.textContent = pendingUpdates.length > 0
+                ? `本次已更新 ${pendingUpdates.length} 餐（點擊右側按鈕即可同步回行程表）`
+                : `點擊任一餐的「更換」或下方餐廳卡片即可指定排入`;
+
+            const list = [...tripContext.dining].sort((a, b) => {
+                if (Number(a.day) !== Number(b.day)) return Number(a.day) - Number(b.day);
+                return a.meal === "午餐" ? -1 : 1;
+            });
+            tripContext.dining = list;
+
+            const grid = document.getElementById("tripDiningSlotsGrid");
+            grid.innerHTML = list.map(slot => {
+                const isCustom = !slot.autoGenerated;
+                return `
+                    <div class="sync-slot-item ${isCustom ? 'updated' : ''}">
+                        <div class="sync-slot-meta">
+                            <div class="sync-slot-day">
+                                <span>Day ${slot.day} ${slot.meal}</span>
+                                <span class="sync-tag-pill">${isCustom ? '已指定餐廳' : '系統自動排餐'}</span>
+                            </div>
+                            <div class="sync-slot-dish" title="${slot.name}">${slot.name}</div>
+                            <div class="sync-slot-price">預估 NT$ ${Number(slot.price).toLocaleString()} / 人</div>
+                        </div>
+                        <button type="button" class="btn-mini" onclick="openAssignModal('${slot.name.replace(/'/g, "\\'")}', ${slot.price}, '${slot.meal}', ${slot.day})">更換</button>
                     </div>
-                    <div class="dish-body">
-                        <div class="dish-title-row">
-                            <h3 class="dish-title">${dish.name}</h3>
-                            <span class="dish-local">${dish.localName}</span>
+                `;
+            }).join("");
+        }
+
+        /* ================= 渲染篩選列與餐廳卡片 ================= */
+        function renderCityPills() {
+            const cities = ["全部地區", ...Object.keys(groupCities())];
+            const container = document.getElementById("cityPillsContainer");
+            container.innerHTML = cities.map(c => `
+                <button type="button" class="city-pill ${currentCityFilter === c ? 'active' : ''}" onclick="selectCityFilter('${c}')">
+                    ${c}
+                </button>
+            `).join("");
+        }
+
+        function selectCityFilter(city) {
+            currentCityFilter = city;
+            renderCityPills();
+            renderRestaurantCards();
+        }
+
+        function renderRestaurantCards() {
+            const mealFilter = document.getElementById("mealTypeFilter").value;
+            const keyword = document.getElementById("keywordFilter").value.trim().toLowerCase();
+
+            const filtered = restaurantsDB.filter(r => {
+                const cityOk = currentCityFilter === "全部地區" || r.city === currentCityFilter;
+                const mealOk = mealFilter === "all" || r.meal === mealFilter;
+                const kwOk = !keyword ||
+                    r.name.toLowerCase().includes(keyword) ||
+                    r.city.toLowerCase().includes(keyword) ||
+                    r.desc.toLowerCase().includes(keyword) ||
+                    r.tags.some(t => t.toLowerCase().includes(keyword));
+                return cityOk && mealOk && kwOk;
+            });
+
+            document.getElementById("filterResultHint").textContent =
+                `共顯示 ${filtered.length} 間精選美饌（目前篩選：${currentCityFilter}）`;
+
+            const grid = document.getElementById("restaurantCardsGrid");
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #ffffff; border-radius: 14px; border: 1px solid var(--border-color);">
+                        <p style="font-size: 1rem; color: var(--sage-green); margin-bottom: 12px;">找不到符合條件的餐廳，您可以直接手動輸入心儀的餐廳排入行程！</p>
+                        <button type="button" class="btn-pick-dining" onclick="openCustomRestaurantModal()">
+                            <i class="fas fa-plus"></i> 手動輸入餐廳排入行程
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(r => `
+                <article class="dining-card">
+                    <div class="card-img-wrap">
+                        <img src="${r.img}" alt="${r.name}" loading="lazy">
+                        <span class="card-city-badge"><i class="fas fa-map-marker-alt" style="color:var(--accent-gold); margin-right:4px;"></i>${r.city}</span>
+                        <span class="card-meal-badge">推薦${r.meal}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-honor">${r.honor}</div>
+                        <h3 class="card-title">${r.name}</h3>
+                        <p class="card-desc">${r.desc}</p>
+                        <div class="card-tags">
+                            ${r.tags.map(t => `<span class="card-tag"># ${t}</span>`).join("")}
                         </div>
-                        <p class="dish-desc">${dish.desc}</p>
-                        <div class="dish-meta-box">
-                            <div><i class="fas fa-map-pin"></i>${dish.area}</div>
-                            <div><i class="fas fa-wine-glass-alt"></i>${dish.pairing}</div>
-                        </div>
-                        <div class="dish-slot-picker">
-                            <select id="dishDaySel-${idx}" aria-label="選擇行程天數">${dayOptionsHtml}</select>
-                            <select id="dishMealSel-${idx}" aria-label="選擇用餐時段">
-                                <option value="dinner" selected>晚餐時段（19:00）</option>
-                                <option value="lunch">午餐時段（12:30）</option>
-                            </select>
-                        </div>
-                        <div class="dish-actions-row">
-                            <button type="button" class="btn-detail" onclick="openDishModal(${idx})">品鑑故事</button>
-                            <button type="button" class="btn-sync-food" id="syncBtn-${idx}" onclick="addDishAndReturn(${idx})">
-                                <i class="fas fa-calendar-check"></i> 加入行程並返回管家
+                        <div class="card-footer">
+                            <div class="card-price">NT$ ${r.price.toLocaleString()} <small>/ 人</small></div>
+                            <button type="button" class="btn-pick-dining" onclick="openAssignModal('${r.name.replace(/'/g, "\\'")}', ${r.price}, '${r.meal}')">
+                                <i class="fas fa-calendar-plus"></i> 排入行程
                             </button>
                         </div>
                     </div>
                 </article>
-            `).join('');
-
-            const quartersList = document.getElementById('quartersList');
-            quartersList.innerHTML = data.quarters.map(q => `
-                <div class="quarter-item">
-                    <div class="quarter-title">
-                        <span>${q.name}</span>
-                        <span class="quarter-tag">${q.tag}</span>
-                    </div>
-                    <p class="quarter-desc">${q.desc}</p>
-                </div>
-            `).join('');
-
-            const etiquetteList = document.getElementById('etiquetteList');
-            etiquetteList.innerHTML = data.etiquette.map((e, i) => `
-                <li>
-                    <span class="etiquette-num">${i + 1}</span>
-                    <div class="etiquette-text">
-                        <strong>${e.title}</strong>
-                        <span>${e.desc}</span>
-                    </div>
-                </li>
-            `).join('');
+            `).join("");
         }
 
-        function addDishAndReturn(dishIdx) {
-            const data = globalGastronomyGuide[currentCountryKey];
-            const dish = data && data.dishes[dishIdx];
-            if (!dish) return;
-
-            const daySel = document.getElementById(`dishDaySel-${dishIdx}`);
-            const mealSel = document.getElementById(`dishMealSel-${dishIdx}`);
-            const targetDay = daySel ? parseInt(daySel.value, 10) || 1 : 1;
-            const mealSlot = mealSel ? mealSel.value : 'dinner';
-
-            const countryDefaults = countryToDefaultCityMap[currentCountryKey] || { cityKey: data.countryName, fullDest: data.countryName };
-            let targetCityKey = countryDefaults.cityKey;
-
-            // 若目前旅程已經在同一個國家（例如日本大阪或北海道），保留原城市；若跨國選餐廳則同步更新旅程目的地
-            try {
-                const tripRaw = localStorage.getItem('pocketGuideTripState');
-                let tripState = tripRaw ? JSON.parse(tripRaw) : {};
-                const currentInferredCountry = inferCountryKeyFromDestination(tripState.destination);
-
-                if (currentInferredCountry === currentCountryKey && tripState.destination) {
-                    targetCityKey = mapDestinationToShortCity(tripState.destination, countryDefaults.cityKey);
-                } else {
-                    tripState.destination = countryDefaults.fullDest;
-                    tripState.cityKey = countryDefaults.cityKey;
-                    localStorage.setItem('pocketGuideTripState', JSON.stringify(tripState));
-                }
-            } catch (e) {}
-
-            // 寫入 selectedDiningFromPage（對齊 chatbot.html 讀取欄位）
-            try {
-                const raw = localStorage.getItem('selectedDiningFromPage');
-                const existing = raw ? JSON.parse(raw) : [];
-                const filtered = Array.isArray(existing)
-                    ? existing.filter(item => !(item.city === targetCityKey && Number(item.targetDay) === targetDay && item.mealSlot === mealSlot))
-                    : [];
-
-                filtered.push({
-                    id: `dining-${currentCountryKey}-d${targetDay}-${mealSlot}-${Date.now()}`,
-                    city: targetCityKey,
-                    name: dish.name,
-                    category: dish.badge || "在地精選美饌",
-                    pricePerPax: parseDishPrice(dish.price),
-                    locationTag: dish.area,
-                    targetDay: targetDay,
-                    mealSlot: mealSlot
-                });
-
-                localStorage.setItem('selectedDiningFromPage', JSON.stringify(filtered));
-            } catch (e) {}
-
-            const btn = document.getElementById(`syncBtn-${dishIdx}`);
-            if (btn) {
-                btn.classList.add('saved');
-                btn.innerHTML = `<i class="fas fa-check"></i> 已排入 Day ${targetDay}，返回中...`;
+        /* ================= 排入行程 Modal 邏輯 ================= */
+        function populateModalDays(defaultDay = 1) {
+            const sel = document.getElementById("modalDaySelect");
+            let html = "";
+            for (let d = 1; d <= tripContext.days; d++) {
+                html += `<option value="${d}" ${Number(defaultDay) === d ? "selected" : ""}>Day ${d}</option>`;
             }
-
-            const mealLabel = mealSlot === 'lunch' ? '午餐' : '晚餐';
-            showNotification(`已將「${dish.name}」排入 Day ${targetDay} ${mealLabel}，正在返回行程管家...`);
-
-            setTimeout(() => {
-                window.location.href = 'chatbot.html?tab=plan';
-            }, 600);
+            sel.innerHTML = html;
         }
 
-        function openDishModal(dishIdx) {
-            const dish = globalGastronomyGuide[currentCountryKey].dishes[dishIdx];
-            if (!dish) return;
-            activeModalDishIdx = dishIdx;
-
-            const modalImg = document.getElementById('modalDishImg');
-            modalImg.src = dish.img;
-            modalImg.onerror = function() { handleImgFallback(this, dish.name); };
-
-            document.getElementById('modalDishBadge').innerText = dish.badge;
-            document.getElementById('modalDishTitle').innerText = dish.name;
-            document.getElementById('modalDishLocal').innerText = dish.localName;
-            document.getElementById('modalDishStory').innerText = dish.story;
-            document.getElementById('modalDishArea').innerText = dish.area;
-            document.getElementById('modalDishPairing').innerText = dish.pairing;
-            document.getElementById('modalDishPrice').innerText = dish.price;
-
-            const modalSyncBtn = document.getElementById('modalSyncBtn');
-            modalSyncBtn.onclick = () => {
-                closeDishModal();
-                addDishAndReturn(activeModalDishIdx);
-            };
-
-            document.getElementById('dishDetailModal').classList.add('active');
+        function openAssignModal(dishName, dishPrice, defaultMeal = "晚餐", defaultDay = 1) {
+            document.getElementById("modalTitleText").textContent = "排入每日行程餐桌";
+            document.getElementById("modalSubtitleText").textContent = "選擇要安排的天數與餐期，確認後將同步更新您的每日行程表";
+            document.getElementById("modalDishName").value = dishName;
+            document.getElementById("modalDishPrice").value = dishPrice || 1200;
+            populateModalDays(defaultDay);
+            document.getElementById("modalMealSelect").value = defaultMeal === "午餐" ? "午餐" : "晚餐";
+            updateSlotReplacePreview();
+            document.getElementById("assignMealModal").classList.add("active");
         }
 
-        function closeDishModal() {
-            document.getElementById('dishDetailModal').classList.remove('active');
+        function openCustomRestaurantModal() {
+            openAssignModal("", 1200, "晚餐", 1);
+            document.getElementById("modalTitleText").textContent = "自訂餐廳排入行程";
+            document.getElementById("modalDishName").placeholder = "例如：一蘭拉麵澀谷店、築地玉壽司...";
         }
 
-        function showNotification(msg) {
-            const toast = document.getElementById('notification');
-            document.getElementById('notificationText').innerText = msg;
-            toast.classList.add('show');
+        function closeAssignModal() {
+            document.getElementById("assignMealModal").classList.remove("active");
+        }
+
+        function updateSlotReplacePreview() {
+            const day = Number(document.getElementById("modalDaySelect").value) || 1;
+            const meal = document.getElementById("modalMealSelect").value;
+            const existing = tripContext.dining.find(d => Number(d.day) === day && d.meal === meal);
+            const previewBox = document.getElementById("slotReplacePreview");
+
+            if (existing) {
+                previewBox.innerHTML = `
+                    <i class="fas fa-exchange-alt" style="color:#8c6244; margin-right:6px;"></i>
+                    <strong>Day ${day} ${meal}</strong> 目前安排為：「<strong>${existing.name}</strong>」（NT$ ${Number(existing.price).toLocaleString()}/人），確認後將直接替換為新餐廳。
+                `;
+            } else {
+                previewBox.innerHTML = `
+                    <i class="fas fa-plus-circle" style="color:#8c6244; margin-right:6px;"></i>
+                    <strong>Day ${day} ${meal}</strong> 目前尚無排餐，確認後將新增至該日行程時刻表。
+                `;
+            }
+        }
+
+        function persistDiningSyncData() {
+            // 1. 寫入 aloha_trip_state（供同網域與跨分頁讀取）
+            const rawSaved = JSON.parse(localStorage.getItem("aloha_trip_state") || "null");
+            const mergedState = rawSaved ? { ...rawSaved, dining: tripContext.dining } : tripContext;
+            localStorage.setItem("aloha_trip_state", JSON.stringify(mergedState));
+
+            // 2. 寫入 aloha_picked_dining（包含所有本次更新的餐次陣列）
+            if (pendingUpdates.length > 0) {
+                localStorage.setItem("aloha_picked_dining", JSON.stringify(pendingUpdates));
+            }
+        }
+
+        function confirmAssignMeal(redirectImmediately) {
+            const name = document.getElementById("modalDishName").value.trim();
+            if (!name) {
+                alert("請輸入餐廳或料理名稱！");
+                return;
+            }
+            const day = Number(document.getElementById("modalDaySelect").value) || 1;
+            const meal = document.getElementById("modalMealSelect").value;
+            const price = Number(document.getElementById("modalDishPrice").value) || 1200;
+
+            const updatedItem = { day, meal, name, price, autoGenerated: false };
+
+            // 更新本地陣列
+            tripContext.dining = tripContext.dining.filter(d => !(Number(d.day) === day && d.meal === meal));
+            tripContext.dining.push(updatedItem);
+
+            // 記錄到 pendingUpdates
+            pendingUpdates = pendingUpdates.filter(d => !(Number(d.day) === day && d.meal === meal));
+            pendingUpdates.push(updatedItem);
+
+            persistDiningSyncData();
+            closeAssignModal();
+            renderTripSyncBoard();
+
+            if (redirectImmediately) {
+                goBackToPlanner();
+            } else {
+                showToast(`已將 Day ${day} ${meal}更新為「${name}」！`);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toastBanner");
+            document.getElementById("toastText").textContent = message;
+            toast.classList.add("show");
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+            window._toastTimer = setTimeout(() => toast.classList.remove("show"), 5000);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            // 導覽列滾動陰影
-            window.addEventListener('scroll', () => {
-                const nav = document.getElementById('mainNavbar');
-                if (window.scrollY > 30) nav.classList.add('scrolled');
-                else nav.classList.remove('scrolled');
-            });
+        /* ================= 帶著最新餐單跳轉回 chatbot.html ================= */
+        function goBackToPlanner(event) {
+            if (event) event.preventDefault();
+            persistDiningSyncData();
 
-            // 手機版漢堡選單
-            const toggleBtn = document.getElementById('mobileMenuToggle');
-            const navMenu = document.getElementById('navCenterMenu');
-            if (toggleBtn && navMenu) {
-                toggleBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
+            const q = new URLSearchParams({ tab: "plan" });
+            if (pendingUpdates.length > 0) {
+                // 透過 diningPayload 帶回所有變更，確保本機 file:// 開啟也能 100% 同步
+                q.set("diningPayload", JSON.stringify(pendingUpdates));
             }
+            window.location.href = `chatbot.html?${q.toString()}`;
+        }
 
-            // 9 國切換按鈕
-            document.querySelectorAll('.country-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    renderGastronomyPage(btn.dataset.country);
-                });
-            });
-
-            // 自動根據行程管家的目的地切換對應國家
-            let initialCountry = "taiwan";
-            try {
-                const tripRaw = localStorage.getItem('pocketGuideTripState');
-                if (tripRaw) {
-                    const trip = JSON.parse(tripRaw);
-                    const matchedKey = inferCountryKeyFromDestination(trip.destination);
-                    if (matchedKey && globalGastronomyGuide[matchedKey]) {
-                        initialCountry = matchedKey;
-                    }
-                }
-            } catch (e) {}
-
-            document.querySelectorAll('.country-btn').forEach(b => {
-                b.classList.toggle('active', b.dataset.country === initialCountry);
-            });
-            renderGastronomyPage(initialCountry);
+        /* ================= 初始化 ================= */
+        document.addEventListener("DOMContentLoaded", () => {
+            loadTripContext();
+            renderCityPills();
+            renderTripSyncBoard();
+            renderRestaurantCards();
         });
     </script>
 </body>
