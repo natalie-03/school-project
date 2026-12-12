@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -83,13 +82,13 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--dark-forest);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             transition: 0.3s;
             position: relative;
             display: flex;
@@ -124,12 +123,6 @@
             width: 100%;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
         .mobile-menu-toggle {
             display: none;
             background: none;
@@ -137,101 +130,6 @@
             font-size: 1.4rem;
             color: var(--dark-forest);
             cursor: pointer;
-        }
-
-        .btn-auth {
-            background: transparent;
-            border: 1px solid var(--dark-forest);
-            color: var(--dark-forest);
-            padding: 6px 18px;
-            font-size: 0.85rem;
-            font-family: var(--font-kai);
-            cursor: pointer;
-            border-radius: 30px;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            letter-spacing: 0.08em;
-        }
-
-        .btn-auth:hover {
-            background: var(--dark-forest);
-            color: var(--off-white);
-            box-shadow: 0 4px 12px rgba(26,48,33,0.15);
-        }
-
-        .user-profile-menu {
-            position: relative;
-            display: none;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: var(--accent-gold-light);
-            border: 1px solid var(--border-color);
-        }
-
-        .user-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: var(--dark-forest);
-            color: var(--accent-gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
-            border: 1px solid var(--accent-gold);
-        }
-
-        .user-name {
-            font-size: 0.9rem;
-            color: var(--dark-forest);
-            font-weight: bold;
-        }
-
-        .user-dropdown {
-            position: absolute;
-            top: 45px;
-            right: 0;
-            background: var(--off-white);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            width: 180px;
-            padding: 6px 0;
-            display: none;
-            flex-direction: column;
-            z-index: 1001;
-        }
-
-        .user-dropdown.active {
-            display: flex;
-            animation: fadeInDown 0.25s forwards;
-        }
-
-        .user-dropdown a,
-        .user-dropdown button {
-            padding: 10px 16px;
-            color: var(--dark-forest);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-family: var(--font-kai);
-            background: none;
-            border: none;
-            text-align: left;
-            cursor: pointer;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .user-dropdown a:hover,
-        .user-dropdown button:hover {
-            background: var(--accent-gold-light);
         }
 
         /* Hero */
@@ -383,247 +281,6 @@
             padding: 0 15px;
         }
 
-        /* Login modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(26,48,33,0.55);
-            backdrop-filter: blur(5px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: 0.3s;
-            padding: 15px;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-container {
-            background: var(--off-white);
-            border: 1px solid var(--border-color);
-            width: 100%;
-            max-width: 420px;
-            border-radius: 8px;
-            padding: 30px 25px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            position: relative;
-            transform: translateY(20px);
-            transition: 0.3s;
-        }
-
-        .modal-overlay.active .modal-container {
-            transform: translateY(0);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            background: none;
-            border: none;
-            font-size: 1.1rem;
-            color: var(--sage-green);
-            cursor: pointer;
-        }
-
-        .auth-tabs {
-            display: flex;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 24px;
-        }
-
-        .auth-tab {
-            flex: 1;
-            padding: 10px 0;
-            background: none;
-            border: none;
-            font-family: var(--font-kai);
-            font-size: 1rem;
-            color: var(--sage-green);
-            cursor: pointer;
-            position: relative;
-        }
-
-        .auth-tab.active {
-            color: var(--dark-forest);
-            font-weight: bold;
-        }
-
-        .auth-tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--accent-gold);
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-            position: relative;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.88rem;
-            margin-bottom: 6px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .input-wrapper i.input-icon {
-            position: absolute;
-            left: 14px;
-            color: var(--sage-green);
-            font-size: 0.88rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 11px 14px 11px 38px;
-            background: #fff;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-family: var(--font-kai);
-            font-size: 0.92rem;
-            color: var(--dark-forest);
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: var(--dark-forest);
-            box-shadow: 0 0 0 3px rgba(26,48,33,0.06);
-        }
-
-        .toggle-password {
-            position: absolute;
-            right: 14px;
-            color: var(--sage-green);
-            cursor: pointer;
-        }
-
-        .form-options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.82rem;
-            margin-bottom: 20px;
-            color: var(--sage-green);
-        }
-
-        .remember-me {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .forgot-link {
-            color: var(--sage-green);
-            text-decoration: none;
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 11px;
-            background: var(--dark-forest);
-            color: var(--off-white);
-            border: none;
-            border-radius: 4px;
-            font-family: var(--font-kai);
-            font-size: 0.95rem;
-            cursor: pointer;
-            letter-spacing: 0.12em;
-        }
-
-        .btn-submit:hover {
-            background: #25442f;
-        }
-
-        .social-divider {
-            text-align: center;
-            margin: 22px 0 16px;
-            position: relative;
-        }
-
-        .social-divider::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: var(--border-color);
-        }
-
-        .social-divider span {
-            background: var(--off-white);
-            padding: 0 10px;
-            position: relative;
-            font-size: 0.8rem;
-            color: var(--sage-green);
-        }
-
-        .social-btns {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn-social {
-            flex: 1;
-            padding: 8px;
-            background: #fff;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-family: var(--font-kai);
-            font-size: 0.82rem;
-            color: var(--dark-forest);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-social:hover {
-            background: var(--accent-gold-light);
-            border-color: var(--accent-gold);
-        }
-
-        /* Toast */
-        .toast-notification {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--dark-forest);
-            color: var(--off-white);
-            padding: 14px 24px;
-            border-radius: 6px;
-            border-left: 4px solid var(--accent-gold);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
-            z-index: 3000;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.35s;
-            pointer-events: none;
-        }
-
-        .toast-notification.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         /* Footer */
         .footer {
             background-color: var(--dark-forest);
@@ -651,6 +308,7 @@
             color: var(--off-white);
             opacity: 0.8;
             text-decoration: none;
+            transition: 0.3s;
         }
 
         .footer-nav a:hover {
@@ -715,17 +373,6 @@
                 transform: translateY(0);
             }
         }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
     </style>
 </head>
 
@@ -741,47 +388,20 @@
 
         <div class="nav-center" id="navCenterMenu">
             <div class="nav-links">
-                <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
+                <a href="index.html" class="active"><i class="fas fa-home"></i> 首頁 Home</a>
                 <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
                 <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-                <a href="美食.html" class="active"><i class="fas fa-utensils"></i> 美食 Dining</a>
+                <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
                 <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
                 <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-                <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+                <a href="chatbot.html"><i class="fas fa-robot"></i> AI 隨行導遊</a>
             </div>
         </div>
 
-        <div class="nav-actions">
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="切換選單">
+            <i class="fas fa-bars"></i>
+        </button>
 
-            <button class="btn-auth" id="openAuthBtn">
-                <i class="far fa-user"></i>
-                <span>登入 / 註冊</span>
-            </button>
-
-            <div class="user-profile-menu" id="userProfileMenu">
-                <div class="user-avatar" id="avatarInitial">旅</div>
-                <span class="user-name" id="userNameDisplay">貴賓</span>
-                <i class="fas fa-chevron-down"
-                   style="font-size:0.7rem;color:var(--sage-green);"></i>
-
-                <div class="user-dropdown" id="userDropdown">
-                    <a href="chatbot.html?tab=plan">
-                        <i class="far fa-id-card"></i> 個人行程資料
-                    </a>
-                    <a href="旅遊.html">
-                        <i class="far fa-bookmark"></i> 收藏景點清單
-                    </a>
-                    <button id="logoutBtn">
-                        <i class="fas fa-sign-out-alt"></i> 登出帳號
-                    </button>
-                </div>
-            </div>
-
-            <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-
-        </div>
     </nav>
 
     <!-- Hero -->
@@ -878,139 +498,6 @@
         </p>
     </section>
 
-    <!-- Login / Register Modal -->
-    <div class="modal-overlay" id="authModal">
-        <div class="modal-container">
-
-            <button class="modal-close" id="closeAuthBtn">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <div class="auth-tabs">
-                <button class="auth-tab active" id="tabLogin">帳號登入</button>
-                <button class="auth-tab" id="tabRegister">新用戶註冊</button>
-            </div>
-
-            <!-- Login form -->
-            <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')">
-
-                <div class="form-group">
-                    <label for="loginEmail">電子郵件 / 帳號</label>
-                    <div class="input-wrapper">
-                        <i class="far fa-envelope input-icon"></i>
-                        <input
-                            type="email"
-                            id="loginEmail"
-                            class="form-control"
-                            placeholder="請輸入電子郵件"
-                            required
-                        >
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="loginPassword">密碼</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-lock input-icon"></i>
-                        <input
-                            type="password"
-                            id="loginPassword"
-                            class="form-control"
-                            placeholder="請輸入任意密碼"
-                            required
-                        >
-                        <i class="far fa-eye toggle-password"
-                           onclick="togglePasswordVisibility('loginPassword', this)"></i>
-                    </div>
-                </div>
-
-                <div class="form-options">
-                    <label class="remember-me">
-                        <input type="checkbox" id="rememberMe" checked>
-                        記住登入狀態
-                    </label>
-                    <a href="#forgot" class="forgot-link">忘記密碼？</a>
-                </div>
-
-                <button type="submit" class="btn-submit">
-                    開啟我的旅程
-                </button>
-            </form>
-
-            <!-- Register form -->
-            <form id="registerForm"
-                  style="display:none;"
-                  onsubmit="handleAuthSubmit(event, 'register')">
-
-                <div class="form-group">
-                    <label for="regName">您的稱呼 / 暱稱</label>
-                    <div class="input-wrapper">
-                        <i class="far fa-user input-icon"></i>
-                        <input
-                            type="text"
-                            id="regName"
-                            class="form-control"
-                            placeholder="例如：林漫旅"
-                            required
-                        >
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="regEmail">電子郵件</label>
-                    <div class="input-wrapper">
-                        <i class="far fa-envelope input-icon"></i>
-                        <input
-                            type="email"
-                            id="regEmail"
-                            class="form-control"
-                            placeholder="請輸入電子郵件"
-                            required
-                        >
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="regPassword">設定密碼</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-lock input-icon"></i>
-                        <input
-                            type="password"
-                            id="regPassword"
-                            class="form-control"
-                            placeholder="請輸入任意密碼"
-                            required
-                        >
-                    </div>
-                </div>
-
-                <button type="submit" class="btn-submit">
-                    註冊並登入
-                </button>
-            </form>
-
-            <div class="social-divider">
-                <span>快速登入體驗</span>
-            </div>
-
-            <div class="social-btns">
-                <button type="button" class="btn-social"
-                        onclick="simulateGuestLogin('靜享旅客')">
-                    <i class="far fa-compass"
-                       style="color:var(--accent-gold);"></i>
-                    訪客試用
-                </button>
-
-                <button type="button" class="btn-social"
-                        onclick="simulateGuestLogin('Google用戶')">
-                    <i class="fab fa-google" style="color:#4285F4;"></i>
-                    Google 登入
-                </button>
-            </div>
-
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="footer">
 
@@ -1025,6 +512,7 @@
             <a href="美食.html">在地美旬</a>
             <a href="旅遊.html">山海漫旅</a>
             <a href="保險.html">平安保障</a>
+            <a href="chatbot.html">AI 隨行導遊</a>
         </div>
 
         <p>&copy; 2026 我的口袋導遊 Pocket Guide. 靜享熱帶陽光的溫潤與從容。</p>
@@ -1033,11 +521,9 @@
 
     <!-- JavaScript -->
     <script>
-
         // Navbar scroll
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('mainNavbar');
-
             if (window.scrollY > 30) {
                 navbar.classList.add('scrolled');
             } else {
@@ -1051,9 +537,7 @@
 
         mobileMenuToggle.addEventListener('click', () => {
             navCenterMenu.classList.toggle('active');
-
             const icon = mobileMenuToggle.querySelector('i');
-
             if (navCenterMenu.classList.contains('active')) {
                 icon.classList.replace('fa-bars', 'fa-times');
             } else {
@@ -1067,175 +551,6 @@
                 mobileMenuToggle.querySelector('i').classList.replace('fa-times', 'fa-bars');
             });
         });
-
-        // Modal elements
-        const authModal = document.getElementById('authModal');
-        const openAuthBtn = document.getElementById('openAuthBtn');
-        const closeAuthBtn = document.getElementById('closeAuthBtn');
-        const tabLogin = document.getElementById('tabLogin');
-        const tabRegister = document.getElementById('tabRegister');
-        const loginForm = document.getElementById('loginForm');
-        const registerForm = document.getElementById('registerForm');
-
-        openAuthBtn.addEventListener('click', () => {
-            authModal.classList.add('active');
-        });
-
-        closeAuthBtn.addEventListener('click', () => {
-            authModal.classList.remove('active');
-        });
-
-        authModal.addEventListener('click', (e) => {
-            if (e.target === authModal) {
-                authModal.classList.remove('active');
-            }
-        });
-
-        // Login / Register tabs
-        tabLogin.addEventListener('click', () => {
-            tabLogin.classList.add('active');
-            tabRegister.classList.remove('active');
-            loginForm.style.display = 'block';
-            registerForm.style.display = 'none';
-        });
-
-        tabRegister.addEventListener('click', () => {
-            tabRegister.classList.add('active');
-            tabLogin.classList.remove('active');
-            registerForm.style.display = 'block';
-            loginForm.style.display = 'none';
-        });
-
-        // Password visibility
-        function togglePasswordVisibility(id, el) {
-            const input = document.getElementById(id);
-
-            if (input.type === 'password') {
-                input.type = 'text';
-                el.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                input.type = 'password';
-                el.classList.replace('fa-eye-slash', 'fa-eye');
-            }
-        }
-
-        // Toast notification
-        function showToast(message) {
-            let toast = document.getElementById('customToast');
-
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'customToast';
-                toast.className = 'toast-notification';
-                document.body.appendChild(toast);
-            }
-
-            toast.innerHTML =
-                `<i class="fas fa-check-circle"
-                    style="color:var(--accent-gold);margin-right:8px;"></i>
-                ${message}`;
-
-            toast.classList.add('show');
-
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2500);
-        }
-
-        // User profile dropdown
-        const userProfileMenu = document.getElementById('userProfileMenu');
-        const userDropdown = document.getElementById('userDropdown');
-
-        userProfileMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
-            userDropdown.classList.toggle('active');
-        });
-
-        document.addEventListener('click', () => {
-            userDropdown.classList.remove('active');
-        });
-
-        // Login / Register submit
-        // Demo version: accepts any non-empty email and password.
-        function handleAuthSubmit(e, type) {
-            e.preventDefault();
-
-            let name = '貴賓';
-
-            if (type === 'login') {
-                const email = document.getElementById('loginEmail').value.trim();
-                name = email.split('@')[0] || '漫旅貴賓';
-            } else {
-                name = document.getElementById('regName').value.trim() || '新貴賓';
-            }
-
-            loginSuccess(name);
-        }
-
-        // Guest login
-        function simulateGuestLogin(name) {
-            loginSuccess(name);
-        }
-
-        // Login success
-        function loginSuccess(name) {
-
-            // 儲存登入狀態，供其他頁面讀取
-            sessionStorage.setItem('isLoggedIn', 'true');
-            sessionStorage.setItem('userName', name);
-
-            // Close modal
-            authModal.classList.remove('active');
-
-            // Update navbar
-            openAuthBtn.style.display = 'none';
-            userProfileMenu.style.display = 'flex';
-
-            document.getElementById('userNameDisplay').innerText = name;
-            document.getElementById('avatarInitial').innerText = name.charAt(0);
-
-            showToast(`登入成功！歡迎回來，${name}`);
-
-            // Redirect to selection page
-            setTimeout(() => {
-                window.location.href = 'chatbot.html';
-            }, 1000);
-        }
-
-        // Logout
-        document.getElementById('logoutBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-
-            sessionStorage.removeItem('isLoggedIn');
-            sessionStorage.removeItem('userName');
-
-            userProfileMenu.style.display = 'none';
-            openAuthBtn.style.display = 'flex';
-            userDropdown.classList.remove('active');
-
-            showToast('已成功登出帳號');
-        });
-
-        // Restore login status on page reload
-        window.addEventListener('DOMContentLoaded', () => {
-
-            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
-            const savedName = sessionStorage.getItem('userName');
-
-            if (isLoggedIn === 'true') {
-                openAuthBtn.style.display = 'none';
-                userProfileMenu.style.display = 'flex';
-
-                document.getElementById('userNameDisplay').innerText =
-                    savedName || '貴賓';
-
-                document.getElementById('avatarInitial').innerText =
-                    (savedName || '旅').charAt(0);
-            }
-
-        });
-
     </script>
-
 </body>
 </html>
