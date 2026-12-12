@@ -3,140 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>私人旅行禮賓與專屬行程 | 我的口袋導遊</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <title>AI 隨行導遊與專屬旅遊規劃 | 我的口袋導遊</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --forest-ink: #18291E;
-            --forest-deep: #111E16;
-            --sage-muted: #55675A;
-            --sage-tint: #EAECE6;
-            --alabaster-bg: #F7F5F0;
-            --stone-surface: #F0EDE6;
-            --card-paper: #FFFFFF;
-            --brass-accent: #9E8262;
-            --brass-tint: #F5F1EB;
-            --hairline: #DED9CF;
-            --shadow-quiet: 0 12px 32px rgba(24, 41, 30, 0.045);
+            --dark-forest: #1A3021;
+            --forest-deep: #112116;
+            --sage-green: #4A634E;
+            --light-sage: #E8EFE9;
+            --off-white: #F9FBF9;
+            --accent-gold: #B8977E;
+            --accent-gold-light: #F4EFE9;
+            --border-color: #DCE7DD;
+            --card-bg: #FFFFFF;
+            --shadow-soft: 0 10px 30px rgba(26, 48, 33, 0.06);
+            --shadow-hover: 0 18px 40px rgba(26, 48, 33, 0.13);
             --font-kai: "標楷體", "BiauKai", "DFKai-SB", "STKaiti", "Kaiti SC", serif;
-            --font-en: "Cormorant Garamond", Georgia, serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            background-color: var(--alabaster-bg);
-            color: var(--forest-ink);
+            background-color: var(--off-white);
+            color: var(--dark-forest);
             font-family: var(--font-kai);
-            line-height: 1.85;
+            line-height: 1.8;
             letter-spacing: 0.06em;
             overflow-x: hidden;
         }
 
         .navbar {
-            padding: 18px 6%;
+            padding: 16px 6%;
             display: flex; justify-content: space-between; align-items: center;
             position: sticky; top: 0; z-index: 1000;
-            background: rgba(247, 245, 240, 0.94);
+            background: rgba(249, 251, 249, 0.92);
             backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--hairline);
+            border-bottom: 1px solid var(--border-color);
         }
 
         .logo {
-            font-size: 1.42rem; font-weight: bold;
-            letter-spacing: 0.2em; color: var(--forest-ink);
-            text-decoration: none; display: flex; align-items: center; gap: 12px;
+            font-size: 1.38rem; font-weight: bold;
+            letter-spacing: 0.16em; color: var(--dark-forest);
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
         }
-        .logo-mark {
-            width: 8px; height: 8px; border: 1px solid var(--brass-accent);
-            transform: rotate(45deg); display: inline-block;
-        }
+        .logo i { color: var(--accent-gold); }
 
-        .nav-links { display: flex; align-items: center; gap: 26px; }
+        .nav-links { display: flex; align-items: center; gap: 22px; }
         .nav-links a {
-            text-decoration: none; color: var(--forest-ink); font-size: 0.96rem;
-            transition: color 0.3s ease; position: relative; padding: 4px 0;
-            letter-spacing: 0.1em;
+            text-decoration: none; color: var(--dark-forest); font-size: 0.92rem;
+            transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
+            padding: 4px 0;
         }
+        .nav-links a i { color: var(--sage-green); }
+        .nav-links a:hover i, .nav-links a.active i { color: var(--accent-gold); }
         .nav-links a::after {
             content: ''; position: absolute; bottom: 0; left: 0;
-            width: 0; height: 1px; background: var(--brass-accent); transition: width 0.35s ease;
+            width: 0; height: 1.5px; background: var(--accent-gold); transition: 0.3s ease;
         }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-        .nav-btn-concierge {
-            background: var(--forest-ink);
-            color: #FAF8F5 !important;
-            padding: 6px 18px !important;
-            border-radius: 2px;
-            letter-spacing: 0.14em !important;
+        .nav-btn-ai {
+            background: var(--dark-forest);
+            color: var(--off-white) !important;
+            padding: 6px 16px !important;
+            border-radius: 25px;
+            border: 1px solid var(--accent-gold);
         }
-        .nav-btn-concierge::after { display: none !important; }
+        .nav-btn-ai i { color: var(--accent-gold) !important; }
+        .nav-btn-ai::after { display: none !important; }
 
         .hero {
-            padding: 72px 5% 68px;
+            padding: 64px 5% 60px;
             text-align: center;
-            color: #FAF8F5;
-            background: linear-gradient(180deg, rgba(17, 30, 22, 0.9) 0%, rgba(24, 41, 30, 0.84) 100%),
+            color: var(--off-white);
+            background: linear-gradient(135deg, rgba(17, 33, 22, 0.95), rgba(26, 48, 33, 0.88)),
                         url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
-        }
-        .hero-eyebrow {
-            font-family: var(--font-en);
-            font-size: 0.9rem;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            color: #D7C5AF;
-            margin-bottom: 12px;
-            display: block;
         }
         .hero h1 {
             font-size: clamp(2rem, 3.8vw, 2.6rem);
-            font-weight: normal; letter-spacing: 0.24em; margin-bottom: 12px;
+            font-weight: normal; letter-spacing: 0.2em; margin-bottom: 12px;
         }
-        .hero p { font-size: 1.02rem; color: #E0DCD3; max-width: 680px; margin: 0 auto; }
+        .hero p { font-size: 1rem; color: #dce5dd; max-width: 740px; margin: 0 auto; }
 
-        .container { max-width: 1240px; margin: 0 auto; padding: 0 4% 96px; }
+        .container { max-width: 1260px; margin: 0 auto; padding: 0 4% 90px; }
 
-        /* 建築線條分頁切換器 */
         .tab-header {
-            display: inline-flex; justify-content: center;
-            background: var(--card-paper);
-            border: 1px solid var(--hairline);
-            box-shadow: var(--shadow-quiet);
-            margin: -24px auto 40px; position: relative; left: 50%; transform: translateX(-50%);
-            z-index: 10; border-radius: 2px;
+            display: inline-flex; justify-content: center; gap: 8px;
+            background: #ffffff; padding: 6px; border-radius: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 28px rgba(26, 48, 33, 0.1);
+            margin: -26px auto 34px; position: relative; left: 50%; transform: translateX(-50%);
+            z-index: 10;
         }
         .tab-btn {
-            background: transparent; border: none; padding: 13px 32px;
-            font-family: var(--font-kai); font-size: 0.96rem;
-            color: var(--sage-muted); cursor: pointer; transition: all 0.3s ease;
-            letter-spacing: 0.14em; white-space: nowrap;
-            border-right: 1px solid var(--hairline);
+            background: transparent; border: none; padding: 11px 28px;
+            font-family: var(--font-kai); font-size: 0.96rem; font-weight: bold;
+            color: var(--sage-green); cursor: pointer; border-radius: 30px; transition: 0.3s;
+            display: flex; align-items: center; gap: 8px; white-space: nowrap;
         }
-        .tab-btn:last-child { border-right: none; }
-        .tab-btn.active { background: var(--forest-ink); color: #FAF8F5; }
+        .tab-btn i { color: var(--accent-gold); }
+        .tab-btn.active { background: var(--dark-forest); color: #ffffff; }
 
         .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeIn 0.35s ease; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
 
-        /* 步驟 I：旅程參數設定 */
         .setup-card {
-            background: var(--card-paper); border: 1px solid var(--hairline);
-            border-radius: 3px; padding: 42px 46px;
-            box-shadow: var(--shadow-quiet); max-width: 940px; margin: 0 auto;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-top: 4px solid var(--dark-forest); border-radius: 16px;
+            padding: 36px 40px; box-shadow: var(--shadow-soft); max-width: 960px; margin: 0 auto;
         }
 
         .setup-flight-notice {
             display: none;
-            background: var(--brass-tint);
-            border: 1px solid var(--hairline);
-            border-left: 2px solid var(--brass-accent);
-            padding: 12px 18px;
-            margin-bottom: 26px;
-            font-size: 0.92rem;
-            color: var(--forest-ink);
+            background: var(--accent-gold-light);
+            border: 1px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 22px;
+            font-size: 0.88rem;
+            color: var(--dark-forest);
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
@@ -144,247 +129,247 @@
         }
 
         .setup-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 28px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 24px;
         }
-        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
         .form-group.full { grid-column: 1 / -1; }
         .form-group label {
-            font-size: 0.94rem; font-weight: bold; color: var(--sage-muted);
-            letter-spacing: 0.12em;
+            font-size: 0.92rem; font-weight: bold; color: var(--dark-forest);
+            display: flex; align-items: center; gap: 7px;
         }
+        .form-group label i { color: var(--accent-gold); }
         .form-group input, .form-group select {
-            padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 2px;
-            font-family: var(--font-kai); font-size: 0.98rem; background: var(--alabaster-bg);
-            color: var(--forest-ink); outline: none; transition: border-color 0.3s ease, background 0.3s ease;
+            padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px;
+            font-family: var(--font-kai); font-size: 0.95rem; background: var(--off-white);
+            color: var(--dark-forest); outline: none; transition: 0.3s;
         }
         .form-group input:focus, .form-group select:focus {
-            border-color: var(--brass-accent); background: #FFFFFF;
+            border-color: var(--accent-gold); background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(184, 151, 126, 0.16);
         }
 
         .region-detect-tag {
-            margin-top: 4px; padding: 12px 15px; border-radius: 2px;
-            background: var(--stone-surface); border: 1px solid var(--hairline);
-            color: var(--forest-ink); font-size: 0.9rem;
-            display: flex; flex-direction: column; gap: 6px;
+            margin-top: 4px; padding: 10px 14px; border-radius: 8px;
+            background: var(--light-sage); border: 1px solid #c3d8c6;
+            color: var(--dark-forest); font-size: 0.84rem;
+            display: flex; flex-direction: column; gap: 6px; transition: 0.3s;
         }
         .detect-row {
             display: flex; align-items: center; justify-content: space-between;
             flex-wrap: wrap; gap: 6px;
         }
-        .sync-indicator {
-            font-size: 0.8rem; letter-spacing: 0.14em;
-            color: var(--brass-accent);
-            border-bottom: 1px solid var(--brass-accent);
+        .auto-sync-pill {
+            background: var(--dark-forest); color: #f4e6d8;
+            font-size: 0.75rem; padding: 2px 10px; border-radius: 14px;
+            display: inline-flex; align-items: center; gap: 5px;
         }
 
         .cuisine-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
         .chip-btn {
-            background: transparent; border: 1px solid var(--hairline);
-            color: var(--sage-muted); padding: 4px 14px; border-radius: 2px;
-            font-family: var(--font-kai); font-size: 0.88rem; cursor: pointer; transition: all 0.25s ease;
+            background: var(--off-white); border: 1px solid var(--border-color);
+            color: var(--sage-green); padding: 4px 12px; border-radius: 18px;
+            font-family: var(--font-kai); font-size: 0.83rem; cursor: pointer; transition: 0.25s;
         }
-        .chip-btn:hover {
-            border-color: var(--forest-ink); color: var(--forest-ink);
+        .chip-btn:hover, .chip-btn.selected {
+            background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest);
         }
 
         .btn-primary {
-            background: var(--forest-ink); color: #FAF8F5; border: 1px solid var(--forest-ink);
-            padding: 14px 46px; font-family: var(--font-kai); font-size: 1rem;
-            border-radius: 2px; cursor: pointer; letter-spacing: 0.2em;
-            transition: all 0.35s ease;
+            background: var(--dark-forest); color: #ffffff; border: none;
+            padding: 14px 44px; font-family: var(--font-kai); font-size: 1rem;
+            border-radius: 8px; cursor: pointer; letter-spacing: 0.14em;
+            display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: 0 8px 20px rgba(26, 48, 33, 0.18); transition: 0.3s;
         }
-        .btn-primary:hover { background: transparent; color: var(--forest-ink); }
+        .btn-primary:hover { background: var(--sage-green); transform: translateY(-2px); }
 
-        /* 步驟 II：雙欄工作區 */
         .workspace-grid {
-            display: grid; grid-template-columns: 1.38fr 1fr; gap: 30px; align-items: start;
+            display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; align-items: start;
         }
 
         .panel-card {
-            background: var(--card-paper); border: 1px solid var(--hairline);
-            border-radius: 3px; padding: 30px 32px; box-shadow: var(--shadow-quiet);
-            margin-bottom: 24px;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow-soft);
+            margin-bottom: 22px;
         }
 
-        /* 1. 航程與接駁概覽 */
-        .flight-card {
-            background: var(--card-paper);
-            border: 1px solid var(--hairline);
-            border-top: 2px solid var(--brass-accent);
-            border-radius: 3px; padding: 24px 28px; margin-bottom: 24px;
-            box-shadow: var(--shadow-quiet);
-            transition: border-color 0.4s ease;
+        .synced-flight-card {
+            background: linear-gradient(135deg, #ffffff, #f6faf7);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-gold);
+            border-radius: 14px; padding: 20px 24px; margin-bottom: 22px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.35s ease;
         }
-        .flight-card.flash-sync {
-            border-color: var(--forest-ink);
+        .synced-flight-card.flash-sync {
+            box-shadow: 0 0 0 3px var(--accent-gold), var(--shadow-hover);
         }
-        .card-meta-header {
+        .sync-header {
             display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-            padding-bottom: 12px; border-bottom: 1px solid var(--hairline);
+            flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+            padding-bottom: 10px; border-bottom: 1px dashed var(--border-color);
         }
-        .meta-eyebrow {
-            font-family: var(--font-en); font-size: 0.82rem;
-            letter-spacing: 0.24em; color: var(--brass-accent);
-            text-transform: uppercase; display: block;
-        }
-        .status-tag {
-            font-size: 0.84rem; padding: 2px 10px;
-            border: 1px solid var(--hairline); color: var(--sage-muted);
-            letter-spacing: 0.1em;
+        .sync-badge {
+            font-size: 0.8rem; padding: 3px 12px; border-radius: 20px;
+            background: var(--dark-forest); color: var(--accent-gold);
+            border: 1px solid var(--accent-gold); font-weight: bold;
         }
 
-        /* 2. 保障配置卡片 */
-        .protection-card {
-            background: var(--forest-ink);
-            color: #FAF8F5;
-            border: 1px solid var(--forest-ink);
-            border-radius: 3px; padding: 26px 28px; margin-bottom: 24px;
-            box-shadow: var(--shadow-quiet);
+        .country-ins-banner {
+            background: linear-gradient(135deg, var(--forest-deep), var(--dark-forest));
+            color: var(--off-white);
+            border: 1px solid var(--accent-gold);
+            border-radius: 14px; padding: 22px 24px; margin-bottom: 22px;
+            box-shadow: var(--shadow-soft);
         }
         .ins-top-row {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);
-            padding-bottom: 14px; margin-bottom: 14px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.14);
+            padding-bottom: 12px; margin-bottom: 12px;
         }
         .ins-region-pill {
-            border: 1px solid var(--brass-accent); color: #D7C5AF;
-            font-size: 0.84rem; padding: 3px 12px; letter-spacing: 0.12em;
+            background: var(--accent-gold); color: var(--dark-forest);
+            font-weight: bold; font-size: 0.8rem; padding: 3px 12px; border-radius: 20px;
         }
         .ins-alert-note {
-            border-left: 2px solid var(--brass-accent);
-            padding: 6px 14px; font-size: 0.9rem;
-            color: #DCD7CD; margin: 12px 0 18px;
+            background: rgba(184, 151, 126, 0.18);
+            border-left: 3px solid var(--accent-gold);
+            padding: 8px 12px; border-radius: 6px; font-size: 0.85rem;
+            color: #f7eadf; margin: 10px 0 14px;
         }
         .btn-ins-calc {
-            display: inline-block;
-            border: 1px solid #D7C5AF; color: #FAF8F5;
-            text-decoration: none; font-size: 0.9rem; letter-spacing: 0.14em;
-            padding: 7px 18px; border-radius: 2px; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-gold); color: var(--dark-forest);
+            text-decoration: none; font-weight: bold; font-size: 0.88rem;
+            padding: 8px 18px; border-radius: 8px; transition: 0.3s;
+            border: none; font-family: var(--font-kai); cursor: pointer;
         }
-        .btn-ins-calc:hover { background: #D7C5AF; color: var(--forest-ink); }
+        .btn-ins-calc:hover { background: #cbb09a; }
+        .btn-ins-reset {
+            display: none; align-items: center; gap: 6px;
+            background: transparent; color: #f4e6d8;
+            border: 1px solid rgba(184, 151, 126, 0.6);
+            font-size: 0.84rem; padding: 7px 14px; border-radius: 8px;
+            font-family: var(--font-kai); cursor: pointer; transition: 0.3s;
+        }
+        .btn-ins-reset:hover { background: rgba(184, 151, 126, 0.22); }
 
-        /* 3. 每日行程表 */
         .day-block {
-            border: 1px solid var(--hairline); border-radius: 2px;
-            padding: 20px 24px; margin-bottom: 18px; background: var(--alabaster-bg);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 18px 20px; margin-bottom: 16px; background: var(--off-white);
         }
         .day-title {
-            font-size: 1.12rem; font-weight: bold; color: var(--forest-ink);
+            font-size: 1.08rem; font-weight: bold; color: var(--dark-forest);
             display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--hairline); padding-bottom: 10px; margin-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color); padding-bottom: 8px; margin-bottom: 12px;
         }
         .timeline-item {
             display: flex; justify-content: space-between; align-items: flex-start;
-            gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(222, 217, 207, 0.6);
-            font-size: 0.96rem;
+            gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(220, 231, 221, 0.5);
+            font-size: 0.92rem;
         }
         .timeline-item:last-child { border-bottom: none; }
         .time-slot {
-            font-family: var(--font-en); font-size: 1.02rem;
-            font-weight: 600; color: var(--brass-accent); min-width: 64px; flex-shrink: 0;
+            font-weight: bold; color: #9c7252; min-width: 78px; flex-shrink: 0;
         }
+        .spot-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .btn-mini {
-            background: transparent; border: 1px solid var(--hairline);
-            color: var(--sage-muted); padding: 3px 11px; border-radius: 2px;
-            font-family: var(--font-kai); font-size: 0.84rem; letter-spacing: 0.08em;
-            cursor: pointer; transition: all 0.25s ease; text-decoration: none;
-            display: inline-block;
+            background: #ffffff; border: 1px solid var(--border-color);
+            color: var(--sage-green); padding: 3px 10px; border-radius: 6px;
+            font-family: var(--font-kai); font-size: 0.78rem; cursor: pointer; transition: 0.2s;
         }
-        .btn-mini:hover { border-color: var(--forest-ink); color: var(--forest-ink); background: #FFFFFF; }
+        .btn-mini:hover { background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest); }
 
-        /* 右側：專屬行程顧問 */
-        .concierge-panel {
-            background: var(--card-paper); border: 1px solid var(--hairline);
-            border-radius: 3px; box-shadow: var(--shadow-quiet);
-            display: flex; flex-direction: column;
+        .ai-assistant-panel {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-gold); border-radius: 16px;
+            box-shadow: var(--shadow-soft); display: flex; flex-direction: column;
             height: 760px; position: sticky; top: 88px; overflow: hidden;
         }
-        .concierge-header {
-            background: var(--forest-ink); color: #FAF8F5;
-            padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;
+        .ai-header {
+            background: var(--dark-forest); color: #ffffff;
+            padding: 16px 22px; display: flex; justify-content: space-between; align-items: center;
         }
-        .action-grid-bar {
-            padding: 12px 16px; background: var(--stone-surface);
-            border-bottom: 1px solid var(--hairline);
+        .smart-chips-bar {
+            padding: 12px 16px; background: var(--off-white);
+            border-bottom: 1px solid var(--border-color);
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
         }
-        .action-chip {
-            background: var(--card-paper); border: 1px solid var(--hairline);
-            color: var(--forest-ink); padding: 8px 12px; border-radius: 2px;
-            font-family: var(--font-kai); font-size: 0.88rem; letter-spacing: 0.08em;
-            cursor: pointer; text-align: center; transition: all 0.25s ease;
+        .smart-chip {
+            background: #ffffff; border: 1px solid var(--border-color);
+            color: var(--dark-forest); padding: 7px 10px; border-radius: 8px;
+            font-family: var(--font-kai); font-size: 0.83rem; cursor: pointer;
+            text-align: left; transition: 0.25s; display: flex; align-items: center; gap: 6px;
         }
-        .action-chip:hover {
-            background: var(--forest-ink); color: #FAF8F5; border-color: var(--forest-ink);
+        .smart-chip:hover {
+            background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest);
         }
 
         .chat-messages {
-            flex: 1; padding: 20px; overflow-y: auto;
-            display: flex; flex-direction: column; gap: 16px;
-            background: #FCFBF8;
+            flex: 1; padding: 18px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 14px;
+            background: #fcfdfc;
         }
         .msg-bubble {
-            max-width: 92%; padding: 14px 18px; border-radius: 2px;
-            font-size: 0.95rem; line-height: 1.8; animation: fadeIn 0.3s ease;
+            max-width: 92%; padding: 12px 16px; border-radius: 12px;
+            font-size: 0.91rem; line-height: 1.75; animation: fadeIn 0.3s ease;
         }
-        .msg-advisor {
-            align-self: flex-start; background: var(--card-paper);
-            border: 1px solid var(--hairline); color: var(--forest-ink);
+        .msg-ai {
+            align-self: flex-start; background: #ffffff;
+            border: 1px solid var(--border-color); color: var(--dark-forest);
         }
         .msg-user {
-            align-self: flex-end; background: var(--forest-ink);
-            color: #FAF8F5;
+            align-self: flex-end; background: var(--dark-forest);
+            color: #ffffff;
         }
 
-        .advisor-note-box {
-            margin-top: 10px; padding: 8px 12px;
-            background: var(--alabaster-bg); border-left: 2px solid var(--brass-accent);
-            font-size: 0.88rem; color: var(--sage-muted);
+        .ai-reasoning-box {
+            margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+            background: var(--light-sage); border-left: 3px solid var(--dark-forest);
+            font-size: 0.82rem; color: var(--dark-forest);
         }
 
         .chat-input-box {
-            padding: 14px 16px; border-top: 1px solid var(--hairline);
-            background: var(--card-paper); display: flex; gap: 10px;
+            padding: 14px 16px; border-top: 1px solid var(--border-color);
+            background: #ffffff; display: flex; gap: 10px;
         }
         .chat-input-box input {
-            flex: 1; padding: 10px 14px; border: 1px solid var(--hairline);
-            border-radius: 2px; font-family: var(--font-kai); font-size: 0.95rem;
-            background: var(--alabaster-bg); outline: none;
+            flex: 1; padding: 10px 14px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-family: var(--font-kai); font-size: 0.92rem;
+            background: var(--off-white); outline: none;
         }
         .chat-input-box button {
-            background: var(--forest-ink); color: #FAF8F5; border: none;
-            padding: 0 20px; border-radius: 2px; font-family: var(--font-kai);
-            font-size: 0.92rem; letter-spacing: 0.14em; cursor: pointer; transition: background 0.25s ease;
+            background: var(--dark-forest); color: #ffffff; border: none;
+            padding: 0 18px; border-radius: 8px; font-family: var(--font-kai);
+            cursor: pointer; transition: 0.25s;
         }
-        .chat-input-box button:hover { background: var(--brass-accent); }
+        .chat-input-box button:hover { background: var(--accent-gold); }
 
         .modal-overlay {
-            position: fixed; inset: 0; background: rgba(17, 30, 22, 0.55);
+            position: fixed; inset: 0; background: rgba(17, 33, 22, 0.58);
             backdrop-filter: blur(4px); display: none; align-items: center;
             justify-content: center; z-index: 2000; padding: 20px;
         }
         .modal-overlay.active { display: flex; }
         .modal-card {
-            background: var(--card-paper); border: 1px solid var(--hairline);
-            border-top: 2px solid var(--brass-accent);
-            border-radius: 3px; max-width: 440px; width: 100%; padding: 28px;
-            box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+            background: #ffffff; border-top: 4px solid var(--accent-gold);
+            border-radius: 14px; max-width: 440px; width: 100%; padding: 26px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.22);
         }
 
         .footer {
-            background-color: var(--forest-deep); color: #D5D0C5;
-            padding: 46px 5%; text-align: center; font-size: 0.92rem; letter-spacing: 0.16em;
+            background-color: var(--dark-forest); color: var(--off-white);
+            padding: 38px 5%; text-align: center; font-size: 0.88rem;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 980px) {
             .workspace-grid { grid-template-columns: 1fr; }
-            .concierge-panel { position: static; height: 620px; }
+            .ai-assistant-panel { position: static; height: 620px; }
             .setup-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
         }
@@ -394,64 +379,63 @@
 
     <nav class="navbar">
         <a href="index.html" class="logo">
-            <span class="logo-mark"></span> 我的口袋導遊
+            <i class="fas fa-paper-plane"></i> 我的口袋導遊
         </a>
         <div class="nav-links">
-            <a href="index.html">首頁 Home</a>
-            <a href="航班.html">航班 Flights</a>
-            <a href="住宿.html">住宿 Stays</a>
-            <a href="美食.html">美食 Dining</a>
-            <a href="旅遊.html">旅遊 Journal</a>
-            <a href="保險.html">保險 Protection</a>
-            <a href="chatbot.html" class="nav-btn-concierge active">私人旅行禮賓</a>
+            <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
+            <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
+            <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
+            <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
+            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
+            <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
+            <a href="chatbot.html" class="nav-btn-ai active"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
     <header class="hero">
-        <span class="hero-eyebrow">Private Travel Concierge</span>
-        <h1>私人旅行禮賓與專屬行程</h1>
-        <p>輸入目的地與出行日期，為您整合航程接駁、在地美饌動線與海外保障配置。</p>
+        <h1>AI 隨行導遊與專屬規劃</h1>
+        <p>輸入目的地與出發日期，系統即刻自動匹配航線航班、專屬景點、在地美饌與醫療險係數。</p>
     </header>
 
     <main class="container">
         <div class="tab-header">
             <button type="button" class="tab-btn active" id="btnTabSetup" onclick="switchWorkspaceTab('setup')">
-                I. 旅程參數設定
+                <i class="fas fa-sliders-h"></i> 1. 行程偏好設定
             </button>
             <button type="button" class="tab-btn" id="btnTabPlan" onclick="switchWorkspaceTab('plan')">
-                II. 專屬規劃與禮賓顧問
+                <i class="fas fa-map-marked-alt"></i> 2. 專屬旅遊規劃 & AI 助手
             </button>
         </div>
 
-        <!-- ==================== 分頁 I：旅程參數設定 ==================== -->
+        <!-- ==================== 分頁 1：行程偏好設定 ==================== -->
         <div id="tab-setup" class="tab-content active">
             <section class="setup-card">
                 <div class="setup-flight-notice" id="setupFlightNotice">
                     <span id="setupFlightNoticeText"></span>
                     <div style="display: flex; gap: 8px;">
-                        <button type="button" class="btn-mini" onclick="switchWorkspaceTab('plan')">檢視規劃 →</button>
-                        <button type="button" class="btn-mini" onclick="clearSyncedFlight()">恢復依目的地匹配</button>
+                        <button type="button" class="btn-mini" onclick="switchWorkspaceTab('plan')">前往規劃頁檢視 ➔</button>
+                        <button type="button" class="btn-mini" onclick="clearSyncedFlight()">恢復自動匹配</button>
                     </div>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline);">
-                    <h2 style="font-size: 1.4rem; font-weight: normal; color: var(--forest-ink); letter-spacing: 0.18em;">
-                        訂製旅程參數
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+                    <h2 style="font-size: 1.35rem; font-weight: normal; color: var(--dark-forest);">
+                        <i class="fas fa-compass" style="color: var(--accent-gold); margin-right: 8px;"></i> 設定您的旅程參數
                     </h2>
-                    <span style="font-size: 0.88rem; color: var(--sage-muted);">
-                        修改任一欄位皆會同步更新航程、保障與每日行程
+                    <span style="font-size: 0.82rem; color: var(--sage-green);">
+                        <i class="fas fa-bolt" style="color: var(--accent-gold);"></i> 修改任意欄位皆會即時同步「航班中心、保險與行程」
                     </span>
                 </div>
 
                 <div class="setup-grid">
                     <div class="form-group">
-                        <label>旅遊目的地（支援全球城市與國家）</label>
-                        <input type="text" id="setupDest" value="日本東京" placeholder="例如：日本北海道、日本東京、法國巴黎、韓國首爾...">
+                        <label><i class="fas fa-globe-asia"></i> 旅遊目的地（支援全球城市／國家）</label>
+                        <input type="text" id="setupDest" value="日本東京" placeholder="例如：日本北海道、日本東京、法國巴黎、韓國首爾、泰國曼谷...">
                         <div class="region-detect-tag" id="liveRegionTag"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>出發日期與天數</label>
+                        <label><i class="far fa-calendar-alt"></i> 出發日期與天數</label>
                         <div style="display: flex; gap: 10px;">
                             <input type="date" id="setupDate" value="2026-05-15" style="flex: 1.4;">
                             <select id="setupDays" style="flex: 1;">
@@ -465,7 +449,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>同行人數與住宿房數</label>
+                        <label><i class="fas fa-users"></i> 同行人數與住宿房間數</label>
                         <div style="display: flex; gap: 10px;">
                             <select id="setupTravelers" style="flex: 1;">
                                 <option value="1">1 位成人</option>
@@ -482,121 +466,128 @@
                     </div>
 
                     <div class="form-group">
-                        <label>旅宿與艙等規格</label>
+                        <label><i class="fas fa-wallet"></i> 住宿與餐飲預算等級（連動航班艙等）</label>
                         <select id="setupBudget">
-                            <option value="budget">輕旅精選（輕旅經濟艙 · 精選商旅）</option>
-                            <option value="standard" selected>質感舒適（質感經濟艙 · 四星設計旅店）</option>
-                            <option value="luxury">尊榮奢華（尊榮商務艙 · 五星景觀酒店）</option>
+                            <option value="budget">小資輕旅（輕旅經濟艙＋精選商旅）</option>
+                            <option value="standard" selected>質感舒適（質感經濟艙＋四星設計旅店）</option>
+                            <option value="luxury">尊榮奢華（尊榮商務艙＋五星景觀酒店）</option>
                         </select>
                     </div>
 
                     <div class="form-group full">
-                        <label>必嚐美饌與風味偏好（點擊加入）</label>
-                        <input type="text" id="setupCuisine" value="炭火和牛燒肉、職人豚骨拉麵" placeholder="輸入偏好的料理或點擊下方建議...">
+                        <label><i class="fas fa-utensils"></i> 必吃料理與風格偏好（依目的地自動推薦，點擊快選）</label>
+                        <input type="text" id="setupCuisine" value="炭火和牛燒肉、職人豚骨拉麵" placeholder="輸入想吃的料理或點擊下方建議標籤...">
                         <div class="cuisine-chips" id="cuisineChipsContainer"></div>
                     </div>
 
                     <div class="form-group full">
-                        <label>同行備註與特殊需求（選填）</label>
-                        <input type="text" id="setupNotes" placeholder="例如：不吃牛、有長輩同行希望放慢步調、需要英文投保證明...">
+                        <label><i class="fas fa-sticky-note"></i> 特殊需求備註（選填）</label>
+                        <input type="text" id="setupNotes" placeholder="例如：不吃牛、有長輩同行希望少走路、需要英文投保證明...">
                     </div>
                 </div>
 
-                <div style="text-align: center; margin-top: 14px;">
+                <div style="text-align: center; margin-top: 10px;">
                     <button type="button" class="btn-primary" onclick="generateFullPlan()">
-                        檢視完整旅程規劃 →
+                        <i class="fas fa-magic"></i> 前往檢視完整規劃與 AI 助手
                     </button>
                 </div>
             </section>
         </div>
 
-        <!-- ==================== 分頁 II：專屬規劃與禮賓顧問 ==================== -->
+        <!-- ==================== 分頁 2：專屬旅遊規劃 & AI 助手 ==================== -->
         <div id="tab-plan" class="tab-content">
             <div class="workspace-grid">
                 <div>
-                    <!-- 1. 航程與接駁概覽 -->
-                    <div class="flight-card" id="syncedFlightCard">
-                        <div class="card-meta-header">
-                            <div>
-                                <span class="meta-eyebrow">Flight &amp; Transfer</span>
-                                <span style="font-weight: bold; font-size: 1.12rem; color: var(--forest-ink);">航程與接駁概覽</span>
-                            </div>
-                            <span class="status-tag" id="flightSyncBadge">已與旅程參數連動</span>
+                    <!-- 1. 預訂航班即時同步中心（全自動隨前面設定同步） -->
+                    <div class="synced-flight-card" id="syncedFlightCard">
+                        <div class="sync-header">
+                            <span style="font-weight: bold; font-size: 1.06rem; color: var(--dark-forest);">
+                                <i class="fas fa-plane-departure" style="color: var(--accent-gold); margin-right: 6px;"></i> 預訂航班即時同步中心
+                            </span>
+                            <span class="sync-badge" id="flightSyncBadge">⚡ 已隨行程偏好同步</span>
                         </div>
 
-                        <div id="syncedFlightContent" style="font-size: 0.96rem; color: var(--forest-ink); line-height: 1.9;"></div>
+                        <div id="syncedFlightContent" style="font-size: 0.92rem; color: var(--dark-forest); line-height: 1.85;"></div>
 
-                        <div style="display: flex; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hairline); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                            <span style="font-size: 0.86rem; color: var(--sage-muted);" id="flightSyncFootNote"></span>
+                        <div style="display: flex; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <span style="font-size: 0.8rem; color: var(--sage-green);" id="flightSyncFootNote"></span>
                             <div style="display: flex; gap: 8px;">
-                                <button type="button" class="btn-mini" onclick="switchWorkspaceTab('setup')">調整參數</button>
-                                <a href="航班.html" class="btn-mini">前往航班頁自選 →</a>
+                                <button type="button" class="btn-mini" onclick="switchWorkspaceTab('setup')">修改目的地/日期</button>
+                                <a href="航班.html" class="btn-mini" style="text-decoration: none;">前往航班頁面挑選並同步 ➔</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 2. 保障配置建議（自動連動 保險.html 選定專案） -->
-                    <div class="protection-card" id="countryInsBanner">
+                    <!-- 2. 國家／地區自動辨識保險引擎橫幅（同步 保險.html 選定專案） -->
+                    <div class="country-ins-banner" id="countryInsBanner">
                         <div class="ins-top-row">
-                            <div>
-                                <span class="meta-eyebrow" style="color: #D7C5AF;">Travel Protection</span>
-                                <div style="font-size: 1.15rem; font-weight: normal; letter-spacing: 0.12em;" id="insCountryTitle">日本海外旅平險建議</div>
+                            <div style="font-size: 1.05rem; font-weight: bold;">
+                                <i class="fas fa-shield-alt" style="color: var(--accent-gold); margin-right: 6px;"></i>
+                                <span id="insCountryTitle">日本海外旅平險建議</span>
                             </div>
                             <span class="ins-region-pill" id="insRiskBadge">2.0 倍醫療係數區</span>
                         </div>
-                        <p id="insRecommendDesc" style="font-size: 0.95rem; color: #E4E0D8; line-height: 1.85;"></p>
+                        <p id="insRecommendDesc" style="font-size: 0.9rem; color: #e2ebe3; line-height: 1.75;"></p>
                         <div class="ins-alert-note" id="insSpecialAlert"></div>
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                            <span style="font-size: 0.9rem; color: #D7C5AF;" id="insEstCostLabel"></span>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <button type="button" id="btnResetPickedIns" class="btn-ins-calc" style="display: none; background: transparent; cursor: pointer;" onclick="resetPickedInsurance()">恢復地區建議</button>
-                                <a href="保險.html" class="btn-ins-calc" id="insCalcBtn">前往保障配置試算 →</a>
+                            <span style="font-size: 0.84rem; color: #cbbba9;" id="insEstCostLabel"></span>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                                <button type="button" id="btnResetPickedIns" class="btn-ins-reset" onclick="resetPickedInsurance()">
+                                    恢復地區自動建議
+                                </button>
+                                <a href="保險.html" class="btn-ins-calc" id="insCalcBtn">
+                                    <i class="fas fa-calculator"></i> 前往日韓旅平險試算 ➔
+                                </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 3. 每日行程表 -->
+                    <!-- 3. 動態每日行程總覽 -->
                     <div class="panel-card">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
                             <div>
-                                <span class="meta-eyebrow">Daily Itinerary</span>
-                                <h3 style="font-size: 1.28rem; font-weight: bold; color: var(--forest-ink);" id="planMainTitle"></h3>
-                                <p style="font-size: 0.9rem; color: var(--sage-muted); margin-top: 2px;" id="planSubSummary"></p>
+                                <h3 style="font-size: 1.22rem; font-weight: bold; color: var(--dark-forest);" id="planMainTitle"></h3>
+                                <p style="font-size: 0.86rem; color: var(--sage-green);" id="planSubSummary"></p>
                             </div>
-                            <button type="button" class="btn-mini" onclick="switchWorkspaceTab('setup')">編輯參數</button>
+                            <button type="button" class="btn-mini" onclick="switchWorkspaceTab('setup')">
+                                <i class="fas fa-edit"></i> 修改偏好
+                            </button>
                         </div>
 
                         <div id="itineraryDaysContainer"></div>
                     </div>
                 </div>
 
-                <!-- 右側：專屬行程顧問 -->
-                <aside class="concierge-panel">
-                    <div class="concierge-header">
-                        <div>
-                            <span style="font-family: var(--font-en); font-size: 0.76rem; letter-spacing: 0.24em; color: #D7C5AF; display: block;">CONCIERGE DESK</span>
-                            <div style="font-weight: normal; font-size: 1.12rem; letter-spacing: 0.14em;">專屬行程顧問</div>
+                <!-- 右側：AI 智慧決策助手 -->
+                <aside class="ai-assistant-panel">
+                    <div class="ai-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-robot" style="color: var(--accent-gold); font-size: 1.2rem;"></i>
+                            <div>
+                                <div style="font-weight: bold; font-size: 1rem;">AI 智慧決策助手</div>
+                                <div style="font-size: 0.75rem; color: #c7d6c9;">即時行程重排 · 預算精算 · 風險健檢</div>
+                            </div>
                         </div>
-                        <span style="font-size: 0.8rem; border: 1px solid rgba(215,197,175,0.45); color: #D7C5AF; padding: 2px 10px; letter-spacing: 0.12em;">私人訂製服務</span>
+                        <span style="font-size: 0.76rem; background: rgba(184,151,126,0.22); color: #f4e6d8; padding: 2px 10px; border-radius: 12px;">Online</span>
                     </div>
 
-                    <div class="action-grid-bar">
-                        <button type="button" class="action-chip" onclick="runSmartAction('rain')">雨天室內動線</button>
-                        <button type="button" class="action-chip" onclick="runSmartAction('budget')">全趟預算精算</button>
-                        <button type="button" class="action-chip" onclick="runSmartAction('slow')">舒緩午後節奏</button>
-                        <button type="button" class="action-chip" onclick="runSmartAction('audit')">動線與保障檢視</button>
+                    <div class="smart-chips-bar">
+                        <button type="button" class="smart-chip" onclick="runSmartAction('rain')"><span>☔</span> 啟動雨天備案</button>
+                        <button type="button" class="smart-chip" onclick="runSmartAction('budget')"><span>💰</span> 精算總花費</button>
+                        <button type="button" class="smart-chip" onclick="runSmartAction('slow')"><span>🐢</span> 調慢當天節奏</button>
+                        <button type="button" class="smart-chip" onclick="runSmartAction('audit')"><span>🔍</span> 健檢動線與保險</button>
                     </div>
 
                     <div class="chat-messages" id="chatMessages">
-                        <div class="msg-bubble msg-advisor">
-                            歡迎蒞臨<strong>私人旅行禮賓</strong>。當您在左側調整目的地、出發日期、同行人數或旅宿規格時，上方的航程概覽、保障建議與每日行程皆會同步更新。<br>
-                            您可以透過上方功能鍵一鍵調整動線，或直接輸入需求（例如：<code>第2天晚餐改湯咖哩</code>、<code>下雨怎麼辦</code>、<code>總預算多少</code>）。
+                        <div class="msg-bubble msg-ai">
+                            您好！我是您的 <strong>AI 智慧決策助手</strong>。只要在左側修改目的地、日期、人數或預算等級，上方的<strong>航班同步中心、保險方案與每日行程</strong>都會即時自動同步。<br>
+                            您也可以點擊上方四個<strong>智慧決策晶片</strong>，或直接輸入指令（例如：<code>第2天晚餐改湯咖哩</code>、<code>下雨怎麼辦</code>、<code>總預算多少</code>）。
                         </div>
                     </div>
 
                     <form class="chat-input-box" onsubmit="event.preventDefault(); handleChatSubmit();">
-                        <input type="text" id="chatInput" placeholder="輸入調整需求，例如：第2天晚餐改湯咖哩...">
-                        <button type="submit">送出</button>
+                        <input type="text" id="chatInput" placeholder="輸入指令，例如：第2天晚餐改湯咖哩、總預算多少...">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
                     </form>
                 </aside>
             </div>
@@ -606,16 +597,15 @@
     <!-- 景點偏好替換彈窗 -->
     <div class="modal-overlay" id="swapSpotModal" onclick="if(event.target===this) closeSwapModal()">
         <div class="modal-card">
-            <span class="meta-eyebrow">Refine Itinerary</span>
-            <h3 style="font-size: 1.18rem; font-weight: bold; color: var(--forest-ink); margin-bottom: 8px;">
-                調整時段安排方向
+            <h3 style="font-size: 1.15rem; color: var(--dark-forest); margin-bottom: 8px;">
+                <i class="fas fa-exchange-alt" style="color: var(--accent-gold);"></i> 選擇替換景點偏好
             </h3>
-            <p style="font-size: 0.92rem; color: var(--sage-muted); margin-bottom: 16px;" id="swapTargetDesc"></p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
-                <button type="button" class="action-chip" onclick="confirmSwapWithPref('秘境人少')">靜謐秘境</button>
-                <button type="button" class="action-chip" onclick="confirmSwapWithPref('室內雨備')">室內藝文</button>
-                <button type="button" class="action-chip" onclick="confirmSwapWithPref('購物美食')">選物美饌</button>
-                <button type="button" class="action-chip" onclick="confirmSwapWithPref('夜景拍照')">夜色觀景</button>
+            <p style="font-size: 0.88rem; color: var(--sage-green); margin-bottom: 14px;" id="swapTargetDesc"></p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;">
+                <button type="button" class="smart-chip" onclick="confirmSwapWithPref('秘境人少')">🌿 秘境人少</button>
+                <button type="button" class="smart-chip" onclick="confirmSwapWithPref('室內雨備')">☔ 室內雨備</button>
+                <button type="button" class="smart-chip" onclick="confirmSwapWithPref('購物美食')">🛍️ 購物美食</button>
+                <button type="button" class="smart-chip" onclick="confirmSwapWithPref('夜景拍照')">🌃 夜景拍照</button>
             </div>
             <div style="text-align: right;">
                 <button type="button" class="btn-mini" onclick="closeSwapModal()">取消</button>
@@ -624,7 +614,7 @@
     </div>
 
     <footer class="footer">
-        <p>&copy; 2026 我的口袋導遊 POCKET GUIDE — 靜享每一段旅途的溫潤與從容</p>
+        <p>&copy; 2026 我的口袋導遊 Pocket Guide. 靜享熱帶陽光的溫潤與從容。</p>
     </footer>
 
     <script>
@@ -707,7 +697,7 @@
                 airline: matched.airline,
                 pricePerPax: perPax,
                 totalPrice: perPax * pax,
-                routeText: `去程 ${depDate} ${matched.depAirport} ${matched.depTime} → ${matched.arrAirport} ${matched.arrTime} ｜ 回程 ${retDate} ${matched.retAirport} ${matched.retDepTime} → ${matched.depAirport} ${matched.retArrTime}`,
+                routeText: `去程 ${depDate} ${matched.depAirport} ${matched.depTime} ➔ ${matched.arrAirport} ${matched.arrTime} ｜ 回程 ${retDate} ${matched.retAirport} ${matched.retDepTime} ➔ ${matched.depAirport} ${matched.retArrTime}`,
                 seatText: `${cabinDesc}（共 ${pax} 位旅客）`,
                 arrAirport: matched.arrAirport,
                 arrTime: matched.arrTime
@@ -717,40 +707,40 @@
         function detectCountryInsuranceProfile(destStr, days = 5) {
             const d = (destStr || "").toUpperCase();
             if (/澎湖|金門|馬祖|綠島|蘭嶼|小琉球/.test(d)) {
-                return { title: "台灣離島國內旅平險建議", badge: "離島海空交通區", desc: "建議配置「國內旅遊平安險＋意外醫療＋國內班機／船班延誤與取消險」，因應離島天候霧季或風浪停航風險。", alert: "離島備註：天候因素易導致班機或船班延誤，建議納入「國內交通延誤補償」條款。", btnText: "前往保障配置試算 →", totalPerPerson: 65 * days };
+                return { title: "台灣離島國內旅平險建議", badge: "離島海空交通區", desc: "建議投保「國內旅遊平安險＋意外醫療＋國內班機／船班延誤與取消險」，因應離島天候霧季或風浪停航風險。", alert: "離島提醒：天候因素易導致班機或船班延誤，建議納入「國內交通延誤補償」條款。", btnText: "前往旅平險試算 ➔", totalPerPerson: 65 * days };
             }
             if (/台灣|台北|台中|台南|高雄|花蓮|台東|墾丁|宜蘭|阿里山/.test(d)) {
-                return { title: "台灣本島國內旅平險建議", badge: "國內安心旅遊區", desc: "建議配置「國內旅遊平安險＋傷害醫療實支實付＋個人賠償責任險」，保障自駕與山林步道旅遊安全。", alert: "行程備註：若包含自駕租車行程，建議同步確認租車車體險與第三人責任險。", btnText: "前往保障配置試算 →", totalPerPerson: 45 * days };
+                return { title: "台灣本島國內旅平險建議", badge: "國內安心旅遊區", desc: "建議投保「國內旅遊平安險＋傷害醫療實支實付＋個人賠償責任險」，保障自駕與山林步道旅遊安全。", alert: "行程提醒：若包含自駕租車行程，建議同步確認租車車體險與第三人責任險。", btnText: "前往旅平險試算 ➔", totalPerPerson: 45 * days };
             }
             if (/巴黎|法國|CDG|羅馬|義大利|德國|法蘭克福|FRA|荷蘭|阿姆斯特丹|AMS|瑞士|西班牙|奧地利|捷克|北歐|申根/.test(d)) {
                 const isHigh = /瑞士|北歐|挪威|冰島|瑞典|丹麥/.test(d);
-                return { title: isHigh ? "歐洲高物價／申根專用專案" : "歐洲申根專用旅平險專案", badge: "強制 3 萬歐元醫療門檻", desc: "申根區規範醫療保額須達 3 萬歐元（約台幣 120 萬～150 萬以上），建議含海外醫療直付與行李延誤保障。", alert: "入境備註：投保完成後請務必下載「英文投保證明」隨身攜帶備查。", btnText: "前往保障配置試算 →", totalPerPerson: (isHigh ? 240 : 195) * days };
+                return { title: isHigh ? "歐洲高物價／申根專用專案" : "歐洲申根專用旅平險專案", badge: "強制 3 萬歐元醫療門檻", desc: "申根區規範醫療保額須達 3 萬歐元（約台幣 120 萬～150 萬以上），建議含海外醫療直付與行李延誤保障。", alert: "入境提醒：投保完成後請務必下載「英文投保證明」隨身攜帶備查。", btnText: "前往歐美申根險試算 ➔", totalPerPerson: (isHigh ? 240 : 195) * days };
             }
             if (/倫敦|英國|LHR|愛丁堡/.test(d)) {
-                return { title: "英國海外高額醫療旅平險", badge: "2.0 倍醫療係數區", desc: "建議投保「海外突發疾病醫療 150 萬以上＋長程班機延誤險＋隨身財物竊盜損失保障」。", alert: "行程備註：倫敦市區人潮較多，建議加保隨身物品與旅行文件遺失補辦費用保障。", btnText: "前往保障配置試算 →", totalPerPerson: 190 * days };
+                return { title: "英國海外高額醫療旅平險", badge: "2.0 倍醫療係數區", desc: "建議投保「海外突發疾病醫療 150 萬以上＋長程班機延誤險＋隨身財物竊盜損失保障」。", alert: "行程提醒：倫敦市區人潮較多，建議加保隨身物品與旅行文件遺失補辦費用保障。", btnText: "前往歐美高額醫療試算 ➔", totalPerPerson: 190 * days };
             }
             if (/紐約|美國|JFK|洛杉磯|LAX|舊金山|西雅圖|加拿大|溫哥華|YVR|多倫多/.test(d)) {
-                return { title: "美加高額醫療與專機轉送專案", badge: "2.5 倍高醫療係數區", desc: "美加救護車與急診住院費用高昂，強烈建議突發疾病醫療 200 萬～300 萬＋海外緊急醫療專機轉送。", alert: "行程備註：單次急診與救護車費用常逾台幣 15 萬元，建議拉高海外突發疾病保額。", btnText: "前往保障配置試算 →", totalPerPerson: 260 * days };
+                return { title: "美加高額醫療與專機轉送專案", badge: "2.5 倍高醫療係數區", desc: "美加救護車與急診住院費用高昂，強烈建議突發疾病醫療 200 萬～300 萬＋海外緊急醫療專機轉送。", alert: "行程提醒：單次急診與救護車費用常逾台幣 15 萬元，建議拉高海外突發疾病保額。", btnText: "前往美加高額醫療試算 ➔", totalPerPerson: 260 * days };
             }
             if (/首爾|韓國|ICN|釜山|PUS|濟州/.test(d)) {
-                return { title: "日韓海外旅平險＋食安不便險", badge: "1.5 倍醫療係數區", desc: "建議配置「日韓海外旅平險＋突發疾病醫療（100萬）＋食品中毒慰問金＋班機延誤 4 小時起賠」。", alert: "行程備註：若安排汗蒸幕、滑雪或江原道冬季行程，請確認包含意外傷害醫療實支實付。", btnText: "前往保障配置試算 →", totalPerPerson: 125 * days };
+                return { title: "日韓海外旅平險＋食安不便險", badge: "1.5 倍醫療係數區", desc: "建議投保「日韓海外旅平險＋突發疾病醫療（100萬）＋食品中毒慰問金＋班機延誤 4 小時起賠」。", alert: "行程提醒：若安排汗蒸幕、滑雪或江原道冬季行程，請確認包含意外傷害醫療實支實付。", btnText: "前往日韓旅平險試算 ➔", totalPerPerson: 125 * days };
             }
             if (/曼谷|泰國|BKK|新加坡|SIN|峴港|越南|DAD|峇里島|印尼|DPS|普吉|宿霧/.test(d)) {
-                return { title: "東南亞海島與傳染病防護專案", badge: "水域活動與腸胃防護", desc: "建議配置「含法定傳染病（登革熱等）突發疾病醫療＋腸胃炎門診給付＋水上活動保障」。", alert: "行程備註：深潛、拖曳傘等高風險水上活動常列為除外條款，投保前請確認特定活動附加條款。", btnText: "前往保障配置試算 →", totalPerPerson: 115 * days };
+                return { title: "東南亞海島與傳染病防護專案", badge: "水域活動與腸胃防護", desc: "建議投保「含法定傳染病（登革熱等）突發疾病醫療＋腸胃炎門診給付＋水上活動保障」。", alert: "行程提醒：深潛、拖曳傘等高風險水上活動常列為除外條款，投保前請確認特定活動附加條款。", btnText: "前往東南亞旅平險試算 ➔", totalPerPerson: 115 * days };
             }
             if (/雪梨|澳洲|SYD|墨爾本|布里斯本|紐西蘭|奧克蘭/.test(d)) {
-                return { title: "紐澳海外旅平險與戶外保障專案", badge: "2.0 倍醫療係數區", desc: "建議配置「海外突發疾病醫療 150 萬＋緊急救援轉送＋自駕與自然生態戶外活動意外醫療」。", alert: "行程備註：南半球醫療費率高，建議挑選具備 24 小時中文海外急難救助專線之方案。", btnText: "前往保障配置試算 →", totalPerPerson: 175 * days };
+                return { title: "紐澳海外旅平險與戶外保障專案", badge: "2.0 倍醫療係數區", desc: "建議投保「海外突發疾病醫療 150 萬＋緊急救援轉送＋自駕與自然生態戶外活動意外醫療」。", alert: "行程提醒：南半球醫療費率高，建議挑選具備 24 小時中文海外急難救助專線之方案。", btnText: "前往紐澳旅平險試算 ➔", totalPerPerson: 175 * days };
             }
             if (/香港|HKG|澳門|上海|北京|深圳|廣州|成都/.test(d)) {
-                return { title: "港澳大陸海外旅平險專案", badge: "兩岸三地醫療核退區", desc: "建議配置「海外突發疾病醫療（100萬）＋海外急難救助」，就醫時務必索取完整診斷證明與收據正本。", alert: "重要規範：大陸地區住院逾 5 日申請健保核退須經公證與海基會驗證，產險直付可大幅省時。", btnText: "前往保障配置試算 →", totalPerPerson: 110 * days };
+                return { title: "港澳大陸海外旅平險專案", badge: "兩岸三地醫療核退區", desc: "建議投保「海外突發疾病醫療（100萬）＋海外急難救助」，就醫時務必索取完整診斷證明與收據正本。", alert: "重要規範：大陸地區住院逾 5 日申請健保核退須經公證與海基會驗證，產險直付可大幅省時。", btnText: "前往港澳大陸險試算 ➔", totalPerPerson: 110 * days };
             }
             const isSki = /北海道|CTS|滑雪|輕井澤|二世谷|藏王|札幌|小樽|富良野/.test(d);
             return {
                 title: isSki ? "日本北海道／雪季旅平險專案" : "日本海外旅平險＋法定傳染病專案",
                 badge: isSki ? "雪季高風險運動區" : "2.0 倍醫療係數區",
-                desc: "建議配置「日韓海外旅平險＋含法定傳染病突發疾病醫療（100萬～150萬）＋班機延誤 4 小時起賠不便險」。",
-                alert: isSki ? "雪季備註：冬季雪地滑倒、自駕結冰或滑雪場活動，請確認保單包含「個人賠償責任險」與雪場意外醫療。" : "行程備註：日本外國人就醫自費高達 200%～300%，建議選擇含法定傳染病保障的海外突發疾病方案。",
-                btnText: "前往保障配置試算 →",
+                desc: "建議投保「日韓海外旅平險＋含法定傳染病突發疾病醫療（100萬～150萬）＋班機延誤 4 小時起賠不便險」。",
+                alert: isSki ? "雪季提醒：冬季雪地滑倒、自駕結冰或滑雪場活動，請確認保單包含「個人賠償責任險」與雪場意外醫療。" : "行程提醒：日本外國人就醫自費高達 200%～300%，建議選擇含法定傳染病保障的海外突發疾病方案。",
+                btnText: "前往日韓旅平險試算 ➔",
                 totalPerPerson: (isSki ? 165 : 136) * days
             };
         }
@@ -890,7 +880,7 @@
                     const noticeEl = document.getElementById('setupFlightNotice');
                     const noticeText = document.getElementById('setupFlightNoticeText');
                     if (noticeEl && noticeText) {
-                        noticeText.innerHTML = `已讀取自選航班：<strong>${flight.airline}</strong>（${flight.route}）。若修改為新目的地，航線將自動切換。`;
+                        noticeText.innerHTML = `已偵測到您於航班頁預訂的 <strong>${flight.airline}</strong>（${flight.route}）。若修改為新目的地，航線將自動切換。`;
                         noticeEl.style.display = 'flex';
                     }
                 } catch (e) {}
@@ -973,19 +963,19 @@
             if (!badgeEl || !contentEl) return;
 
             if (flight.source === 'booked') {
-                badgeEl.innerText = '已採用自選航班';
+                badgeEl.innerText = '已採用航班頁預訂班次';
                 footNoteEl.innerText = `已連動自選班次與首日抵達時間（${flight.arrTime}）`;
             } else {
-                badgeEl.innerText = `已連動：${tripState.destination}`;
+                badgeEl.innerText = `⚡ 已隨「${tripState.destination}」自動匹配`;
                 footNoteEl.innerText = `依「${tripState.destination} · ${tripState.daysCount} 天 · ${tripState.travelers} 人」同步航線與首日落地時間（${flight.arrTime}）`;
             }
 
             contentEl.innerHTML = `
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; color: var(--forest-ink);">
-                    <p><span style="color: var(--sage-muted);">執飛航班：</span><strong>${flight.airline}</strong></p>
-                    <p><span style="color: var(--sage-muted);">參考票價：</span><strong style="color: var(--brass-accent);">NT$ ${flight.pricePerPax.toLocaleString()} / 人（共 NT$ ${flight.totalPrice.toLocaleString()}）</strong></p>
-                    <p style="grid-column: 1 / -1;"><span style="color: var(--sage-muted);">去回航線：</span>${flight.routeText}</p>
-                    <p style="grid-column: 1 / -1;"><span style="color: var(--sage-muted);">艙等行李：</span>${flight.seatText}</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; color: var(--dark-forest);">
+                    <p><span style="color: var(--sage-green);">執飛航班：</span><strong>${flight.airline}</strong></p>
+                    <p><span style="color: var(--sage-green);">參考票價：</span><strong style="color: #9c7252;">NT$ ${flight.pricePerPax.toLocaleString()} / 人（共 NT$ ${flight.totalPrice.toLocaleString()}）</strong></p>
+                    <p style="grid-column: 1 / -1;"><span style="color: var(--sage-green);">去回航線：</span>${flight.routeText}</p>
+                    <p style="grid-column: 1 / -1;"><span style="color: var(--sage-green);">艙等行李：</span>${flight.seatText}</p>
                 </div>
             `;
 
@@ -1007,16 +997,26 @@
                 budgetLevel: document.getElementById('setupBudget').value
             });
 
+            let insLabel = `${prof.title}（${prof.badge} · 預估 NT$ ${prof.totalPerPerson}/人）`;
+            try {
+                const insRaw = localStorage.getItem('selectedInsuranceFromPage');
+                if (insRaw) {
+                    const picked = JSON.parse(insRaw);
+                    const totalPerPax = (picked.dailyRate || 135) * days;
+                    insLabel = `已選定 ${picked.planName}（預估 NT$ ${totalPerPax.toLocaleString()}/人）`;
+                }
+            } catch (e) {}
+
             const tag = document.getElementById('liveRegionTag');
             if (!tag) return;
 
             tag.innerHTML = `
                 <div class="detect-row">
-                    <span>對應航線：<strong>${f.airline}</strong>（${f.arrAirport} · NT$ ${f.pricePerPax.toLocaleString()}/人）</span>
-                    <span class="sync-indicator">${syncedDone ? '已同步' : '更新中'}</span>
+                    <span><i class="fas fa-plane" style="color: var(--accent-gold); margin-right: 5px;"></i> 對應航線：<strong>${f.airline}</strong>（${f.arrAirport} · NT$ ${f.pricePerPax.toLocaleString()}/人）</span>
+                    <span class="auto-sync-pill">${syncedDone ? '已同步' : '更新中'}</span>
                 </div>
-                <div class="detect-row" style="font-size: 0.86rem; color: var(--sage-muted);">
-                    <span>保障建議：<strong>${prof.title}</strong>（${prof.badge} · 預估 NT$ ${prof.totalPerPerson}/人）</span>
+                <div class="detect-row" style="font-size: 0.82rem; color: var(--sage-green);">
+                    <span><i class="fas fa-shield-alt" style="color: var(--accent-gold); margin-right: 5px;"></i> 保險匹配：<strong>${insLabel}</strong></span>
                 </div>
             `;
         }
@@ -1121,8 +1121,8 @@
             switchWorkspaceTab('plan');
             const f = tripState.activeFlight;
             appendAiMessage(
-                `已為您整理 <strong>${tripState.destination}（${tripState.daysCount} 天 ${tripState.daysCount - 1} 夜 · ${tripState.travelers} 人）</strong> 專屬行程。<br>・執飛航線：${f.airline}（${f.arrAirport} ${f.arrTime} 抵達）<br>・保障配置：${document.getElementById('insCountryTitle').innerText}`,
-                `已將「${tripState.cuisine || "在地精選料理"}」納入每日餐飲安排，機票與保障費用皆已同步計算。`
+                `已為您整理 <strong>${tripState.destination}（${tripState.daysCount} 天 ${tripState.daysCount - 1} 夜 · ${tripState.travelers} 人）</strong> 專屬行程。<br>・執飛航線：${f.airline}（${f.arrAirport} ${f.arrTime} 抵達）<br>・保險方案：${document.getElementById('insCountryTitle').innerText}`,
+                `已將「${tripState.cuisine || "在地精選料理"}」納入每日餐飲安排，機票與保險費用皆已同步計算。`
             );
         }
 
@@ -1136,9 +1136,10 @@
             document.getElementById('insRecommendDesc').innerText = insProf.desc;
             document.getElementById('insSpecialAlert').innerText = insProf.alert;
             document.getElementById('insEstCostLabel').innerText = `預估保費：約 NT$ ${insProf.totalPerPerson.toLocaleString()} / 人（${daysCount} 天）`;
-            document.getElementById('insCalcBtn').innerText = insProf.btnText;
+            document.getElementById('insCalcBtn').innerHTML = `<i class="fas fa-calculator"></i> ${insProf.btnText}`;
             document.getElementById('btnResetPickedIns').style.display = 'none';
 
+            // 若使用者在「保險.html」有手動選定特定方案，優先覆寫顯示該方案
             try {
                 const insRaw = localStorage.getItem('selectedInsuranceFromPage');
                 if (insRaw) {
@@ -1148,14 +1149,14 @@
                     document.getElementById('insRiskBadge').innerText = pickedIns.badge;
                     document.getElementById('insRecommendDesc').innerText = pickedIns.summary;
                     document.getElementById('insEstCostLabel').innerText = `選定方案保費：約 NT$ ${totalPerPax.toLocaleString()} / 人（${daysCount} 天）`;
-                    document.getElementById('btnResetPickedIns').style.display = 'inline-block';
+                    document.getElementById('btnResetPickedIns').style.display = 'inline-flex';
                 }
             } catch (e) {}
 
             const tpl = getTemplateForDestination(dest);
             tripState.alternatives = JSON.parse(JSON.stringify(tpl.alternatives));
 
-            const budgetLabel = { budget: "輕旅精選", standard: "質感舒適", luxury: "尊榮奢華" }[tripState.budgetLevel];
+            const budgetLabel = { budget: "小資輕旅", standard: "質感舒適", luxury: "尊榮奢華" }[tripState.budgetLevel];
             document.getElementById('planMainTitle').innerText = `${dest} · ${daysCount} 天 ${daysCount - 1} 夜專屬行程`;
             document.getElementById('planSubSummary').innerText = `出發日期：${tripState.date} ｜ ${tripState.travelers} 位成人 · ${tripState.rooms} 間客房 ｜ ${budgetLabel}`;
 
@@ -1210,15 +1211,17 @@
                 const itemsHtml = d.items.map((item, iIdx) => `
                     <div class="timeline-item">
                         <span class="time-slot">${item.time}</span>
-                        <div style="flex: 1; color: var(--forest-ink);">${item.spot}</div>
-                        <button type="button" class="btn-mini" onclick="openSwapModal(${dIdx}, ${iIdx})">調整</button>
+                        <div style="flex: 1; color: var(--dark-forest);">${item.spot}</div>
+                        <div class="spot-actions">
+                            <button type="button" class="btn-mini" onclick="openSwapModal(${dIdx}, ${iIdx})">換景點</button>
+                        </div>
                     </div>
                 `).join('');
 
                 dayEl.innerHTML = `
                     <div class="day-title">
-                        <span>Day ${String(d.day).padStart(2, '0')} ｜ ${d.label}</span>
-                        <span style="font-size: 0.84rem; color: var(--sage-muted); font-weight: normal;">${d.items.length} 個時段</span>
+                        <span>Day ${d.day} ｜ ${d.label}</span>
+                        <span style="font-size: 0.8rem; color: var(--sage-green); font-weight: normal;">${d.items.length} 個時段</span>
                     </div>
                     ${itemsHtml}
                 `;
@@ -1229,7 +1232,7 @@
         function openSwapModal(dayIdx, itemIdx) {
             activeSwapTarget = { dayIdx, itemIdx };
             const currentSpot = tripState.itinerary[dayIdx].items[itemIdx].spot;
-            document.getElementById('swapTargetDesc').innerText = `目前安排（Day ${String(dayIdx + 1).padStart(2, '0')}）：${currentSpot}`;
+            document.getElementById('swapTargetDesc').innerText = `目前安排（Day ${dayIdx + 1}）：${currentSpot}`;
             document.getElementById('swapSpotModal').classList.add('active');
         }
 
@@ -1253,14 +1256,14 @@
             tripState.itinerary[dayIdx].items[itemIdx].spot = picked;
             renderItineraryBoard();
 
-            const btnHtml = `<div style="margin-top: 10px;">
-                <button type="button" class="btn-mini" style="border-color: var(--brass-accent); color: var(--forest-ink);" onclick="applySpotReplacement(${dayIdx}, ${itemIdx}, '${pref}')">
-                    改換其他備選景點
+            const btnHtml = `<div style="margin-top: 8px;">
+                <button type="button" class="btn-mini" style="border-color: var(--accent-gold); color: var(--dark-forest);" onclick="applySpotReplacement(${dayIdx}, ${itemIdx}, '${pref}')">
+                    🔄 換其他「${pref}」備選景點
                 </button>
             </div>`;
 
             appendAiMessage(
-                `已為您將 Day ${String(dayIdx + 1).padStart(2, '0')} 該時段調整為：<strong>${picked}</strong>。${btnHtml}`,
+                `已將 Day ${dayIdx + 1} 該時段調整為：<strong>${picked}</strong>。${btnHtml}`,
                 `動線評估：新景點與前後時段車程維持在 15 分鐘內，銜接流暢。`
             );
         }
@@ -1278,7 +1281,7 @@
                 });
                 renderItineraryBoard();
                 appendAiMessage(
-                    `已將 <strong>${changedCount} 個戶外時段</strong>切換為室內美術館、展館與車站地下連通街區動線。`,
+                    `☔ 已為您啟動雨天備案，將 <strong>${changedCount} 個戶外時段</strong>切換為室內美術館、展館與車站地下連通街區動線。`,
                     `全段路線優先串聯地鐵連通道，雨天亦能從容移動。`
                 );
             } else if (action === 'budget') {
@@ -1309,12 +1312,12 @@
                 const grandTotal = totalFlight + totalHotel + totalDaily + totalIns;
 
                 appendAiMessage(
-                    `<strong>${tripState.destination}（${days} 天 ${nights} 夜 · ${pax} 人 ${rooms} 房）預算明細</strong><br>
+                    `💰 <strong>${tripState.destination}（${days} 天 ${nights} 夜 · ${pax} 人 ${rooms} 房）預算精算</strong><br>
                     ・來回機票（${f.airline}）：NT$ ${totalFlight.toLocaleString()}<br>
                     ・旅宿費用（${nights} 晚 × ${rooms} 房）：NT$ ${totalHotel.toLocaleString()}<br>
                     ・餐飲交通與門票雜支：NT$ ${totalDaily.toLocaleString()}<br>
                     ・${insTitle}：NT$ ${totalIns.toLocaleString()}<br>
-                    <hr style="border:none; border-top:1px solid var(--hairline); margin:10px 0;">
+                    <hr style="border:none; border-top:1px dashed var(--border-color); margin:8px 0;">
                     預估總花費：<strong>NT$ ${grandTotal.toLocaleString()}</strong>（平均每人約 NT$ ${Math.round(grandTotal / pax).toLocaleString()}）`,
                     `機票佔總預算比例約 ${Math.round((totalFlight / grandTotal) * 100)}%，各項費率已與上方配置同步。`
                 );
@@ -1327,16 +1330,16 @@
                 }
                 renderItineraryBoard();
                 appendAiMessage(
-                    `已舒緩每日午後的行程節奏，將緊湊景點調整為精品咖啡與庭園散步留白時段。`,
+                    `🐢 已為您調慢每日午後的行程節奏，將緊湊景點調整為精品咖啡與庭園散步留白時段。`,
                     `每日步行距離減少約 2.5 公里，整體留白比例提升至 35%。`
                 );
             } else if (action === 'audit') {
                 const insProf = detectCountryInsuranceProfile(tripState.destination, tripState.daysCount);
                 const f = tripState.activeFlight || buildMatchedFlightForState(tripState);
                 appendAiMessage(
-                    `<strong>行程動線與保障檢視（${tripState.destination}）</strong><br>
+                    `🔍 <strong>行程動線與保障健檢（${tripState.destination}）</strong><br>
                     1. 航程接駁：已匹配 ${f.airline}（${f.arrAirport} ${f.arrTime} 抵達），首日市區進城時間充裕。<br>
-                    2. 保障適配：目的地屬【${insProf.badge}】，建議搭配「${document.getElementById('insCountryTitle').innerText}」。<br>
+                    2. 保險適配：目的地屬【${insProf.badge}】，目前配置為「${document.getElementById('insCountryTitle').innerText}」。<br>
                     3. 同行備註：${tripState.notes ? `已記錄「${tripState.notes}」。` : "目前無額外特殊飲食或行動限制備註。"}`,
                     `建議於出發前 3 日完成投保並保存電子保單副本。`
                 );
@@ -1363,9 +1366,9 @@
                     const items = tripState.itinerary[dIdx].items;
                     items[items.length - 1].spot = `晚餐：${tripState.destination}「${foodName}」`;
                     renderItineraryBoard();
-                    appendAiMessage(`已為您將 Day ${String(dIdx + 1).padStart(2, '0')} 晚餐調整為「<strong>${foodName}</strong>」。`, `已優先安排鄰近當晚末站步行 5 分鐘內的餐廳。`);
+                    appendAiMessage(`已為您將 Day ${dIdx + 1} 晚餐調整為「<strong>${foodName}</strong>」。`, `已優先安排鄰近當晚末站步行 5 分鐘內的餐廳。`);
                 } else {
-                    appendAiMessage(`已記錄您的需求：「${text}」。您可隨時透過上方功能鍵調整雨天動線、精算預算，或點擊左側各時段的「調整」微調景點。`);
+                    appendAiMessage(`已收到您的需求：「${text}」。您可隨時點擊上方智慧決策晶片調整雨天動線、精算預算，或點擊左側各時段的「換景點」微調行程。`);
                 }
             }, 220);
         }
@@ -1382,8 +1385,8 @@
         function appendAiMessage(htmlContent, reasoningText = "") {
             const box = document.getElementById('chatMessages');
             const div = document.createElement('div');
-            div.className = 'msg-bubble msg-advisor';
-            div.innerHTML = htmlContent + (reasoningText ? `<div class="advisor-note-box">${reasoningText}</div>` : '');
+            div.className = 'msg-bubble msg-ai';
+            div.innerHTML = htmlContent + (reasoningText ? `<div class="ai-reasoning-box">${reasoningText}</div>` : '');
             box.appendChild(div);
             box.scrollTop = box.scrollHeight;
         }
