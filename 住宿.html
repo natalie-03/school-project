@@ -120,7 +120,7 @@
         /* === 主視覺 Hero === */
         .hotel-hero {
             position: relative;
-            padding: 86px 5% 80px;
+            padding: 82px 5% 86px;
             text-align: center;
             color: var(--off-white);
             background-color: var(--forest-deep);
@@ -140,7 +140,7 @@
         .hero-inner {
             position: relative;
             z-index: 2;
-            max-width: 820px;
+            max-width: 840px;
             margin: 0 auto;
         }
 
@@ -155,66 +155,213 @@
         }
 
         h1 {
-            font-size: clamp(2.2rem, 4.2vw, 3.2rem);
+            font-size: clamp(2.1rem, 4.2vw, 3.1rem);
             font-weight: normal;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.2em;
             margin-bottom: 14px;
             color: #ffffff;
         }
 
         .subtitle {
-            font-size: 1.04rem;
+            font-size: 1.02rem;
             color: #e2ebe3;
-            letter-spacing: 0.14em;
-            max-width: 680px;
+            letter-spacing: 0.13em;
+            max-width: 700px;
             margin: 0 auto;
         }
 
         .container {
-            max-width: 1280px;
+            max-width: 1300px;
             margin: 0 auto;
-            padding: 0 32px 80px;
+            padding: 0 32px 86px;
         }
 
-        /* === 城市選擇器 === */
-        .city-selector-bar {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
+        /* === 雙層國家與城市選擇面板 === */
+        .destination-picker-box {
             background: #ffffff;
-            padding: 10px 16px;
-            border-radius: 50px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 14px 36px rgba(26, 48, 33, 0.09);
-            margin: -28px auto 34px;
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 18px;
+            padding: 22px 26px;
+            box-shadow: 0 16px 40px rgba(26, 48, 33, 0.09);
+            margin: -34px auto 26px;
             position: relative;
             z-index: 10;
-            max-width: fit-content;
         }
 
-        .city-btn {
-            padding: 8px 18px;
-            border-radius: 30px;
-            background: transparent;
-            color: var(--dark-forest);
-            border: 1px solid transparent;
-            font-family: var(--font-kai);
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .picker-top-row {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .picker-title {
+            font-size: 1.02rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .picker-mode-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mode-toggle-btn {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            color: var(--dark-forest);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-family: var(--font-kai);
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .city-btn:hover { background: var(--accent-gold-light); }
-        .city-btn.active {
-            background: var(--dark-forest);
-            color: var(--off-white);
-            box-shadow: 0 6px 16px rgba(26, 48, 33, 0.18);
+        .mode-toggle-btn.active {
+            background: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+            font-weight: bold;
         }
-        .city-btn.active i { color: var(--accent-gold); }
+
+        .country-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .country-btn {
+            padding: 7px 16px;
+            border-radius: 24px;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-kai);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .country-btn:hover {
+            background: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+        }
+
+        .country-btn.active {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border-color: var(--dark-forest);
+            box-shadow: 0 5px 14px rgba(26, 48, 33, 0.16);
+        }
+
+        .country-btn.active i { color: var(--accent-gold); }
+
+        .sub-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .city-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .city-btn {
+            padding: 5px 14px;
+            border-radius: 18px;
+            background: transparent;
+            color: var(--sage-green);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-kai);
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .city-btn:hover {
+            background: var(--light-sage);
+            color: var(--dark-forest);
+        }
+
+        .city-btn.active {
+            background: var(--sage-green);
+            color: #ffffff;
+            border-color: var(--sage-green);
+        }
+
+        .filter-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select, .filter-input {
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.86rem;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            outline: none;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            border-color: var(--accent-gold);
+            background: #ffffff;
+        }
+
+        /* === 自訂任意國家飯店折疊區 === */
+        .custom-hotel-drawer {
+            display: none;
+            margin-top: 16px;
+            padding: 18px 20px;
+            background: var(--accent-gold-light);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 12px;
+        }
+        .custom-hotel-drawer.open { display: block; }
+        .custom-hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .custom-hotel-grid input {
+            padding: 9px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.88rem;
+            background: #ffffff;
+            color: var(--dark-forest);
+            width: 100%;
+        }
 
         /* === 行程連動資訊條 === */
         .trip-context-strip {
@@ -222,8 +369,8 @@
             border: 1px solid var(--border-color);
             border-left: 5px solid var(--accent-gold);
             border-radius: 14px;
-            padding: 18px 26px;
-            margin-bottom: 36px;
+            padding: 16px 24px;
+            margin-bottom: 28px;
             box-shadow: var(--shadow-soft);
             display: flex;
             justify-content: space-between;
@@ -233,13 +380,13 @@
         }
 
         .trip-context-strip strong { color: var(--dark-forest); }
-        .trip-context-strip span { font-size: 0.92rem; color: var(--sage-green); }
+        .trip-context-strip span { font-size: 0.9rem; color: var(--sage-green); }
 
         /* === 旅宿卡片網格 === */
         .hotel-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            gap: 26px;
         }
 
         .hotel-card {
@@ -261,12 +408,12 @@
 
         .hotel-card.currently-selected {
             border: 2px solid var(--accent-gold);
-            box-shadow: 0 16px 40px rgba(184, 151, 126, 0.22);
+            box-shadow: 0 16px 40px rgba(184, 151, 126, 0.24);
         }
 
         .hotel-img-wrap {
             position: relative;
-            height: 230px;
+            height: 220px;
             overflow: hidden;
             background: linear-gradient(135deg, var(--dark-forest), var(--sage-green));
         }
@@ -292,6 +439,18 @@
             font-size: 0.78rem;
         }
 
+        .hotel-country-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 14px;
+            background: rgba(249, 251, 249, 0.94);
+            color: var(--dark-forest);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.76rem;
+            font-weight: bold;
+        }
+
         .hotel-stars-badge {
             position: absolute;
             top: 14px;
@@ -305,7 +464,7 @@
         }
 
         .hotel-body {
-            padding: 22px 24px 24px;
+            padding: 20px 22px 22px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -318,16 +477,16 @@
         }
 
         .hotel-name {
-            font-size: 1.24rem;
+            font-size: 1.2rem;
             font-weight: bold;
             color: var(--dark-forest);
             margin-bottom: 8px;
         }
 
         .hotel-desc {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--sage-green);
-            line-height: 1.8;
+            line-height: 1.78;
             margin-bottom: 14px;
             flex: 1;
         }
@@ -343,7 +502,7 @@
             background: var(--off-white);
             border: 1px solid var(--border-color);
             color: var(--dark-forest);
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             padding: 2px 10px;
             border-radius: 12px;
         }
@@ -352,7 +511,7 @@
             background: var(--accent-gold-light);
             border: 1px solid rgba(184, 151, 126, 0.45);
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
@@ -360,7 +519,7 @@
         }
 
         .hotel-price-main {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: bold;
             color: var(--dark-forest);
         }
@@ -399,6 +558,16 @@
             color: #ffffff;
         }
 
+        .empty-state-box {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            background: #ffffff;
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            color: var(--sage-green);
+        }
+
         .footer {
             background-color: var(--dark-forest);
             color: var(--off-white);
@@ -429,6 +598,7 @@
 
         @media (max-width: 1024px) {
             .hotel-grid { grid-template-columns: repeat(2, 1fr); }
+            .custom-hotel-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 760px) {
@@ -440,8 +610,7 @@
             }
             .nav-center.active { max-height: 400px; }
             .nav-links { flex-direction: column; align-items: flex-start; padding: 18px 7%; gap: 14px; }
-            .hotel-grid { grid-template-columns: 1fr; }
-            .city-selector-bar { border-radius: 20px; margin-top: -20px; }
+            .hotel-grid, .custom-hotel-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -470,34 +639,93 @@
 
     <header class="hotel-hero" id="hotelHero">
         <div class="hero-inner">
-            <span class="hero-eyebrow" id="hotelEyebrow">CURATED STAYS · 全球嚴選旅宿</span>
-            <h1 id="hotelPageTitle">東京嚴選下榻旅宿</h1>
-            <p class="subtitle" id="hotelPageSubtitle">從銀座設計精品旅店到俯瞰皇居的五星景觀酒店，選定後自動同步至您的每日行程表</p>
+            <span class="hero-eyebrow" id="hotelEyebrow">GLOBAL CURATED STAYS · 全球嚴選旅宿</span>
+            <h1 id="hotelPageTitle">全球各國嚴選下榻旅宿</h1>
+            <p class="subtitle" id="hotelPageSubtitle">自由點選或複選想前往的國家與城市，從設計旅店、溫泉秘境到五星地標酒店，一鍵排入行程</p>
         </div>
     </header>
 
     <main class="container">
-        <div class="city-selector-bar" id="citySelector">
-            <button class="city-btn active" data-city="東京"><i class="fas fa-torii-gate"></i> 東京</button>
-            <button class="city-btn" data-city="大阪"><i class="fas fa-torii-gate"></i> 大阪</button>
-            <button class="city-btn" data-city="北海道"><i class="fas fa-snowflake"></i> 北海道</button>
-            <button class="city-btn" data-city="首爾"><i class="fas fa-city"></i> 首爾</button>
-            <button class="city-btn" data-city="曼谷"><i class="fas fa-spa"></i> 曼谷</button>
-            <button class="city-btn" data-city="新加坡"><i class="fas fa-building"></i> 新加坡</button>
-            <button class="city-btn" data-city="巴黎"><i class="fas fa-landmark"></i> 巴黎</button>
-            <button class="city-btn" data-city="羅馬"><i class="fas fa-archway"></i> 羅馬</button>
-            <button class="city-btn" data-city="紐約"><i class="fas fa-city"></i> 紐約</button>
-            <button class="city-btn" data-city="台北"><i class="fas fa-flag"></i> 台北</button>
-        </div>
+        <!-- 雙層國家與城市選擇器 -->
+        <section class="destination-picker-box">
+            <div class="picker-top-row">
+                <div class="picker-title">
+                    <i class="fas fa-globe-asia" style="color: var(--accent-gold);"></i>
+                    <span>第一步：選擇想探索的國家（可單選或複選多國比較）</span>
+                </div>
+                <div class="picker-mode-controls">
+                    <button type="button" class="mode-toggle-btn" id="btnMultiCountryMode" onclick="toggleMultiCountryMode()">
+                        <i class="fas fa-check-square"></i> 多國同時勾選：關閉
+                    </button>
+                    <button type="button" class="mode-toggle-btn" onclick="selectAllCountries()">
+                        <i class="fas fa-layer-group"></i> 顯示全部 11 國
+                    </button>
+                    <button type="button" class="mode-toggle-btn" onclick="toggleCustomHotelDrawer()">
+                        <i class="fas fa-plus-circle" style="color: var(--accent-gold);"></i> 自訂其他國家旅宿
+                    </button>
+                </div>
+            </div>
 
+            <!-- 國家按鈕列 -->
+            <div class="country-pills-row" id="countryPillsRow"></div>
+
+            <!-- 城市與等級／關鍵字次篩選列 -->
+            <div class="sub-filter-bar">
+                <div class="city-pills-row" id="cityPillsRow"></div>
+
+                <div class="filter-right-controls">
+                    <select class="filter-select" id="tierFilter" onchange="renderHotelCards()">
+                        <option value="ALL">所有住宿等級</option>
+                        <option value="輕旅精選">輕旅精選</option>
+                        <option value="質感舒適">質感舒適</option>
+                        <option value="設計美學">設計美學 / 溫泉</option>
+                        <option value="尊榮款待">尊榮款待</option>
+                    </select>
+                    <select class="filter-select" id="sortFilter" onchange="renderHotelCards()">
+                        <option value="default">預設推薦排序</option>
+                        <option value="price-asc">房價由低至高</option>
+                        <option value="price-desc">房價由高至低</option>
+                    </select>
+                    <input type="text" class="filter-input" id="keywordFilter" placeholder="搜尋飯店名、區域、溫泉..." oninput="renderHotelCards()">
+                </div>
+            </div>
+
+            <!-- 自訂任意國家飯店抽屜 -->
+            <div class="custom-hotel-drawer" id="customHotelDrawer">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <strong style="font-size: 0.94rem;"><i class="fas fa-edit" style="color: var(--accent-gold); margin-right: 6px;"></i>前往其他國家？直接輸入自訂下榻飯店並同步至行程管家：</strong>
+                    <button type="button" class="mode-toggle-btn" onclick="toggleCustomHotelDrawer()">收合</button>
+                </div>
+                <div class="custom-hotel-grid">
+                    <input type="text" id="customCountryCity" placeholder="國家與城市（例：西班牙巴塞隆納）">
+                    <input type="text" id="customHotelName" placeholder="飯店名稱（例：文華東方酒店）">
+                    <input type="text" id="customRoomType" placeholder="房型（例：市景雙人房）">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="number" id="customNightPrice" placeholder="每晚台幣（例：6500）" min="500" step="100">
+                        <button type="button" class="btn-book-return" style="width: auto; white-space: nowrap; padding: 0 16px;" onclick="saveCustomCountryHotel()">
+                            套用並返回
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行程連動資訊條 -->
         <div class="trip-context-strip" id="tripContextStrip">
             <div>
                 <i class="fas fa-calendar-check" style="color: var(--accent-gold); margin-right: 8px;"></i>
                 <strong id="stripSummaryText">當前行程：日本東京 · 共 4 晚 · 1 間客房</strong>
             </div>
-            <span id="stripCurrentHotelText">尚未指定自選飯店（將依預算等級自動配置）</span>
+            <span id="stripCurrentHotelText">尚未指定自選飯店（點選下方任一旅宿即自動排入行程）</span>
         </div>
 
+        <!-- 篩選結果統計列 -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 8px;">
+            <span id="resultCountLabel" style="font-size: 0.92rem; color: var(--sage-green);"></span>
+            <span style="font-size: 0.84rem; color: var(--accent-gold);"><i class="fas fa-info-circle"></i> 選定跨國旅宿時，系統也會自動幫您把行程目的地同步切換過去</span>
+        </div>
+
+        <!-- 旅宿卡片網格 -->
         <div class="hotel-grid" id="hotelGrid"></div>
     </main>
 
@@ -516,130 +744,154 @@
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
                 <rect width="800" height="500" fill="#1A3021"/>
                 <rect x="24" y="24" width="752" height="452" fill="none" stroke="#B8977E" stroke-width="2"/>
-                <text x="400" y="245" fill="#F4EFE9" font-size="30" font-family="serif" text-anchor="middle" letter-spacing="4">${titleText}</text>
+                <text x="400" y="245" fill="#F4EFE9" font-size="28" font-family="serif" text-anchor="middle" letter-spacing="4">${titleText}</text>
                 <text x="400" y="290" fill="#B8977E" font-size="16" font-family="serif" text-anchor="middle" letter-spacing="4">CURATED HOTEL COLLECTION</text>
             </svg>`;
             imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
 
-        const curatedHotelsByCity = {
-            "東京": {
-                fullDest: "日本東京",
-                heroImg: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "從銀座設計精品旅店到俯瞰皇居的五星景觀酒店，步行即達核心地鐵線",
-                hotels: [
-                    { name: "銀座格拉斯麗設計旅店", district: "銀座 · 步行 3 分鐘至地鐵站", tier: "輕旅精選", stars: "4.6 ★", roomType: "標準雙人設計房", pricePerNight: 4600, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "位於銀座核心靜巷，簡約和風木質客房配備獨立乾濕分離衛浴，步行可達築地與有樂町。", amenities: ["含和洋自助早餐", "免費高速 Wi-Fi", "24H 禮賓櫃台"] },
-                    { name: "東京丸之內大都會精品酒店", district: "東京車站丸之內 · 交通樞紐", tier: "質感舒適", stars: "4.8 ★", roomType: "高樓層都會景觀雙床房", pricePerNight: 7400, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "直通東京車站與成田特快月台，大片落地窗俯瞰丸之內紅磚車站與都市天際線。", amenities: ["行政酒廊禮遇", "高空景觀健身房", "機場巴士直達"] },
-                    { name: "東京安縵皇居景觀酒店", district: "大手町 · 俯瞰皇居御苑森林", tier: "尊榮款待", stars: "5.0 ★", roomType: "皇居森林景觀尊榮套房", pricePerNight: 16800, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "融合傳統和紙障子、檜木風呂與當代極簡建築美學，遠眺富士山與皇居綠意。", amenities: ["私人檜木湯池", "高空溫水泳池", "專屬私人管家"] }
-                ]
-            },
-            "大阪": {
-                fullDest: "日本大阪",
-                heroImg: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "緊鄰心齋橋御堂筋線與梅田商圈，輕鬆往返京都、奈良與關西機場",
-                hotels: [
-                    { name: "心齋橋十字設計精品酒店", district: "心齋橋 · 步行 2 分鐘至道頓堀", tier: "輕旅精選", stars: "4.6 ★", roomType: "時尚雙人舒適房", pricePerNight: 4200, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "坐落於御堂筋林蔭大道旁，逛街購物後隨時可回房休憩，附設寬敞泡澡浴缸。", amenities: ["御堂筋景觀", "免費行李寄放", "近機場南海電鐵"] },
-                    { name: "大阪梅田洲際景觀酒店", district: "梅田 Grand Front · 交通核心", tier: "質感舒適", stars: "4.8 ★", roomType: "豪華都市景觀房", pricePerNight: 7800, img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80", desc: "位於梅田核心複合商場高樓層，提供寬敞現代客房與日式大浴場三溫暖設施。", amenities: ["日式大浴場", "高空酒吧", "直通 JR 大阪站"] },
-                    { name: "大阪康萊德高空雲端酒店", district: "中之島 · 200 公尺高空全景", tier: "尊榮款待", stars: "4.9 ★", roomType: "行政全景角隅套房", pricePerNight: 14500, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "位於中之島水岸高塔頂端，360 度環景落地窗將大阪灣與堂島川盡收眼底。", amenities: ["高空室內泳池", "行政酒廊下午茶", "專屬禮賓服務"] }
-                ]
-            },
-            "北海道": {
-                fullDest: "日本北海道",
-                heroImg: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "札幌大通公園景觀旅宿與定山溪秘境溫泉旅館，盡享北國雪韻與旬味懷石",
-                hotels: [
-                    { name: "札幌大通公園精品設計旅店", district: "札幌大通 · 俯瞰電視塔綠意", tier: "輕旅精選", stars: "4.6 ★", roomType: "公園景觀雙人房", pricePerNight: 4400, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "正對大通公園四季花圃與雪祭會場，步行可達狸小路商店街與二條海鮮市場。", amenities: ["北海道牛奶早餐", "地下街直通出口", "頂樓觀景露台"] },
-                    { name: "JR Tower 日航札幌高空酒店", district: "JR 札幌站直結 · 交通首選", tier: "質感舒適", stars: "4.8 ★", roomType: "高樓層雪景雙床房", pricePerNight: 7200, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "與 JR 札幌站無縫連通，雨雪天氣無需撐傘即可搭車前往小樽、富良野與新千歲機場。", amenities: ["22 樓天然溫泉 Spa", "高空法式景觀早餐", "車站直結"] },
-                    { name: "定山溪翠山亭私人露天風呂旅館", district: "札幌定山溪溫泉鄉", tier: "尊榮款待", stars: "4.9 ★", roomType: "檜木露天溫泉和洋套房", pricePerNight: 15600, img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80", desc: "隱身於溪谷森林中的頂級溫泉旅宿，房內即享源泉掛流檜木露天風呂與一泊二食懷石。", amenities: ["一泊二食道產懷石", "房內私人露天溫泉", "免費札幌站接駁"] }
-                ]
-            },
-            "首爾": {
-                fullDest: "韓國首爾",
-                heroImg: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "明洞購物核心、益善洞韓屋美學與江南漢江全景五星酒店",
-                hotels: [
-                    { name: "明洞 L7 設計精品酒店", district: "明洞站 9 號出口 · 步行 1 分鐘", tier: "輕旅精選", stars: "4.6 ★", roomType: "南山塔景觀雙人房", pricePerNight: 4100, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "位於明洞商圈正中心，頂樓設有俯瞰首爾塔的足湯露台酒吧，機場巴士直達門口。", amenities: ["頂樓足湯酒吧", "機場巴士站牌旁", "免費高速 Wi-Fi"] },
-                    { name: "首爾四季北村景觀酒店", district: "光化門 · 鄰近景福宮與三清洞", tier: "質感舒適", stars: "4.9 ★", roomType: "景福宮城市景觀房", pricePerNight: 8900, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "步行即可漫步景福宮與北村韓屋村，融合韓式傳統紋樣與現代奢華設計。", amenities: ["韓式汗蒸幕水療", "米其林粵菜餐廳", "室內溫水泳池"] },
-                    { name: "首爾 Signiel 樂天世界塔雲端酒店", district: "蠶室 · 韓國最高地標建築", tier: "尊榮款待", stars: "5.0 ★", roomType: "漢江雲端豪華套房", pricePerNight: 15200, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "位於 76 至 101 樓雲端之上，全天候供應免費香檳貴賓廊禮遇，飽覽漢江日夜璀璨景致。", amenities: ["免費香檳貴賓廳", "高空無邊際泳池", "專屬禮賓團隊"] }
-                ]
-            },
-            "曼谷": {
-                fullDest: "泰國曼谷",
-                heroImg: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "暹羅 BTS 空鐵精品旅店與昭披耶河畔度假宮殿，體驗泰式頂級款待",
-                hotels: [
-                    { name: "暹羅廣場美居設計酒店", district: "BTS 國立體育館站 · 步行 1 分鐘", tier: "輕旅精選", stars: "4.6 ★", roomType: "高樓層都會雙人房", pricePerNight: 3400, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "緊鄰暹羅百麗宮與四面佛商圈，頂樓設有高空無邊際泳池，交通與購物極為便利。", amenities: ["高空無邊際泳池", "BTS 空鐵站出口", "泰式豐盛早餐"] },
-                    { name: "曼谷金普頓玫蘭花園酒店", district: "朗雙路綠蔭大道 · 精品美學", tier: "質感舒適", stars: "4.9 ★", roomType: "綠意花園陽台套房", pricePerNight: 7600, img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80", desc: "藏身於市中心熱帶花園秘境，每日傍晚舉辦住客專屬微醺酒會，空間充滿當代泰式藝術感。", amenities: ["每日傍晚微醺酒會", "熱帶花園泳池", "頂級芳療 Spa"] },
-                    { name: "曼谷文華東方河畔傳奇酒店", district: "昭披耶河畔 · 百年皇室風華", tier: "尊榮款待", stars: "5.0 ★", roomType: "昭披耶河景陽台套房", pricePerNight: 16500, img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80", desc: "擁有逾 145 年歷史的亞洲傳奇河畔酒店，提供私人柚木接駁船往返 ICONSIAM 與 BTS 站。", amenities: ["私人柚木渡船接駁", "作家酒廊下午茶", "24H 專屬樓層管家"] }
-                ]
-            },
-            "新加坡": {
-                fullDest: "新加坡",
-                heroImg: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "牛車水文化店屋、烏節路綠意飯店與濱海灣地標天際線酒店",
-                hotels: [
-                    { name: "牛車水客納街精品店屋酒店", district: "牛車水 · 步行可達麥士威熟食中心", tier: "輕旅精選", stars: "4.6 ★", roomType: "南洋典雅雙人房", pricePerNight: 4800, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "由歷史保護店屋優雅改建，保留南洋百葉窗與雕花立面，步行數分鐘即達兩條地鐵線。", amenities: ["歷史建築美學", "近牛車水地鐵站", "免費迷你吧飲品"] },
-                    { name: "皮克林賓樂雅花園酒店", district: "芳林公園旁 · 空中垂直森林", tier: "質感舒適", stars: "4.8 ★", roomType: "垂直花園景觀房", pricePerNight: 8600, img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80", desc: "以層疊空中花園與鳥籠形涼亭聞名的地標綠建築，無邊際泳池俯瞰獅城天際線。", amenities: ["空中花園無邊際泳池", "克拉碼頭步行圈", "生態綠建築體驗"] },
-                    { name: "新加坡萊佛士殖民風全套房酒店", district: "市政區 · 1887 年國寶級古蹟", tier: "尊榮款待", stars: "5.0 ★", roomType: "棕櫚庭院殖民套房", pricePerNight: 21000, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "新加坡司令雞尾酒發源地，全館皆為挑高四米殖民風套房並配備傳奇萊佛士管家。", amenities: ["24H 萊佛士管家", "長廊酒吧迎賓飲", "私人熱帶庭院"] }
-                ]
-            },
-            "巴黎": {
-                fullDest: "法國巴黎",
-                heroImg: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "瑪黑區奧斯曼石砌精品旅館與塞納河右岸皇宮級酒店",
-                hotels: [
-                    { name: "瑪黑區孚日廣場精品旅館", district: "巴黎第四區 · 百年拱廊旁", tier: "輕旅精選", stars: "4.6 ★", roomType: "法式經典雙人房", pricePerNight: 6800, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "隱身於巴黎最古老皇家廣場旁，石砌拱頂與法式人字拼木地板散發濃厚左岸文藝氣息。", amenities: ["現烤可頌早餐", "瑪黑區藝廊步行圈", "地鐵 1 號線直達"] },
-                    { name: "聖日耳曼德佩左岸設計酒店", district: "巴黎第六區 · 花神咖啡館旁", tier: "質感舒適", stars: "4.8 ★", roomType: "左岸陽台景觀房", pricePerNight: 11200, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "推開法式落地窗即可俯瞰聖日耳曼屋頂天際線，步行可達盧森堡公園與塞納河書攤。", amenities: ["法式鍛鐵小陽台", "私人酒窖品酒", "禮賓代訂餐廳"] },
-                    { name: "巴黎雅典娜廣場皇宮酒店", district: "蒙田大道 · 艾菲爾鐵塔全景", tier: "尊榮款待", stars: "5.0 ★", roomType: "艾菲爾鐵塔景觀套房", pricePerNight: 26500, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "標誌性紅天竺葵陽台正對艾菲爾鐵塔，坐落於高級訂製服雲集的蒙田大道核心。", amenities: ["鐵塔正景陽台", "Dior 頂級水療中心", "米其林星級早餐"] }
-                ]
-            },
-            "羅馬": {
-                fullDest: "義大利羅馬",
-                heroImg: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "西班牙階梯與萬神殿旁的文藝復興宅邸，推窗即是永恆之城古蹟",
-                hotels: [
-                    { name: "萬神殿歷史廣場精品旅店", district: "羅馬歷史中心 · 步行至許願池", tier: "輕旅精選", stars: "4.6 ★", roomType: "義式典雅雙人房", pricePerNight: 6200, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "步行 3 分鐘即達萬神殿與納沃納廣場，頂樓露台可一邊享用濃縮咖啡一邊眺望羅馬圓頂群。", amenities: ["屋頂古蹟露台", "義式手作早餐", "步行可達各大古蹟"] },
-                    { name: "西班牙階梯藝術家宅邸酒店", district: "孔多蒂精品大道旁", tier: "質感舒適", stars: "4.8 ★", roomType: "古典壁畫豪華房", pricePerNight: 10500, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "由十八世紀貴族宅邸改建，大理石衛浴與訂製絲絨軟裝展現義式優雅工藝。", amenities: ["貴族宅邸歷史建築", "晚間開胃酒時光", "私人機場接送預約"] },
-                    { name: "羅馬俄羅斯宮殿花園酒店", district: "人民廣場與博爾蓋塞公園之間", tier: "尊榮款待", stars: "5.0 ★", roomType: "秘密階梯花園套房", pricePerNight: 22800, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "擁有羅馬市中心罕見的梯田式私人柑橘花園，鬧中取靜宛如身處托斯卡納莊園。", amenities: ["私人柑橘梯田花園", "Stravinskij 庭園酒吧", "專屬禮賓管家"] }
-                ]
-            },
-            "紐約": {
-                fullDest: "美國紐約",
-                heroImg: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "蘇活區鑄鐵建築設計旅店與中央公園南側五星傳奇酒店",
-                hotels: [
-                    { name: "蘇活區克羅斯比街設計酒店", district: "曼哈頓 SoHo · 紅磚石板街", tier: "輕旅精選", stars: "4.7 ★", roomType: "挑高工業風雙人房", pricePerNight: 7900, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "坐落於寧靜的鵝卵石街道，挑高工業風大窗引入充沛陽光，周邊藝廊與咖啡館林立。", amenities: ["私人庭院花園", "週末英式下午茶", "地鐵多線交匯"] },
-                    { name: "布萊恩公園第五大道景觀酒店", district: "曼哈頓中城 · 紐約公共圖書館對面", tier: "質感舒適", stars: "4.8 ★", roomType: "公園景觀豪華客房", pricePerNight: 11800, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "黑色陶瓦與金色飾條經典建築，步行可達百老匯劇院區、中央車站與第五大道。", amenities: ["俯瞰布萊恩公園", "24H 私人健身房", "步行至時代廣場"] },
-                    { name: "紐約瑞吉第五大道傳奇酒店", district: "第五大道與 55 街 · 曼哈頓心臟", tier: "尊榮款待", stars: "5.0 ★", roomType: "第五大道管家套房", pricePerNight: 24500, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "自 1904 年開幕至今的紐約上流社會象徵，血腥瑪麗雞尾酒誕生地，配備專屬英式管家。", amenities: ["24H 瑞吉專屬管家", "免費賓利市區短程接送", "King Cole 經典酒吧"] }
-                ]
-            },
-            "台北": {
-                fullDest: "台灣台北",
-                heroImg: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
-                subtitle: "大安森林公園靜巷設計旅店與信義區 101 景觀五星酒店",
-                hotels: [
-                    { name: "東門永康街人文設計旅店", district: "捷運東門站 · 步行 3 分鐘", tier: "輕旅精選", stars: "4.7 ★", roomType: "靜巷和風雙人房", pricePerNight: 3600, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", desc: "隱身於永康商圈綠蔭巷弄，供應現沖阿里山高山茶與台灣在地小農手作早餐。", amenities: ["阿里山茶席迎賓", "永康美食步行圈", "近大安森林公園"] },
-                    { name: "大安伊普索凱悅尚選酒店", district: "忠孝復興 · 東區時尚核心", tier: "質感舒適", stars: "4.8 ★", roomType: "景觀陽台大床房", pricePerNight: 5800, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", desc: "融合黑膠音樂沙龍與台灣當代設計美學，每日傍晚提供住客專屬微醺調酒時光。", amenities: ["每日微醺歡樂時光", "黑膠唱片音響", "雙捷運交匯樞紐"] },
-                    { name: "台北文華東方歐風宮廷酒店", district: "敦化北路林蔭大道", tier: "尊榮款待", stars: "5.0 ★", roomType: "豪華行政套房", pricePerNight: 12800, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80", desc: "全台最寬敞的基礎客房空間，歐式古典拱廊與中庭噴泉營造宛如置身歐洲莊園的靜謐氛圍。", amenities: ["戶外恆溫泳池", "青隅經典下午茶", "東方酒廊全天候禮遇"] }
-                ]
-            }
+        const IMG_BOUTIQUE = "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80";
+        const IMG_COMFORT  = "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80";
+        const IMG_RESORT   = "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80";
+        const IMG_LUXURY   = "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80";
+        const IMG_CLASSIC  = "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80";
+
+        // 11 國 × 22 城市 × 多元價位旅宿資料庫
+        const globalHotelCatalog = [
+            // ================= 日本 =================
+            { country: "日本", flag: "🇯🇵", city: "東京", fullDest: "日本東京", name: "銀座格拉斯麗設計旅店", district: "銀座 · 步行 3 分鐘至地鐵站", tier: "輕旅精選", stars: "4.6 ★", roomType: "標準雙人設計房", pricePerNight: 4600, img: IMG_BOUTIQUE, desc: "位於銀座核心靜巷，簡約和風木質客房配備獨立乾濕分離衛浴，步行可達築地與有樂町。", amenities: ["含和洋自助早餐", "免費高速 Wi-Fi", "24H 禮賓櫃台"] },
+            { country: "日本", flag: "🇯🇵", city: "東京", fullDest: "日本東京", name: "東京丸之內大都會精品酒店", district: "東京車站丸之內 · 交通樞紐", tier: "質感舒適", stars: "4.8 ★", roomType: "高樓層都會景觀雙床房", pricePerNight: 7400, img: IMG_COMFORT, desc: "直通東京車站與成田特快月台，大片落地窗俯瞰丸之內紅磚車站與都市天際線。", amenities: ["行政酒廊禮遇", "高空景觀健身房", "機場巴士直達"] },
+            { country: "日本", flag: "🇯🇵", city: "東京", fullDest: "日本東京", name: "虎之門艾迪遜空中花園酒店", district: "神谷町 · 遠眺東京鐵塔", tier: "設計美學", stars: "4.9 ★", roomType: "東京鐵塔景觀設計房", pricePerNight: 12900, img: IMG_CLASSIC, desc: "隈研吾操刀設計的空中綠洲，大廳植滿熱帶綠植，露台酒吧可近距離仰望東京鐵塔。", amenities: ["東京鐵塔景觀", "隈研吾空間美學", "室內恆溫泳池"] },
+            { country: "日本", flag: "🇯🇵", city: "東京", fullDest: "日本東京", name: "東京安縵皇居景觀酒店", district: "大手町 · 俯瞰皇居御苑森林", tier: "尊榮款待", stars: "5.0 ★", roomType: "皇居森林景觀尊榮套房", pricePerNight: 16800, img: IMG_LUXURY, desc: "融合傳統和紙障子、檜木風呂與當代極簡建築美學，遠眺富士山與皇居綠意。", amenities: ["私人檜木湯池", "高空溫水泳池", "專屬私人管家"] },
+
+            { country: "日本", flag: "🇯🇵", city: "大阪", fullDest: "日本大阪", name: "心齋橋十字設計精品酒店", district: "心齋橋 · 步行 2 分鐘至道頓堀", tier: "輕旅精選", stars: "4.6 ★", roomType: "時尚雙人舒適房", pricePerNight: 4200, img: IMG_BOUTIQUE, desc: "坐落於御堂筋林蔭大道旁，逛街購物後隨時可回房休憩，附設寬敞泡澡浴缸。", amenities: ["御堂筋景觀", "免費行李寄放", "近機場南海電鐵"] },
+            { country: "日本", flag: "🇯🇵", city: "大阪", fullDest: "日本大阪", name: "大阪梅田洲際景觀酒店", district: "梅田 Grand Front · 交通核心", tier: "質感舒適", stars: "4.8 ★", roomType: "豪華都市景觀房", pricePerNight: 7800, img: IMG_CLASSIC, desc: "位於梅田核心複合商場高樓層，提供寬敞現代客房與日式大浴場三溫暖設施。", amenities: ["日式大浴場", "高空酒吧", "直通 JR 大阪站"] },
+            { country: "日本", flag: "🇯🇵", city: "大阪", fullDest: "日本大阪", name: "大阪康萊德高空雲端酒店", district: "中之島 · 200 公尺高空全景", tier: "尊榮款待", stars: "4.9 ★", roomType: "行政全景角隅套房", pricePerNight: 14500, img: IMG_LUXURY, desc: "位於中之島水岸高塔頂端，360 度環景落地窗將大阪灣與堂島川盡收眼底。", amenities: ["高空室內泳池", "行政酒廊下午茶", "專屬禮賓服務"] },
+
+            { country: "日本", flag: "🇯🇵", city: "京都", fullDest: "日本京都", name: "四條河原町町家精品旅店", district: "京都中京區 · 步行至錦市場", tier: "輕旅精選", stars: "4.7 ★", roomType: "和風榻榻米雙人房", pricePerNight: 4500, img: IMG_BOUTIQUE, desc: "結合京町家格柵與現代舒眠寢具，步行即可探索先斗町、鴨川納涼床與祇園花見小路。", amenities: ["宇治抹茶迎賓", "免費自行車租借", "近阪急河原町站"] },
+            { country: "日本", flag: "🇯🇵", city: "京都", fullDest: "日本京都", name: "嵐山渡月橋私人溫泉旅館", district: "京都嵐山 · 桂川溪谷秘境", tier: "設計美學", stars: "4.9 ★", roomType: "竹林露天風呂和洋套房", pricePerNight: 13800, img: IMG_RESORT, desc: "隱身於嵐山翠竹與楓林之間，提供私人貸切露天溫泉與京懷石季節料理。", amenities: ["私人露天溫泉", "京懷石一泊二食", "人力車接駁預約"] },
+
+            { country: "日本", flag: "🇯🇵", city: "北海道", fullDest: "日本北海道", name: "札幌大通公園精品設計旅店", district: "札幌大通 · 俯瞰電視塔綠意", tier: "輕旅精選", stars: "4.6 ★", roomType: "公園景觀雙人房", pricePerNight: 4400, img: IMG_BOUTIQUE, desc: "正對大通公園四季花圃與雪祭會場，步行可達狸小路商店街與二條海鮮市場。", amenities: ["北海道牛奶早餐", "地下街直通出口", "頂樓觀景露台"] },
+            { country: "日本", flag: "🇯🇵", city: "北海道", fullDest: "日本北海道", name: "JR Tower 日航札幌高空酒店", district: "JR 札幌站直結 · 交通首選", tier: "質感舒適", stars: "4.8 ★", roomType: "高樓層雪景雙床房", pricePerNight: 7200, img: IMG_COMFORT, desc: "與 JR 札幌站無縫連通，雨雪天氣無需撐傘即可搭車前往小樽、富良野與新千歲機場。", amenities: ["22 樓天然溫泉 Spa", "高空法式景觀早餐", "車站直結"] },
+            { country: "日本", flag: "🇯🇵", city: "北海道", fullDest: "日本北海道", name: "定山溪翠山亭私人露天風呂旅館", district: "札幌定山溪溫泉鄉", tier: "設計美學", stars: "4.9 ★", roomType: "檜木露天溫泉和洋套房", pricePerNight: 15600, img: IMG_RESORT, desc: "隱身於溪谷森林中的頂級溫泉旅宿，房內即享源泉掛流檜木露天風呂與一泊二食懷石。", amenities: ["一泊二食道產懷石", "房內私人露天溫泉", "免費札幌站接駁"] },
+
+            { country: "日本", flag: "🇯🇵", city: "沖繩", fullDest: "日本沖繩", name: "那霸國際通設計精品酒店", district: "牧志站步行 2 分鐘", tier: "輕旅精選", stars: "4.6 ★", roomType: "琉球現代雙人房", pricePerNight: 3600, img: IMG_BOUTIQUE, desc: "緊鄰單軌電車站與國際通商圈，提供現做沖繩黑糖法式吐司與苦瓜雜炒早餐。", amenities: ["沖繩特色早餐", "單軌車站旁", "免費泡盛迎賓飲"] },
+            { country: "日本", flag: "🇯🇵", city: "沖繩", fullDest: "日本沖繩", name: "恩納村海景無邊際度假酒店", district: "沖繩恩納海岸 · 私人白沙灘", tier: "設計美學", stars: "4.9 ★", roomType: "全海景陽台度假套房", pricePerNight: 9800, img: IMG_RESORT, desc: "面向萬座毛湛藍珊瑚礁海域，所有客房皆附寬敞觀海陽台與私人沙灘浮潛設施。", amenities: ["私人白沙灘", "無邊際海景泳池", "夕陽海景酒吧"] },
+
+            // ================= 韓國 =================
+            { country: "韓國", flag: "🇰🇷", city: "首爾", fullDest: "韓國首爾", name: "明洞 L7 設計精品酒店", district: "明洞站 9 號出口 · 步行 1 分鐘", tier: "輕旅精選", stars: "4.6 ★", roomType: "南山塔景觀雙人房", pricePerNight: 4100, img: IMG_BOUTIQUE, desc: "位於明洞商圈正中心，頂樓設有俯瞰首爾塔的足湯露台酒吧，機場巴士直達門口。", amenities: ["頂樓足湯酒吧", "機場巴士站牌旁", "免費高速 Wi-Fi"] },
+            { country: "韓國", flag: "🇰🇷", city: "首爾", fullDest: "韓國首爾", name: "首爾四季北村景觀酒店", district: "光化門 · 鄰近景福宮與三清洞", tier: "質感舒適", stars: "4.9 ★", roomType: "景福宮城市景觀房", pricePerNight: 8900, img: IMG_COMFORT, desc: "步行即可漫步景福宮與北村韓屋村，融合韓式傳統紋樣與現代奢華設計。", amenities: ["韓式汗蒸幕水療", "米其林粵菜餐廳", "室內溫水泳池"] },
+            { country: "韓國", flag: "🇰🇷", city: "首爾", fullDest: "韓國首爾", name: "首爾 Signiel 樂天世界塔雲端酒店", district: "蠶室 · 韓國最高地標建築", tier: "尊榮款待", stars: "5.0 ★", roomType: "漢江雲端豪華套房", pricePerNight: 15200, img: IMG_LUXURY, desc: "位於 76 至 101 樓雲端之上，全天候供應免費香檳貴賓廊禮遇，飽覽漢江日夜璀璨景致。", amenities: ["免費香檳貴賓廳", "高空無邊際泳池", "專屬禮賓團隊"] },
+
+            { country: "韓國", flag: "🇰🇷", city: "釜山", fullDest: "韓國釜山", name: "海雲台 LCT 海岸景觀酒店", district: "海雲台沙灘第一排 · 鄰近膠囊列車", tier: "質感舒適", stars: "4.8 ★", roomType: "廣安大橋海景雙人房", pricePerNight: 5900, img: IMG_RESORT, desc: "正面眺望海雲台白沙灘與海岸線，步行 5 分鐘即達尾浦藍線公園天空膠囊列車起點。", amenities: ["海景落地窗", "近天空膠囊列車", "高空海景桑拿"] },
+            { country: "韓國", flag: "🇰🇷", city: "釜山", fullDest: "韓國釜山", name: "釜山柏悅海雲台帆船港酒店", district: "水營灣遊艇碼頭旁", tier: "尊榮款待", stars: "4.9 ★", roomType: "廣安大橋全景套房", pricePerNight: 10800, img: IMG_LUXURY, desc: "玻璃帷幕帆船造型地標建築，30 樓高空無邊際泳池正對廣安大橋璀璨夜景。", amenities: ["廣安大橋正景", "高空玻璃泳池", "頂級水療中心"] },
+
+            // ================= 泰國 =================
+            { country: "泰國", flag: "🇹🇭", city: "曼谷", fullDest: "泰國曼谷", name: "暹羅廣場美居設計酒店", district: "BTS 國立體育館站 · 步行 1 分鐘", tier: "輕旅精選", stars: "4.6 ★", roomType: "高樓層都會雙人房", pricePerNight: 3400, img: IMG_BOUTIQUE, desc: "緊鄰暹羅百麗宮與四面佛商圈，頂樓設有高空無邊際泳池，交通與購物極為便利。", amenities: ["高空無邊際泳池", "BTS 空鐵站出口", "泰式豐盛早餐"] },
+            { country: "泰國", flag: "🇹🇭", city: "曼谷", fullDest: "泰國曼谷", name: "曼谷金普頓玫蘭花園酒店", district: "朗雙路綠蔭大道 · 精品美學", tier: "設計美學", stars: "4.9 ★", roomType: "綠意花園陽台套房", pricePerNight: 7600, img: IMG_CLASSIC, desc: "藏身於市中心熱帶花園秘境，每日傍晚舉辦住客專屬微醺酒會，空間充滿當代泰式藝術感。", amenities: ["每日傍晚微醺酒會", "熱帶花園泳池", "頂級芳療 Spa"] },
+            { country: "泰國", flag: "🇹🇭", city: "曼谷", fullDest: "泰國曼谷", name: "曼谷文華東方河畔傳奇酒店", district: "昭披耶河畔 · 百年皇室風華", tier: "尊榮款待", stars: "5.0 ★", roomType: "昭披耶河景陽台套房", pricePerNight: 16500, img: IMG_RESORT, desc: "擁有逾 145 年歷史的亞洲傳奇河畔酒店，提供私人柚木接駁船往返 ICONSIAM 與 BTS 站。", amenities: ["私人柚木渡船接駁", "作家酒廊下午茶", "24H 專屬樓層管家"] },
+
+            { country: "泰國", flag: "🇹🇭", city: "清邁", fullDest: "泰國清邁", name: "清邁古城塔佩門精品庭院旅店", district: "清邁古城區 · 步行至週日夜市", tier: "輕旅精選", stars: "4.7 ★", roomType: "蘭納柚木泳池景觀房", pricePerNight: 3200, img: IMG_BOUTIQUE, desc: "融合泰北蘭納古建築與熱帶荷花池庭院，晨起可聽見古寺鐘聲並享用現煮泰北咖哩麵。", amenities: ["蘭納柚木建築", "庭院靜謐泳池", "古城區步行圈"] },
+            { country: "泰國", flag: "🇹🇭", city: "清邁", fullDest: "泰國清邁", name: "清邁湄林四季稻田別墅度假村", district: "湄林山谷 · 梯田水牛生態莊園", tier: "尊榮款待", stars: "5.0 ★", roomType: "翠綠梯田景觀涼亭別墅", pricePerNight: 18500, img: IMG_RESORT, desc: "坐落於素貼山腳下的翠綠梯田之間，泰式高腳木屋別墅配備私人觀景發呆亭與芳療中心。", amenities: ["私人梯田景觀涼亭", "泰式廚藝學院", "免費接駁至古城"] },
+
+            // ================= 新加坡 =================
+            { country: "新加坡", flag: "🇸🇬", city: "新加坡", fullDest: "新加坡", name: "牛車水客納街精品店屋酒店", district: "牛車水 · 步行可達麥士威熟食中心", tier: "輕旅精選", stars: "4.6 ★", roomType: "南洋典雅雙人房", pricePerNight: 4800, img: IMG_BOUTIQUE, desc: "由歷史保護店屋優雅改建，保留南洋百葉窗與雕花立面，步行數分鐘即達兩條地鐵線。", amenities: ["歷史建築美學", "近牛車水地鐵站", "免費迷你吧飲品"] },
+            { country: "新加坡", flag: "🇸🇬", city: "新加坡", fullDest: "新加坡", name: "皮克林賓樂雅花園酒店", district: "芳林公園旁 · 空中垂直森林", tier: "設計美學", stars: "4.8 ★", roomType: "垂直花園景觀房", pricePerNight: 8600, img: IMG_CLASSIC, desc: "以層疊空中花園與鳥籠形涼亭聞名的地標綠建築，無邊際泳池俯瞰獅城天際線。", amenities: ["空中花園無邊際泳池", "克拉碼頭步行圈", "生態綠建築體驗"] },
+            { country: "新加坡", flag: "🇸🇬", city: "新加坡", fullDest: "新加坡", name: "新加坡萊佛士殖民風全套房酒店", district: "市政區 · 1887 年國寶級古蹟", tier: "尊榮款待", stars: "5.0 ★", roomType: "棕櫚庭院殖民套房", pricePerNight: 21000, img: IMG_LUXURY, desc: "新加坡司令雞尾酒發源地，全館皆為挑高四米殖民風套房並配備傳奇萊佛士管家。", amenities: ["24H 萊佛士管家", "長廊酒吧迎賓飲", "私人熱帶庭院"] },
+
+            // ================= 越南 =================
+            { country: "越南", flag: "🇻🇳", city: "峴港", fullDest: "越南峴港", name: "美溪沙灘海景精品設計酒店", district: "峴港美溪沙灘 · 步行 1 分鐘看海", tier: "輕旅精選", stars: "4.7 ★", roomType: "海景陽台雙人房", pricePerNight: 2900, img: IMG_RESORT, desc: "正對世界六大最美沙灘之一的美溪海岸，頂樓無邊際泳池可欣賞日出與山茶半島觀音像。", amenities: ["美溪沙灘第一排", "頂樓海景泳池", "越式滴漏咖啡早餐"] },
+            { country: "越南", flag: "🇻🇳", city: "峴港", fullDest: "越南峴港", name: "山茶半島洲際陽光半島度假村", district: "山茶半島自然保護區 · 私人海灣", tier: "尊榮款待", stars: "5.0 ★", roomType: "山海纜車景觀尊榮套房", pricePerNight: 14800, img: IMG_LUXURY, desc: "由建築大師 Bill Bensley 設計，依山勢分為天、空、地、海四層並搭乘造型纜車穿梭。", amenities: ["私人半月形海灣", "招牌斗笠懸空餐桌", "野生白臀葉猴生態"] },
+
+            { country: "越南", flag: "🇻🇳", city: "富國島", fullDest: "越南富國島", name: "富國島日落小鎮地中海精品酒店", district: "日落小鎮 · 親吻橋畔", tier: "質感舒適", stars: "4.8 ★", roomType: "海洋煙火景觀陽台房", pricePerNight: 4200, img: IMG_CLASSIC, desc: "色彩繽紛的義式南歐海岸建築群，夜晚在陽台即可觀賞《海洋之吻》大型水舞煙火秀。", amenities: ["陽台直賞煙火秀", "近跨海纜車站", "免費接駁車服務"] },
+
+            // ================= 法國 =================
+            { country: "法國", flag: "🇫🇷", city: "巴黎", fullDest: "法國巴黎", name: "瑪黑區孚日廣場精品旅館", district: "巴黎第四區 · 百年拱廊旁", tier: "輕旅精選", stars: "4.6 ★", roomType: "法式經典雙人房", pricePerNight: 6800, img: IMG_BOUTIQUE, desc: "隱身於巴黎最古老皇家廣場旁，石砌拱頂與法式人字拼木地板散發濃厚左岸文藝氣息。", amenities: ["現烤可頌早餐", "瑪黑區藝廊步行圈", "地鐵 1 號線直達"] },
+            { country: "法國", flag: "🇫🇷", city: "巴黎", fullDest: "法國巴黎", name: "聖日耳曼德佩左岸設計酒店", district: "巴黎第六區 · 花神咖啡館旁", tier: "質感舒適", stars: "4.8 ★", roomType: "左岸陽台景觀房", pricePerNight: 11200, img: IMG_COMFORT, desc: "推開法式落地窗即可俯瞰聖日耳曼屋頂天際線，步行可達盧森堡公園與塞納河書攤。", amenities: ["法式鍛鐵小陽台", "私人酒窖品酒", "禮賓代訂餐廳"] },
+            { country: "法國", flag: "🇫🇷", city: "巴黎", fullDest: "法國巴黎", name: "巴黎雅典娜廣場皇宮酒店", district: "蒙田大道 · 艾菲爾鐵塔全景", tier: "尊榮款待", stars: "5.0 ★", roomType: "艾菲爾鐵塔景觀套房", pricePerNight: 26500, img: IMG_LUXURY, desc: "標誌性紅天竺葵陽台正對艾菲爾鐵塔，坐落於高級訂製服雲集的蒙田大道核心。", amenities: ["鐵塔正景陽台", "Dior 頂級水療中心", "米其林星級早餐"] },
+
+            { country: "法國", flag: "🇫🇷", city: "尼斯", fullDest: "法國尼斯", name: "尼斯英國人散步大道蔚藍海景酒店", district: "尼斯天使灣 · 湛藍海岸第一排", tier: "質感舒適", stars: "4.8 ★", roomType: "天使灣海景陽台房", pricePerNight: 9400, img: IMG_RESORT, desc: "推窗即是地中海果凍色天使灣，步行可達薩萊亞鮮花市集與城堡山觀景台。", amenities: ["地中海正海景陽台", "私人海灘躺椅合作", "近尼斯老城區"] },
+
+            // ================= 義大利 =================
+            { country: "義大利", flag: "🇮🇹", city: "羅馬", fullDest: "義大利羅馬", name: "萬神殿歷史廣場精品旅店", district: "羅馬歷史中心 · 步行至許願池", tier: "輕旅精選", stars: "4.6 ★", roomType: "義式典雅雙人房", pricePerNight: 6200, img: IMG_BOUTIQUE, desc: "步行 3 分鐘即達萬神殿與納沃納廣場，頂樓露台可一邊享用濃縮咖啡一邊眺望羅馬圓頂群。", amenities: ["屋頂古蹟露台", "義式手作早餐", "步行可達各大古蹟"] },
+            { country: "義大利", flag: "🇮🇹", city: "羅馬", fullDest: "義大利羅馬", name: "西班牙階梯藝術家宅邸酒店", district: "孔多蒂精品大道旁", tier: "質感舒適", stars: "4.8 ★", roomType: "古典壁畫豪華房", pricePerNight: 10500, img: IMG_COMFORT, desc: "由十八世紀貴族宅邸改建，大理石衛浴與訂製絲絨軟裝展現義式優雅工藝。", amenities: ["貴族宅邸歷史建築", "晚間開胃酒時光", "私人機場接送預約"] },
+            { country: "義大利", flag: "🇮🇹", city: "羅馬", fullDest: "義大利羅馬", name: "羅馬俄羅斯宮殿花園酒店", district: "人民廣場與博爾蓋塞公園之間", tier: "尊榮款待", stars: "5.0 ★", roomType: "秘密階梯花園套房", pricePerNight: 22800, img: IMG_LUXURY, desc: "擁有羅馬市中心罕見的梯田式私人柑橘花園，鬧中取靜宛如身處托斯卡納莊園。", amenities: ["私人柑橘梯田花園", "Stravinskij 庭園酒吧", "專屬禮賓管家"] },
+
+            { country: "義大利", flag: "🇮🇹", city: "佛羅倫斯", fullDest: "義大利佛羅倫斯", name: "聖母百花大教堂穹頂景觀旅店", district: "佛羅倫斯歷史中心 · 步行至老橋", tier: "設計美學", stars: "4.8 ★", roomType: "穹頂全景露台套房", pricePerNight: 9800, img: IMG_CLASSIC, desc: "頂樓露台與布魯內萊斯基大圓頂近在咫尺，館內陳列文藝復興時期雕塑複刻與托斯卡納酒藏。", amenities: ["大教堂正景露台", "托斯卡納品酒晚宴", "步行至烏菲茲美術館"] },
+
+            // ================= 英國 =================
+            { country: "英國", flag: "🇬🇧", city: "倫敦", fullDest: "英國倫敦", name: "科文特花園英倫戲劇精品旅店", district: "倫敦西區 · 皇家歌劇院旁", tier: "輕旅精選", stars: "4.7 ★", roomType: "英倫格紋典雅雙人房", pricePerNight: 7600, img: IMG_BOUTIQUE, desc: "步出大門即是街頭藝人雲集的科文特花園廣場，輕鬆步行前往大英博物館與蘇活區。", amenities: ["英式早茶迎賓", "倫敦西區劇院步行圈", "地鐵皮卡迪利線"] },
+            { country: "英國", flag: "🇬🇧", city: "倫敦", fullDest: "英國倫敦", name: "倫敦科林西亞泰晤士河景酒店", district: "白廳與特拉法加廣場旁", tier: "尊榮款待", stars: "5.0 ★", roomType: "倫敦眼河景尊榮套房", pricePerNight: 21500, img: IMG_LUXURY, desc: "維多利亞式宏偉建築搭配 Baccarat 水晶吊燈，俯瞰泰晤士河與倫敦眼摩天輪景致。", amenities: ["四層樓 ESPA 頂級水療", "泰晤士河全景", "24H 英式禮賓管家"] },
+
+            // ================= 瑞士 =================
+            { country: "瑞士", flag: "🇨🇭", city: "策馬特", fullDest: "瑞士策馬特", name: "策馬特馬特洪峰木屋景觀酒店", district: "無車環保山城 · 步行至登山火車站", tier: "設計美學", stars: "4.9 ★", roomType: "馬特洪峰日出陽台木屋房", pricePerNight: 12800, img: IMG_RESORT, desc: "阿爾卑斯落葉松木打造溫潤山居空間，清晨在私人陽台即可欣賞金色日出照耀馬特洪峰。", amenities: ["馬特洪峰正景陽台", "阿爾卑斯山景桑拿", "車站電動車接駁"] },
+            { country: "瑞士", flag: "🇨🇭", city: "蘇黎世", fullDest: "瑞士蘇黎世", name: "蘇黎世湖畔利馬特河精品酒店", district: "蘇黎世老城區 · 班霍夫大道旁", tier: "質感舒適", stars: "4.8 ★", roomType: "老城河景設計雙人房", pricePerNight: 10600, img: IMG_COMFORT, desc: "坐落於利馬特河水岸，步行可達雙塔大教堂與蘇黎世湖遊船碼頭，提供瑞士起司早餐。", amenities: ["利馬特河水岸景觀", "瑞士手工巧克力迎賓", "免費市區交通卡"] },
+
+            // ================= 美國 =================
+            { country: "美國", flag: "🇺🇸", city: "紐約", fullDest: "美國紐約", name: "蘇活區克羅斯比街設計酒店", district: "曼哈頓 SoHo · 紅磚石板街", tier: "輕旅精選", stars: "4.7 ★", roomType: "挑高工業風雙人房", pricePerNight: 7900, img: IMG_BOUTIQUE, desc: "坐落於寧靜的鵝卵石街道，挑高工業風大窗引入充沛陽光，周邊藝廊與咖啡館林立。", amenities: ["私人庭院花園", "週末英式下午茶", "地鐵多線交匯"] },
+            { country: "美國", flag: "🇺🇸", city: "紐約", fullDest: "美國紐約", name: "布萊恩公園第五大道景觀酒店", district: "曼哈頓中城 · 紐約公共圖書館對面", tier: "質感舒適", stars: "4.8 ★", roomType: "公園景觀豪華客房", pricePerNight: 11800, img: IMG_COMFORT, desc: "黑色陶瓦與金色飾條經典建築，步行可達百老匯劇院區、中央車站與第五大道。", amenities: ["俯瞰布萊恩公園", "24H 私人健身房", "步行至時代廣場"] },
+            { country: "美國", flag: "🇺🇸", city: "紐約", fullDest: "美國紐約", name: "紐約瑞吉第五大道傳奇酒店", district: "第五大道與 55 街 · 曼哈頓心臟", tier: "尊榮款待", stars: "5.0 ★", roomType: "第五大道管家套房", pricePerNight: 24500, img: IMG_LUXURY, desc: "自 1904 年開幕至今的紐約上流社會象徵，血腥瑪麗雞尾酒誕生地，配備專屬英式管家。", amenities: ["24H 瑞吉專屬管家", "免費賓利市區短程接送", "King Cole 經典酒吧"] },
+
+            { country: "美國", flag: "🇺🇸", city: "洛杉磯", fullDest: "美國洛杉磯", name: "聖塔莫尼卡太平洋海風酒店", district: "聖塔莫尼卡碼頭與 66 號公路終點", tier: "質感舒適", stars: "4.8 ★", roomType: "加州海岸夕陽陽台房", pricePerNight: 9600, img: IMG_RESORT, desc: "步行可達聖塔莫尼卡海灘與第三街徒步區，提供免費沙灘巡航單車沿著威尼斯海灘騎行。", amenities: ["免費海灘單車租借", "加州陽光泳池", "近聖塔莫尼卡碼頭"] },
+
+            // ================= 台灣 =================
+            { country: "台灣", flag: "🇹🇼", city: "台北", fullDest: "台灣台北", name: "東門永康街人文設計旅店", district: "捷運東門站 · 步行 3 分鐘", tier: "輕旅精選", stars: "4.7 ★", roomType: "靜巷和風雙人房", pricePerNight: 3600, img: IMG_BOUTIQUE, desc: "隱身於永康商圈綠蔭巷弄，供應現沖阿里山高山茶與台灣在地小農手作早餐。", amenities: ["阿里山茶席迎賓", "永康美食步行圈", "近大安森林公園"] },
+            { country: "台灣", flag: "🇹🇼", city: "台北", fullDest: "台灣台北", name: "大安伊普索凱悅尚選酒店", district: "忠孝復興 · 東區時尚核心", tier: "質感舒適", stars: "4.8 ★", roomType: "景觀陽台大床房", pricePerNight: 5800, img: IMG_COMFORT, desc: "融合黑膠音樂沙龍與台灣當代設計美學，每日傍晚提供住客專屬微醺調酒時光。", amenities: ["每日微醺歡樂時光", "黑膠唱片音響", "雙捷運交匯樞紐"] },
+            { country: "台灣", flag: "🇹🇼", city: "台北", fullDest: "台灣台北", name: "台北文華東方歐風宮廷酒店", district: "敦化北路林蔭大道", tier: "尊榮款待", stars: "5.0 ★", roomType: "豪華行政套房", pricePerNight: 12800, img: IMG_LUXURY, desc: "全台最寬敞的基礎客房空間，歐式古典拱廊與中庭噴泉營造宛如置身歐洲莊園的靜謐氛圍。", amenities: ["戶外恆溫泳池", "青隅經典下午茶", "東方酒廊全天候禮遇"] },
+
+            { country: "台灣", flag: "🇹🇼", city: "台南", fullDest: "台灣台南", name: "友愛街文創黑膠設計旅館", district: "台南中西區 · 鄰近美術館二館", tier: "設計美學", stars: "4.8 ★", roomType: "露台黑膠雙人客房", pricePerNight: 4200, img: IMG_CLASSIC, desc: "結合設計旅店與共享書房的府城美學地標，步行即可品嚐國華街牛肉湯與保安路小吃。", amenities: ["24H 共享閱讀廳", "高空草皮露台", "府城美食步行圈"] }
+        ];
+
+        const countryHeroImages = {
+            "日本": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
+            "韓國": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
+            "泰國": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80",
+            "新加坡": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
+            "越南": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80",
+            "法國": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
+            "義大利": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
+            "英國": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
+            "瑞士": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80",
+            "美國": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
+            "台灣": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80"
         };
 
-        let currentCityKey = "東京";
+        // 狀態管理
+        let isMultiCountryMode = false;
+        let selectedCountries = ["日本"];
+        let selectedCity = "ALL"; // "ALL" 代表顯示所選國家下的全部城市
 
-        function inferCityFromDestination(destStr) {
+        const allCountriesMeta = [];
+        globalHotelCatalog.forEach(item => {
+            if (!allCountriesMeta.some(c => c.country === item.country)) {
+                allCountriesMeta.push({ country: item.country, flag: item.flag });
+            }
+        });
+
+        function inferCountryAndCity(destStr) {
             const d = (destStr || "").toUpperCase();
-            if (/大阪|京都|關西|奈良|KIX/.test(d)) return "大阪";
-            if (/北海道|札幌|小樽|富良野|CTS/.test(d)) return "北海道";
-            if (/東京|淺草|銀座|新宿|TYO|NRT|HND/.test(d)) return "東京";
-            if (/首爾|仁川|ICN/.test(d)) return "首爾";
-            if (/曼谷|泰國|BKK/.test(d)) return "曼谷";
-            if (/新加坡|SIN/.test(d)) return "新加坡";
-            if (/巴黎|法國|CDG/.test(d)) return "巴黎";
-            if (/羅馬|義大利|FCO/.test(d)) return "羅馬";
-            if (/紐約|美國|JFK/.test(d)) return "紐約";
-            if (/台北|台灣|TPE|TSA/.test(d)) return "台北";
-            return null;
+            if (/大阪|京都|關西|奈良|KIX/.test(d)) return { country: "日本", city: "大阪" };
+            if (/北海道|札幌|小樽|富良野|CTS/.test(d)) return { country: "日本", city: "北海道" };
+            if (/沖繩|那霸|OKA/.test(d)) return { country: "日本", city: "沖繩" };
+            if (/東京|日本|TYO|NRT|HND/.test(d)) return { country: "日本", city: "東京" };
+            if (/釜山|PUS/.test(d)) return { country: "韓國", city: "釜山" };
+            if (/首爾|韓國|ICN/.test(d)) return { country: "韓國", city: "首爾" };
+            if (/清邁|CNX/.test(d)) return { country: "泰國", city: "清邁" };
+            if (/曼谷|泰國|BKK/.test(d)) return { country: "泰國", city: "曼谷" };
+            if (/新加坡|SIN/.test(d)) return { country: "新加坡", city: "新加坡" };
+            if (/富國島|PQC/.test(d)) return { country: "越南", city: "富國島" };
+            if (/峴港|越南|DAD/.test(d)) return { country: "越南", city: "峴港" };
+            if (/尼斯|NCE/.test(d)) return { country: "法國", city: "尼斯" };
+            if (/巴黎|法國|CDG/.test(d)) return { country: "法國", city: "巴黎" };
+            if (/佛羅倫斯|FLR/.test(d)) return { country: "義大利", city: "佛羅倫斯" };
+            if (/羅馬|義大利|FCO/.test(d)) return { country: "義大利", city: "羅馬" };
+            if (/倫敦|英國|LHR/.test(d)) return { country: "英國", city: "倫敦" };
+            if (/策馬特|蘇黎世|瑞士|ZRH/.test(d)) return { country: "瑞士", city: "ALL" };
+            if (/洛杉磯|LAX/.test(d)) return { country: "美國", city: "洛杉磯" };
+            if (/紐約|美國|JFK/.test(d)) return { country: "美國", city: "紐約" };
+            if (/台南|TNN/.test(d)) return { country: "台灣", city: "台南" };
+            if (/台北|台灣|TPE|TSA/.test(d)) return { country: "台灣", city: "台北" };
+            return { country: "日本", city: "ALL" };
         }
 
         function getTripParams() {
@@ -662,15 +914,109 @@
             return d.toISOString().slice(0, 10);
         }
 
-        function renderHotelsForCity(cityKey) {
-            const cityData = curatedHotelsByCity[cityKey] || curatedHotelsByCity["東京"];
-            currentCityKey = cityKey;
+        function toggleMultiCountryMode() {
+            isMultiCountryMode = !isMultiCountryMode;
+            const btn = document.getElementById('btnMultiCountryMode');
+            btn.classList.toggle('active', isMultiCountryMode);
+            btn.innerHTML = isMultiCountryMode
+                ? `<i class="fas fa-check-square"></i> 多國同時勾選：開啟`
+                : `<i class="far fa-square"></i> 多國同時勾選：關閉`;
 
+            if (!isMultiCountryMode && selectedCountries.length > 1) {
+                selectedCountries = [selectedCountries[0]];
+                selectedCity = "ALL";
+            }
+            renderCountryAndCityPills();
+            renderHotelCards();
+        }
+
+        function selectAllCountries() {
+            isMultiCountryMode = true;
+            const btn = document.getElementById('btnMultiCountryMode');
+            btn.classList.add('active');
+            btn.innerHTML = `<i class="fas fa-check-square"></i> 多國同時勾選：開啟`;
+            selectedCountries = allCountriesMeta.map(c => c.country);
+            selectedCity = "ALL";
+            renderCountryAndCityPills();
+            renderHotelCards();
+        }
+
+        function handleCountryClick(countryName) {
+            if (isMultiCountryMode) {
+                const idx = selectedCountries.indexOf(countryName);
+                if (idx >= 0) {
+                    if (selectedCountries.length > 1) {
+                        selectedCountries.splice(idx, 1);
+                    }
+                } else {
+                    selectedCountries.push(countryName);
+                }
+            } else {
+                selectedCountries = [countryName];
+            }
+            selectedCity = "ALL";
+            renderCountryAndCityPills();
+            renderHotelCards();
+        }
+
+        function handleCityClick(cityName) {
+            selectedCity = cityName;
+            renderCountryAndCityPills();
+            renderHotelCards();
+        }
+
+        function renderCountryAndCityPills() {
+            // 1. 渲染國家按鈕
+            const countryRow = document.getElementById('countryPillsRow');
+            countryRow.innerHTML = allCountriesMeta.map(item => {
+                const isActive = selectedCountries.includes(item.country);
+                const count = globalHotelCatalog.filter(h => h.country === item.country).length;
+                return `
+                    <button type="button" class="country-btn ${isActive ? 'active' : ''}" onclick="handleCountryClick('${item.country}')">
+                        <span>${item.flag}</span>
+                        <span>${item.country}</span>
+                        <span style="font-size:0.75rem; opacity:0.8;">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. 取得目前勾選國家底下的所有城市
+            const availableCities = [];
+            globalHotelCatalog.forEach(h => {
+                if (selectedCountries.includes(h.country) && !availableCities.includes(h.city)) {
+                    availableCities.push(h.city);
+                }
+            });
+
+            if (selectedCity !== "ALL" && !availableCities.includes(selectedCity)) {
+                selectedCity = "ALL";
+            }
+
+            const cityRow = document.getElementById('cityPillsRow');
+            const allLabel = selectedCountries.length === 1
+                ? `${selectedCountries[0]}全部城市`
+                : `所選 ${selectedCountries.length} 國全部城市`;
+
+            cityRow.innerHTML = `
+                <span style="font-size:0.84rem; color:var(--sage-green); margin-right:4px;"><i class="fas fa-map-pin" style="color:var(--accent-gold);"></i> 城市：</span>
+                <button type="button" class="city-btn ${selectedCity === 'ALL' ? 'active' : ''}" onclick="handleCityClick('ALL')">${allLabel}</button>
+                ${availableCities.map(city => `
+                    <button type="button" class="city-btn ${selectedCity === city ? 'active' : ''}" onclick="handleCityClick('${city}')">${city}</button>
+                `).join('')}
+            `;
+
+            // 3. 更新 Hero 標題與背景圖
+            const primaryCountry = selectedCountries[0] || "日本";
             const hero = document.getElementById('hotelHero');
-            hero.style.backgroundImage = `url('${cityData.heroImg}')`;
-            document.getElementById('hotelPageTitle').innerText = `${cityKey}嚴選下榻旅宿`;
-            document.getElementById('hotelPageSubtitle').innerText = cityData.subtitle;
+            hero.style.backgroundImage = `url('${countryHeroImages[primaryCountry] || IMG_LUXURY}')`;
 
+            const titleText = selectedCountries.length === 1
+                ? (selectedCity === "ALL" ? `${primaryCountry}嚴選下榻旅宿` : `${primaryCountry} · ${selectedCity}嚴選旅宿`)
+                : `多國嚴選旅宿比較（${selectedCountries.slice(0, 4).join('、')}${selectedCountries.length > 4 ? ' 等' + selectedCountries.length + '國' : ''}）`;
+            document.getElementById('hotelPageTitle').innerText = titleText;
+        }
+
+        function renderHotelCards() {
             const trip = getTripParams();
             let bookedHotel = null;
             try {
@@ -679,14 +1025,50 @@
             } catch (e) {}
 
             document.getElementById('stripSummaryText').innerText =
-                `當前行程：${trip.destination || cityData.fullDest}（${trip.startDate} 入住 · 共 ${trip.nights} 晚 · ${trip.rooms} 間客房）`;
+                `當前行程：${trip.destination}（${trip.startDate} 入住 · 共 ${trip.nights} 晚 · ${trip.rooms} 間客房）`;
             document.getElementById('stripCurrentHotelText').innerText =
                 bookedHotel && bookedHotel.name
                     ? `目前已選定：${bookedHotel.name}（NT$ ${Number(bookedHotel.pricePerNight).toLocaleString()} / 晚）`
                     : `尚未指定自選飯店（點選下方任一旅宿即自動排入行程）`;
 
+            const tierVal = document.getElementById('tierFilter').value;
+            const sortVal = document.getElementById('sortFilter').value;
+            const kwVal = document.getElementById('keywordFilter').value.trim().toLowerCase();
+
+            let filtered = globalHotelCatalog.filter(h => {
+                if (!selectedCountries.includes(h.country)) return false;
+                if (selectedCity !== "ALL" && h.city !== selectedCity) return false;
+                if (tierVal !== "ALL" && h.tier !== tierVal) return false;
+                if (kwVal) {
+                    const blob = `${h.country} ${h.city} ${h.name} ${h.district} ${h.desc} ${h.amenities.join(' ')}`.toLowerCase();
+                    if (!blob.includes(kwVal)) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered = [...filtered].sort((a, b) => a.pricePerNight - b.pricePerNight);
+            } else if (sortVal === 'price-desc') {
+                filtered = [...filtered].sort((a, b) => b.pricePerNight - a.pricePerNight);
+            }
+
+            document.getElementById('resultCountLabel').innerText =
+                `共為您篩選出 ${filtered.length} 間嚴選旅宿（已選國家：${selectedCountries.join('、')}）`;
+
             const grid = document.getElementById('hotelGrid');
-            grid.innerHTML = cityData.hotels.map((h, idx) => {
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state-box">
+                        <i class="fas fa-search" style="font-size:2rem; color:var(--accent-gold); margin-bottom:10px;"></i>
+                        <p style="font-size:1.05rem; color:var(--dark-forest); margin-bottom:6px;">目前篩選條件下尚無符合的飯店</p>
+                        <p style="font-size:0.88rem;">建議切換為「所有住宿等級」、清空搜尋關鍵字，或點選上方「自訂其他國家旅宿」直接輸入。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(h => {
+                const catalogIdx = globalHotelCatalog.indexOf(h);
                 const totalEst = h.pricePerNight * trip.nights * trip.rooms;
                 const isSelected = bookedHotel && bookedHotel.name === h.name;
                 return `
@@ -695,6 +1077,7 @@
                         <img src="${h.img}" alt="${h.name}" onerror="handleHotelImgFallback(this, '${h.name}')">
                         <span class="hotel-tier-badge">${h.tier}</span>
                         <span class="hotel-stars-badge">${h.stars}</span>
+                        <span class="hotel-country-badge">${h.flag} ${h.country} · ${h.city}</span>
                     </div>
                     <div class="hotel-body">
                         <div class="hotel-district"><i class="fas fa-map-marker-alt"></i> ${h.district}</div>
@@ -714,7 +1097,7 @@
                                 <strong style="color:var(--dark-forest);">小計 NT$ ${totalEst.toLocaleString()}</strong>
                             </div>
                         </div>
-                        <button type="button" class="btn-book-return ${isSelected ? 'saved' : ''}" id="bookBtn-${idx}" onclick="selectHotelAndReturn(${idx})">
+                        <button type="button" class="btn-book-return ${isSelected ? 'saved' : ''}" id="bookBtn-${catalogIdx}" onclick="selectHotelAndReturn(${catalogIdx})">
                             <i class="fas ${isSelected ? 'fa-check-circle' : 'fa-calendar-check'}"></i>
                             ${isSelected ? '已為目前下榻飯店（重新套用並返回）' : '選擇此住宿並返回管家'}
                         </button>
@@ -724,30 +1107,26 @@
             }).join('');
         }
 
-        function selectHotelAndReturn(idx) {
-            const cityData = curatedHotelsByCity[currentCityKey];
-            const hotel = cityData && cityData.hotels[idx];
+        function selectHotelAndReturn(catalogIdx) {
+            const hotel = globalHotelCatalog[catalogIdx];
             if (!hotel) return;
 
             const trip = getTripParams();
             const checkOut = calcCheckOutDate(trip.startDate, trip.nights);
 
-            // 若跨城市選飯店，同步更新旅程目的地
+            // 同步更新旅程目的地
             try {
                 const rawTrip = localStorage.getItem('pocketGuideTripState');
                 let tripState = rawTrip ? JSON.parse(rawTrip) : trip;
-                const currentCity = inferCityFromDestination(tripState.destination);
-                if (currentCity !== currentCityKey) {
-                    tripState.destination = cityData.fullDest;
-                    tripState.cityKey = currentCityKey;
-                    localStorage.setItem('pocketGuideTripState', JSON.stringify(tripState));
-                }
+                tripState.destination = hotel.fullDest;
+                tripState.cityKey = hotel.city;
+                localStorage.setItem('pocketGuideTripState', JSON.stringify(tripState));
             } catch (e) {}
 
-            // 寫入 bookedHotelFromPage 供 chatbot.html 讀取
             const payload = {
                 name: hotel.name,
-                city: currentCityKey,
+                country: hotel.country,
+                city: hotel.city,
                 district: hotel.district,
                 tier: hotel.tier,
                 stars: hotel.stars,
@@ -759,16 +1138,58 @@
             };
             localStorage.setItem('bookedHotelFromPage', JSON.stringify(payload));
 
-            const btn = document.getElementById(`bookBtn-${idx}`);
+            const btn = document.getElementById(`bookBtn-${catalogIdx}`);
             if (btn) {
                 btn.classList.add('saved');
                 btn.innerHTML = `<i class="fas fa-check"></i> 已選定旅宿，返回中...`;
             }
 
-            const toast = document.getElementById('notification');
-            document.getElementById('notificationText').innerText = `已選定「${hotel.name}」，正在返回行程管家...`;
-            toast.classList.add('show');
+            showToastAndReturn(`已選定「${hotel.name}（${hotel.country}${hotel.city}）」，正在返回行程管家...`);
+        }
 
+        function toggleCustomHotelDrawer() {
+            document.getElementById('customHotelDrawer').classList.toggle('open');
+        }
+
+        function saveCustomCountryHotel() {
+            const countryCity = document.getElementById('customCountryCity').value.trim();
+            const name = document.getElementById('customHotelName').value.trim();
+            const roomType = document.getElementById('customRoomType').value.trim() || "標準雙人房";
+            const pricePerNight = Math.max(500, parseInt(document.getElementById('customNightPrice').value, 10) || 5500);
+
+            if (!countryCity || !name) {
+                alert("請至少填寫「國家與城市」以及「飯店名稱」喔！");
+                return;
+            }
+
+            const trip = getTripParams();
+            const checkOut = calcCheckOutDate(trip.startDate, trip.nights);
+
+            try {
+                const rawTrip = localStorage.getItem('pocketGuideTripState');
+                let tripState = rawTrip ? JSON.parse(rawTrip) : trip;
+                tripState.destination = countryCity;
+                localStorage.setItem('pocketGuideTripState', JSON.stringify(tripState));
+            } catch (e) {}
+
+            localStorage.setItem('bookedHotelFromPage', JSON.stringify({
+                name,
+                city: countryCity,
+                district: countryCity,
+                tier: "自訂旅宿",
+                roomType,
+                pricePerNight,
+                checkIn: trip.startDate,
+                checkOut: checkOut
+            }));
+
+            showToastAndReturn(`已套用自訂旅宿「${name}」，正在返回行程管家...`);
+        }
+
+        function showToastAndReturn(msg) {
+            const toast = document.getElementById('notification');
+            document.getElementById('notificationText').innerText = msg;
+            toast.classList.add('show');
             setTimeout(() => {
                 window.location.href = 'chatbot.html?tab=plan';
             }, 600);
@@ -787,21 +1208,14 @@
                 toggleBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
             }
 
-            document.querySelectorAll('.city-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    renderHotelsForCity(btn.dataset.city);
-                });
-            });
-
-            // 自動對齊行程管家當前的目的地城市
+            // 依行程管家目前設定的目的地自動預設國家
             const trip = getTripParams();
-            const matchedCity = inferCityFromDestination(trip.destination) || "東京";
-            document.querySelectorAll('.city-btn').forEach(b => {
-                b.classList.toggle('active', b.dataset.city === matchedCity);
-            });
-            renderHotelsForCity(matchedCity);
+            const inferred = inferCountryAndCity(trip.destination);
+            selectedCountries = [inferred.country];
+            selectedCity = inferred.city;
+
+            renderCountryAndCityPills();
+            renderHotelCards();
         });
     </script>
 </body>
