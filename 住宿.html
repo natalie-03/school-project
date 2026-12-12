@@ -35,7 +35,7 @@
             overflow-x: hidden;
         }
 
-        /* === 導覽列 Navbar（完全比對航班.html） === */
+        /* === 導覽列 Navbar === */
         .navbar {
             padding: 18px 6%;
             display: flex; 
@@ -182,6 +182,42 @@
             width: 100%; 
             height: 3px;
             background: linear-gradient(90deg, var(--dark-forest), var(--accent-gold));
+        }
+
+        .sync-notice-bar {
+            background: var(--accent-gold-light);
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 11px 16px;
+            margin-bottom: 22px;
+            font-size: 0.88rem;
+            color: var(--dark-forest);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-back-ai {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--dark-forest);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: var(--font-kai);
+            font-size: 0.82rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+
+        .btn-back-ai:hover {
+            background: var(--dark-forest);
+            color: var(--off-white);
+            border-color: var(--dark-forest);
         }
 
         .search-grid {
@@ -332,6 +368,10 @@
             border-color: var(--accent-gold);
         }
 
+        .hotel-card.synced-hotel {
+            border: 2px solid var(--accent-gold);
+        }
+
         .hotel-card-img-wrapper {
             position: relative;
             height: 200px;
@@ -359,6 +399,21 @@
             padding: 4px 12px;
             border-radius: 20px;
             backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hotel-badge-synced {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-gold);
+            color: var(--dark-forest);
+            font-size: 0.76rem;
+            font-weight: bold;
+            padding: 4px 11px;
+            border-radius: 20px;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -631,20 +686,25 @@
             margin-top: 25px;
             padding-top: 20px;
             border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .btn-booking {
             background: var(--dark-forest);
             color: var(--off-white);
             border: none;
-            padding: 12px 36px;
+            padding: 12px 30px;
             font-family: var(--font-kai);
-            font-size: 1rem;
+            font-size: 0.98rem;
             border-radius: 6px;
             cursor: pointer;
             transition: 0.3s;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.12em;
             box-shadow: 0 4px 15px rgba(26, 48, 33, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-booking:hover {
@@ -699,27 +759,27 @@
 
 <body>
 
-    <!-- 導覽列 Navbar (與航班.html 完全相同) -->
+    <!-- 導覽列 Navbar -->
     <nav class="navbar">
         <a href="index.html" class="logo">
             <i class="fas fa-paper-plane"></i>
             <span>我的口袋導遊</span>
         </a>
         <div class="nav-links">
-                <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
-                <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
-                <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-                <a href="美食.html" class="active"><i class="fas fa-utensils"></i> 美食 Dining</a>
-                <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
-                <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-                <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+            <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
+            <a href="航班.html"><i class="fas fa-plane"></i> 航班 Search</a>
+            <a href="住宿.html" class="active"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
+            <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
+            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
+            <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
+            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
     <!-- 主視覺 Banner -->
     <header class="hero">
         <h1>嚴選質感住宿</h1>
-        <p>為您精選靜謐舒適的棲居之所，讓旅途的每一夜都沉浸於美好夢境。</p>
+        <p>為您精選靜謐舒適的棲居之所，並與 AI 隨行導遊即時連動入住天數與預算規劃。</p>
     </header>
 
     <!-- 主要內容區 -->
@@ -727,6 +787,16 @@
 
         <!-- 條件設定區塊 -->
         <section class="search-card">
+            <div class="sync-notice-bar" id="hotelSyncNoticeBar">
+                <span id="hotelSyncNoticeText">
+                    <i class="fas fa-link" style="color: var(--accent-gold); margin-right: 6px;"></i>
+                    已連動旅程參數：<strong>東京 · 2026-05-15 入住（共 4 晚 · 2 位貴賓）</strong>
+                </span>
+                <a href="chatbot.html?tab=plan" class="btn-back-ai">
+                    <i class="fas fa-arrow-left"></i> 返回 AI 隨行導遊規劃頁
+                </a>
+            </div>
+
             <form id="hotelSearchForm" onsubmit="handleSearchSubmit(event)">
                 <div class="search-grid">
                     <div class="form-group-search">
@@ -734,9 +804,11 @@
                         <select id="destinationSelect" class="search-select">
                             <option value="東京" selected>東京 (Tokyo)</option>
                             <option value="大阪">大阪 (Osaka)</option>
+                            <option value="北海道">北海道 (Hokkaido)</option>
                             <option value="首爾">首爾 (Seoul)</option>
                             <option value="曼谷">曼谷 (Bangkok)</option>
                             <option value="新加坡">新加坡 (Singapore)</option>
+                            <option value="巴黎">巴黎 (Paris)</option>
                         </select>
                     </div>
 
@@ -747,7 +819,7 @@
 
                     <div class="form-group-search">
                         <label for="checkOutDate"><i class="far fa-calendar-check"></i> 退房日期</label>
-                        <input type="date" id="checkOutDate" class="search-input" value="2026-05-18">
+                        <input type="date" id="checkOutDate" class="search-input" value="2026-05-19">
                     </div>
 
                     <div class="form-group-search">
@@ -780,7 +852,7 @@
             <section class="results-header">
                 <div class="results-count">
                     <i class="fas fa-filter" style="color:var(--accent-gold); margin-right:6px;"></i>
-                    搜尋目的地：<span id="currentDestLabel">東京</span>（找到 <span id="hotelCount">4</span> 間精選住宿）
+                    搜尋目的地：<span id="currentDestLabel">東京</span>（找到 <span id="hotelCount">4</span> 間精選住宿 · 共 <span id="nightCountLabel">4</span> 晚）
                 </div>
                 <div class="sort-filter-group">
                     <label for="priceSortSelect"><i class="fas fa-sort-amount-down-alt"></i> 價格排序：</label>
@@ -800,11 +872,14 @@
     </main>
 
     <!-- 住宿詳細介紹 Modal -->
-    <div class="modal-overlay" id="detailModal">
+    <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
         <div class="detail-modal-container" id="detailModalContent">
             <!-- JS 動態渲染詳細內容 -->
         </div>
     </div>
+
+    <!-- 同步提示 Toast -->
+    <div class="toast-notification" id="toastNotification"></div>
 
     <!-- 頁尾 -->
     <footer class="footer">
@@ -813,7 +888,6 @@
 
     <!-- JavaScript 邏輯控制 -->
     <script>
-        // 住宿資料庫
         const hotelDatabase = {
             "東京": [
                 {
@@ -938,6 +1012,42 @@
                     reviewQuote: "價格親民卻毫不馬虎，樓下就是便利商店，前往機場非常順暢。"
                 }
             ],
+            "北海道": [
+                {
+                    id: "hokkaido-1",
+                    name: "札幌大通森系溫泉設計酒店",
+                    locationTag: "近 札幌大通公園 步行3分鐘",
+                    price: 4900,
+                    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=800&auto=format&fit=crop",
+                    subImgs: [
+                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    badge: "雪景溫泉",
+                    roomType: "大通公園景觀雙人房 (含海鮮朝食)",
+                    facilities: ["天然溫泉大浴場", "北海道海鮮自助早餐", "地下街直通出口", "空氣清淨加濕器", "免費雪具寄放"],
+                    stars: 4.9,
+                    reviewCount: 342,
+                    reviewQuote: "早餐有現盛鮭魚卵丼飯，下樓就是地下街出口，下雪天完全不用吹風！"
+                },
+                {
+                    id: "hokkaido-2",
+                    name: "小樽運河紅磚古韻旅邸",
+                    locationTag: "近 小樽運河 步行1分鐘",
+                    price: 4200,
+                    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop",
+                    subImgs: [
+                        "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    badge: "運河第一排",
+                    roomType: "運河水岸復古雙人套房",
+                    facilities: ["運河景觀窗", "獨立景觀浴缸", "免費手沖咖啡吧", "全區免費 Wi-Fi", "JR接駁預約"],
+                    stars: 4.8,
+                    reviewCount: 215,
+                    reviewQuote: "推開窗就是小樽運河煤氣燈倒影，夜晚散步回飯店浪漫至極。"
+                }
+            ],
             "首爾": [
                 {
                     id: "seoul-1",
@@ -963,318 +1073,396 @@
                     price: 3100,
                     img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop",
                     subImgs: [
-                        "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop"
+                        "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop"
                     ],
-                    badge: "年輕潮流",
-                    roomType: "設計感標準雙人房",
-                    facilities: ["免費 Wi-Fi", "黑膠唱片機", "屋頂影院", "健身房", "迎賓調酒"],
+                    badge: "機場快線直達",
+                    roomType: "設計師雙床精品房",
+                    facilities: ["AREX機場快線直達", "免費高速 Wi-Fi", "頂樓花園露台", "24小時咖啡廳", "自助行李秤"],
                     stars: 4.7,
-                    reviewCount: 480,
-                    reviewQuote: "樓下就是弘大熱鬧的夜生活與巷弄咖啡廳，飯店內的氛圍放鬆至極。"
-                },
-                {
-                    id: "seoul-3",
-                    name: "江南頂級奢華尊榮酒店",
-                    locationTag: "近 江南站 步行6分鐘",
-                    price: 6400,
-                    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=800&auto=format&fit=crop",
-                    subImgs: [
-                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
-                    ],
-                    badge: "頂級奢華",
-                    roomType: "行政奢華套房 (含行政酒廊禮遇)",
-                    facilities: ["高速 Wi-Fi", "景觀陽台", "獨立浴缸", "溫水泳池", "SPA會館", "專車接送"],
-                    stars: 4.9,
-                    reviewCount: 210,
-                    reviewQuote: "服務無可挑剔，行政酒廊的餐食水準極高，睡眠品質極佳。"
+                    reviewCount: 290,
+                    reviewQuote: "仁川機場搭快線不用換車直達，樓下就是延南洞咖啡街，逛到半夜都很安心。"
                 }
             ],
             "曼谷": [
                 {
-                    id: "bkk-1",
-                    name: "湄南河畔河景無邊際渡假村",
-                    locationTag: "近 昭披耶河畔 專屬接駁船",
-                    price: 4200,
+                    id: "bangkok-1",
+                    name: "昭披耶河畔隱世渡假酒店",
+                    locationTag: "近 昭披耶河岸 私人接駁船",
+                    price: 4500,
                     img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=800&auto=format&fit=crop",
                     subImgs: [
                         "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600&auto=format&fit=crop"
+                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
                     ],
-                    badge: "無邊際泳池",
-                    roomType: "河景奢華陽台雙人房",
-                    facilities: ["免費 Wi-Fi", "景觀陽台", "獨立浴缸", "河景無邊際泳池", "泰式 SPA"],
+                    badge: "河畔奢華",
+                    roomType: "河景陽台泳池套房",
+                    facilities: ["無邊際河景泳池", "私人接駁船至BTS", "泰式芳療 SPA", "全區免費 Wi-Fi", "河畔燭光晚餐"],
                     stars: 4.9,
-                    reviewCount: 520,
-                    reviewQuote: "在無邊際泳池看夕陽染紅湄南河簡直是人生享受，渡假氛圍拉滿！"
+                    reviewCount: 410,
+                    reviewQuote: "搭飯店私人木船去 ICONSIAM 只要五分鐘，泳池面對鄭王廟日落美得像畫。"
                 },
                 {
-                    id: "bkk-2",
-                    name: "暹羅商圈現代綠洲酒店",
-                    locationTag: "近 BTS Siam站 步行3分鐘",
-                    price: 2800,
+                    id: "bangkok-2",
+                    name: "素坤逸綠洲精品設計旅店",
+                    locationTag: "近 BTS Asok 站 步行3分鐘",
+                    price: 2850,
                     img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop",
                     subImgs: [
-                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=600&auto=format&fit=crop"
+                        "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
                     ],
-                    badge: "城市綠洲",
-                    roomType: "雅緻綠意庭園房",
-                    facilities: ["免費 Wi-Fi", "空氣清淨機", "戶外熱帶花園", "高爾夫練習區", "泰式按摩諮詢"],
+                    badge: "雙捷運交會",
+                    roomType: "熱帶植物園景雙人房",
+                    facilities: ["BTS/MRT雙捷運交會", "屋頂泳池", "泰式迎賓草本茶", "免費 Wi-Fi", "健身中心"],
                     stars: 4.7,
-                    reviewCount: 390,
-                    reviewQuote: "鬧中取靜，飯店裡的植栽設計令人放鬆，走去奇隆與暹羅購物超方便。"
-                },
-                {
-                    id: "bkk-3",
-                    name: "通羅設計潮尚風格旅店",
-                    locationTag: "近 BTS Thong Lo站 步行6分鐘",
-                    price: 2400,
-                    img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop",
-                    subImgs: [
-                        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop"
-                    ],
-                    badge: "風格小資",
-                    roomType: "工業風陽台套房",
-                    facilities: ["免費 Wi-Fi", "景觀陽台", "高空小酒館", "自動研磨咖啡機", "高畫質投影"],
-                    stars: 4.6,
-                    reviewCount: 230,
-                    reviewQuote: "位於曼谷著名的文青通羅區，周邊高質感酒吧與咖啡廳林立，CP值超高！"
+                    reviewCount: 276,
+                    reviewQuote: "交通無敵便利，對面就是 Terminal 21 百貨，房間充滿南洋植栽氣息。"
                 }
             ],
             "新加坡": [
                 {
-                    id: "sg-1",
-                    name: "濱海灣高空璀璨尊爵酒店",
+                    id: "singapore-1",
+                    name: "濱海灣天際花園酒店",
                     locationTag: "近 濱海灣花園 步行4分鐘",
-                    price: 8900,
-                    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=800&auto=format&fit=crop",
-                    subImgs: [
-                        "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop"
-                    ],
-                    badge: "地標地王",
-                    roomType: "濱海灣全景奢華套房",
-                    facilities: ["高速 Wi-Fi", "景觀陽台", "獨立浴缸", "無邊際泳池", "米其林餐廳", "禮賓管家"],
-                    stars: 4.9,
-                    reviewCount: 680,
-                    reviewQuote: "無邊際泳池俯瞰新加坡天際線，絕對是此生必住一次的夢幻旅店！"
-                },
-                {
-                    id: "sg-2",
-                    name: "聖淘沙陽光沙灘渡假村",
-                    locationTag: "近 聖淘沙海灘 直通環球影城",
                     price: 6800,
-                    img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=800&auto=format&fit=crop",
-                    subImgs: [
-                        "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
-                    ],
-                    badge: "親子海景",
-                    roomType: "海景渡假 Villa 家庭房",
-                    facilities: ["免費 Wi-Fi", "景觀陽台", "私人沙灘", "水上樂園", "SPA三溫暖"],
-                    stars: 4.8,
-                    reviewCount: 340,
-                    reviewQuote: "帶小朋友來玩環球影城住這裡最方便，沙灘極美，設施非常豐富。"
-                },
-                {
-                    id: "sg-3",
-                    name: "牛車水歷史南洋風情旅館",
-                    locationTag: "近 地鐵牛車水站 步行2分鐘",
-                    price: 3900,
                     img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop",
                     subImgs: [
-                        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop"
+                        "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
                     ],
-                    badge: "南洋復古",
-                    roomType: "精品復古雙人房",
-                    facilities: ["免費 Wi-Fi", "空氣清淨機", "娘惹茶點", "歷史建築導覽", "有機洗沐備品"],
-                    stars: 4.7,
-                    reviewCount: 275,
-                    reviewQuote: "濃濃的南洋復古建築風格，拍照非常好看，周圍美食攤位極多！"
+                    badge: "地標景觀",
+                    roomType: "濱海天際線豪華客房",
+                    facilities: ["高空觀景泳池", "直通地鐵海灣舫站", "Nespresso 咖啡機", "獨立大理石浴缸", "行政酒廊禮遇"],
+                    stars: 4.9,
+                    reviewCount: 468,
+                    reviewQuote: "晚上直接在房間就能欣賞超級樹燈光秀，服務細節無可挑剔。"
+                },
+                {
+                    id: "singapore-2",
+                    name: "牛車水南洋古蹟美學旅店",
+                    locationTag: "近 牛車水地鐵站 步行2分鐘",
+                    price: 3900,
+                    img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop",
+                    subImgs: [
+                        "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    badge: "南洋風情",
+                    roomType: "娘惹花磚精品雙人房",
+                    facilities: ["歷史建築改建", "免費南洋早餐", "全區高速 Wi-Fi", "中庭靜謐茶室", "步行可達米其林美食"],
+                    stars: 4.8,
+                    reviewCount: 231,
+                    reviewQuote: "保留傳統騎樓建築美感，走路三分鐘就能吃到天天海南雞飯與松發肉骨茶！"
+                }
+            ],
+            "巴黎": [
+                {
+                    id: "paris-1",
+                    name: "左岸聖日耳曼奧斯曼精品飯店",
+                    locationTag: "近 花神咖啡館 步行3分鐘",
+                    price: 8600,
+                    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=800&auto=format&fit=crop",
+                    subImgs: [
+                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    badge: "法式經典",
+                    roomType: "奧斯曼雕花陽台雙人套房",
+                    facilities: ["法式陽台街景", "AOP發酵奶油可頌早餐", "全棟電梯與冷暖空調", "禮賓代訂博物館票券", "免費高速 Wi-Fi"],
+                    stars: 4.9,
+                    reviewCount: 318,
+                    reviewQuote: "推開法式落地窗就是左岸優雅街景，步行至羅浮宮與塞納河畔非常惬意。"
+                },
+                {
+                    id: "paris-2",
+                    name: "瑪黑區藝廊靜謐庭院旅店",
+                    locationTag: "近 孚日廣場 步行4分鐘",
+                    price: 7200,
+                    img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop",
+                    subImgs: [
+                        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    badge: "文青首選",
+                    roomType: "石牆拱頂設計師套房",
+                    facilities: ["私人靜謐中庭", "巴黎香氛沐浴備品", "全區免費 Wi-Fi", "24小時禮賓服務", "鄰近設計師買手店"],
+                    stars: 4.8,
+                    reviewCount: 194,
+                    reviewQuote: "瑪黑區治安良好且充滿設計小店，飯店中庭安靜得像世外桃源。"
                 }
             ]
         };
 
-        // 當前快照
-        let currentHotels = [];
+        let currentCity = "東京";
+        let currentHotelsList = [];
 
-        // 頁面初始化
-        window.addEventListener('DOMContentLoaded', () => {
-            renderHotelsForDestination("東京");
+        function addDaysStr(dateStr, addDays) {
+            if (!dateStr) return "2026-05-19";
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3) return dateStr;
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            d.setDate(d.getDate() + addDays);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function calculateNights(checkIn, checkOut) {
+            if (!checkIn || !checkOut) return 4;
+            const d1 = new Date(checkIn);
+            const d2 = new Date(checkOut);
+            const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+            return Math.max(1, isNaN(diff) ? 4 : diff);
+        }
+
+        function mapDestinationToCityKey(destStr) {
+            const d = (destStr || "").toUpperCase();
+            if (/北海道|CTS|札幌|小樽|富良野|函館/.test(d)) return "北海道";
+            if (/大阪|京都|關西|KIX|奈良|神戶/.test(d)) return "大阪";
+            if (/首爾|韓國|ICN|釜山/.test(d)) return "首爾";
+            if (/曼谷|泰國|BKK/.test(d)) return "曼谷";
+            if (/新加坡|SIN/.test(d)) return "新加坡";
+            if (/巴黎|法國|CDG/.test(d)) return "巴黎";
+            return "東京";
+        }
+
+        function mapCityKeyToFullDest(cityKey) {
+            const map = {
+                "東京": "日本東京",
+                "大阪": "日本大阪",
+                "北海道": "日本北海道",
+                "首爾": "韓國首爾",
+                "曼谷": "泰國曼谷",
+                "新加坡": "新加坡",
+                "巴黎": "法國巴黎"
+            };
+            return map[cityKey] || cityKey;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSyncedStateFromChatbot();
+            bindDateAutoAdjust();
+            executeHotelSearch(false);
         });
 
-        // 搜尋提交
+        function loadSyncedStateFromChatbot() {
+            try {
+                const raw = localStorage.getItem('pocketGuideTripState');
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    const cityKey = mapDestinationToCityKey(saved.destination);
+                    document.getElementById('destinationSelect').value = cityKey;
+
+                    const checkIn = saved.date || "2026-05-15";
+                    const nights = Math.max(1, (parseInt(saved.daysCount, 10) || 5) - 1);
+                    const checkOut = addDaysStr(checkIn, nights);
+
+                    document.getElementById('checkInDate').value = checkIn;
+                    document.getElementById('checkOutDate').value = checkOut;
+
+                    const pax = String(Math.min(4, Math.max(1, parseInt(saved.travelers, 10) || 2)));
+                    document.getElementById('guestCount').value = pax;
+                }
+            } catch (e) {}
+            updateSyncNoticeBanner();
+        }
+
+        function bindDateAutoAdjust() {
+            const inEl = document.getElementById('checkInDate');
+            const outEl = document.getElementById('checkOutDate');
+            inEl.addEventListener('change', () => {
+                if (outEl.value <= inEl.value) {
+                    outEl.value = addDaysStr(inEl.value, 1);
+                }
+                updateSyncNoticeBanner();
+            });
+            outEl.addEventListener('change', () => {
+                if (outEl.value <= inEl.value) {
+                    outEl.value = addDaysStr(inEl.value, 1);
+                }
+                updateSyncNoticeBanner();
+            });
+            document.getElementById('destinationSelect').addEventListener('change', updateSyncNoticeBanner);
+            document.getElementById('guestCount').addEventListener('change', updateSyncNoticeBanner);
+        }
+
+        function updateSyncNoticeBanner() {
+            const city = document.getElementById('destinationSelect').value;
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            const nights = calculateNights(checkIn, checkOut);
+            const guests = document.getElementById('guestCount').value;
+
+            const noticeText = document.getElementById('hotelSyncNoticeText');
+            if (noticeText) {
+                noticeText.innerHTML = `<i class="fas fa-link" style="color: var(--accent-gold); margin-right: 6px;"></i>目前連動參數：<strong>${city} · ${checkIn} 入住（共 ${nights} 晚 · ${guests} 位貴賓）</strong>`;
+            }
+            const nightLabel = document.getElementById('nightCountLabel');
+            if (nightLabel) nightLabel.innerText = nights;
+        }
+
         function handleSearchSubmit(e) {
             e.preventDefault();
-            const dest = document.getElementById('destinationSelect').value;
-            const loading = document.getElementById('hotelLoading');
-            const wrapper = document.getElementById('resultsWrapper');
+            executeHotelSearch(true);
+        }
 
-            wrapper.style.opacity = '0.3';
-            loading.style.display = 'block';
+        function executeHotelSearch(showLoader = true) {
+            currentCity = document.getElementById('destinationSelect').value;
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            const nights = calculateNights(checkIn, checkOut);
+            const guests = parseInt(document.getElementById('guestCount').value, 10) || 2;
+
+            // 回寫更新 pocketGuideTripState 讓 chatbot.html 也能即時同步
+            try {
+                const raw = localStorage.getItem('pocketGuideTripState');
+                const existing = raw ? JSON.parse(raw) : {};
+                localStorage.setItem('pocketGuideTripState', JSON.stringify({
+                    ...existing,
+                    destination: mapCityKeyToFullDest(currentCity),
+                    date: checkIn,
+                    daysCount: nights + 1,
+                    travelers: guests
+                }));
+            } catch (e) {}
+
+            updateSyncNoticeBanner();
+
+            const loadingEl = document.getElementById('hotelLoading');
+            const wrapperEl = document.getElementById('resultsWrapper');
+
+            if (showLoader) {
+                loadingEl.style.display = 'block';
+                wrapperEl.style.opacity = '0.45';
+            }
 
             setTimeout(() => {
-                loading.style.display = 'none';
-                wrapper.style.opacity = '1';
-                renderHotelsForDestination(dest);
-            }, 500);
+                loadingEl.style.display = 'none';
+                wrapperEl.style.opacity = '1';
+
+                currentHotelsList = [...(hotelDatabase[currentCity] || hotelDatabase["東京"])];
+                document.getElementById('currentDestLabel').innerText = currentCity;
+                document.getElementById('hotelCount').innerText = currentHotelsList.length;
+                document.getElementById('priceSortSelect').value = 'default';
+                renderHotelCards(currentHotelsList);
+            }, showLoader ? 280 : 0);
         }
 
-        // 渲染對應地點住宿
-        function renderHotelsForDestination(dest) {
-            document.getElementById('currentDestLabel').innerText = dest;
-            const hotels = hotelDatabase[dest] || [];
-            currentHotels = [...hotels];
-            
-            document.getElementById('priceSortSelect').value = "default";
-            renderGrid(currentHotels);
-            showToast(`已為您載入 ${dest} 的熱門質感住宿`);
-        }
-
-        // 價格排序
         function applyPriceSort() {
             const sortType = document.getElementById('priceSortSelect').value;
+            let sorted = [...currentHotelsList];
             if (sortType === 'low-to-high') {
-                currentHotels.sort((a, b) => a.price - b.price);
+                sorted.sort((a, b) => a.price - b.price);
             } else if (sortType === 'high-to-low') {
-                currentHotels.sort((a, b) => b.price - a.price);
-            } else {
-                const dest = document.getElementById('destinationSelect').value;
-                currentHotels = [...(hotelDatabase[dest] || [])];
+                sorted.sort((a, b) => b.price - a.price);
             }
-            renderGrid(currentHotels);
+            renderHotelCards(sorted);
         }
 
-        // 產生卡片
-        function renderGrid(hotels) {
+        function renderHotelCards(list) {
             const container = document.getElementById('hotelGridContainer');
-            document.getElementById('hotelCount').innerText = hotels.length;
+            if (!container) return;
 
-            if (hotels.length === 0) {
-                container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--sage-green);">尚無找到對應地點的住宿。</div>`;
-                return;
-            }
+            let bookedHotelId = "";
+            try {
+                const raw = localStorage.getItem('bookedHotelFromPage');
+                if (raw) bookedHotelId = JSON.parse(raw).id || "";
+            } catch (e) {}
 
-            container.innerHTML = hotels.map(hotel => {
-                const starsHtml = Array(5).fill(0).map((_, i) => 
-                    `<i class="${i < Math.floor(hotel.stars) ? 'fas' : 'far'} fa-star"></i>`
-                ).join('');
-
+            container.innerHTML = list.map(hotel => {
+                const isBooked = bookedHotelId === hotel.id;
                 return `
-                    <div class="hotel-card" onclick="openHotelDetail('${hotel.id}')">
+                    <article class="hotel-card ${isBooked ? 'synced-hotel' : ''}" onclick="openHotelDetail('${hotel.id}')">
                         <div class="hotel-card-img-wrapper">
                             <img src="${hotel.img}" alt="${hotel.name}" class="hotel-card-img">
-                            <div class="hotel-badge"><i class="fas fa-bookmark" style="color: var(--accent-gold);"></i> ${hotel.badge}</div>
+                            <span class="hotel-badge"><i class="fas fa-award" style="color: var(--accent-gold);"></i> ${hotel.badge}</span>
+                            ${isBooked ? `<span class="hotel-badge-synced"><i class="fas fa-check-circle"></i> 已同步規劃</span>` : ''}
                         </div>
                         <div class="hotel-card-body">
                             <div>
                                 <h3 class="hotel-title-text">${hotel.name}</h3>
                                 <div class="hotel-location-tag">
-                                    <i class="fas fa-map-marker-alt" style="color: var(--accent-gold);"></i> ${hotel.locationTag}
+                                    <i class="fas fa-map-pin"></i> ${hotel.locationTag}
                                 </div>
                                 <div class="hotel-rating-row">
-                                    <span class="hotel-stars">${starsHtml}</span>
-                                    <span><strong>${hotel.stars}</strong> (${hotel.reviewCount} 則評價)</span>
+                                    <span class="hotel-stars"><i class="fas fa-star"></i> ${hotel.stars}</span>
+                                    <span>（${hotel.reviewCount} 則真實住客評價）</span>
                                 </div>
                             </div>
                             <div class="hotel-card-footer">
                                 <div>
-                                    <div class="hotel-price-label">每晚起（含稅）</div>
+                                    <div class="hotel-price-label">每晚參考房價</div>
                                     <div class="hotel-price">NT$ ${hotel.price.toLocaleString()}</div>
                                 </div>
-                                <div class="btn-view-detail">詳細介紹</div>
+                                <span class="btn-view-detail">${isBooked ? '檢視已選房型' : '檢視房型明細'}</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
 
-        // 開啟詳細 Modal
         function openHotelDetail(hotelId) {
-            let selected = null;
-            Object.values(hotelDatabase).forEach(list => {
-                const found = list.find(h => h.id === hotelId);
-                if (found) selected = found;
-            });
+            const allHotels = Object.values(hotelDatabase).flat();
+            const hotel = allHotels.find(h => h.id === hotelId);
+            if (!hotel) return;
 
-            if (!selected) return;
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            const nights = calculateNights(checkIn, checkOut);
+            const guests = document.getElementById('guestCount').value;
+            const totalStayPrice = hotel.price * nights;
 
             const modal = document.getElementById('detailModal');
-            const container = document.getElementById('detailModalContent');
+            const content = document.getElementById('detailModalContent');
 
-            const starIcons = Array(5).fill(0).map((_, i) => 
-                `<i class="${i < Math.floor(selected.stars) ? 'fas' : 'far'} fa-star"></i>`
-            ).join('');
-
-            container.innerHTML = `
-                <button class="detail-close-btn" onclick="closeHotelDetail()"><i class="fas fa-times"></i></button>
+            content.innerHTML = `
+                <button type="button" class="detail-close-btn" onclick="closeDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
 
                 <div class="detail-header">
-                    <h2 class="detail-title">${selected.name}</h2>
+                    <h2 class="detail-title">${hotel.name}</h2>
                     <div class="detail-meta-row">
-                        <div class="hotel-location-tag" style="margin-bottom:0;">
-                            <i class="fas fa-map-marker-alt" style="color: var(--accent-gold);"></i> ${selected.locationTag}
-                        </div>
-                        <div style="font-size: 0.88rem; color: var(--sage-green);">
-                            標籤：<strong style="color: var(--dark-forest);">${selected.badge}</strong>
-                        </div>
+                        <span class="hotel-location-tag" style="margin-bottom:0;"><i class="fas fa-map-marker-alt"></i> ${hotel.locationTag}</span>
+                        <span style="font-size: 0.88rem; color: var(--sage-green);"><i class="fas fa-bed" style="color: var(--accent-gold);"></i> ${hotel.roomType}</span>
                     </div>
                 </div>
 
-                <!-- 旅館房間與設施圖片 -->
                 <div class="detail-gallery">
-                    <img src="${selected.img}" class="gallery-main" alt="主圖">
+                    <img src="${hotel.img}" alt="${hotel.name}" class="gallery-main">
                     <div class="gallery-sub">
-                        <img src="${selected.subImgs[0] || selected.img}" alt="設施相片1">
-                        <img src="${selected.subImgs[1] || selected.img}" alt="設施相片2">
+                        <img src="${hotel.subImgs[0]}" alt="客房景觀">
+                        <img src="${hotel.subImgs[1]}" alt="飯店設施">
                     </div>
                 </div>
 
-                <!-- 房型說明 -->
                 <div class="detail-section">
-                    <h4 class="detail-section-title"><i class="fas fa-bed"></i> 推薦房型說明</h4>
-                    <p style="font-size:0.95rem; color: var(--dark-forest);">${selected.roomType}</p>
-                </div>
-
-                <!-- 房內設備與設施說明 -->
-                <div class="detail-section">
-                    <h4 class="detail-section-title"><i class="fas fa-concierge-bell"></i> 房內設備與服務設施</h4>
+                    <h4 class="detail-section-title"><i class="fas fa-concierge-bell"></i> 嚴選客房設施與禮遇</h4>
                     <div class="facility-tags">
-                        ${selected.facilities.map(f => `<div class="facility-tag"><i class="fas fa-check" style="color: var(--accent-gold);"></i> ${f}</div>`).join('')}
+                        ${hotel.facilities.map(f => `<span class="facility-tag"><i class="fas fa-check" style="color: var(--accent-gold);"></i> ${f}</span>`).join('')}
                     </div>
                 </div>
 
-                <!-- Google 評論與 AI 真實性標籤 -->
                 <div class="detail-section">
-                    <h4 class="detail-section-title"><i class="fab fa-google"></i> Google 住客真實體驗評價</h4>
+                    <h4 class="detail-section-title"><i class="fas fa-comment-dots"></i> 住客真實體驗</h4>
                     <div class="rating-box">
-                        <div style="color: #f39c12; font-size: 1rem;">${starIcons}</div>
-                        <div style="font-weight: bold; font-size: 1.05rem; color: var(--dark-forest);">${selected.stars} / 5.0</div>
-                        <div style="font-size:0.85rem; color: var(--sage-green);">（依據 ${selected.reviewCount} 則真實評論）</div>
-                        <div class="ai-verify-tag">
-                            <i class="fas fa-sparkles" style="color: var(--accent-gold);"></i> ✨ AI 已比對真實性
-                        </div>
+                        <span style="font-weight: bold; color: var(--dark-forest);"><i class="fas fa-star" style="color: #f39c12;"></i> ${hotel.stars} / 5.0</span>
+                        <span class="ai-verify-tag"><i class="fas fa-shield-alt" style="color: var(--accent-gold);"></i> 口袋導遊品質認證（${hotel.reviewCount} 則評價）</span>
                     </div>
-                    <div class="review-quote">
-                        「${selected.reviewQuote}」
-                    </div>
+                    <p class="review-quote">「${hotel.reviewQuote}」</p>
                 </div>
 
-                <!-- 預定按鈕區域 -->
                 <div class="detail-footer-action">
                     <div>
-                        <span style="font-size:0.85rem; color: var(--sage-green);">每晚尊榮房價</span>
-                        <div style="font-size: 1.6rem; color: var(--dark-forest); font-weight: bold;">
-                            NT$ ${selected.price.toLocaleString()}
+                        <div style="font-size: 0.84rem; color: var(--sage-green);">
+                            ${checkIn} 入住 ～ ${checkOut} 退房（共 ${nights} 晚 · ${guests} 位貴賓）
+                        </div>
+                        <div style="font-size: 1.32rem; font-weight: bold; color: var(--dark-forest);">
+                            NT$ ${hotel.price.toLocaleString()} <span style="font-size: 0.88rem; font-weight: normal; color: var(--sage-green);">/ 晚（${nights} 晚合計 NT$ ${totalStayPrice.toLocaleString()}）</span>
                         </div>
                     </div>
-                    <button class="btn-booking" onclick="bookHotel('${selected.name}')">
-                        <i class="far fa-bookmark"></i> 預定住宿
+                    <button type="button" class="btn-booking" onclick="bookAndSyncHotel('${hotel.id}')">
+                        <i class="fas fa-check-circle"></i> 確認預訂並同步至 AI 隨行導遊 ➔
                     </button>
                 </div>
             `;
@@ -1282,54 +1470,73 @@
             modal.classList.add('active');
         }
 
-        // 關閉 Modal
-        function closeHotelDetail() {
+        function closeDetailModal() {
             document.getElementById('detailModal').classList.remove('active');
         }
 
-        document.getElementById('detailModal').addEventListener('click', (e) => {
-            if (e.target === document.getElementById('detailModal')) {
-                closeHotelDetail();
+        function bookAndSyncHotel(hotelId) {
+            const allHotels = Object.values(hotelDatabase).flat();
+            const hotel = allHotels.find(h => h.id === hotelId);
+            if (!hotel) return;
+
+            const checkIn = document.getElementById('checkInDate').value;
+            const checkOut = document.getElementById('checkOutDate').value;
+            const nights = calculateNights(checkIn, checkOut);
+            const guests = parseInt(document.getElementById('guestCount').value, 10) || 2;
+            const fullDest = mapCityKeyToFullDest(currentCity);
+
+            const bookingPayload = {
+                id: hotel.id,
+                city: currentCity,
+                destinationLabel: fullDest,
+                name: hotel.name,
+                locationTag: hotel.locationTag,
+                roomType: hotel.roomType,
+                pricePerNight: hotel.price,
+                checkIn: checkIn,
+                checkOut: checkOut,
+                nights: nights,
+                guests: guests,
+                badge: hotel.badge
+            };
+
+            try {
+                localStorage.setItem('bookedHotelFromPage', JSON.stringify(bookingPayload));
+                const rawTrip = localStorage.getItem('pocketGuideTripState');
+                const existingTrip = rawTrip ? JSON.parse(rawTrip) : {};
+                localStorage.setItem('pocketGuideTripState', JSON.stringify({
+                    ...existingTrip,
+                    destination: fullDest,
+                    date: checkIn,
+                    daysCount: nights + 1,
+                    travelers: guests
+                }));
+            } catch (e) {}
+
+            closeDetailModal();
+            renderHotelCards(currentHotelsList);
+            showToast(`已預訂「${hotel.name}」並同步至 AI 隨行導遊，正在前往規劃頁...`);
+
+            setTimeout(() => {
+                window.location.href = 'chatbot.html?tab=plan';
+            }, 600);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            if (!toast) return;
+            toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 8px;"></i>${msg}`;
+            toast.classList.add('show');
+            clearTimeout(window._hotelToastTimer);
+            window._hotelToastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'pocketGuideTripState' || event.key === 'bookedHotelFromPage') {
+                loadSyncedStateFromChatbot();
+                executeHotelSearch(false);
             }
         });
-
-        // 預訂住宿按鈕事件
-        function bookHotel(hotelName) {
-            let selected = null;
-            Object.values(hotelDatabase).forEach(list => {
-                const found = list.find(h => h.name === hotelName);
-                if (found) selected = found;
-            });
-            const checkIn = document.getElementById('checkInDate')?.value || '';
-            const checkOut = document.getElementById('checkOutDate')?.value || '';
-            const guests = document.getElementById('guestCount')?.value || '2';
-            if (selected) {
-                const dateInfo = (checkIn && checkOut) ? `（入住：${checkIn} ～ 退房：${checkOut}）` : '';
-                const bookingData = {
-                    name: selected.name,
-                    area: `${selected.locationTag} ${dateInfo}`,
-                    room: `${selected.roomType}（${guests} 位入住）`,
-                    price: `NT$ ${selected.price.toLocaleString()} / 晚`
-                };
-                localStorage.setItem('bookedHotelFromPage', JSON.stringify(bookingData));
-            }
-            closeHotelDetail();
-            showToast(`已成功預定，請至AI隨行導遊-專屬旅遊規劃頁面查看`);
-        }
-
-        // Toast 通知
-        function showToast(message) {
-            let toast = document.getElementById('customToast');
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'customToast';
-                toast.className = 'toast-notification';
-                document.body.appendChild(toast);
-            }
-            toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 8px;"></i> ${message}`;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3500);
-        }
     </script>
 </body>
 </html>
