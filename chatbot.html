@@ -85,11 +85,7 @@
         }
         .hero p { font-size: 1rem; color: #dce5dd; max-width: 720px; margin: 0 auto; }
 
-       .container {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 0 3% 90px;
-        }
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 3% 90px; }
 
         .tab-header {
             display: inline-flex; justify-content: center; gap: 8px;
@@ -114,7 +110,7 @@
         .setup-card {
             background: var(--card-bg); border: 1px solid var(--border-color);
             border-top: 4px solid var(--dark-forest); border-radius: 16px;
-            padding: 36px 40px; box-shadow: var(--shadow-soft); max-width: 960px; margin: 0 auto;
+            padding: 36px 40px; box-shadow: var(--shadow-soft); max-width: 980px; margin: 0 auto;
         }
 
         .setup-sync-notice {
@@ -163,11 +159,11 @@
             flex-wrap: wrap; gap: 6px;
         }
 
-        .cuisine-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+        .cuisine-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
         .chip-btn {
             background: var(--off-white); border: 1px solid var(--border-color);
-            color: var(--sage-green); padding: 4px 13px; border-radius: 18px;
-            font-family: var(--font-kai); font-size: 0.84rem; cursor: pointer; transition: 0.25s;
+            color: var(--sage-green); padding: 4px 12px; border-radius: 18px;
+            font-family: var(--font-kai); font-size: 0.83rem; cursor: pointer; transition: 0.25s;
         }
         .chip-btn:hover, .chip-btn.selected {
             background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest);
@@ -194,7 +190,10 @@
         }
 
         .workspace-grid {
-            display: grid; grid-template-columns: 1.38fr 1fr; gap: 26px; align-items: start;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(440px, 1fr);
+            gap: 28px;
+            align-items: start;
         }
 
         .panel-card {
@@ -475,15 +474,21 @@
             border-color: var(--accent-gold);
         }
 
+        /* 右側 AI 隨行導遊面板（已調寬並優化字距行距） */
         .concierge-panel {
             background: var(--card-bg); border: 1px solid var(--border-color);
             border-top: 4px solid var(--accent-gold); border-radius: 16px;
             box-shadow: var(--shadow-soft); display: flex; flex-direction: column;
             height: 760px; position: sticky; top: 88px; overflow: hidden;
+            letter-spacing: 0.03em;
         }
         .concierge-header {
             background: var(--dark-forest); color: #ffffff;
-            padding: 16px 22px; display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .concierge-header .btn-mini {
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .quick-actions-bar {
             padding: 12px 16px; background: var(--off-white);
@@ -492,11 +497,11 @@
         }
         .quick-action-btn {
             background: #ffffff; border: 1px solid var(--border-color);
-            color: var(--dark-forest); padding: 8px 12px; border-radius: 8px;
-            font-family: var(--font-kai); font-size: 0.85rem; cursor: pointer;
-            text-align: left; transition: 0.25s; display: flex; align-items: center; gap: 8px;
+            color: var(--dark-forest); padding: 7px 11px; border-radius: 8px;
+            font-family: var(--font-kai); font-size: 0.81rem; cursor: pointer;
+            text-align: left; transition: 0.25s; display: flex; align-items: center; gap: 7px;
         }
-        .quick-action-btn i { color: var(--accent-gold); width: 14px; text-align: center; }
+        .quick-action-btn i { color: var(--accent-gold); width: 14px; text-align: center; flex-shrink: 0; }
         .quick-action-btn:hover {
             background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest);
         }
@@ -507,8 +512,8 @@
             background: #fcfdfc;
         }
         .msg-bubble {
-            max-width: 92%; padding: 13px 16px; border-radius: 12px;
-            font-size: 0.91rem; line-height: 1.8; animation: fadeIn 0.3s ease;
+            max-width: 92%; padding: 11px 15px; border-radius: 12px;
+            font-size: 0.86rem; line-height: 1.68; animation: fadeIn 0.3s ease;
             white-space: pre-line;
         }
         .msg-concierge {
@@ -522,7 +527,7 @@
         .msg-footnote {
             margin-top: 8px; padding-top: 8px;
             border-top: 1px dashed var(--border-color);
-            font-size: 0.82rem; color: var(--sage-green);
+            font-size: 0.8rem; color: var(--sage-green);
         }
 
         .chat-input-box {
@@ -531,13 +536,13 @@
         }
         .chat-input-box input {
             flex: 1; padding: 10px 14px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-family: var(--font-kai); font-size: 0.92rem;
+            border-radius: 8px; font-family: var(--font-kai); font-size: 0.88rem;
             background: var(--off-white); outline: none;
         }
         .chat-input-box button {
             background: var(--dark-forest); color: #ffffff; border: none;
             padding: 0 18px; border-radius: 8px; font-family: var(--font-kai);
-            cursor: pointer; transition: 0.25s;
+            cursor: pointer; transition: 0.25s; flex-shrink: 0;
         }
         .chat-input-box button:hover { background: var(--accent-gold); }
 
@@ -563,7 +568,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 980px) {
+        @media (max-width: 1060px) {
             .workspace-grid { grid-template-columns: 1fr; }
             .concierge-panel { position: static; height: 620px; }
             .setup-grid, .quick-edit-grid, .dining-schedule-grid { grid-template-columns: 1fr; }
@@ -590,7 +595,7 @@
 
     <header class="hero">
         <h1>專屬旅遊規劃與 AI 隨行導遊</h1>
-        <p>輸入目的地、天數與料理偏好，自動編排每日餐桌，並即時同步航班、住宿與美食變更。</p>
+        <p>選擇或輸入目的地、天數與料理偏好，自動編排每日餐桌，並即時同步航班、住宿與美食變更。</p>
     </header>
 
     <main class="container">
@@ -647,7 +652,22 @@
                 <div class="setup-grid">
                     <div class="form-group">
                         <label><i class="fas fa-globe-asia"></i> 旅遊目的地（城市或國家）</label>
-                        <input type="text" id="setupDest" value="" placeholder="請輸入目的地，例如：日本東京、日本北海道、韓國首爾、法國巴黎...">
+                        <input type="text" id="setupDest" list="destOptions" value="" placeholder="點選下方標籤、下拉選擇或自行輸入城市／國家...">
+                        <datalist id="destOptions">
+                            <option value="日本東京">東北亞 · 日本關東</option>
+                            <option value="日本京都">東北亞 · 日本關西</option>
+                            <option value="日本大阪">東北亞 · 日本關西</option>
+                            <option value="日本北海道">東北亞 · 日本北海道</option>
+                            <option value="日本沖繩">東北亞 · 日本琉球</option>
+                            <option value="韓國首爾">東北亞 · 韓國首都圈</option>
+                            <option value="韓國釜山">東北亞 · 韓國海港</option>
+                            <option value="法國巴黎">西歐 · 法國（申根區）</option>
+                            <option value="冰島雷克雅維克">北歐 · 冰島（申根區）</option>
+                            <option value="瑞士策馬特">西歐 · 瑞士（申根區）</option>
+                            <option value="英國倫敦">西歐 · 英國</option>
+                            <option value="泰國曼谷">東南亞 · 泰國</option>
+                        </datalist>
+                        <div class="cuisine-chips" id="destChipsContainer"></div>
                         <div class="region-detect-tag" id="liveRegionTag"></div>
                     </div>
 
@@ -717,16 +737,15 @@
 
         <!-- ==================== 分頁 2：每日行程與調整 ==================== -->
         <div id="tab-plan" class="tab-content">
-            <!-- 尚未填寫目的地時的引導提示 -->
             <div class="empty-plan-banner" id="emptyPlanBanner">
                 <i class="fas fa-compass" style="font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 12px;"></i>
                 <h3 style="font-size: 1.25rem; font-weight: normal; color: var(--dark-forest); margin-bottom: 8px;">尚未設定旅遊目的地</h3>
                 <p style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 18px;">
-                    請先於「1. 旅程參數設定」輸入想前往的城市或國家，或直接前往「航班頁／美食頁」挑選後系統將自動為您建立行程表。
+                    請先於「1. 旅程參數設定」選擇或輸入想前往的城市或國家，或直接前往「航班頁／美食頁」挑選後系統將自動為您建立行程表。
                 </p>
                 <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
                     <button type="button" class="btn-primary" style="padding: 11px 28px; font-size: 0.95rem;" onclick="switchWorkspaceTab('setup')">
-                        前往填寫旅遊目的地 ➔
+                        前往選擇旅遊目的地 ➔
                     </button>
                     <a href="航班.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.9rem;">前往航班頁挑選</a>
                     <a href="美食.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.9rem;">前往美食頁挑選</a>
@@ -990,7 +1009,7 @@
                                 <div style="font-size: 0.75rem; opacity: 0.85;">即時連動每日餐桌、景點與總預算試算</div>
                             </div>
                         </div>
-                        <button type="button" class="btn-mini" style="padding: 3px 10px;" onclick="resetChatToCurrentTrip()">重置對話</button>
+                        <button type="button" class="btn-mini" style="padding: 4px 11px;" onclick="resetChatToCurrentTrip()">重置對話</button>
                     </div>
 
                     <div class="quick-actions-bar">
@@ -1260,6 +1279,11 @@
                 ]
             }
         };
+
+        const popularDestinationsList = [
+            "日本東京", "日本京都", "日本北海道", "韓國首爾",
+            "法國巴黎", "冰島雷克雅維克", "瑞士策馬特"
+        ];
 
         const cuisineChipsList = [
             "炭火和牛燒肉", "職人豚骨拉麵", "江戶前握壽司", "京懷石料理",
@@ -1545,7 +1569,33 @@
             setTimeout(() => el.classList.remove("flash-sync"), 1400);
         }
 
-        /* ================= 渲染各區塊 ================= */
+        /* ================= 目的地與料理標籤渲染 ================= */
+        function renderDestChips() {
+            const box = document.getElementById("destChipsContainer");
+            const currentDest = document.getElementById("setupDest").value.trim();
+            box.innerHTML = popularDestinationsList.map(dest => {
+                const selected = currentDest === dest;
+                return `<button type="button" class="chip-btn ${selected ? 'selected' : ''}" onclick="selectDestChip('${dest}')">${dest}</button>`;
+            }).join("");
+        }
+
+        function selectDestChip(dest) {
+            const input = document.getElementById("setupDest");
+            const prevDest = tripState.destination;
+            input.value = dest;
+            tripState.destination = dest;
+
+            if (prevDest !== dest) {
+                tripState.flightCustomized = false;
+                tripState.hotelCustomized = false;
+                tripState.customSpots = [];
+                tripState.editedTimeline = {};
+                buildAutoDiningSchedule(false);
+            }
+            renderDestChips();
+            renderAllWorkspaceSections();
+        }
+
         function renderCuisineChips() {
             const box = document.getElementById("cuisineChipsContainer");
             const currentVal = document.getElementById("setupCuisine").value;
@@ -1575,7 +1625,7 @@
             if (!dest) {
                 tagEl.innerHTML = `
                     <div class="detect-row">
-                        <span><i class="fas fa-info-circle" style="color:var(--accent-gold); margin-right:5px;"></i>尚未輸入目的地：填寫後將自動偵測時區、幣別、入境規定與旅遊險建議</span>
+                        <span><i class="fas fa-info-circle" style="color:var(--accent-gold); margin-right:5px;"></i>尚未選擇目的地：點選上方標籤或輸入後將自動偵測時區、幣別、入境規定與旅遊險建議</span>
                     </div>
                 `;
                 return;
@@ -1847,7 +1897,7 @@
             if (!tripState.destination) {
                 const destInput = document.getElementById("setupDest");
                 destInput.focus();
-                alert("請先輸入您想前往的旅遊目的地（例如：日本東京、日本北海道、韓國首爾）！");
+                alert("請先點選或輸入您想前往的旅遊目的地（例如：日本東京、日本北海道、韓國首爾）！");
                 return;
             }
             buildAutoDiningSchedule(true);
@@ -1881,6 +1931,7 @@
             document.getElementById("setupFlightNotice").style.display = "none";
             document.getElementById("setupHotelNotice").style.display = "none";
 
+            renderDestChips();
             renderCuisineChips();
             renderAllWorkspaceSections();
             resetChatToCurrentTrip();
@@ -1958,6 +2009,7 @@
             if (destChanged) {
                 tripState.destination = inferredDest;
                 document.getElementById("setupDest").value = inferredDest;
+                renderDestChips();
                 tripState.hotelCustomized = false;
                 tripState.customSpots = [];
                 tripState.editedTimeline = {};
@@ -2263,7 +2315,7 @@
             chatBoxEl.innerHTML = "";
             if (!tripState.destination.trim()) {
                 appendConciergeMessage(
-                    "您好！我是您的 AI 隨行導遊。\n請先在左側填寫想前往的旅遊目的地，或直接前往「航班頁／美食頁」挑選，我將立即為您自動生成每日行程與餐桌安排！"
+                    "您好！我是您的 AI 隨行導遊。\n請先在左側選擇或輸入想前往的旅遊目的地，或直接前往「航班頁／美食頁」挑選，我將立即為您自動生成每日行程與餐桌安排！"
                 );
                 return;
             }
@@ -2284,6 +2336,7 @@
             if (inferredDest && inferredDest !== prevDest) {
                 tripState.destination = inferredDest;
                 document.getElementById("setupDest").value = inferredDest;
+                renderDestChips();
                 tripState.hotelCustomized = false;
                 tripState.customSpots = [];
                 tripState.editedTimeline = {};
@@ -2291,6 +2344,7 @@
             } else if (!prevDest && airport) {
                 tripState.destination = airport;
                 document.getElementById("setupDest").value = airport;
+                renderDestChips();
                 buildAutoDiningSchedule(false);
             }
 
@@ -2308,14 +2362,15 @@
         function applyDiningItemToSchedule(item) {
             if (!item || !item.name) return false;
 
-            // 若尚未設定目的地，但餐廳帶有 city 資訊，自動帶入該城市作為目的地
             if (!tripState.destination.trim() && item.city) {
                 tripState.destination = item.city;
                 document.getElementById("setupDest").value = item.city;
+                renderDestChips();
                 buildAutoDiningSchedule(false);
             } else if (!tripState.destination.trim()) {
                 tripState.destination = "日本東京";
                 document.getElementById("setupDest").value = "日本東京";
+                renderDestChips();
                 buildAutoDiningSchedule(false);
             }
 
@@ -2340,7 +2395,6 @@
             const diningNames = [];
             const urlParams = new URLSearchParams(window.location.search);
 
-            // 1A. 檢查網址上的航班參數（相容 file:// 本機開啟）
             const rawFlightPayload = urlParams.get("flightPayload");
             if (rawFlightPayload) {
                 try {
@@ -2363,7 +2417,6 @@
                 ["airline", "airport", "dep", "arr", "flightPrice", "price"].forEach(k => urlParams.delete(k));
             }
 
-            // 1B. 檢查 localStorage 的航班鍵值（支援多個常見鍵名）
             const flightKeys = ["aloha_picked_flight", "aloha_selected_flight", "pickedFlight", "selectedFlight"];
             flightKeys.forEach(key => {
                 const raw = localStorage.getItem(key);
@@ -2376,7 +2429,6 @@
                 }
             });
 
-            // 2A. 檢查網址上的美食參數
             const rawDiningPayload = urlParams.get("diningPayload");
             if (rawDiningPayload) {
                 try {
@@ -2408,7 +2460,6 @@
                 ["mealName", "dining", "mealDay", "mealType", "mealPrice", "mealCity"].forEach(k => urlParams.delete(k));
             }
 
-            // 2B. 檢查 localStorage 的美食鍵值
             const diningKeys = ["aloha_picked_dining", "aloha_selected_dining", "pickedDining"];
             diningKeys.forEach(key => {
                 const rawPicked = localStorage.getItem(key);
@@ -2427,7 +2478,6 @@
                 }
             });
 
-            // 3. 切回分頁時檢查 aloha_trip_state 是否有外部頁面直接寫入的航班／住宿／美食變更
             if (!isInitialLoad) {
                 const rawState = localStorage.getItem("aloha_trip_state");
                 if (rawState) {
@@ -2506,7 +2556,6 @@
                         buildAutoDiningSchedule(false);
                     }
                 }
-                // 若無任何舊紀錄，tripState.destination 維持 ""（空白）
             }
 
             document.getElementById("setupDest").value = tripState.destination;
@@ -2522,6 +2571,7 @@
                 document.getElementById(id).addEventListener("change", () => {
                     const prevDest = tripState.destination;
                     syncInputsToState();
+                    renderDestChips();
                     if (!tripState.destination) {
                         tripState.dining = [];
                     } else if (prevDest !== tripState.destination) {
@@ -2539,14 +2589,15 @@
 
             document.getElementById("setupDest").addEventListener("input", () => {
                 tripState.destination = document.getElementById("setupDest").value.trim();
+                renderDestChips();
                 updateLiveRegionTag();
             });
 
+            renderDestChips();
             renderCuisineChips();
             renderAllWorkspaceSections();
             resetChatToCurrentTrip();
 
-            // 檢查並套用從「航班.html」或「美食.html」帶回的新設定
             syncAllExternalUpdates(true);
 
             if ((itemFromIndex && tripState.destination) || params.get("tab") === "plan") {
