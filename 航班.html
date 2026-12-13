@@ -22,37 +22,51 @@
             --font-kai: "標楷體", "BiauKai", "DFKai-SB", "STKaiti", "Kaiti SC", serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         html {
-            font-size: 17.5px;
+            font-size: 17px;
         }
 
         body {
             background-color: var(--off-white);
             color: var(--dark-forest);
             font-family: var(--font-kai);
-            line-height: 1.8;
+            line-height: 1.75;
             letter-spacing: 0.05em;
             overflow-x: hidden;
         }
 
-        /* === 導覽列 === */
+        /* === 導覽列（單行整齊不換行） === */
         .navbar {
-            padding: 16px 5%;
-            display: flex; justify-content: space-between; align-items: center;
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(249, 251, 249, 0.92);
+            padding: 15px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(249, 251, 249, 0.94);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
         }
 
         .logo {
-            font-size: 1.42rem; font-weight: bold;
-            letter-spacing: 0.16em; color: var(--dark-forest);
-            text-decoration: none; display: flex; align-items: center; gap: 10px;
+            font-size: 1.35rem;
+            font-weight: bold;
+            letter-spacing: 0.14em;
+            color: var(--dark-forest);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
         .logo i {
             color: var(--accent-gold);
@@ -60,24 +74,42 @@
         }
         .logo:hover i { transform: rotate(-12deg) scale(1.15); }
 
-        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: nowrap;
+        }
         .nav-links a {
-            text-decoration: none; color: var(--dark-forest); font-size: 0.95rem;
-            transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
-            padding: 4px 0; white-space: nowrap;
+            text-decoration: none;
+            color: var(--dark-forest);
+            font-size: 0.9rem;
+            transition: 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 0;
+            white-space: nowrap;
         }
         .nav-links a i { color: var(--sage-green); transition: 0.3s; }
         .nav-links a:hover i, .nav-links a.active i { color: var(--accent-gold); }
         .nav-links a::after {
-            content: ''; position: absolute; bottom: 0; left: 0;
-            width: 0; height: 1.5px; background: var(--accent-gold); transition: 0.3s ease;
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--accent-gold);
+            transition: 0.3s ease;
         }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
         .nav-btn-ai {
             background: var(--dark-forest);
             color: var(--off-white) !important;
-            padding: 6px 16px !important;
+            padding: 6px 15px !important;
             border-radius: 25px;
             border: 1px solid var(--accent-gold);
         }
@@ -88,7 +120,7 @@
         /* === 沉浸式航太主視覺 Hero === */
         .hero {
             position: relative;
-            padding: 68px 5% 62px;
+            padding: 64px 5% 60px;
             text-align: center;
             color: var(--off-white);
             background: linear-gradient(135deg, rgba(17, 33, 22, 0.94), rgba(26, 48, 33, 0.88)),
@@ -98,36 +130,38 @@
 
         .hero-arc-svg {
             position: absolute;
-            top: 50%; left: 50%;
+            top: 50%;
+            left: 50%;
             transform: translate(-50%, -50%);
-            width: 900px; max-width: 95vw;
+            width: 900px;
+            max-width: 95vw;
             opacity: 0.18;
             pointer-events: none;
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 3.8vw, 2.65rem);
+            font-size: clamp(2rem, 3.6vw, 2.55rem);
             font-weight: normal;
             letter-spacing: 0.2em;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             color: #ffffff;
             position: relative;
         }
         .hero p {
-            font-size: 1.04rem;
+            font-size: 1.02rem;
             color: #dce5dd;
-            max-width: 800px;
+            max-width: 780px;
             margin: 0 auto;
             line-height: 1.8;
             position: relative;
         }
 
-        /* === 內容容器 === */
+        /* === 內容容器（統一左右邊界） === */
         .container {
             width: 100%;
-            max-width: 1320px;
+            max-width: 1260px;
             margin: 0 auto;
-            padding: 0 28px 95px;
+            padding: 0 24px 90px;
         }
 
         /* === 懸浮功能分頁切換膠囊 === */
@@ -140,152 +174,210 @@
             border-radius: 40px;
             border: 1px solid var(--border-color);
             box-shadow: 0 10px 28px rgba(26, 48, 33, 0.1);
-            margin: -26px auto 34px;
+            margin: -26px auto 32px;
             position: relative;
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
-            max-width: 94vw;
         }
         .tab-btn {
-            background: transparent; border: none;
-            padding: 11px 28px; font-family: var(--font-kai); font-size: 1rem;
+            background: transparent;
+            border: none;
+            padding: 10px 28px;
+            font-family: var(--font-kai);
+            font-size: 1rem;
             font-weight: bold;
-            color: var(--sage-green); cursor: pointer; border-radius: 30px; transition: 0.3s;
-            display: flex; align-items: center; gap: 8px;
+            color: var(--sage-green);
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             white-space: nowrap;
         }
         .tab-btn i { color: var(--accent-gold); }
         .tab-btn:hover { color: var(--dark-forest); background: var(--accent-gold-light); }
         .tab-btn.active {
-            background: var(--dark-forest); color: white;
+            background: var(--dark-forest);
+            color: white;
             box-shadow: 0 4px 15px rgba(26, 48, 33, 0.2);
         }
 
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
 
-        /* === 搜尋卡片與雙排對齊表單 === */
+        /* === 搜尋卡片與三欄對齊表單 === */
         .search-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 32px 36px; border-radius: 16px; margin-bottom: 30px;
+            padding: 30px 32px;
+            border-radius: 14px;
+            margin-bottom: 26px;
             box-shadow: var(--shadow-soft);
             position: relative;
         }
         .search-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            border-radius: 16px 16px 0 0;
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            border-radius: 14px 14px 0 0;
             background: linear-gradient(90deg, var(--dark-forest), var(--accent-gold), var(--sage-green));
         }
 
-        .search-row-route {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
-            gap: 16px;
-            align-items: end;
-            margin-bottom: 18px;
-        }
-
-        .search-row-options {
+        /* 統一三欄網格，上下兩排垂直格線完全對齊 */
+        .search-form-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            align-items: end;
-            margin-bottom: 22px;
+            gap: 18px 20px;
+            margin-bottom: 24px;
         }
 
-        .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            min-height: 26px;
+        }
+
         .form-group label {
-            font-size: 0.96rem; color: var(--dark-forest);
-            font-weight: bold; letter-spacing: 0.06em;
-            display: flex; align-items: center; gap: 7px;
+            font-size: 0.96rem;
+            color: var(--dark-forest);
+            font-weight: bold;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
         }
-        .form-group label i { color: var(--accent-gold); font-size: 0.92rem; }
+        .form-group label i {
+            color: var(--accent-gold);
+            font-size: 0.92rem;
+        }
 
-        .form-group select, .form-group input {
-            padding: 12px 15px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-family: var(--font-kai); font-size: 1rem;
-            background: var(--off-white); color: var(--dark-forest); outline: none;
+        .btn-inline-swap {
+            background: var(--accent-gold-light);
+            border: 1px solid var(--accent-gold);
+            color: var(--dark-forest);
+            font-family: var(--font-kai);
+            font-size: 0.82rem;
+            padding: 2px 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+        .btn-inline-swap:hover {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border-color: var(--dark-forest);
+        }
+
+        /* 統一高度 50px，消除 select 與 input[type=date] 高低落差 */
+        .form-group select,
+        .form-group input {
+            height: 50px;
+            padding: 0 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.98rem;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            outline: none;
             transition: 0.3s;
             width: 100%;
             min-width: 0;
         }
-        .form-group select:focus, .form-group input:focus {
+        .form-group select:focus,
+        .form-group input:focus {
             border-color: var(--accent-gold);
             background: #ffffff;
             box-shadow: 0 0 0 3px rgba(184, 151, 126, 0.16);
         }
 
-        .btn-swap {
-            width: 46px; height: 46px;
-            border-radius: 50%;
-            border: 1px solid var(--accent-gold);
-            background: var(--accent-gold-light);
-            color: var(--dark-forest);
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.35s ease;
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-        .btn-swap:hover {
-            background: var(--dark-forest);
-            color: #ffffff;
-            transform: rotate(180deg);
-        }
-
-        /* 熱門航點快速切換列（對齊整齊的多國標籤） */
-        .quick-dest-bar {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding-top: 18px;
+        /* 熱門航點：5 x 3 等寬矩陣，左右完全齊平 */
+        .quick-dest-section {
+            padding-top: 20px;
             border-top: 1px dashed var(--border-color);
             margin-bottom: 24px;
-            font-size: 0.92rem;
-            color: var(--sage-green);
         }
-        .quick-dest-label {
-            white-space: nowrap;
+        .quick-dest-header {
+            font-size: 0.92rem;
             font-weight: bold;
             color: var(--dark-forest);
-            padding-top: 4px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
-        .quick-dest-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            flex: 1;
+        .quick-dest-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
         }
 
         .dest-chip {
+            height: 38px;
             background: var(--off-white);
             border: 1px solid var(--border-color);
             color: var(--dark-forest);
-            padding: 5px 14px;
-            border-radius: 20px;
+            padding: 0 10px;
+            border-radius: 8px;
             font-family: var(--font-kai);
             font-size: 0.9rem;
             cursor: pointer;
             transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .dest-chip:hover, .dest-chip.active {
+        .dest-chip:hover,
+        .dest-chip.active {
             background: var(--dark-forest);
             color: #ffffff;
             border-color: var(--dark-forest);
         }
 
         .btn-search {
-            background: var(--dark-forest); color: white; border: none;
-            padding: 14px 48px; font-family: var(--font-kai); font-size: 1.04rem;
-            cursor: pointer; transition: 0.3s; border-radius: 8px; letter-spacing: 0.14em;
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            height: 50px;
+            background: var(--dark-forest);
+            color: white;
+            border: none;
+            padding: 0 46px;
+            font-family: var(--font-kai);
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 8px;
+            letter-spacing: 0.14em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             box-shadow: 0 6px 18px rgba(26, 48, 33, 0.18);
+            white-space: nowrap;
         }
         .btn-search:hover {
             background: var(--sage-green);
@@ -298,44 +390,69 @@
             background: linear-gradient(90deg, var(--light-sage), #f3f7f4);
             border: 1px solid var(--border-color);
             border-left: 4px solid var(--dark-forest);
-            padding: 16px 24px; border-radius: 12px; margin-bottom: 24px;
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 14px;
-            font-size: 0.98rem; color: var(--dark-forest);
+            padding: 15px 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.96rem;
+            color: var(--dark-forest);
         }
-        .stats-highlight { color: #9c7252; font-weight: bold; font-size: 1.12rem; }
+        .stats-highlight {
+            color: #9c7252;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
 
         .filter-controls {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .filter-pill {
+            height: 36px;
             background: #ffffff;
             border: 1px solid var(--border-color);
             color: var(--sage-green);
-            padding: 6px 15px;
-            border-radius: 20px;
+            padding: 0 16px;
+            border-radius: 18px;
             font-family: var(--font-kai);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-        .filter-pill.active, .filter-pill:hover {
+        .filter-pill.active,
+        .filter-pill:hover {
             background: var(--dark-forest);
             color: #ffffff;
             border-color: var(--dark-forest);
         }
 
-        /* === 航班結果卡片（航太登機證質感，嚴格對齊不溢出） === */
-        .flight-list { display: flex; flex-direction: column; gap: 18px; }
+        /* === 航班結果卡片（四欄垂直鎖定對齊） === */
+        .flight-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
 
         .flight-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 14px; padding: 26px 28px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px 28px;
             display: grid;
-            grid-template-columns: minmax(230px, 1.35fr) minmax(270px, 1.85fr) minmax(165px, 1fr) auto;
+            grid-template-columns: 1.35fr 2fr 1.15fr 164px;
             align-items: center;
-            gap: 20px; box-shadow: var(--shadow-soft);
-            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            gap: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
         }
@@ -343,13 +460,16 @@
         .flight-card::before {
             content: '';
             position: absolute;
-            left: 0; top: 0; bottom: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
             width: 4px;
             background: transparent;
             transition: 0.3s;
         }
         .flight-card:hover {
-            transform: translateY(-3px); box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
             border-color: var(--accent-gold);
         }
         .flight-card:hover::before {
@@ -358,95 +478,251 @@
 
         .best-value-ribbon {
             position: absolute;
-            top: 0; right: 24px;
+            top: 0;
+            right: 28px;
             background: var(--accent-gold);
             color: #ffffff;
-            font-size: 0.8rem;
-            padding: 2px 13px;
+            font-size: 0.78rem;
+            padding: 2px 12px;
             border-radius: 0 0 8px 8px;
             letter-spacing: 0.08em;
         }
 
-        .airline-info { display: flex; align-items: center; gap: 14px; }
+        .airline-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
         .airline-logo {
-            width: 52px; height: 52px;
+            width: 50px;
+            height: 50px;
             background: linear-gradient(135deg, var(--dark-forest), var(--sage-green));
             border: 1.5px solid var(--accent-gold);
-            border-radius: 12px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.15rem; font-weight: bold; color: #f6ebe0; flex-shrink: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.12rem;
+            font-weight: bold;
+            color: #f6ebe0;
+            flex-shrink: 0;
             box-shadow: 0 4px 10px rgba(26, 48, 33, 0.15);
         }
-        .airline-name { font-size: 1.14rem; font-weight: bold; color: var(--dark-forest); line-height: 1.4; }
-        .flight-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-        .tag {
-            font-size: 0.82rem; background: var(--off-white);
-            border: 1px solid var(--border-color); padding: 2px 9px;
-            border-radius: 10px; color: var(--sage-green);
+        .airline-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+            line-height: 1.4;
         }
-        .tag.direct { background: #eaf4ed; color: #1A3021; border-color: #b7d3be; font-weight: bold; }
-        .tag.stopover { background: #fff7eb; color: #8c5a14; border-color: #ebd0a5; }
+        .flight-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .tag {
+            font-size: 0.8rem;
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            padding: 1px 9px;
+            border-radius: 8px;
+            color: var(--sage-green);
+        }
+        .tag.direct {
+            background: #eaf4ed;
+            color: #1A3021;
+            border-color: #b7d3be;
+            font-weight: bold;
+        }
+        .tag.stopover {
+            background: #fff7eb;
+            color: #8c5a14;
+            border-color: #ebd0a5;
+        }
 
-        .flight-route { display: flex; align-items: center; justify-content: space-between; text-align: center; padding: 0 8px; }
-        .time-box { min-width: 82px; }
-        .time-box .time { font-size: 1.48rem; font-weight: bold; color: var(--dark-forest); letter-spacing: 0.03em; line-height: 1.3; }
-        .time-box .airport { font-size: 0.9rem; color: var(--sage-green); margin-top: 3px; }
-        .route-line { position: relative; flex: 1; margin: 0 14px; border-top: 1.5px dashed var(--accent-gold); text-align: center; min-width: 80px; }
-        .route-line::before, .route-line::after {
-            content: ''; position: absolute; top: -4px; width: 7px; height: 7px;
-            border-radius: 50%; background: var(--accent-gold);
+        /* 固定起降時間箱寬度，確保每張卡片的飛行線與垂直分隔線筆直對齊 */
+        .flight-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+        .time-box {
+            width: 122px;
+            flex-shrink: 0;
+        }
+        .time-box .time {
+            font-size: 1.44rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+            letter-spacing: 0.03em;
+            line-height: 1.3;
+        }
+        .time-box .airport {
+            font-size: 0.86rem;
+            color: var(--sage-green);
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .route-line {
+            position: relative;
+            flex: 1;
+            margin: 0 12px;
+            border-top: 1.5px dashed var(--accent-gold);
+            text-align: center;
+        }
+        .route-line::before,
+        .route-line::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-gold);
         }
         .route-line::before { left: -2px; }
         .route-line::after { right: -2px; }
         .route-line i {
-            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-            background: var(--card-bg); padding: 0 8px; color: var(--dark-forest); font-size: 0.9rem;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            padding: 0 8px;
+            color: var(--dark-forest);
+            font-size: 0.88rem;
         }
-        .duration { font-size: 0.86rem; color: var(--sage-green); margin-top: 9px; }
-        .amenities-row { font-size: 0.8rem; color: #7a8f7d; margin-top: 2px; }
+        .duration {
+            font-size: 0.84rem;
+            color: var(--sage-green);
+            margin-top: 9px;
+        }
+        .amenities-row {
+            font-size: 0.78rem;
+            color: #7a8f7d;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
-        .flight-price { text-align: right; border-left: 1px dashed var(--border-color); padding-left: 18px; }
-        .cabin-pill {
-            display: inline-block; font-size: 0.8rem;
-            background: var(--accent-gold-light); color: #7a583c;
-            padding: 2px 10px; border-radius: 8px; margin-bottom: 4px;
+        .flight-price {
+            text-align: right;
+            border-left: 1px dashed var(--border-color);
+            padding-left: 18px;
         }
-        .price-amount { font-size: 1.48rem; color: var(--dark-forest); font-weight: bold; line-height: 1.3; }
-        .price-type { font-size: 0.84rem; color: var(--sage-green); }
+        .cabin-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            background: var(--accent-gold-light);
+            color: #7a583c;
+            padding: 2px 10px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+        .price-amount {
+            font-size: 1.44rem;
+            color: var(--dark-forest);
+            font-weight: bold;
+            line-height: 1.3;
+        }
+        .price-type {
+            font-size: 0.82rem;
+            color: var(--sage-green);
+        }
 
         .btn-book {
-            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            width: 100%;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
             text-decoration: none;
-            background: var(--dark-forest); color: #ffffff;
+            background: var(--dark-forest);
+            color: #ffffff;
             border: 1px solid var(--dark-forest);
-            padding: 12px 22px; border-radius: 8px; font-family: var(--font-kai);
-            font-size: 0.96rem; transition: 0.3s;
-            cursor: pointer; white-space: nowrap;
+            padding: 0 18px;
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.94rem;
+            transition: 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
         }
         .btn-book:hover {
             background: var(--accent-gold);
             border-color: var(--accent-gold);
             color: #ffffff;
-            transform: scale(1.02);
         }
 
         /* === 雷達即時航班動態追蹤儀表板 === */
-        .radar-quick-chips {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-            margin-top: 16px; font-size: 0.92rem; color: var(--sage-green);
+        .radar-search-row {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 14px;
+            align-items: center;
+        }
+        .radar-input {
+            height: 50px;
+            padding: 0 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 1rem;
+            background: var(--off-white);
+            color: var(--dark-forest);
+            outline: none;
+            width: 100%;
+        }
+        .radar-input:focus {
+            border-color: var(--accent-gold);
+            background: #ffffff;
+        }
+
+        /* 雷達快速航班：4 x 2 等寬矩陣 */
+        .radar-chip-section {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .radar-chip-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
         }
         .radar-chip {
-            background: var(--off-white); border: 1px solid var(--border-color);
-            color: var(--dark-forest); padding: 5px 14px; border-radius: 18px;
-            font-family: var(--font-kai); font-size: 0.88rem; cursor: pointer; transition: 0.25s;
+            height: 38px;
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            color: var(--dark-forest);
+            padding: 0 12px;
+            border-radius: 8px;
+            font-family: var(--font-kai);
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
         }
-        .radar-chip:hover { background: var(--dark-forest); color: #ffffff; }
+        .radar-chip:hover {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border-color: var(--dark-forest);
+        }
 
         .radar-dashboard {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-top: 4px solid var(--dark-forest);
-            border-radius: 16px;
-            padding: 32px 34px;
+            border-radius: 14px;
+            padding: 30px 32px;
             box-shadow: var(--shadow-soft);
             animation: fadeIn 0.45s ease;
         }
@@ -454,26 +730,37 @@
         .flight-progress-container {
             background: linear-gradient(135deg, #16291c, #243f2c);
             color: #ffffff;
-            border-radius: 14px;
-            padding: 28px 30px;
-            margin-bottom: 26px;
+            border-radius: 12px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
             position: relative;
             overflow: hidden;
         }
 
         .progress-endpoints {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 18px; gap: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
         }
-        .endpoint-code { font-size: 1.9rem; font-weight: bold; color: #f4e6d8; letter-spacing: 0.08em; }
-        .endpoint-city { font-size: 0.94rem; color: #c7d6c9; }
+        .endpoint-code {
+            font-size: 1.85rem;
+            font-weight: bold;
+            color: #f4e6d8;
+            letter-spacing: 0.08em;
+        }
+        .endpoint-city {
+            font-size: 0.92rem;
+            color: #c7d6c9;
+        }
 
         .progress-track-wrap {
             position: relative;
             height: 7px;
             background: rgba(255, 255, 255, 0.18);
             border-radius: 6px;
-            margin: 16px 0 24px;
+            margin: 16px 0 22px;
         }
         .progress-track-fill {
             height: 100%;
@@ -487,11 +774,14 @@
             top: 50%;
             left: 68%;
             transform: translate(-50%, -50%);
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             background: var(--accent-gold);
             color: var(--dark-forest);
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: 0 0 16px rgba(184, 151, 126, 0.9);
             font-size: 1rem;
             transition: left 0.8s ease;
@@ -501,12 +791,20 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
-            padding-top: 18px;
+            padding-top: 16px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
             text-align: center;
         }
-        .hud-item small { display: block; font-size: 0.84rem; color: #b7c9ba; margin-bottom: 3px; }
-        .hud-item strong { font-size: 1.08rem; color: #ffffff; }
+        .hud-item small {
+            display: block;
+            font-size: 0.82rem;
+            color: #b7c9ba;
+            margin-bottom: 3px;
+        }
+        .hud-item strong {
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
 
         .radar-meta-grid {
             display: grid;
@@ -521,39 +819,55 @@
         }
         .radar-meta-box small {
             display: block;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             color: var(--sage-green);
             margin-bottom: 4px;
         }
         .radar-meta-box strong {
-            font-size: 1.04rem;
+            font-size: 1.02rem;
             color: var(--dark-forest);
         }
 
         /* Loading 效果 */
         .loading-box {
-            text-align: center; padding: 48px; color: var(--sage-green); font-size: 1.05rem; display: none;
+            text-align: center;
+            padding: 48px;
+            color: var(--sage-green);
+            font-size: 1.02rem;
+            display: none;
         }
-        .loading-box i { font-size: 2.1rem; color: var(--accent-gold); margin-bottom: 12px; }
+        .loading-box i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
 
         /* === 預訂成功質感彈窗 Modal === */
         .booking-modal-overlay {
-            position: fixed; inset: 0;
+            position: fixed;
+            inset: 0;
             background: rgba(17, 33, 22, 0.6);
             backdrop-filter: blur(5px);
-            display: none; align-items: center; justify-content: center;
-            z-index: 2000; padding: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
         }
-        .booking-modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        .booking-modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
         .booking-modal-card {
             background: var(--off-white);
             border: 1px solid var(--border-color);
             border-top: 4px solid var(--accent-gold);
             border-radius: 14px;
-            max-width: 500px; width: 100%;
+            max-width: 500px;
+            width: 100%;
             padding: 32px 28px;
             text-align: center;
-            box-shadow: 0 22px 50px rgba(0,0,0,0.25);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
         }
         .modal-summary-box {
             background: #ffffff;
@@ -562,18 +876,24 @@
             padding: 16px 18px;
             margin: 18px 0 24px;
             text-align: left;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             color: var(--dark-forest);
             line-height: 1.85;
         }
         .modal-btn-row {
-            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 12px;
         }
 
         /* === 頁尾 === */
         .footer {
-            background-color: var(--dark-forest); color: var(--off-white);
-            padding: 42px 5%; text-align: center; font-size: 0.92rem; letter-spacing: 0.08em;
+            background-color: var(--dark-forest);
+            color: var(--off-white);
+            padding: 40px 5%;
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
         }
 
         @keyframes fadeIn {
@@ -581,7 +901,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 1080px) {
+        @media (max-width: 1120px) {
             .flight-card {
                 grid-template-columns: 1fr;
                 text-align: center;
@@ -595,18 +915,33 @@
                 padding-left: 0;
                 padding-top: 14px;
             }
-            .btn-book { width: 100%; }
+            .quick-dest-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .nav-links { display: none; }
         }
 
-        @media (max-width: 860px) {
-            .search-row-route, .search-row-options { grid-template-columns: 1fr; }
-            .btn-swap { margin: 0 auto; transform: rotate(90deg); }
-            .btn-swap:hover { transform: rotate(270deg); }
-            .quick-dest-bar { flex-direction: column; }
-            .telemetry-hud-grid, .radar-meta-grid { grid-template-columns: repeat(2, 1fr); }
-            .nav-links { display: none; }
+        @media (max-width: 820px) {
+            .search-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .col-span-2 {
+                grid-column: span 1;
+            }
+            .quick-dest-grid,
+            .radar-chip-grid,
+            .telemetry-hud-grid,
+            .radar-meta-grid,
+            .radar-search-row,
+            .modal-btn-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .radar-search-row,
+            .modal-btn-row {
+                grid-template-columns: 1fr;
+            }
             .container { padding: 0 16px 75px; }
-            .search-card { padding: 24px 20px; }
+            .search-card { padding: 22px 18px; }
         }
     </style>
 </head>
@@ -652,10 +987,15 @@
         <!-- ==================== 分頁 1：全球機票搜尋 ==================== -->
         <div id="tab-search" class="tab-content active">
             <section class="search-card">
-                <!-- 第一排：出發地 ⇄ 目的地（24 國 42 航點） -->
-                <div class="search-row-route">
+                <!-- 三欄嚴格對齊表單（上排 1+2 欄，下排 1+1+1 欄） -->
+                <div class="search-form-grid">
                     <div class="form-group">
-                        <label><i class="fas fa-plane-departure"></i> 出發地機場</label>
+                        <div class="label-row">
+                            <label><i class="fas fa-plane-departure"></i> 出發地機場</label>
+                            <button type="button" class="btn-inline-swap" onclick="cyclePopularDest()" title="輪換熱門航點">
+                                <i class="fas fa-exchange-alt"></i> 輪換航點
+                            </button>
+                        </div>
                         <select id="origin" onchange="runSearch(true)">
                             <option value="TPE">台灣 · 台北桃園 (TPE)</option>
                             <option value="TSA">台灣 · 台北松山 (TSA)</option>
@@ -664,12 +1004,10 @@
                         </select>
                     </div>
 
-                    <button type="button" class="btn-swap" title="快速切換熱門航點" onclick="cyclePopularDest()">
-                        <i class="fas fa-exchange-alt"></i>
-                    </button>
-
-                    <div class="form-group">
-                        <label><i class="fas fa-globe-americas"></i> 目的地國家 / 城市（24 國 42 精選航點）</label>
+                    <div class="form-group col-span-2">
+                        <div class="label-row">
+                            <label><i class="fas fa-globe-americas"></i> 目的地國家 / 城市（24 國 42 精選航點）</label>
+                        </div>
                         <select id="destination" onchange="onDestDropdownChange()">
                             <optgroup label="🇯🇵 日本熱門航點">
                                 <option value="TYO" selected>日本 · 東京成田／羽田 (TYO)</option>
@@ -729,17 +1067,18 @@
                             </optgroup>
                         </select>
                     </div>
-                </div>
 
-                <!-- 第二排：出發日期 / 艙等 / 乘客人數 -->
-                <div class="search-row-options">
                     <div class="form-group">
-                        <label><i class="far fa-calendar-alt"></i> 出發日期</label>
+                        <div class="label-row">
+                            <label><i class="far fa-calendar-alt"></i> 出發日期</label>
+                        </div>
                         <input type="date" id="flightDate" value="2026-05-15">
                     </div>
 
                     <div class="form-group">
-                        <label><i class="fas fa-couch"></i> 艙等選擇</label>
+                        <div class="label-row">
+                            <label><i class="fas fa-couch"></i> 艙等選擇</label>
+                        </div>
                         <select id="cabinClass" onchange="runSearch(true)">
                             <option value="economy">經濟艙 Economy</option>
                             <option value="premium">豪華經濟艙 Premium</option>
@@ -748,7 +1087,9 @@
                     </div>
 
                     <div class="form-group">
-                        <label><i class="fas fa-user-friends"></i> 乘客人數</label>
+                        <div class="label-row">
+                            <label><i class="fas fa-user-friends"></i> 乘客人數</label>
+                        </div>
                         <select id="passengerCount" onchange="runSearch(true)">
                             <option value="1">1 位成人</option>
                             <option value="2" selected>2 位成人</option>
@@ -758,20 +1099,24 @@
                     </div>
                 </div>
 
-                <!-- 熱門國家快捷切換列 -->
-                <div class="quick-dest-bar">
-                    <span class="quick-dest-label"><i class="fas fa-fire" style="color:var(--accent-gold);"></i> 熱門國家航點：</span>
-                    <div class="quick-dest-chips" id="quickDestChips">
+                <!-- 熱門國家快捷切換（5 x 3 等寬矩陣，整齊不參差） -->
+                <div class="quick-dest-section">
+                    <div class="quick-dest-header">
+                        <i class="fas fa-fire" style="color:var(--accent-gold);"></i> 熱門國際航點快速切換
+                    </div>
+                    <div class="quick-dest-grid" id="quickDestChips">
                         <button type="button" class="dest-chip active" data-code="TYO" onclick="quickSelectDest('TYO', this)">🇯🇵 日本東京</button>
                         <button type="button" class="dest-chip" data-code="CTS" onclick="quickSelectDest('CTS', this)">🇯🇵 北海道</button>
                         <button type="button" class="dest-chip" data-code="ICN" onclick="quickSelectDest('ICN', this)">🇰🇷 韓國首爾</button>
                         <button type="button" class="dest-chip" data-code="BKK" onclick="quickSelectDest('BKK', this)">🇹🇭 泰國曼谷</button>
                         <button type="button" class="dest-chip" data-code="DAD" onclick="quickSelectDest('DAD', this)">🇻🇳 越南峴港</button>
+
                         <button type="button" class="dest-chip" data-code="SIN" onclick="quickSelectDest('SIN', this)">🇸🇬 新加坡</button>
                         <button type="button" class="dest-chip" data-code="CDG" onclick="quickSelectDest('CDG', this)">🇫🇷 法國巴黎</button>
                         <button type="button" class="dest-chip" data-code="LHR" onclick="quickSelectDest('LHR', this)">🇬🇧 英國倫敦</button>
                         <button type="button" class="dest-chip" data-code="ZRH" onclick="quickSelectDest('ZRH', this)">🇨🇭 瑞士蘇黎世</button>
                         <button type="button" class="dest-chip" data-code="FCO" onclick="quickSelectDest('FCO', this)">🇮🇹 義大利羅馬</button>
+
                         <button type="button" class="dest-chip" data-code="KEF" onclick="quickSelectDest('KEF', this)">🇮🇸 冰島</button>
                         <button type="button" class="dest-chip" data-code="JFK" onclick="quickSelectDest('JFK', this)">🇺🇸 美國紐約</button>
                         <button type="button" class="dest-chip" data-code="YVR" onclick="quickSelectDest('YVR', this)">🇨🇦 溫哥華</button>
@@ -813,23 +1158,27 @@
         <!-- ==================== 分頁 2：即時航班動態追蹤 ==================== -->
         <div id="tab-tracker" class="tab-content">
             <section class="search-card">
-                <h3 style="font-size: 1.24rem; font-weight: normal; margin-bottom: 16px; color: var(--dark-forest);">
+                <h3 style="font-size: 1.2rem; font-weight: normal; margin-bottom: 16px; color: var(--dark-forest);">
                     <i class="fas fa-satellite" style="color:var(--accent-gold); margin-right:8px;"></i> 輸入國際航班編號追蹤即時雷達遙測狀態
                 </h3>
-                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                    <input type="text" id="trackFlightNo" value="BR198" placeholder="請輸入航班號碼（例如：BR198, JX800, BR087, LX139, BR032, EK367...）" style="flex:1; min-width: 260px; padding: 13px 18px; border: 1px solid var(--border-color); border-radius: 8px; font-family: var(--font-kai); font-size: 1.02rem; background: var(--off-white); outline:none;">
-                    <button type="button" class="btn-search" style="margin:0;" onclick="runTrack()"><i class="fas fa-radar"></i> 查詢動態</button>
+                <div class="radar-search-row">
+                    <input type="text" id="trackFlightNo" class="radar-input" value="BR198" placeholder="請輸入航班號碼（例如：BR198, JX850, BR087, LX139, BR032, EK367...）">
+                    <button type="button" class="btn-search" style="width:100%; padding:0 20px;" onclick="runTrack()"><i class="fas fa-radar"></i> 查詢動態</button>
                 </div>
-                <div class="radar-quick-chips">
-                    <span style="font-weight:bold; color:var(--dark-forest);">📡 跨洲即時雷達航班：</span>
-                    <button type="button" class="radar-chip" onclick="quickTrack('BR198')">🇯🇵 BR198 台北➔東京</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('JX850')">🇯🇵 JX850 台北➔札幌</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('KE186')">🇰🇷 KE186 台北➔首爾</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('BR087')">🇫🇷 BR087 台北➔巴黎</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('LX139')">🇨🇭 LX139 歐洲➔蘇黎世</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('BR032')">🇺🇸 BR032 台北➔紐約</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('CI051')">🇦🇺 CI051 台北➔雪梨</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('EK367')">🇦🇪 EK367 台北➔杜拜</button>
+                <div class="radar-chip-section">
+                    <div style="font-size:0.9rem; font-weight:bold; color:var(--dark-forest);">
+                        <i class="fas fa-broadcast-tower" style="color:var(--accent-gold); margin-right:6px;"></i> 跨洲即時雷達航班快速測試
+                    </div>
+                    <div class="radar-chip-grid">
+                        <button type="button" class="radar-chip" onclick="quickTrack('BR198')">🇯🇵 BR198 台北➔東京</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('JX850')">🇯🇵 JX850 台北➔札幌</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('KE186')">🇰🇷 KE186 台北➔首爾</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('BR087')">🇫🇷 BR087 台北➔巴黎</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('LX139')">🇨🇭 LX139 歐洲➔蘇黎世</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('BR032')">🇺🇸 BR032 台北➔紐約</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('CI051')">🇦🇺 CI051 台北➔雪梨</button>
+                        <button type="button" class="radar-chip" onclick="quickTrack('EK367')">🇦🇪 EK367 台北➔杜拜</button>
+                    </div>
                 </div>
             </section>
 
@@ -840,14 +1189,14 @@
     <!-- 選用航班並同步至 AI 隨行導遊彈窗 -->
     <div class="booking-modal-overlay" id="bookingModal" onclick="if(event.target===this) closeBookingModal()">
         <div class="booking-modal-card">
-            <i class="fas fa-check-circle" style="font-size: 2.6rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
-            <h3 style="font-size: 1.35rem; font-weight: normal; color: var(--dark-forest);">已選用專屬航線並同步行程</h3>
-            <p style="font-size: 0.94rem; color: var(--sage-green); margin-top: 6px;">您的航班資訊已即時寫入「AI 隨行導遊」行程工作區</p>
+            <i class="fas fa-check-circle" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
+            <h3 style="font-size: 1.32rem; font-weight: normal; color: var(--dark-forest);">已選用專屬航線並同步行程</h3>
+            <p style="font-size: 0.92rem; color: var(--sage-green); margin-top: 6px;">您的航班資訊已即時寫入「AI 隨行導遊」行程工作區</p>
             <div class="modal-summary-box" id="modalFlightSummary"></div>
             <div class="modal-btn-row">
-                <button type="button" class="filter-pill" style="padding: 10px 20px; font-size: 0.96rem;" onclick="closeBookingModal()">繼續瀏覽航班</button>
-                <a href="chatbot.html?tab=plan" class="btn-book" style="padding: 10px 24px; font-size: 0.98rem;">
-                    前往 AI 隨行導遊檢視行程 ➔
+                <button type="button" class="filter-pill" style="height:46px; border-radius:8px; font-size:0.94rem;" onclick="closeBookingModal()">繼續瀏覽航班</button>
+                <a href="chatbot.html?tab=plan" class="btn-book">
+                    前往 AI 隨行導遊 ➔
                 </a>
             </div>
         </div>
@@ -873,56 +1222,56 @@
             KIX: { label: "日本 · 大阪關西 (KIX)", city: "日本京都", airport: "大阪關西 (KIX)", region: "jp", basePrice: 13800, flightTime: "2小時 45分", direct: true },
             CTS: { label: "日本 · 北海道新千歲 (CTS)", city: "日本北海道", airport: "札幌新千歲 (CTS)", region: "jp", basePrice: 18200, flightTime: "3小時 50分", direct: true },
             OKA: { label: "日本 · 沖繩那霸 (OKA)", city: "日本沖繩", airport: "沖繩那霸 (OKA)", region: "jp", basePrice: 9800, flightTime: "1小時 35分", direct: true },
-            FUK: { label: "日本 · 福岡九州 (FUK)", city: "日本福岡", airport: "福岡國際機場 (FUK)", region: "jp", basePrice: 12900, flightTime: "2小時 20分", direct: true },
+            FUK: { label: "日本 · 福岡九州 (FUK)", city: "日本福岡", airport: "福岡機場 (FUK)", region: "jp", basePrice: 12900, flightTime: "2小時 20分", direct: true },
             NGO: { label: "日本 · 名古屋中部 (NGO)", city: "日本名古屋", airport: "名古屋中部 (NGO)", region: "jp", basePrice: 13400, flightTime: "2小時 50分", direct: true },
 
             // 韓國與東亞
             ICN: { label: "韓國 · 首爾仁川 (ICN)", city: "韓國首爾", airport: "首爾仁川 (ICN)", region: "kr", basePrice: 11500, flightTime: "2小時 30分", direct: true },
             PUS: { label: "韓國 · 釜山金海 (PUS)", city: "韓國釜山", airport: "釜山金海 (PUS)", region: "kr", basePrice: 10800, flightTime: "2小時 20分", direct: true },
-            CJU: { label: "韓國 · 濟州國際機場 (CJU)", city: "韓國濟州", airport: "濟州國際機場 (CJU)", region: "kr", basePrice: 10200, flightTime: "2小時 05分", direct: true },
+            CJU: { label: "韓國 · 濟州國際機場 (CJU)", city: "韓國濟州", airport: "濟州機場 (CJU)", region: "kr", basePrice: 10200, flightTime: "2小時 05分", direct: true },
             HKG: { label: "香港 · 赤鱲角 (HKG)", city: "香港", airport: "香港赤鱲角 (HKG)", region: "ea", basePrice: 7800, flightTime: "1小時 50分", direct: true },
-            MFM: { label: "澳門 · 澳門國際機場 (MFM)", city: "澳門", airport: "澳門國際機場 (MFM)", region: "ea", basePrice: 7200, flightTime: "1小時 45分", direct: true },
+            MFM: { label: "澳門 · 澳門國際機場 (MFM)", city: "澳門", airport: "澳門機場 (MFM)", region: "ea", basePrice: 7200, flightTime: "1小時 45分", direct: true },
 
             // 東南亞
             BKK: { label: "泰國 · 曼谷素萬那普 (BKK)", city: "泰國曼谷", airport: "曼谷素萬那普 (BKK)", region: "sea", basePrice: 11200, flightTime: "3小時 45分", direct: true },
-            CNX: { label: "泰國 · 清邁國際機場 (CNX)", city: "泰國清邁", airport: "清邁國際機場 (CNX)", region: "sea", basePrice: 11900, flightTime: "4小時 05分", direct: true },
+            CNX: { label: "泰國 · 清邁國際機場 (CNX)", city: "泰國清邁", airport: "清邁機場 (CNX)", region: "sea", basePrice: 11900, flightTime: "4小時 05分", direct: true },
             SIN: { label: "新加坡 · 樟宜機場 (SIN)", city: "新加坡", airport: "新加坡樟宜 (SIN)", region: "sea", basePrice: 13200, flightTime: "4小時 35分", direct: true },
             DAD: { label: "越南 · 峴港國際機場 (DAD)", city: "越南峴港", airport: "越南峴港 (DAD)", region: "sea", basePrice: 9900, flightTime: "2小時 50分", direct: true },
             SGN: { label: "越南 · 胡志明市新山一 (SGN)", city: "越南胡志明市", airport: "胡志明市 (SGN)", region: "sea", basePrice: 9600, flightTime: "3小時 25分", direct: true },
-            DPS: { label: "印尼 · 峇里島登巴薩 (DPS)", city: "印尼峇里島", airport: "峇里島登巴薩 (DPS)", region: "sea", basePrice: 14600, flightTime: "5小時 15分", direct: true },
-            KUL: { label: "馬來西亞 · 吉隆坡 (KUL)", city: "馬來西亞吉隆坡", airport: "吉隆坡國際機場 (KUL)", region: "sea", basePrice: 11400, flightTime: "4小時 45分", direct: true },
+            DPS: { label: "印尼 · 峇里島登巴薩 (DPS)", city: "印尼峇里島", airport: "峇里島 (DPS)", region: "sea", basePrice: 14600, flightTime: "5小時 15分", direct: true },
+            KUL: { label: "馬來西亞 · 吉隆坡 (KUL)", city: "馬來西亞吉隆坡", airport: "吉隆坡 (KUL)", region: "sea", basePrice: 11400, flightTime: "4小時 45分", direct: true },
             CEB: { label: "菲律賓 · 宿霧麥克坦 (CEB)", city: "菲律賓宿霧", airport: "宿霧麥克坦 (CEB)", region: "sea", basePrice: 8900, flightTime: "2小時 55分", direct: true },
 
             // 歐洲
             LHR: { label: "英國 · 倫敦希斯洛 (LHR)", city: "英國倫敦", airport: "倫敦希斯洛 (LHR)", region: "eu", basePrice: 35800, flightTime: "13小時 50分", direct: true },
             CDG: { label: "法國 · 巴黎戴高樂 (CDG)", city: "法國巴黎", airport: "巴黎戴高樂 (CDG)", region: "eu", basePrice: 36500, flightTime: "13小時 45分", direct: true },
             FRA: { label: "德國 · 法蘭克福 (FRA)", city: "德國法蘭克福", airport: "法蘭克福 (FRA)", region: "eu", basePrice: 34900, flightTime: "13小時 30分", direct: true },
-            AMS: { label: "荷蘭 · 阿姆斯特丹 (AMS)", city: "荷蘭阿姆斯特丹", airport: "阿姆斯特丹史基浦 (AMS)", region: "eu", basePrice: 35200, flightTime: "13小時 40分", direct: true },
+            AMS: { label: "荷蘭 · 阿姆斯特丹 (AMS)", city: "荷蘭阿姆斯特丹", airport: "阿姆斯特丹 (AMS)", region: "eu", basePrice: 35200, flightTime: "13小時 40分", direct: true },
             ZRH: { label: "瑞士 · 蘇黎世策馬特 (ZRH)", city: "瑞士策馬特", airport: "瑞士蘇黎世 (ZRH)", region: "eu", basePrice: 36800, flightTime: "15小時 20分", direct: false },
             FCO: { label: "義大利 · 羅馬達文西 (FCO)", city: "義大利羅馬", airport: "羅馬達文西 (FCO)", region: "eu", basePrice: 35600, flightTime: "14小時 10分", direct: true },
             MXP: { label: "義大利 · 米蘭馬爾彭薩 (MXP)", city: "義大利米蘭", airport: "米蘭馬爾彭薩 (MXP)", region: "eu", basePrice: 35400, flightTime: "14小時 05分", direct: true },
-            BCN: { label: "西班牙 · 巴塞隆納 (BCN)", city: "西班牙巴塞隆納", airport: "巴塞隆納埃爾普拉特 (BCN)", region: "eu", basePrice: 36200, flightTime: "16小時 15分", direct: false },
-            VIE: { label: "奧地利 · 維也納 (VIE)", city: "奧地利維也納", airport: "維也納國際機場 (VIE)", region: "eu", basePrice: 34200, flightTime: "13小時 15分", direct: true },
-            PRG: { label: "捷克 · 布拉格瓦茨拉夫 (PRG)", city: "捷克布拉格", airport: "布拉格瓦茨拉夫 (PRG)", region: "eu", basePrice: 34800, flightTime: "13小時 45分", direct: true },
+            BCN: { label: "西班牙 · 巴塞隆納 (BCN)", city: "西班牙巴塞隆納", airport: "巴塞隆納 (BCN)", region: "eu", basePrice: 36200, flightTime: "16小時 15分", direct: false },
+            VIE: { label: "奧地利 · 維也納 (VIE)", city: "奧地利維也納", airport: "維也納機場 (VIE)", region: "eu", basePrice: 34200, flightTime: "13小時 15分", direct: true },
+            PRG: { label: "捷克 · 布拉格瓦茨拉夫 (PRG)", city: "捷克布拉格", airport: "布拉格機場 (PRG)", region: "eu", basePrice: 34800, flightTime: "13小時 45分", direct: true },
             KEF: { label: "冰島 · 雷克雅維克 (KEF)", city: "冰島雷克雅維克", airport: "冰島凱夫拉維克 (KEF)", region: "eu", basePrice: 46500, flightTime: "18小時 30分", direct: false },
 
             // 北美
             JFK: { label: "美國 · 紐約甘迺迪 (JFK)", city: "美國紐約", airport: "紐約甘迺迪 (JFK)", region: "na", basePrice: 38900, flightTime: "14小時 55分", direct: true },
-            LAX: { label: "美國 · 洛杉磯 (LAX)", city: "美國洛杉磯", airport: "洛杉磯國際機場 (LAX)", region: "na", basePrice: 32800, flightTime: "11小時 45分", direct: true },
-            SFO: { label: "美國 · 舊金山 (SFO)", city: "美國舊金山", airport: "舊金山國際機場 (SFO)", region: "na", basePrice: 32500, flightTime: "11小時 30分", direct: true },
-            SEA: { label: "美國 · 西雅圖塔科馬 (SEA)", city: "美國西雅圖", airport: "西雅圖塔科馬 (SEA)", region: "na", basePrice: 31900, flightTime: "11小時 15分", direct: true },
-            YVR: { label: "加拿大 · 溫哥華 (YVR)", city: "加拿大溫哥華", airport: "溫哥華國際機場 (YVR)", region: "na", basePrice: 32200, flightTime: "11小時 20分", direct: true },
+            LAX: { label: "美國 · 洛杉磯 (LAX)", city: "美國洛杉磯", airport: "洛杉磯機場 (LAX)", region: "na", basePrice: 32800, flightTime: "11小時 45分", direct: true },
+            SFO: { label: "美國 · 舊金山 (SFO)", city: "美國舊金山", airport: "舊金山機場 (SFO)", region: "na", basePrice: 32500, flightTime: "11小時 30分", direct: true },
+            SEA: { label: "美國 · 西雅圖塔科馬 (SEA)", city: "美國西雅圖", airport: "西雅圖機場 (SEA)", region: "na", basePrice: 31900, flightTime: "11小時 15分", direct: true },
+            YVR: { label: "加拿大 · 溫哥華 (YVR)", city: "加拿大溫哥華", airport: "溫哥華機場 (YVR)", region: "na", basePrice: 32200, flightTime: "11小時 20分", direct: true },
             YYZ: { label: "加拿大 · 多倫多皮爾遜 (YYZ)", city: "加拿大多倫多", airport: "多倫多皮爾遜 (YYZ)", region: "na", basePrice: 37800, flightTime: "14小時 40分", direct: true },
 
             // 紐澳
-            SYD: { label: "澳洲 · 雪梨金斯福德 (SYD)", city: "澳洲雪梨", airport: "雪梨金斯福德 (SYD)", region: "oc", basePrice: 24800, flightTime: "9小時 15分", direct: true },
-            MEL: { label: "澳洲 · 墨爾本圖拉馬林 (MEL)", city: "澳洲墨爾本", airport: "墨爾本國際機場 (MEL)", region: "oc", basePrice: 24500, flightTime: "9小時 25分", direct: true },
-            AKL: { label: "紐西蘭 · 奧克蘭 (AKL)", city: "紐西蘭奧克蘭", airport: "奧克蘭國際機場 (AKL)", region: "oc", basePrice: 28600, flightTime: "10小時 55分", direct: true },
+            SYD: { label: "澳洲 · 雪梨金斯福德 (SYD)", city: "澳洲雪梨", airport: "雪梨機場 (SYD)", region: "oc", basePrice: 24800, flightTime: "9小時 15分", direct: true },
+            MEL: { label: "澳洲 · 墨爾本圖拉馬林 (MEL)", city: "澳洲墨爾本", airport: "墨爾本機場 (MEL)", region: "oc", basePrice: 24500, flightTime: "9小時 25分", direct: true },
+            AKL: { label: "紐西蘭 · 奧克蘭 (AKL)", city: "紐西蘭奧克蘭", airport: "奧克蘭機場 (AKL)", region: "oc", basePrice: 28600, flightTime: "10小時 55分", direct: true },
 
             // 中東與跨洲
-            DXB: { label: "阿聯酋 · 杜拜國際機場 (DXB)", city: "阿聯酋杜拜", airport: "杜拜國際機場 (DXB)", region: "me", basePrice: 29800, flightTime: "9小時 40分", direct: true },
-            IST: { label: "土耳其 · 伊斯坦堡 (IST)", city: "土耳其伊斯坦堡", airport: "伊斯坦堡新機場 (IST)", region: "me", basePrice: 31500, flightTime: "12小時 10分", direct: true },
-            CAI: { label: "埃及 · 開羅國際機場 (CAI)", city: "埃及開羅", airport: "開羅國際機場 (CAI)", region: "me", basePrice: 34600, flightTime: "15小時 40分", direct: false }
+            DXB: { label: "阿聯酋 · 杜拜國際機場 (DXB)", city: "阿聯酋杜拜", airport: "杜拜機場 (DXB)", region: "me", basePrice: 29800, flightTime: "9小時 40分", direct: true },
+            IST: { label: "土耳其 · 伊斯坦堡 (IST)", city: "土耳其伊斯坦堡", airport: "伊斯坦堡 (IST)", region: "me", basePrice: 31500, flightTime: "12小時 10分", direct: true },
+            CAI: { label: "埃及 · 開羅國際機場 (CAI)", city: "埃及開羅", airport: "開羅機場 (CAI)", region: "me", basePrice: 34600, flightTime: "15小時 40分", direct: false }
         };
 
         const regionalAirlines = {
@@ -1042,8 +1391,8 @@
             if (!list.length) {
                 container.innerHTML = `
                     <div class="search-card" style="text-align:center; padding:42px;">
-                        <p style="font-size:1.05rem; color:var(--sage-green); margin-bottom:14px;">此長程航線目前多為一段轉機航班，請取消「僅看直飛」以檢視所有精選班次。</p>
-                        <button type="button" class="btn-book" onclick="toggleDirectOnly(document.getElementById('directOnlyBtn'))">顯示全部轉機與直飛航線</button>
+                        <p style="font-size:1.05rem; color:var(--sage-green); margin-bottom:16px;">此長程航線目前多為一段轉機航班，請取消「僅看直飛」以檢視所有精選班次。</p>
+                        <button type="button" class="btn-search" onclick="toggleDirectOnly(document.getElementById('directOnlyBtn'))">顯示全部轉機與直飛航線</button>
                     </div>
                 `;
                 return;
@@ -1109,7 +1458,7 @@
                 loading.style.display = "none";
                 results.style.display = "block";
                 renderFlightCards();
-            }, 320);
+            }, 300);
         }
 
         function syncQuickChipsActive(destCode) {
@@ -1231,10 +1580,10 @@
             document.getElementById("radarDashboard").innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
                     <div>
-                        <div style="font-size:1.35rem; font-weight:bold; color:var(--dark-forest);">${data.airline}</div>
-                        <div style="font-size:0.94rem; color:var(--sage-green);">ADS-B 衛星即時航跡與氣象遙測</div>
+                        <div style="font-size:1.3rem; font-weight:bold; color:var(--dark-forest);">${data.airline}</div>
+                        <div style="font-size:0.92rem; color:var(--sage-green);">ADS-B 衛星即時航跡與氣象遙測</div>
                     </div>
-                    <span style="background:#eaf4ed; color:#1A3021; border:1px solid #b7d3be; padding:6px 16px; border-radius:20px; font-weight:bold; font-size:0.95rem;">
+                    <span style="background:#eaf4ed; color:#1A3021; border:1px solid #b7d3be; padding:6px 16px; border-radius:20px; font-weight:bold; font-size:0.92rem;">
                         <i class="fas fa-check-circle" style="color:#2e8b57; margin-right:6px;"></i>${data.status}
                     </span>
                 </div>
