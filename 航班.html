@@ -24,18 +24,22 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html {
+            font-size: 17.5px;
+        }
+
         body {
             background-color: var(--off-white);
             color: var(--dark-forest);
             font-family: var(--font-kai);
             line-height: 1.8;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             overflow-x: hidden;
         }
 
         /* === 導覽列 === */
         .navbar {
-            padding: 16px 6%;
+            padding: 16px 5%;
             display: flex; justify-content: space-between; align-items: center;
             position: sticky; top: 0; z-index: 1000;
             background: rgba(249, 251, 249, 0.92);
@@ -45,9 +49,10 @@
         }
 
         .logo {
-            font-size: 1.38rem; font-weight: bold;
+            font-size: 1.42rem; font-weight: bold;
             letter-spacing: 0.16em; color: var(--dark-forest);
             text-decoration: none; display: flex; align-items: center; gap: 10px;
+            white-space: nowrap;
         }
         .logo i {
             color: var(--accent-gold);
@@ -55,11 +60,11 @@
         }
         .logo:hover i { transform: rotate(-12deg) scale(1.15); }
 
-        .nav-links { display: flex; align-items: center; gap: 22px; }
+        .nav-links { display: flex; align-items: center; gap: 20px; }
         .nav-links a {
-            text-decoration: none; color: var(--dark-forest); font-size: 0.92rem;
+            text-decoration: none; color: var(--dark-forest); font-size: 0.95rem;
             transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
-            padding: 4px 0;
+            padding: 4px 0; white-space: nowrap;
         }
         .nav-links a i { color: var(--sage-green); transition: 0.3s; }
         .nav-links a:hover i, .nav-links a.active i { color: var(--accent-gold); }
@@ -83,7 +88,7 @@
         /* === 沉浸式航太主視覺 Hero === */
         .hero {
             position: relative;
-            padding: 72px 5% 65px;
+            padding: 68px 5% 62px;
             text-align: center;
             color: var(--off-white);
             background: linear-gradient(135deg, rgba(17, 33, 22, 0.94), rgba(26, 48, 33, 0.88)),
@@ -100,47 +105,30 @@
             pointer-events: none;
         }
 
-        .live-telemetry-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(184, 151, 126, 0.5);
-            color: #f3e8de;
-            padding: 5px 16px;
-            border-radius: 30px;
-            font-size: 0.84rem;
-            margin-bottom: 18px;
-            backdrop-filter: blur(6px);
-        }
-
-        .pulse-dot {
-            width: 8px; height: 8px;
-            background: #5ce68a;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #5ce68a;
-            animation: pulseGlow 1.8s infinite;
-        }
-
-        .hero h1 { 
-            font-size: clamp(2.1rem, 4vw, 2.75rem); 
-            font-weight: normal; 
-            letter-spacing: 0.22em; 
-            margin-bottom: 14px; 
+        .hero h1 {
+            font-size: clamp(2rem, 3.8vw, 2.65rem);
+            font-weight: normal;
+            letter-spacing: 0.2em;
+            margin-bottom: 14px;
             color: #ffffff;
             position: relative;
         }
         .hero p {
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             color: #dce5dd;
-            max-width: 760px;
+            max-width: 800px;
             margin: 0 auto;
             line-height: 1.8;
             position: relative;
         }
 
         /* === 內容容器 === */
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 4% 95px; }
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 28px 95px;
+        }
 
         /* === 懸浮功能分頁切換膠囊 === */
         .tab-header {
@@ -157,10 +145,11 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
+            max-width: 94vw;
         }
         .tab-btn {
             background: transparent; border: none;
-            padding: 11px 28px; font-family: var(--font-kai); font-size: 0.96rem;
+            padding: 11px 28px; font-family: var(--font-kai); font-size: 1rem;
             font-weight: bold;
             color: var(--sage-green); cursor: pointer; border-radius: 30px; transition: 0.3s;
             display: flex; align-items: center; gap: 8px;
@@ -176,11 +165,11 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
 
-        /* === 搜尋卡片與表單 === */
+        /* === 搜尋卡片與雙排對齊表單 === */
         .search-card {
-            background: var(--card-bg); 
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 32px 36px; border-radius: 16px; margin-bottom: 32px;
+            padding: 32px 36px; border-radius: 16px; margin-bottom: 30px;
             box-shadow: var(--shadow-soft);
             position: relative;
         }
@@ -190,28 +179,37 @@
             background: linear-gradient(90deg, var(--dark-forest), var(--accent-gold), var(--sage-green));
         }
 
-        .search-grid {
+        .search-row-route {
             display: grid;
-            grid-template-columns: 1fr auto 1.25fr 1fr 1fr;
-            gap: 14px;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
+            gap: 16px;
+            align-items: end;
+            margin-bottom: 18px;
+        }
+
+        .search-row-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
             align-items: end;
             margin-bottom: 22px;
         }
 
-        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
         .form-group label {
-            font-size: 0.88rem; color: var(--dark-forest);
-            font-weight: bold; letter-spacing: 0.08em;
-            display: flex; align-items: center; gap: 6px;
+            font-size: 0.96rem; color: var(--dark-forest);
+            font-weight: bold; letter-spacing: 0.06em;
+            display: flex; align-items: center; gap: 7px;
         }
-        .form-group label i { color: var(--accent-gold); font-size: 0.85rem; }
-        
+        .form-group label i { color: var(--accent-gold); font-size: 0.92rem; }
+
         .form-group select, .form-group input {
-            padding: 12px 14px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-family: var(--font-kai); font-size: 0.94rem;
+            padding: 12px 15px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-family: var(--font-kai); font-size: 1rem;
             background: var(--off-white); color: var(--dark-forest); outline: none;
             transition: 0.3s;
             width: 100%;
+            min-width: 0;
         }
         .form-group select:focus, .form-group input:focus {
             border-color: var(--accent-gold);
@@ -220,7 +218,7 @@
         }
 
         .btn-swap {
-            width: 42px; height: 44px;
+            width: 46px; height: 46px;
             border-radius: 50%;
             border: 1px solid var(--accent-gold);
             background: var(--accent-gold-light);
@@ -228,7 +226,8 @@
             cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             transition: all 0.35s ease;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            flex-shrink: 0;
         }
         .btn-swap:hover {
             background: var(--dark-forest);
@@ -236,29 +235,44 @@
             transform: rotate(180deg);
         }
 
-        /* 熱門航點快速切換列 */
+        /* 熱門航點快速切換列（對齊整齊的多國標籤） */
         .quick-dest-bar {
             display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--border-color);
+            margin-bottom: 24px;
+            font-size: 0.92rem;
+            color: var(--sage-green);
+        }
+        .quick-dest-label {
+            white-space: nowrap;
+            font-weight: bold;
+            color: var(--dark-forest);
+            padding-top: 4px;
+            display: flex;
             align-items: center;
+            gap: 6px;
+        }
+        .quick-dest-chips {
+            display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            padding-top: 16px;
-            border-top: 1px dashed var(--border-color);
-            margin-bottom: 22px;
-            font-size: 0.85rem;
-            color: var(--sage-green);
+            flex: 1;
         }
 
         .dest-chip {
             background: var(--off-white);
             border: 1px solid var(--border-color);
             color: var(--dark-forest);
-            padding: 4px 13px;
+            padding: 5px 14px;
             border-radius: 20px;
             font-family: var(--font-kai);
-            font-size: 0.83rem;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: 0.25s;
+            white-space: nowrap;
         }
         .dest-chip:hover, .dest-chip.active {
             background: var(--dark-forest);
@@ -268,13 +282,13 @@
 
         .btn-search {
             background: var(--dark-forest); color: white; border: none;
-            padding: 13px 48px; font-family: var(--font-kai); font-size: 0.98rem;
-            cursor: pointer; transition: 0.3s; border-radius: 8px; letter-spacing: 0.16em;
+            padding: 14px 48px; font-family: var(--font-kai); font-size: 1.04rem;
+            cursor: pointer; transition: 0.3s; border-radius: 8px; letter-spacing: 0.14em;
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
             box-shadow: 0 6px 18px rgba(26, 48, 33, 0.18);
         }
-        .btn-search:hover { 
-            background: var(--sage-green); 
+        .btn-search:hover {
+            background: var(--sage-green);
             transform: translateY(-2px);
             box-shadow: 0 10px 24px rgba(26, 48, 33, 0.24);
         }
@@ -287,9 +301,9 @@
             padding: 16px 24px; border-radius: 12px; margin-bottom: 24px;
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 14px;
-            font-size: 0.92rem; color: var(--dark-forest);
+            font-size: 0.98rem; color: var(--dark-forest);
         }
-        .stats-highlight { color: #9c7252; font-weight: bold; font-size: 1.05rem; }
+        .stats-highlight { color: #9c7252; font-weight: bold; font-size: 1.12rem; }
 
         .filter-controls {
             display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -298,10 +312,10 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             color: var(--sage-green);
-            padding: 5px 14px;
+            padding: 6px 15px;
             border-radius: 20px;
             font-family: var(--font-kai);
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: 0.25s;
         }
@@ -311,18 +325,21 @@
             border-color: var(--dark-forest);
         }
 
-        /* === 航班結果卡片（航太登機證質感） === */
+        /* === 航班結果卡片（航太登機證質感，嚴格對齊不溢出） === */
         .flight-list { display: flex; flex-direction: column; gap: 18px; }
-        
+
         .flight-card {
             background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 14px; padding: 24px 28px;
-            display: grid; grid-template-columns: 1.45fr 2.1fr 1.05fr 1fr; align-items: center;
+            border-radius: 14px; padding: 26px 28px;
+            display: grid;
+            grid-template-columns: minmax(230px, 1.35fr) minmax(270px, 1.85fr) minmax(165px, 1fr) auto;
+            align-items: center;
             gap: 20px; box-shadow: var(--shadow-soft);
             transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
             position: relative;
             overflow: hidden;
         }
+        .flight-card > * { min-width: 0; }
         .flight-card::before {
             content: '';
             position: absolute;
@@ -332,7 +349,7 @@
             transition: 0.3s;
         }
         .flight-card:hover {
-            transform: translateY(-4px); box-shadow: var(--shadow-hover);
+            transform: translateY(-3px); box-shadow: var(--shadow-hover);
             border-color: var(--accent-gold);
         }
         .flight-card:hover::before {
@@ -344,35 +361,36 @@
             top: 0; right: 24px;
             background: var(--accent-gold);
             color: #ffffff;
-            font-size: 0.74rem;
-            padding: 2px 12px;
+            font-size: 0.8rem;
+            padding: 2px 13px;
             border-radius: 0 0 8px 8px;
             letter-spacing: 0.08em;
         }
 
         .airline-info { display: flex; align-items: center; gap: 14px; }
         .airline-logo {
-            width: 48px; height: 48px;
+            width: 52px; height: 52px;
             background: linear-gradient(135deg, var(--dark-forest), var(--sage-green));
             border: 1.5px solid var(--accent-gold);
             border-radius: 12px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem; font-weight: bold; color: #f6ebe0; flex-shrink: 0;
+            font-size: 1.15rem; font-weight: bold; color: #f6ebe0; flex-shrink: 0;
             box-shadow: 0 4px 10px rgba(26, 48, 33, 0.15);
         }
-        .airline-name { font-size: 1.08rem; font-weight: bold; color: var(--dark-forest); }
-        .flight-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+        .airline-name { font-size: 1.14rem; font-weight: bold; color: var(--dark-forest); line-height: 1.4; }
+        .flight-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
         .tag {
-            font-size: 0.74rem; background: var(--off-white);
-            border: 1px solid var(--border-color); padding: 1px 8px;
+            font-size: 0.82rem; background: var(--off-white);
+            border: 1px solid var(--border-color); padding: 2px 9px;
             border-radius: 10px; color: var(--sage-green);
         }
         .tag.direct { background: #eaf4ed; color: #1A3021; border-color: #b7d3be; font-weight: bold; }
         .tag.stopover { background: #fff7eb; color: #8c5a14; border-color: #ebd0a5; }
 
-        .flight-route { display: flex; align-items: center; justify-content: space-between; text-align: center; padding: 0 10px; }
-        .time-box .time { font-size: 1.38rem; font-weight: bold; color: var(--dark-forest); letter-spacing: 0.04em; }
-        .time-box .airport { font-size: 0.84rem; color: var(--sage-green); margin-top: 2px; }
-        .route-line { position: relative; flex: 1; margin: 0 16px; border-top: 1.5px dashed var(--accent-gold); text-align: center; }
+        .flight-route { display: flex; align-items: center; justify-content: space-between; text-align: center; padding: 0 8px; }
+        .time-box { min-width: 82px; }
+        .time-box .time { font-size: 1.48rem; font-weight: bold; color: var(--dark-forest); letter-spacing: 0.03em; line-height: 1.3; }
+        .time-box .airport { font-size: 0.9rem; color: var(--sage-green); margin-top: 3px; }
+        .route-line { position: relative; flex: 1; margin: 0 14px; border-top: 1.5px dashed var(--accent-gold); text-align: center; min-width: 80px; }
         .route-line::before, .route-line::after {
             content: ''; position: absolute; top: -4px; width: 7px; height: 7px;
             border-radius: 50%; background: var(--accent-gold);
@@ -380,27 +398,28 @@
         .route-line::before { left: -2px; }
         .route-line::after { right: -2px; }
         .route-line i {
-            position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
-            background: var(--card-bg); padding: 0 8px; color: var(--dark-forest); font-size: 0.85rem;
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            background: var(--card-bg); padding: 0 8px; color: var(--dark-forest); font-size: 0.9rem;
         }
-        .duration { font-size: 0.78rem; color: var(--sage-green); margin-top: 8px; }
-        .amenities-row { font-size: 0.74rem; color: #7a8f7d; margin-top: 2px; }
+        .duration { font-size: 0.86rem; color: var(--sage-green); margin-top: 9px; }
+        .amenities-row { font-size: 0.8rem; color: #7a8f7d; margin-top: 2px; }
 
         .flight-price { text-align: right; border-left: 1px dashed var(--border-color); padding-left: 18px; }
         .cabin-pill {
-            display: inline-block; font-size: 0.73rem;
+            display: inline-block; font-size: 0.8rem;
             background: var(--accent-gold-light); color: #7a583c;
-            padding: 1px 8px; border-radius: 8px; margin-bottom: 3px;
+            padding: 2px 10px; border-radius: 8px; margin-bottom: 4px;
         }
-        .price-amount { font-size: 1.42rem; color: var(--dark-forest); font-weight: bold; }
-        .price-type { font-size: 0.78rem; color: var(--sage-green); }
+        .price-amount { font-size: 1.48rem; color: var(--dark-forest); font-weight: bold; line-height: 1.3; }
+        .price-type { font-size: 0.84rem; color: var(--sage-green); }
 
         .btn-book {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
             text-decoration: none;
             background: var(--dark-forest); color: #ffffff;
             border: 1px solid var(--dark-forest);
-            padding: 10px 20px; border-radius: 8px; font-size: 0.9rem; transition: 0.3s;
+            padding: 12px 22px; border-radius: 8px; font-family: var(--font-kai);
+            font-size: 0.96rem; transition: 0.3s;
             cursor: pointer; white-space: nowrap;
         }
         .btn-book:hover {
@@ -413,12 +432,12 @@
         /* === 雷達即時航班動態追蹤儀表板 === */
         .radar-quick-chips {
             display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-            margin-top: 14px; font-size: 0.85rem; color: var(--sage-green);
+            margin-top: 16px; font-size: 0.92rem; color: var(--sage-green);
         }
         .radar-chip {
             background: var(--off-white); border: 1px solid var(--border-color);
-            color: var(--dark-forest); padding: 4px 12px; border-radius: 16px;
-            font-family: var(--font-kai); font-size: 0.82rem; cursor: pointer; transition: 0.25s;
+            color: var(--dark-forest); padding: 5px 14px; border-radius: 18px;
+            font-family: var(--font-kai); font-size: 0.88rem; cursor: pointer; transition: 0.25s;
         }
         .radar-chip:hover { background: var(--dark-forest); color: #ffffff; }
 
@@ -427,7 +446,7 @@
             border: 1px solid var(--border-color);
             border-top: 4px solid var(--dark-forest);
             border-radius: 16px;
-            padding: 34px;
+            padding: 32px 34px;
             box-shadow: var(--shadow-soft);
             animation: fadeIn 0.45s ease;
         }
@@ -436,7 +455,7 @@
             background: linear-gradient(135deg, #16291c, #243f2c);
             color: #ffffff;
             border-radius: 14px;
-            padding: 26px 30px;
+            padding: 28px 30px;
             margin-bottom: 26px;
             position: relative;
             overflow: hidden;
@@ -444,17 +463,17 @@
 
         .progress-endpoints {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 18px; gap: 12px;
         }
-        .endpoint-code { font-size: 1.8rem; font-weight: bold; color: #f4e6d8; letter-spacing: 0.08em; }
-        .endpoint-city { font-size: 0.86rem; color: #c7d6c9; }
+        .endpoint-code { font-size: 1.9rem; font-weight: bold; color: #f4e6d8; letter-spacing: 0.08em; }
+        .endpoint-city { font-size: 0.94rem; color: #c7d6c9; }
 
         .progress-track-wrap {
             position: relative;
-            height: 6px;
+            height: 7px;
             background: rgba(255, 255, 255, 0.18);
             border-radius: 6px;
-            margin: 14px 0 22px;
+            margin: 16px 0 24px;
         }
         .progress-track-fill {
             height: 100%;
@@ -468,32 +487,54 @@
             top: 50%;
             left: 68%;
             transform: translate(-50%, -50%);
-            width: 34px; height: 34px;
+            width: 36px; height: 36px;
             background: var(--accent-gold);
             color: var(--dark-forest);
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             box-shadow: 0 0 16px rgba(184, 151, 126, 0.9);
-            font-size: 0.95rem;
+            font-size: 1rem;
             transition: left 0.8s ease;
         }
 
         .telemetry-hud-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
             text-align: center;
         }
-        .hud-item small { display: block; font-size: 0.76rem; color: #b7c9ba; }
-        .hud-item strong { font-size: 1.02rem; color: #ffffff; }
+        .hud-item small { display: block; font-size: 0.84rem; color: #b7c9ba; margin-bottom: 3px; }
+        .hud-item strong { font-size: 1.08rem; color: #ffffff; }
+
+        .radar-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .radar-meta-box {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .radar-meta-box small {
+            display: block;
+            font-size: 0.86rem;
+            color: var(--sage-green);
+            margin-bottom: 4px;
+        }
+        .radar-meta-box strong {
+            font-size: 1.04rem;
+            color: var(--dark-forest);
+        }
 
         /* Loading 效果 */
         .loading-box {
-            text-align: center; padding: 45px; color: var(--sage-green); font-size: 1rem; display: none;
+            text-align: center; padding: 48px; color: var(--sage-green); font-size: 1.05rem; display: none;
         }
-        .loading-box i { font-size: 2rem; color: var(--accent-gold); margin-bottom: 12px; }
+        .loading-box i { font-size: 2.1rem; color: var(--accent-gold); margin-bottom: 12px; }
 
         /* === 預訂成功質感彈窗 Modal === */
         .booking-modal-overlay {
@@ -509,8 +550,8 @@
             border: 1px solid var(--border-color);
             border-top: 4px solid var(--accent-gold);
             border-radius: 14px;
-            max-width: 460px; width: 100%;
-            padding: 30px 28px;
+            max-width: 500px; width: 100%;
+            padding: 32px 28px;
             text-align: center;
             box-shadow: 0 22px 50px rgba(0,0,0,0.25);
         }
@@ -518,12 +559,12 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 14px 16px;
-            margin: 16px 0 22px;
+            padding: 16px 18px;
+            margin: 18px 0 24px;
             text-align: left;
-            font-size: 0.9rem;
+            font-size: 0.96rem;
             color: var(--dark-forest);
-            line-height: 1.75;
+            line-height: 1.85;
         }
         .modal-btn-row {
             display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
@@ -532,27 +573,40 @@
         /* === 頁尾 === */
         .footer {
             background-color: var(--dark-forest); color: var(--off-white);
-            padding: 42px 5%; text-align: center; font-size: 0.88rem; letter-spacing: 0.08em;
+            padding: 42px 5%; text-align: center; font-size: 0.92rem; letter-spacing: 0.08em;
         }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.85); }
+
+        @media (max-width: 1080px) {
+            .flight-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 16px;
+            }
+            .airline-info { justify-content: center; }
+            .flight-price {
+                text-align: center;
+                border-left: none;
+                border-top: 1px dashed var(--border-color);
+                padding-left: 0;
+                padding-top: 14px;
+            }
+            .btn-book { width: 100%; }
         }
 
-        @media (max-width: 980px) {
-            .search-grid { grid-template-columns: 1fr; }
+        @media (max-width: 860px) {
+            .search-row-route, .search-row-options { grid-template-columns: 1fr; }
             .btn-swap { margin: 0 auto; transform: rotate(90deg); }
             .btn-swap:hover { transform: rotate(270deg); }
-            .flight-card { grid-template-columns: 1fr; text-align: center; gap: 16px; }
-            .airline-info { justify-content: center; }
-            .flight-price { text-align: center; border-left: none; border-top: 1px dashed var(--border-color); padding-left: 0; padding-top: 14px; }
-            .telemetry-hud-grid { grid-template-columns: repeat(2, 1fr); }
+            .quick-dest-bar { flex-direction: column; }
+            .telemetry-hud-grid, .radar-meta-grid { grid-template-columns: repeat(2, 1fr); }
             .nav-links { display: none; }
+            .container { padding: 0 16px 75px; }
+            .search-card { padding: 24px 20px; }
         }
     </style>
 </head>
@@ -570,13 +624,12 @@
             <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
             <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
             <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-            <a href="chatbot.html" class="nav-btn-ai active"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
     <!-- 主視覺 Banner -->
     <header class="hero">
-        <!-- 裝飾航線弧線 SVG -->
         <svg class="hero-arc-svg" viewBox="0 0 900 220" fill="none">
             <path d="M40 190 Q 450 -30 860 190" stroke="#B8977E" stroke-width="2" stroke-dasharray="6 6"/>
             <path d="M140 205 Q 450 30 760 205" stroke="#E8EFE9" stroke-width="1.2" stroke-dasharray="4 8"/>
@@ -584,30 +637,30 @@
             <circle cx="860" cy="190" r="5" fill="#B8977E"/>
         </svg>
 
-
         <h1>全球航班動態與機票搜尋</h1>
-        <p>即時串聯亞洲、歐洲、美加與紐澳各大航空航線，精準比對票價與雷達起降動態，讓行前準備從容流暢。</p>
+        <p>即時串聯亞洲、歐洲、美加、紐澳與中東各大航空航線，精準比對票價與雷達起降動態，選用後一鍵同步至 AI 隨行導遊。</p>
     </header>
 
     <main class="container">
 
         <!-- 功能分頁切換 -->
         <div class="tab-header">
-            <button class="tab-btn active" onclick="switchTab('search')"><i class="fas fa-search-dollar"></i> 全球機票搜尋</button>
-            <button class="tab-btn" onclick="switchTab('tracker')"><i class="fas fa-satellite-dish"></i> 即時航班動態追蹤</button>
+            <button type="button" class="tab-btn active" onclick="switchTab('search', this)"><i class="fas fa-search-dollar"></i> 全球機票搜尋</button>
+            <button type="button" class="tab-btn" onclick="switchTab('tracker', this)"><i class="fas fa-satellite-dish"></i> 即時航班動態追蹤</button>
         </div>
 
         <!-- ==================== 分頁 1：全球機票搜尋 ==================== -->
         <div id="tab-search" class="tab-content active">
             <section class="search-card">
-                <div class="search-grid">
+                <!-- 第一排：出發地 ⇄ 目的地（24 國 42 航點） -->
+                <div class="search-row-route">
                     <div class="form-group">
                         <label><i class="fas fa-plane-departure"></i> 出發地機場</label>
-                        <select id="origin">
-                            <option value="TPE">台北桃園 (TPE)</option>
-                            <option value="TSA">台北松山 (TSA)</option>
-                            <option value="RMQ">台中清泉崗 (RMQ)</option>
-                            <option value="KHH">高雄小港 (KHH)</option>
+                        <select id="origin" onchange="runSearch(true)">
+                            <option value="TPE">台灣 · 台北桃園 (TPE)</option>
+                            <option value="TSA">台灣 · 台北松山 (TSA)</option>
+                            <option value="RMQ">台灣 · 台中清泉崗 (RMQ)</option>
+                            <option value="KHH">台灣 · 高雄小港 (KHH)</option>
                         </select>
                     </div>
 
@@ -616,41 +669,70 @@
                     </button>
 
                     <div class="form-group">
-                        <label><i class="fas fa-globe-americas"></i> 目的地國家 / 城市</label>
-                        <select id="destination">
+                        <label><i class="fas fa-globe-americas"></i> 目的地國家 / 城市（24 國 42 精選航點）</label>
+                        <select id="destination" onchange="onDestDropdownChange()">
                             <optgroup label="🇯🇵 日本熱門航點">
-                                <option value="TYO" selected>日本 · 東京 (TYO / NRT / HND)</option>
+                                <option value="TYO" selected>日本 · 東京成田／羽田 (TYO)</option>
                                 <option value="KIX">日本 · 大阪關西 (KIX)</option>
                                 <option value="CTS">日本 · 北海道新千歲 (CTS)</option>
                                 <option value="OKA">日本 · 沖繩那霸 (OKA)</option>
                                 <option value="FUK">日本 · 福岡九州 (FUK)</option>
+                                <option value="NGO">日本 · 名古屋中部 (NGO)</option>
                             </optgroup>
                             <optgroup label="🇰🇷 韓國與東亞樞紐">
                                 <option value="ICN">韓國 · 首爾仁川 (ICN)</option>
                                 <option value="PUS">韓國 · 釜山金海 (PUS)</option>
+                                <option value="CJU">韓國 · 濟州國際機場 (CJU)</option>
                                 <option value="HKG">香港 · 赤鱲角 (HKG)</option>
+                                <option value="MFM">澳門 · 澳門國際機場 (MFM)</option>
                             </optgroup>
                             <optgroup label="🇹🇭 東南亞與海島度假">
                                 <option value="BKK">泰國 · 曼谷素萬那普 (BKK)</option>
+                                <option value="CNX">泰國 · 清邁國際機場 (CNX)</option>
                                 <option value="SIN">新加坡 · 樟宜機場 (SIN)</option>
                                 <option value="DAD">越南 · 峴港國際機場 (DAD)</option>
+                                <option value="SGN">越南 · 胡志明市新山一 (SGN)</option>
                                 <option value="DPS">印尼 · 峇里島登巴薩 (DPS)</option>
+                                <option value="KUL">馬來西亞 · 吉隆坡 (KUL)</option>
+                                <option value="CEB">菲律賓 · 宿霧麥克坦 (CEB)</option>
                             </optgroup>
                             <optgroup label="🇪🇺 歐洲長程精選航線">
                                 <option value="LHR">英國 · 倫敦希斯洛 (LHR)</option>
                                 <option value="CDG">法國 · 巴黎戴高樂 (CDG)</option>
                                 <option value="FRA">德國 · 法蘭克福 (FRA)</option>
                                 <option value="AMS">荷蘭 · 阿姆斯特丹 (AMS)</option>
+                                <option value="ZRH">瑞士 · 蘇黎世策馬特 (ZRH)</option>
+                                <option value="FCO">義大利 · 羅馬達文西 (FCO)</option>
+                                <option value="MXP">義大利 · 米蘭馬爾彭薩 (MXP)</option>
+                                <option value="BCN">西班牙 · 巴塞隆納 (BCN)</option>
+                                <option value="VIE">奧地利 · 維也納 (VIE)</option>
+                                <option value="PRG">捷克 · 布拉格瓦茨拉夫 (PRG)</option>
+                                <option value="KEF">冰島 · 雷克雅維克 (KEF)</option>
                             </optgroup>
-                            <optgroup label="🇺🇸 美加與紐澳航線">
+                            <optgroup label="🇺🇸 美加北美航線">
                                 <option value="JFK">美國 · 紐約甘迺迪 (JFK)</option>
                                 <option value="LAX">美國 · 洛杉磯 (LAX)</option>
+                                <option value="SFO">美國 · 舊金山 (SFO)</option>
+                                <option value="SEA">美國 · 西雅圖塔科馬 (SEA)</option>
                                 <option value="YVR">加拿大 · 溫哥華 (YVR)</option>
+                                <option value="YYZ">加拿大 · 多倫多皮爾遜 (YYZ)</option>
+                            </optgroup>
+                            <optgroup label="🇦🇺 紐澳大洋洲航線">
                                 <option value="SYD">澳洲 · 雪梨金斯福德 (SYD)</option>
+                                <option value="MEL">澳洲 · 墨爾本圖拉馬林 (MEL)</option>
+                                <option value="AKL">紐西蘭 · 奧克蘭 (AKL)</option>
+                            </optgroup>
+                            <optgroup label="🇦🇪 中東與跨洲樞紐">
+                                <option value="DXB">阿聯酋 · 杜拜國際機場 (DXB)</option>
+                                <option value="IST">土耳其 · 伊斯坦堡 (IST)</option>
+                                <option value="CAI">埃及 · 開羅國際機場 (CAI)</option>
                             </optgroup>
                         </select>
                     </div>
+                </div>
 
+                <!-- 第二排：出發日期 / 艙等 / 乘客人數 -->
+                <div class="search-row-options">
                     <div class="form-group">
                         <label><i class="far fa-calendar-alt"></i> 出發日期</label>
                         <input type="date" id="flightDate" value="2026-05-15">
@@ -664,23 +746,42 @@
                             <option value="business">商務艙 Business</option>
                         </select>
                     </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-user-friends"></i> 乘客人數</label>
+                        <select id="passengerCount" onchange="runSearch(true)">
+                            <option value="1">1 位成人</option>
+                            <option value="2" selected>2 位成人</option>
+                            <option value="3">3 位成人</option>
+                            <option value="4">4 位成人</option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- 熱門國家快捷切換列 -->
                 <div class="quick-dest-bar">
-                    <span><i class="fas fa-fire" style="color:var(--accent-gold);"></i> 熱門國際航點：</span>
-                    <button type="button" class="dest-chip active" onclick="quickSelectDest('TYO', this)">🇯🇵 日本東京</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('CTS', this)">🇯🇵 北海道</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('ICN', this)">🇰🇷 韓國首爾</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('BKK', this)">🇹🇭 泰國曼谷</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('CDG', this)">🇫🇷 法國巴黎</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('LHR', this)">🇬🇧 英國倫敦</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('JFK', this)">🇺🇸 美國紐約</button>
-                    <button type="button" class="dest-chip" onclick="quickSelectDest('SYD', this)">🇦🇺 澳洲雪梨</button>
+                    <span class="quick-dest-label"><i class="fas fa-fire" style="color:var(--accent-gold);"></i> 熱門國家航點：</span>
+                    <div class="quick-dest-chips" id="quickDestChips">
+                        <button type="button" class="dest-chip active" data-code="TYO" onclick="quickSelectDest('TYO', this)">🇯🇵 日本東京</button>
+                        <button type="button" class="dest-chip" data-code="CTS" onclick="quickSelectDest('CTS', this)">🇯🇵 北海道</button>
+                        <button type="button" class="dest-chip" data-code="ICN" onclick="quickSelectDest('ICN', this)">🇰🇷 韓國首爾</button>
+                        <button type="button" class="dest-chip" data-code="BKK" onclick="quickSelectDest('BKK', this)">🇹🇭 泰國曼谷</button>
+                        <button type="button" class="dest-chip" data-code="DAD" onclick="quickSelectDest('DAD', this)">🇻🇳 越南峴港</button>
+                        <button type="button" class="dest-chip" data-code="SIN" onclick="quickSelectDest('SIN', this)">🇸🇬 新加坡</button>
+                        <button type="button" class="dest-chip" data-code="CDG" onclick="quickSelectDest('CDG', this)">🇫🇷 法國巴黎</button>
+                        <button type="button" class="dest-chip" data-code="LHR" onclick="quickSelectDest('LHR', this)">🇬🇧 英國倫敦</button>
+                        <button type="button" class="dest-chip" data-code="ZRH" onclick="quickSelectDest('ZRH', this)">🇨🇭 瑞士蘇黎世</button>
+                        <button type="button" class="dest-chip" data-code="FCO" onclick="quickSelectDest('FCO', this)">🇮🇹 義大利羅馬</button>
+                        <button type="button" class="dest-chip" data-code="KEF" onclick="quickSelectDest('KEF', this)">🇮🇸 冰島</button>
+                        <button type="button" class="dest-chip" data-code="JFK" onclick="quickSelectDest('JFK', this)">🇺🇸 美國紐約</button>
+                        <button type="button" class="dest-chip" data-code="YVR" onclick="quickSelectDest('YVR', this)">🇨🇦 溫哥華</button>
+                        <button type="button" class="dest-chip" data-code="SYD" onclick="quickSelectDest('SYD', this)">🇦🇺 澳洲雪梨</button>
+                        <button type="button" class="dest-chip" data-code="DXB" onclick="quickSelectDest('DXB', this)">🇦🇪 杜拜</button>
+                    </div>
                 </div>
 
                 <div style="text-align: center;">
-                    <button class="btn-search" onclick="runSearch()"><i class="fas fa-plane-departure"></i> 搜尋全球最優航線</button>
+                    <button type="button" class="btn-search" onclick="runSearch()"><i class="fas fa-plane-departure"></i> 搜尋全球最優航線</button>
                 </div>
             </section>
 
@@ -695,7 +796,7 @@
                 <div class="stats-bar">
                     <div>
                         <i class="fas fa-compass" style="color:var(--accent-gold); margin-right:6px;"></i>
-                        找到 <span class="stats-highlight" id="resultCount">3</span> 條精選航線 ｜ <strong id="routeInfo">台北桃園 (TPE) ➔ 日本 · 東京 (TYO)</strong>
+                        找到 <span class="stats-highlight" id="resultCount">3</span> 條精選航線 ｜ <strong id="routeInfo">台灣 · 台北桃園 (TPE) ➔ 日本 · 東京成田／羽田 (TYO)</strong>
                     </div>
                     <div class="filter-controls">
                         <button type="button" class="filter-pill active" onclick="setSortMode('default', this)">推薦排序</button>
@@ -712,496 +813,530 @@
         <!-- ==================== 分頁 2：即時航班動態追蹤 ==================== -->
         <div id="tab-tracker" class="tab-content">
             <section class="search-card">
-                <h3 style="font-size: 1.15rem; font-weight: normal; margin-bottom: 16px; color: var(--dark-forest);">
+                <h3 style="font-size: 1.24rem; font-weight: normal; margin-bottom: 16px; color: var(--dark-forest);">
                     <i class="fas fa-satellite" style="color:var(--accent-gold); margin-right:8px;"></i> 輸入國際航班編號追蹤即時雷達遙測狀態
                 </h3>
                 <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                    <input type="text" id="trackFlightNo" placeholder="請輸入航班號碼（例如：BR198, JX800, BR032, CI061, SQ877...）" style="flex:1; min-width: 240px; padding: 12px 18px; border: 1px solid var(--border-color); border-radius: 8px; font-family: var(--font-kai); font-size: 1rem; background: var(--off-white); outline:none;">
-                    <button class="btn-search" style="margin:0;" onclick="runTrack()"><i class="fas fa-radar"></i> 查詢動態</button>
+                    <input type="text" id="trackFlightNo" value="BR198" placeholder="請輸入航班號碼（例如：BR198, JX800, BR087, LX139, BR032, EK367...）" style="flex:1; min-width: 260px; padding: 13px 18px; border: 1px solid var(--border-color); border-radius: 8px; font-family: var(--font-kai); font-size: 1.02rem; background: var(--off-white); outline:none;">
+                    <button type="button" class="btn-search" style="margin:0;" onclick="runTrack()"><i class="fas fa-radar"></i> 查詢動態</button>
                 </div>
                 <div class="radar-quick-chips">
-                    <span>📡 快速測試航班：</span>
-                    <button type="button" class="radar-chip" onclick="quickTrack('BR198')">BR198 台北➔東京</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('JX800')">JX800 台北➔成田</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('BR032')">BR032 台北➔紐約</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('CI061')">CI061 台北➔法蘭克福</button>
-                    <button type="button" class="radar-chip" onclick="quickTrack('SQ877')">SQ877 台北➔新加坡</button>
+                    <span style="font-weight:bold; color:var(--dark-forest);">📡 跨洲即時雷達航班：</span>
+                    <button type="button" class="radar-chip" onclick="quickTrack('BR198')">🇯🇵 BR198 台北➔東京</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('JX850')">🇯🇵 JX850 台北➔札幌</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('KE186')">🇰🇷 KE186 台北➔首爾</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('BR087')">🇫🇷 BR087 台北➔巴黎</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('LX139')">🇨🇭 LX139 歐洲➔蘇黎世</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('BR032')">🇺🇸 BR032 台北➔紐約</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('CI051')">🇦🇺 CI051 台北➔雪梨</button>
+                    <button type="button" class="radar-chip" onclick="quickTrack('EK367')">🇦🇪 EK367 台北➔杜拜</button>
                 </div>
             </section>
 
-            <!-- Loading 加載狀態 -->
-            <div class="loading-box" id="trackLoading">
-                <i class="fas fa-satellite-dish fa-spin"></i>
-                <p>正在連線全域 ADS-B 航空雷達，解析飛機即時座標與起降資訊...</p>
-            </div>
-
-            <!-- 即時動態結果容器 -->
-            <div id="trackResult" class="radar-dashboard" style="display:none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 18px; margin-bottom: 22px;">
-                    <div>
-                        <h4 id="resFlightName" style="font-size: 1.32rem; font-weight: bold; color:var(--dark-forest);">長榮航空 BR198</h4>
-                        <p style="font-size: 0.9rem; color: var(--sage-green); margin-top: 4px;">今日航班狀態：<span id="resStatus" style="color: #2e7d32; font-weight: bold;">準點飛行中 (On Time)</span></p>
-                    </div>
-                    <span id="resBadge" style="background: var(--dark-forest); color: var(--accent-gold); padding: 6px 16px; border-radius: 20px; font-size: 0.88rem; border:1px solid var(--accent-gold);">飛行中 (In Flight)</span>
-                </div>
-
-                <!-- 航程進度與即時遙測儀表 -->
-                <div class="flight-progress-container">
-                    <div class="progress-endpoints">
-                        <div>
-                            <div class="endpoint-code" id="hudOriginCode">TPE</div>
-                            <div class="endpoint-city" id="hudOriginCity">台北桃園國際機場</div>
-                        </div>
-                        <div style="text-align: center;">
-                            <span style="font-size: 0.8rem; color: #d6c3b2;" id="hudProgressLabel">航程進度 68%</span>
-                        </div>
-                        <div style="text-align: right;">
-                            <div class="endpoint-code" id="hudDestCode">NRT</div>
-                            <div class="endpoint-city" id="hudDestCity">東京成田國際機場</div>
-                        </div>
-                    </div>
-
-                    <div class="progress-track-wrap">
-                        <div class="progress-track-fill" id="hudProgressFill"></div>
-                        <div class="progress-plane-icon" id="hudPlaneIcon"><i class="fas fa-plane"></i></div>
-                    </div>
-
-                    <div class="telemetry-hud-grid">
-                        <div class="hud-item">
-                            <small>執飛機型</small>
-                            <strong id="hudAircraft">Boeing 787-10</strong>
-                        </div>
-                        <div class="hud-item">
-                            <small>巡航高度</small>
-                            <strong id="hudAltitude">38,000 ft</strong>
-                        </div>
-                        <div class="hud-item">
-                            <small>對地時速</small>
-                            <strong id="hudSpeed">915 km/h</strong>
-                        </div>
-                        <div class="hud-item">
-                            <small>預估剩餘時間</small>
-                            <strong id="hudRemaining">1h 05m</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; font-size: 0.95rem; color: var(--sage-green);">
-                    <div style="background:var(--off-white); padding:20px; border-radius:10px; border:1px solid var(--border-color);">
-                        <p style="color:var(--dark-forest); font-weight:bold; margin-bottom:8px;"><i class="fas fa-plane-departure" style="color:var(--accent-gold)"></i> 起飛資訊</p>
-                        <p id="resDepTime"><strong>預定起飛：</strong> 08:30 (TPE 第一航廈)</p>
-                        <p id="resRealDep"><strong>實際起飛：</strong> 08:35 (滑行起飛)</p>
-                        <p id="resGate"><strong>登機門：</strong> B2 閘口</p>
-                    </div>
-                    <div style="background:var(--off-white); padding:20px; border-radius:10px; border:1px solid var(--border-color);">
-                        <p style="color:var(--dark-forest); font-weight:bold; margin-bottom:8px;"><i class="fas fa-plane-arrival" style="color:var(--accent-gold)"></i> 降落資訊</p>
-                        <p id="resArrTime"><strong>預定抵達：</strong> 12:45 (NRT 第二航廈)</p>
-                        <p id="resEstArr"><strong>預估抵達：</strong> 12:40 (預計提前 5 分鐘)</p>
-                        <p id="resCarousel"><strong>行李轉盤：</strong> No. 3 轉盤</p>
-                    </div>
-                </div>
-            </div>
+            <div class="radar-dashboard" id="radarDashboard"></div>
         </div>
-
     </main>
 
-    <!-- 預訂成功確認彈窗 -->
-    <div class="booking-modal-overlay" id="bookingModal">
+    <!-- 選用航班並同步至 AI 隨行導遊彈窗 -->
+    <div class="booking-modal-overlay" id="bookingModal" onclick="if(event.target===this) closeBookingModal()">
         <div class="booking-modal-card">
-            <div style="font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 8px;">
-                <i class="fas fa-check-circle"></i>
-            </div>
-            <h3 style="font-size: 1.3rem; color: var(--dark-forest); margin-bottom: 6px;">航班預訂資料已同步</h3>
-            <p style="font-size: 0.9rem; color: var(--sage-green);">已儲存至您的專屬旅遊規劃，可隨時前往 AI 隨行導遊查看！</p>
-            <div class="modal-summary-box" id="bookingModalSummary"></div>
+            <i class="fas fa-check-circle" style="font-size: 2.6rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
+            <h3 style="font-size: 1.35rem; font-weight: normal; color: var(--dark-forest);">已選用專屬航線並同步行程</h3>
+            <p style="font-size: 0.94rem; color: var(--sage-green); margin-top: 6px;">您的航班資訊已即時寫入「AI 隨行導遊」行程工作區</p>
+            <div class="modal-summary-box" id="modalFlightSummary"></div>
             <div class="modal-btn-row">
-                <button type="button" class="filter-pill" style="padding: 10px 20px;" onclick="closeBookingModal()">繼續瀏覽航班</button>
-                <a href="chatbot.html?tab=plan" class="btn-book" style="padding: 10px 22px;">前往 AI 隨行導遊查看 ➔</a>
+                <button type="button" class="filter-pill" style="padding: 10px 20px; font-size: 0.96rem;" onclick="closeBookingModal()">繼續瀏覽航班</button>
+                <a href="chatbot.html?tab=plan" class="btn-book" style="padding: 10px 24px; font-size: 0.98rem;">
+                    前往 AI 隨行導遊檢視行程 ➔
+                </a>
             </div>
         </div>
     </div>
 
     <!-- 頁尾 -->
     <footer class="footer">
-        <p>&copy; 2026 我的口袋導遊 Pocket Guide. 靜享熱帶陽光的溫潤與從容。</p>
+        <p>&copy; 2026 我的口袋導遊 Pocket Guide. All rights reserved. 靜享質感旅遊的從容。</p>
     </footer>
 
     <script>
-        // 全球多國航線數據庫（含直飛與轉機、機型、基準經濟艙票價）
-        const routeFlightDatabase = {
+        /* ================= 全球 24 國 42 航點資料引擎 ================= */
+        const originNames = {
+            TPE: "台灣 · 台北桃園 (TPE)",
+            TSA: "台灣 · 台北松山 (TSA)",
+            RMQ: "台灣 · 台中清泉崗 (RMQ)",
+            KHH: "台灣 · 高雄小港 (KHH)"
+        };
+
+        const destinationCatalog = {
             // 日本
-            "TPE-TYO": [
-                { airline: "長榮航空", short: "BR", code: "BR198", craft: "波音 787-10", direct: true, depTime: "08:30", depAirport: "TPE 桃園", arrTime: "12:45", arrAirport: "NRT 成田", duration: "3h 15m", basePrice: 12850, baggage: "23kg × 1", wifi: true },
-                { airline: "星宇航空", short: "JX", code: "JX800", craft: "空中巴士 A350-900", direct: true, depTime: "08:30", depAirport: "TPE 桃園", arrTime: "12:45", arrAirport: "NRT 成田", duration: "3h 15m", basePrice: 14900, baggage: "23kg × 1", wifi: true },
-                { airline: "台灣虎航", short: "IT", code: "IT200", craft: "空中巴士 A320neo", direct: true, depTime: "06:35", depAirport: "TPE 桃園", arrTime: "10:35", arrAirport: "NRT 成田", duration: "3h 00m", basePrice: 9450, baggage: "20kg 託運", wifi: false }
-            ],
-            "TSA-TYO": [
-                { airline: "中華航空", short: "CI", code: "CI220", craft: "空中巴士 A330-300", direct: true, depTime: "09:00", depAirport: "TSA 松山", arrTime: "13:05", arrAirport: "HND 羽田", duration: "3h 05m", basePrice: 14500, baggage: "23kg × 1", wifi: true },
-                { airline: "日本航空", short: "JL", code: "JL098", craft: "波音 787-8", direct: true, depTime: "15:35", depAirport: "TSA 松山", arrTime: "19:35", arrAirport: "HND 羽田", duration: "3h 00m", basePrice: 15200, baggage: "23kg × 2", wifi: true }
-            ],
-            "TPE-KIX": [
-                { airline: "長榮航空", short: "BR", code: "BR132", craft: "波音 787-9", direct: true, depTime: "08:30", depAirport: "TPE 桃園", arrTime: "12:10", arrAirport: "KIX 關西", duration: "2h 40m", basePrice: 13200, baggage: "23kg × 1", wifi: true },
-                { airline: "星宇航空", short: "JX", code: "JX820", craft: "空中巴士 A330neo", direct: true, depTime: "07:40", depAirport: "TPE 桃園", arrTime: "11:15", arrAirport: "KIX 關西", duration: "2h 35m", basePrice: 14100, baggage: "23kg × 1", wifi: true }
-            ],
-            "TPE-CTS": [
-                { airline: "長榮航空", short: "BR", code: "BR116", craft: "波音 787-10", direct: true, depTime: "09:30", depAirport: "TPE 桃園", arrTime: "14:05", arrAirport: "CTS 新千歲", duration: "3h 35m", basePrice: 17800, baggage: "23kg × 1", wifi: true },
-                { airline: "星宇航空", short: "JX", code: "JX850", craft: "空中巴士 A330neo", direct: true, depTime: "09:25", depAirport: "TPE 桃園", arrTime: "14:00", arrAirport: "CTS 新千歲", duration: "3h 35m", basePrice: 18500, baggage: "23kg × 1", wifi: true }
-            ],
-            "TPE-OKA": [
-                { airline: "星宇航空", short: "JX", code: "JX870", craft: "空中巴士 A321neo", direct: true, depTime: "08:35", depAirport: "TPE 桃園", arrTime: "11:10", arrAirport: "OKA 那霸", duration: "1h 35m", basePrice: 10600, baggage: "23kg × 1", wifi: true },
-                { airline: "台灣虎航", short: "IT", code: "IT230", craft: "空中巴士 A320", direct: true, depTime: "06:50", depAirport: "TPE 桃園", arrTime: "09:20", arrAirport: "OKA 那霸", duration: "1h 30m", basePrice: 7850, baggage: "20kg 託運", wifi: false }
-            ],
-            "TPE-FUK": [
-                { airline: "長榮航空", short: "BR", code: "BR106", craft: "波音 787-9", direct: true, depTime: "08:10", depAirport: "TPE 桃園", arrTime: "11:20", arrAirport: "FUK 福岡", duration: "2h 10m", basePrice: 12400, baggage: "23kg × 1", wifi: true },
-                { airline: "中華航空", short: "CI", code: "CI110", craft: "空中巴士 A350-900", direct: true, depTime: "06:50", depAirport: "TPE 桃園", arrTime: "10:00", arrAirport: "FUK 福岡", duration: "2h 10m", basePrice: 12900, baggage: "23kg × 1", wifi: true }
-            ],
+            TYO: { label: "日本 · 東京成田／羽田 (TYO)", city: "日本東京", airport: "東京成田 (NRT)", region: "jp", basePrice: 14500, flightTime: "3小時 15分", direct: true },
+            KIX: { label: "日本 · 大阪關西 (KIX)", city: "日本京都", airport: "大阪關西 (KIX)", region: "jp", basePrice: 13800, flightTime: "2小時 45分", direct: true },
+            CTS: { label: "日本 · 北海道新千歲 (CTS)", city: "日本北海道", airport: "札幌新千歲 (CTS)", region: "jp", basePrice: 18200, flightTime: "3小時 50分", direct: true },
+            OKA: { label: "日本 · 沖繩那霸 (OKA)", city: "日本沖繩", airport: "沖繩那霸 (OKA)", region: "jp", basePrice: 9800, flightTime: "1小時 35分", direct: true },
+            FUK: { label: "日本 · 福岡九州 (FUK)", city: "日本福岡", airport: "福岡國際機場 (FUK)", region: "jp", basePrice: 12900, flightTime: "2小時 20分", direct: true },
+            NGO: { label: "日本 · 名古屋中部 (NGO)", city: "日本名古屋", airport: "名古屋中部 (NGO)", region: "jp", basePrice: 13400, flightTime: "2小時 50分", direct: true },
+
             // 韓國與東亞
-            "TPE-ICN": [
-                { airline: "大韓航空", short: "KE", code: "KE186", craft: "波音 777-300ER", direct: true, depTime: "12:25", depAirport: "TPE 桃園", arrTime: "15:55", arrAirport: "ICN 仁川", duration: "2h 30m", basePrice: 11200, baggage: "23kg × 1", wifi: true },
-                { airline: "長榮航空", short: "BR", code: "BR170", craft: "波音 787-10", direct: true, depTime: "07:30", depAirport: "TPE 桃園", arrTime: "11:00", arrAirport: "ICN 仁川", duration: "2h 30m", basePrice: 11850, baggage: "23kg × 1", wifi: true }
-            ],
-            "TPE-PUS": [
-                { airline: "中華航空", short: "CI", code: "CI188", craft: "空中巴士 A321neo", direct: true, depTime: "07:50", depAirport: "TPE 桃園", arrTime: "11:05", arrAirport: "PUS 金海", duration: "2h 15m", basePrice: 10500, baggage: "23kg × 1", wifi: true },
-                { airline: "釜山航空", short: "BX", code: "BX798", craft: "空中巴士 A321", direct: true, depTime: "13:15", depAirport: "TPE 桃園", arrTime: "16:35", arrAirport: "PUS 金海", duration: "2h 20m", basePrice: 8200, baggage: "15kg 託運", wifi: false }
-            ],
-            "TPE-HKG": [
-                { airline: "國泰航空", short: "CX", code: "CX495", craft: "空中巴士 A350-1000", direct: true, depTime: "13:20", depAirport: "TPE 桃園", arrTime: "15:20", arrAirport: "HKG 香港", duration: "2h 00m", basePrice: 7900, baggage: "23kg × 1", wifi: true },
-                { airline: "星宇航空", short: "JX", code: "JX235", craft: "空中巴士 A350-900", direct: true, depTime: "17:00", depAirport: "TPE 桃園", arrTime: "18:55", arrAirport: "HKG 香港", duration: "1h 55m", basePrice: 8450, baggage: "23kg × 1", wifi: true }
-            ],
+            ICN: { label: "韓國 · 首爾仁川 (ICN)", city: "韓國首爾", airport: "首爾仁川 (ICN)", region: "kr", basePrice: 11500, flightTime: "2小時 30分", direct: true },
+            PUS: { label: "韓國 · 釜山金海 (PUS)", city: "韓國釜山", airport: "釜山金海 (PUS)", region: "kr", basePrice: 10800, flightTime: "2小時 20分", direct: true },
+            CJU: { label: "韓國 · 濟州國際機場 (CJU)", city: "韓國濟州", airport: "濟州國際機場 (CJU)", region: "kr", basePrice: 10200, flightTime: "2小時 05分", direct: true },
+            HKG: { label: "香港 · 赤鱲角 (HKG)", city: "香港", airport: "香港赤鱲角 (HKG)", region: "ea", basePrice: 7800, flightTime: "1小時 50分", direct: true },
+            MFM: { label: "澳門 · 澳門國際機場 (MFM)", city: "澳門", airport: "澳門國際機場 (MFM)", region: "ea", basePrice: 7200, flightTime: "1小時 45分", direct: true },
+
             // 東南亞
-            "TPE-BKK": [
-                { airline: "長榮航空", short: "BR", code: "BR211", craft: "波音 777-300ER", direct: true, depTime: "08:25", depAirport: "TPE 桃園", arrTime: "11:15", arrAirport: "BKK 曼谷", duration: "3h 50m", basePrice: 11500, baggage: "23kg × 1", wifi: true },
-                { airline: "星宇航空", short: "JX", code: "JX741", craft: "空中巴士 A350-900", direct: true, depTime: "09:20", depAirport: "TPE 桃園", arrTime: "12:15", arrAirport: "BKK 曼谷", duration: "3h 55m", basePrice: 12100, baggage: "23kg × 1", wifi: true }
+            BKK: { label: "泰國 · 曼谷素萬那普 (BKK)", city: "泰國曼谷", airport: "曼谷素萬那普 (BKK)", region: "sea", basePrice: 11200, flightTime: "3小時 45分", direct: true },
+            CNX: { label: "泰國 · 清邁國際機場 (CNX)", city: "泰國清邁", airport: "清邁國際機場 (CNX)", region: "sea", basePrice: 11900, flightTime: "4小時 05分", direct: true },
+            SIN: { label: "新加坡 · 樟宜機場 (SIN)", city: "新加坡", airport: "新加坡樟宜 (SIN)", region: "sea", basePrice: 13200, flightTime: "4小時 35分", direct: true },
+            DAD: { label: "越南 · 峴港國際機場 (DAD)", city: "越南峴港", airport: "越南峴港 (DAD)", region: "sea", basePrice: 9900, flightTime: "2小時 50分", direct: true },
+            SGN: { label: "越南 · 胡志明市新山一 (SGN)", city: "越南胡志明市", airport: "胡志明市 (SGN)", region: "sea", basePrice: 9600, flightTime: "3小時 25分", direct: true },
+            DPS: { label: "印尼 · 峇里島登巴薩 (DPS)", city: "印尼峇里島", airport: "峇里島登巴薩 (DPS)", region: "sea", basePrice: 14600, flightTime: "5小時 15分", direct: true },
+            KUL: { label: "馬來西亞 · 吉隆坡 (KUL)", city: "馬來西亞吉隆坡", airport: "吉隆坡國際機場 (KUL)", region: "sea", basePrice: 11400, flightTime: "4小時 45分", direct: true },
+            CEB: { label: "菲律賓 · 宿霧麥克坦 (CEB)", city: "菲律賓宿霧", airport: "宿霧麥克坦 (CEB)", region: "sea", basePrice: 8900, flightTime: "2小時 55分", direct: true },
+
+            // 歐洲
+            LHR: { label: "英國 · 倫敦希斯洛 (LHR)", city: "英國倫敦", airport: "倫敦希斯洛 (LHR)", region: "eu", basePrice: 35800, flightTime: "13小時 50分", direct: true },
+            CDG: { label: "法國 · 巴黎戴高樂 (CDG)", city: "法國巴黎", airport: "巴黎戴高樂 (CDG)", region: "eu", basePrice: 36500, flightTime: "13小時 45分", direct: true },
+            FRA: { label: "德國 · 法蘭克福 (FRA)", city: "德國法蘭克福", airport: "法蘭克福 (FRA)", region: "eu", basePrice: 34900, flightTime: "13小時 30分", direct: true },
+            AMS: { label: "荷蘭 · 阿姆斯特丹 (AMS)", city: "荷蘭阿姆斯特丹", airport: "阿姆斯特丹史基浦 (AMS)", region: "eu", basePrice: 35200, flightTime: "13小時 40分", direct: true },
+            ZRH: { label: "瑞士 · 蘇黎世策馬特 (ZRH)", city: "瑞士策馬特", airport: "瑞士蘇黎世 (ZRH)", region: "eu", basePrice: 36800, flightTime: "15小時 20分", direct: false },
+            FCO: { label: "義大利 · 羅馬達文西 (FCO)", city: "義大利羅馬", airport: "羅馬達文西 (FCO)", region: "eu", basePrice: 35600, flightTime: "14小時 10分", direct: true },
+            MXP: { label: "義大利 · 米蘭馬爾彭薩 (MXP)", city: "義大利米蘭", airport: "米蘭馬爾彭薩 (MXP)", region: "eu", basePrice: 35400, flightTime: "14小時 05分", direct: true },
+            BCN: { label: "西班牙 · 巴塞隆納 (BCN)", city: "西班牙巴塞隆納", airport: "巴塞隆納埃爾普拉特 (BCN)", region: "eu", basePrice: 36200, flightTime: "16小時 15分", direct: false },
+            VIE: { label: "奧地利 · 維也納 (VIE)", city: "奧地利維也納", airport: "維也納國際機場 (VIE)", region: "eu", basePrice: 34200, flightTime: "13小時 15分", direct: true },
+            PRG: { label: "捷克 · 布拉格瓦茨拉夫 (PRG)", city: "捷克布拉格", airport: "布拉格瓦茨拉夫 (PRG)", region: "eu", basePrice: 34800, flightTime: "13小時 45分", direct: true },
+            KEF: { label: "冰島 · 雷克雅維克 (KEF)", city: "冰島雷克雅維克", airport: "冰島凱夫拉維克 (KEF)", region: "eu", basePrice: 46500, flightTime: "18小時 30分", direct: false },
+
+            // 北美
+            JFK: { label: "美國 · 紐約甘迺迪 (JFK)", city: "美國紐約", airport: "紐約甘迺迪 (JFK)", region: "na", basePrice: 38900, flightTime: "14小時 55分", direct: true },
+            LAX: { label: "美國 · 洛杉磯 (LAX)", city: "美國洛杉磯", airport: "洛杉磯國際機場 (LAX)", region: "na", basePrice: 32800, flightTime: "11小時 45分", direct: true },
+            SFO: { label: "美國 · 舊金山 (SFO)", city: "美國舊金山", airport: "舊金山國際機場 (SFO)", region: "na", basePrice: 32500, flightTime: "11小時 30分", direct: true },
+            SEA: { label: "美國 · 西雅圖塔科馬 (SEA)", city: "美國西雅圖", airport: "西雅圖塔科馬 (SEA)", region: "na", basePrice: 31900, flightTime: "11小時 15分", direct: true },
+            YVR: { label: "加拿大 · 溫哥華 (YVR)", city: "加拿大溫哥華", airport: "溫哥華國際機場 (YVR)", region: "na", basePrice: 32200, flightTime: "11小時 20分", direct: true },
+            YYZ: { label: "加拿大 · 多倫多皮爾遜 (YYZ)", city: "加拿大多倫多", airport: "多倫多皮爾遜 (YYZ)", region: "na", basePrice: 37800, flightTime: "14小時 40分", direct: true },
+
+            // 紐澳
+            SYD: { label: "澳洲 · 雪梨金斯福德 (SYD)", city: "澳洲雪梨", airport: "雪梨金斯福德 (SYD)", region: "oc", basePrice: 24800, flightTime: "9小時 15分", direct: true },
+            MEL: { label: "澳洲 · 墨爾本圖拉馬林 (MEL)", city: "澳洲墨爾本", airport: "墨爾本國際機場 (MEL)", region: "oc", basePrice: 24500, flightTime: "9小時 25分", direct: true },
+            AKL: { label: "紐西蘭 · 奧克蘭 (AKL)", city: "紐西蘭奧克蘭", airport: "奧克蘭國際機場 (AKL)", region: "oc", basePrice: 28600, flightTime: "10小時 55分", direct: true },
+
+            // 中東與跨洲
+            DXB: { label: "阿聯酋 · 杜拜國際機場 (DXB)", city: "阿聯酋杜拜", airport: "杜拜國際機場 (DXB)", region: "me", basePrice: 29800, flightTime: "9小時 40分", direct: true },
+            IST: { label: "土耳其 · 伊斯坦堡 (IST)", city: "土耳其伊斯坦堡", airport: "伊斯坦堡新機場 (IST)", region: "me", basePrice: 31500, flightTime: "12小時 10分", direct: true },
+            CAI: { label: "埃及 · 開羅國際機場 (CAI)", city: "埃及開羅", airport: "開羅國際機場 (CAI)", region: "me", basePrice: 34600, flightTime: "15小時 40分", direct: false }
+        };
+
+        const regionalAirlines = {
+            jp: [
+                { code: "JX", name: "星宇航空 STARLUX", flightNo: "JX800 / JX801", aircraft: "Airbus A350-900", amenities: "機上免費 Wi-Fi · 精品機上餐" },
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR198 / BR197", aircraft: "Boeing 787-10", amenities: "30kg 託運行李 · 個人娛樂系統" },
+                { code: "CI", name: "中華航空 CHINA AIRLINES", flightNo: "CI100 / CI101", aircraft: "Airbus A330-300", amenities: "23kg×2 託運 · 桃園直飛" }
             ],
-            "TPE-SIN": [
-                { airline: "新加坡航空", short: "SQ", code: "SQ877", craft: "波音 787-10", direct: true, depTime: "14:20", depAirport: "TPE 桃園", arrTime: "18:55", arrAirport: "SIN 樟宜", duration: "4h 35m", basePrice: 14600, baggage: "25kg 託運", wifi: true },
-                { airline: "星宇航空", short: "JX", code: "JX771", craft: "空中巴士 A350-900", direct: true, depTime: "08:00", depAirport: "TPE 桃園", arrTime: "12:35", arrAirport: "SIN 樟宜", duration: "4h 35m", basePrice: 14200, baggage: "23kg × 1", wifi: true }
+            kr: [
+                { code: "KE", name: "大韓航空 KOREAN AIR", flightNo: "KE186 / KE185", aircraft: "Boeing 777-300ER", amenities: "韓式拌飯機上餐 · 23kg 託運" },
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR172 / BR171", aircraft: "Boeing 787-9", amenities: "上午早去午回 · 30kg 託運" },
+                { code: "OZ", name: "韓亞航空 ASIANA", flightNo: "OZ712 / OZ711", aircraft: "Airbus A350-900", amenities: "五星航空服務 · 寬敞椅距" }
             ],
-            "TPE-DAD": [
-                { airline: "星宇航空", short: "JX", code: "JX701", craft: "空中巴士 A321neo", direct: true, depTime: "07:45", depAirport: "TPE 桃園", arrTime: "09:40", arrAirport: "DAD 峴港", duration: "2h 55m", basePrice: 10900, baggage: "23kg × 1", wifi: true },
-                { airline: "長榮航空", short: "BR", code: "BR383", craft: "空中巴士 A321", direct: true, depTime: "09:45", depAirport: "TPE 桃園", arrTime: "11:35", arrAirport: "DAD 峴港", duration: "2h 50m", basePrice: 11200, baggage: "23kg × 1", wifi: false }
+            ea: [
+                { code: "CX", name: "國泰航空 CATHAY PACIFIC", flightNo: "CX495 / CX494", aircraft: "Airbus A350-1000", amenities: "高頻率班次 · 30kg 託運" },
+                { code: "JX", name: "星宇航空 STARLUX", flightNo: "JX231 / JX232", aircraft: "Airbus A330-900neo", amenities: "機上 Wi-Fi · 精品調酒" },
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR867 / BR868", aircraft: "Boeing 777-300ER", amenities: "早班機直飛 · 30kg 託運" }
             ],
-            "TPE-DPS": [
-                { airline: "長榮航空", short: "BR", code: "BR255", craft: "波音 787-10", direct: true, depTime: "10:00", depAirport: "TPE 桃園", arrTime: "15:25", arrAirport: "DPS 峇里島", duration: "5h 25m", basePrice: 16800, baggage: "23kg × 1", wifi: true },
-                { airline: "中華航空", short: "CI", code: "CI771", craft: "空中巴士 A350-900", direct: true, depTime: "09:10", depAirport: "TPE 桃園", arrTime: "14:40", arrAirport: "DPS 峇里島", duration: "5h 30m", basePrice: 16400, baggage: "23kg × 1", wifi: true }
+            sea: [
+                { code: "JX", name: "星宇航空 STARLUX", flightNo: "JX741 / JX742", aircraft: "Airbus A350-900", amenities: "機上 Wi-Fi · 精品主廚料理" },
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR211 / BR212", aircraft: "Boeing 787-10", amenities: "五星航空服務 · 30kg 託運" },
+                { code: "SQ", name: "新加坡航空 SINGAPORE AIR", flightNo: "SQ877 / SQ878", aircraft: "Boeing 787-10", amenities: "全球最佳航空 · 免費機上網路" }
             ],
-            // 歐洲長程
-            "TPE-LHR": [
-                { airline: "中華航空", short: "CI", code: "CI081", craft: "空中巴士 A350-900", direct: true, depTime: "09:35", depAirport: "TPE 桃園", arrTime: "16:35", arrAirport: "LHR 倫敦", duration: "14h 00m", basePrice: 34800, baggage: "23kg × 2", wifi: true },
-                { airline: "長榮航空", short: "BR", code: "BR067", craft: "波音 777-300ER", direct: false, depTime: "08:40", depAirport: "TPE 桃園", arrTime: "19:15", arrAirport: "LHR 倫敦 (經曼谷)", duration: "17h 35m", basePrice: 31500, baggage: "23kg × 2", wifi: true }
+            eu: [
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR087 / BR088", aircraft: "Boeing 777-300ER", amenities: "直飛／高效率轉機 · 23kg×2 託運" },
+                { code: "CI", name: "中華航空 CHINA AIRLINES", flightNo: "CI061 / CI062", aircraft: "Airbus A350-900", amenities: "新世代客機 · 23kg×2 託運" },
+                { code: "LX", name: "瑞士／漢莎航空聯盟", flightNo: "LX139 / LX138", aircraft: "Boeing 777-300ER", amenities: "歐洲樞紐無縫轉機 · 瑞士巧克力" }
             ],
-            "TPE-CDG": [
-                { airline: "長榮航空", short: "BR", code: "BR087", craft: "波音 777-300ER", direct: true, depTime: "23:40", depAirport: "TPE 桃園", arrTime: "07:25+1", arrAirport: "CDG 巴黎", duration: "13h 45m", basePrice: 35600, baggage: "23kg × 2", wifi: true },
-                { airline: "法國航空", short: "AF", code: "AF557", craft: "空中巴士 A350-900", direct: true, depTime: "22:55", depAirport: "TPE 桃園", arrTime: "06:40+1", arrAirport: "CDG 巴黎", duration: "13h 45m", basePrice: 36900, baggage: "23kg × 2", wifi: true }
+            na: [
+                { code: "JX", name: "星宇航空 STARLUX", flightNo: "JX002 / JX001", aircraft: "Airbus A350-900", amenities: "跨太平洋直飛 · 機上免費 Wi-Fi" },
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR032 / BR031", aircraft: "Boeing 777-300ER", amenities: "北美直飛航網 · 23kg×2 託運" },
+                { code: "CI", name: "中華航空 CHINA AIRLINES", flightNo: "CI008 / CI007", aircraft: "Boeing 777-300ER", amenities: "直飛不停站 · 23kg×2 託運" }
             ],
-            "TPE-FRA": [
-                { airline: "中華航空", short: "CI", code: "CI061", craft: "波音 777-300ER", direct: true, depTime: "23:15", depAirport: "TPE 桃園", arrTime: "06:50+1", arrAirport: "FRA 法蘭克福", duration: "13h 35m", basePrice: 34200, baggage: "23kg × 2", wifi: true },
-                { airline: "德國漢莎航空", short: "LH", code: "LH797", craft: "波音 747-8", direct: false, depTime: "21:30", depAirport: "TPE 桃園", arrTime: "07:10+1", arrAirport: "FRA 法蘭克福 (經香港)", duration: "15h 40m", basePrice: 32400, baggage: "23kg × 2", wifi: true }
+            oc: [
+                { code: "CI", name: "中華航空 CHINA AIRLINES", flightNo: "CI051 / CI052", aircraft: "Airbus A350-900", amenities: "直飛大洋洲 · 30kg 託運" },
+                { code: "BR", name: "長榮航空 EVA AIR", flightNo: "BR315 / BR316", aircraft: "Boeing 787-9", amenities: "夜間出發清晨抵達 · 30kg 託運" },
+                { code: "QF", name: "澳洲航空 QANTAS", flightNo: "QF128 / QF127", aircraft: "Airbus A380-800", amenities: "雙層巨無霸客機 · 30kg 託運" }
             ],
-            "TPE-AMS": [
-                { airline: "中華航空", short: "CI", code: "CI073", craft: "空中巴士 A350-900", direct: true, depTime: "00:25", depAirport: "TPE 桃園", arrTime: "07:55", arrAirport: "AMS 阿姆斯特丹", duration: "13h 30m", basePrice: 33900, baggage: "23kg × 2", wifi: true },
-                { airline: "荷蘭皇家航空", short: "KL", code: "KL808", craft: "波音 787-9", direct: true, depTime: "23:55", depAirport: "TPE 桃園", arrTime: "07:20+1", arrAirport: "AMS 阿姆斯特丹", duration: "13h 25m", basePrice: 35100, baggage: "23kg × 2", wifi: true }
-            ],
-            // 美加與紐澳
-            "TPE-JFK": [
-                { airline: "長榮航空", short: "BR", code: "BR032", craft: "波音 777-300ER", direct: true, depTime: "19:10", depAirport: "TPE 桃園", arrTime: "22:05", arrAirport: "JFK 紐約", duration: "14h 55m", basePrice: 38800, baggage: "23kg × 2", wifi: true },
-                { airline: "中華航空", short: "CI", code: "CI012", craft: "波音 777-300ER", direct: true, depTime: "17:20", depAirport: "TPE 桃園", arrTime: "20:15", arrAirport: "JFK 紐約", duration: "14h 55m", basePrice: 37900, baggage: "23kg × 2", wifi: true }
-            ],
-            "TPE-LAX": [
-                { airline: "星宇航空", short: "JX", code: "JX002", craft: "空中巴士 A350-900", direct: true, depTime: "23:40", depAirport: "TPE 桃園", arrTime: "20:30", arrAirport: "LAX 洛杉磯", duration: "11h 50m", basePrice: 31200, baggage: "23kg × 2", wifi: true },
-                { airline: "長榮航空", short: "BR", code: "BR012", craft: "波音 777-300ER", direct: true, depTime: "19:20", depAirport: "TPE 桃園", arrTime: "16:10", arrAirport: "LAX 洛杉磯", duration: "11h 50m", basePrice: 29800, baggage: "23kg × 2", wifi: true }
-            ],
-            "TPE-YVR": [
-                { airline: "長榮航空", short: "BR", code: "BR010", craft: "波音 777-300ER", direct: true, depTime: "23:55", depAirport: "TPE 桃園", arrTime: "19:30", arrAirport: "YVR 溫哥華", duration: "10h 35m", basePrice: 28900, baggage: "23kg × 2", wifi: true },
-                { airline: "中華航空", short: "CI", code: "CI032", craft: "空中巴士 A350-900", direct: true, depTime: "23:30", depAirport: "TPE 桃園", arrTime: "19:05", arrAirport: "YVR 溫哥華", duration: "10h 35m", basePrice: 28400, baggage: "23kg × 2", wifi: true }
-            ],
-            "TPE-SYD": [
-                { airline: "中華航空", short: "CI", code: "CI051", craft: "空中巴士 A350-900", direct: true, depTime: "23:50", depAirport: "TPE 桃園", arrTime: "11:05+1", arrAirport: "SYD 雪梨", duration: "9h 15m", basePrice: 24500, baggage: "30kg 託運", wifi: true },
-                { airline: "澳洲航空", short: "QF", code: "QF128", craft: "空中巴士 A330-300", direct: false, depTime: "18:10", depAirport: "TPE 桃園", arrTime: "08:50+1", arrAirport: "SYD 雪梨 (經香港)", duration: "12h 40m", basePrice: 22800, baggage: "30kg 託運", wifi: true }
+            me: [
+                { code: "EK", name: "阿聯酋航空 EMIRATES", flightNo: "EK367 / EK366", aircraft: "Airbus A380-800", amenities: "雙層旗艦客機 · 30kg 託運" },
+                { code: "TK", name: "土耳其航空 TURKISH AIR", flightNo: "TK025 / TK024", aircraft: "Boeing 777-300ER", amenities: "飛往最多國家 · 30kg 託運" },
+                { code: "QR", name: "卡達航空 QATAR AIRWAYS", flightNo: "QR817 / QR816", aircraft: "Boeing 777-300ER", amenities: "杜哈轉機 · 五星級空中餐飲" }
             ]
         };
 
-        // 雷達追蹤專屬資料庫
-        const radarTelemetryDB = {
-            "BR198": { airline: "長榮航空 BR198", origCode: "TPE", origCity: "台北桃園第一航廈", destCode: "NRT", destCity: "東京成田第二航廈", craft: "Boeing 787-10", pct: 68, alt: "38,000 ft", speed: "915 km/h", rem: "1h 02m", depSch: "08:30", depAct: "08:34", gate: "B2 閘口", arrSch: "12:45", arrEst: "12:40 (提前 5 分鐘)", bag: "No. 3 轉盤" },
-            "JX800": { airline: "星宇航空 JX800", origCode: "TPE", origCity: "台北桃園第一航廈", destCode: "NRT", destCity: "東京成田第二航廈", craft: "Airbus A350-900", pct: 74, alt: "39,000 ft", speed: "928 km/h", rem: "0h 48m", depSch: "08:30", depAct: "08:32", gate: "A6 閘口", arrSch: "12:45", arrEst: "12:38 (提前 7 分鐘)", bag: "No. 5 轉盤" },
-            "BR032": { airline: "長榮航空 BR032", origCode: "TPE", origCity: "台北桃園第二航廈", destCode: "JFK", destCity: "紐約甘迺迪第一航廈", craft: "Boeing 777-300ER", pct: 54, alt: "35,000 ft", speed: "945 km/h", rem: "6h 45m", depSch: "19:10", depAct: "19:18", gate: "C8 閘口", arrSch: "22:05", arrEst: "22:00 (準時抵達)", bag: "No. 2 轉盤" },
-            "CI061": { airline: "中華航空 CI061", origCode: "TPE", origCity: "台北桃園第一航廈", destCode: "FRA", destCity: "法蘭克福第二航廈", craft: "Boeing 777-300ER", pct: 81, alt: "37,000 ft", speed: "905 km/h", rem: "2h 30m", depSch: "23:15", depAct: "23:20", gate: "A8 閘口", arrSch: "06:50", arrEst: "06:42 (提前 8 分鐘)", bag: "No. 6 轉盤" },
-            "SQ877": { airline: "新加坡航空 SQ877", origCode: "TPE", origCity: "台北桃園第二航廈", destCode: "SIN", destCity: "新加坡樟宜第三航廈", craft: "Boeing 787-10", pct: 62, alt: "40,000 ft", speed: "895 km/h", rem: "1h 42m", depSch: "14:20", depAct: "14:22", gate: "D5 閘口", arrSch: "18:55", arrEst: "18:50 (準時抵達)", bag: "Belt 42" }
-        };
+        let currentSortMode = "default";
+        let directOnlyMode = false;
+        let currentRenderedFlights = [];
 
-        let currentSortMode = 'default';
-        let directOnly = false;
-        const popularCycleList = ["TYO", "CTS", "ICN", "BKK", "CDG", "LHR", "JFK", "SYD"];
-        let cycleIdx = 0;
+        function buildFlightsForSearch() {
+            const origin = document.getElementById("origin").value;
+            const destCode = document.getElementById("destination").value;
+            const cabin = document.getElementById("cabinClass").value;
+            const info = destinationCatalog[destCode] || destinationCatalog.TYO;
+            const airlines = regionalAirlines[info.region] || regionalAirlines.jp;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderFlights("TPE", "TYO", "台北桃園 (TPE)", "日本 · 東京 (TYO / NRT / HND)", "2026-05-15");
-        });
+            const cabinMultiplier = cabin === "premium" ? 1.55 : (cabin === "business" ? 2.85 : 1.0);
+            const originOffset = origin === "KHH" ? 600 : (origin === "RMQ" ? 400 : 0);
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            const schedules = [
+                { dep: "08:30", arr: info.region === "eu" || info.region === "na" ? "19:45" : "12:15", priceFactor: 1.0, isDirect: info.direct, ribbon: "最受歡迎 · 黃金時段" },
+                { dep: "10:15", arr: info.region === "eu" || info.region === "na" ? "21:30" : "14:00", priceFactor: 0.94, isDirect: info.direct, ribbon: "超值優惠票價" },
+                { dep: "23:30", arr: info.region === "eu" || info.region === "na" ? "07:35+1" : "06:20+1", priceFactor: 0.97, isDirect: info.direct, ribbon: "" }
+            ];
 
-            if (tabName === 'search') {
-                document.querySelectorAll('.tab-btn')[0].classList.add('active');
-                document.getElementById('tab-search').classList.add('active');
-            } else {
-                document.querySelectorAll('.tab-btn')[1].classList.add('active');
-                document.getElementById('tab-tracker').classList.add('active');
+            return airlines.map((al, idx) => {
+                const sch = schedules[idx % schedules.length];
+                const rawPrice = (info.basePrice * sch.priceFactor + originOffset) * cabinMultiplier;
+                const finalPrice = Math.round(rawPrice / 100) * 100;
+
+                return {
+                    id: `${destCode}_${idx}`,
+                    airlineCode: al.code,
+                    airlineName: `${al.name} ${al.flightNo}`,
+                    shortAirline: al.name,
+                    flightNo: al.flightNo,
+                    aircraft: al.aircraft,
+                    amenities: al.amenities,
+                    originCode: origin,
+                    destCode: destCode,
+                    destCity: info.city,
+                    destAirport: info.airport,
+                    dep: sch.dep,
+                    arr: sch.arr,
+                    duration: info.flightTime,
+                    isDirect: sch.isDirect,
+                    price: finalPrice,
+                    ribbon: sch.ribbon
+                };
+            });
+        }
+
+        function renderFlightCards() {
+            const origin = document.getElementById("origin").value;
+            const destCode = document.getElementById("destination").value;
+            const cabin = document.getElementById("cabinClass").value;
+            const pax = Number(document.getElementById("passengerCount").value) || 1;
+            const info = destinationCatalog[destCode] || destinationCatalog.TYO;
+
+            const cabinLabel = cabin === "premium" ? "豪華經濟艙" : (cabin === "business" ? "商務艙" : "經濟艙");
+
+            let list = buildFlightsForSearch();
+            if (directOnlyMode) {
+                list = list.filter(f => f.isDirect);
             }
-        }
+            if (currentSortMode === "price") {
+                list.sort((a, b) => a.price - b.price);
+            } else if (currentSortMode === "time") {
+                list.sort((a, b) => a.dep.localeCompare(b.dep));
+            }
 
-        function quickSelectDest(code, btnEl) {
-            document.getElementById('destination').value = code;
-            document.querySelectorAll('.dest-chip').forEach(c => c.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            runSearch();
-        }
+            currentRenderedFlights = list;
+            document.getElementById("resultCount").textContent = list.length;
+            document.getElementById("routeInfo").textContent = `${originNames[origin]} ➔ ${info.label}`;
 
-        function cyclePopularDest() {
-            cycleIdx = (cycleIdx + 1) % popularCycleList.length;
-            const nextCode = popularCycleList[cycleIdx];
-            document.getElementById('destination').value = nextCode;
-            document.querySelectorAll('.dest-chip').forEach(c => {
-                c.classList.toggle('active', c.getAttribute('onclick')?.includes(`'${nextCode}'`));
-            });
-            runSearch();
-        }
-
-        function setSortMode(mode, btnEl) {
-            currentSortMode = mode;
-            document.querySelectorAll('.filter-controls .filter-pill').forEach(p => {
-                if (p.id !== 'directOnlyBtn') p.classList.remove('active');
-            });
-            btnEl.classList.add('active');
-            runSearch(true);
-        }
-
-        function toggleDirectOnly(btnEl) {
-            directOnly = !directOnly;
-            btnEl.classList.toggle('active', directOnly);
-            runSearch(true);
-        }
-
-        function runSearch(instant = false) {
-            const originSelect = document.getElementById('origin');
-            const destSelect = document.getElementById('destination');
-            const originCode = originSelect.value;
-            const originText = originSelect.options[originSelect.selectedIndex].text;
-            const destCode = destSelect.value;
-            const destText = destSelect.options[destSelect.selectedIndex].text;
-            const date = document.getElementById('flightDate').value;
-
-            if (instant) {
-                renderFlights(originCode, destCode, originText, destText, date);
+            const container = document.getElementById("flightList");
+            if (!list.length) {
+                container.innerHTML = `
+                    <div class="search-card" style="text-align:center; padding:42px;">
+                        <p style="font-size:1.05rem; color:var(--sage-green); margin-bottom:14px;">此長程航線目前多為一段轉機航班，請取消「僅看直飛」以檢視所有精選班次。</p>
+                        <button type="button" class="btn-book" onclick="toggleDirectOnly(document.getElementById('directOnlyBtn'))">顯示全部轉機與直飛航線</button>
+                    </div>
+                `;
                 return;
             }
 
-            const loading = document.getElementById('searchLoading');
-            const container = document.getElementById('resultsContainer');
-
-            container.style.opacity = '0.35';
-            loading.style.display = 'block';
-
-            setTimeout(() => {
-                loading.style.display = 'none';
-                container.style.opacity = '1';
-                renderFlights(originCode, destCode, originText, destText, date);
-            }, 420);
-        }
-
-        function renderFlights(originCode, destCode, originText, destText, date) {
-            const list = document.getElementById('flightList');
-            const cabin = document.getElementById('cabinClass').value;
-            const routeKey = `${originCode}-${destCode}`;
-
-            // 艙等倍率與名稱
-            const cabinMeta = {
-                economy: { label: "經濟艙", mult: 1.0, bagExtra: "" },
-                premium: { label: "豪華經濟艙", mult: 1.65, bagExtra: " · 優先登機" },
-                business: { label: "商務艙", mult: 2.85, bagExtra: " · 貴賓室禮遇" }
-            }[cabin];
-
-            let rawFlights = routeFlightDatabase[routeKey];
-            if (!rawFlights || rawFlights.length === 0) {
-                const fallback = routeFlightDatabase[`TPE-${destCode}`] || routeFlightDatabase["TPE-TYO"];
-                const shortOrigin = originText.split(' ')[0].replace(/\(.*\)/, '');
-                rawFlights = fallback.map(f => ({
-                    ...f,
-                    depAirport: `${originCode} ${shortOrigin}`
-                }));
-            }
-
-            // 複製並計算艙等票價
-            let flights = rawFlights.map(f => ({
-                ...f,
-                finalPrice: Math.round((f.basePrice * cabinMeta.mult) / 10) * 10
-            }));
-
-            if (directOnly) {
-                flights = flights.filter(f => f.direct);
-            }
-
-            if (currentSortMode === 'price') {
-                flights.sort((a, b) => a.finalPrice - b.finalPrice);
-            } else if (currentSortMode === 'time') {
-                flights.sort((a, b) => a.depTime.localeCompare(b.depTime));
-            }
-
-            document.getElementById('resultCount').innerText = flights.length;
-            document.getElementById('routeInfo').innerText = `${originText} ➔ ${destText} ｜ ${date}`;
-
-            list.innerHTML = '';
-
-            if (flights.length === 0) {
-                list.innerHTML = `<div style="text-align:center; padding:40px; background:#fff; border-radius:12px; border:1px solid var(--border-color); color:var(--sage-green);">目前篩選條件下無直飛航班，請取消「僅看直飛」查看轉機航線。</div>`;
-                return;
-            }
-
-            const minPrice = Math.min(...flights.map(f => f.finalPrice));
-
-            flights.forEach(f => {
-                const formattedPrice = f.finalPrice.toLocaleString();
-                const isLowest = f.finalPrice === minPrice;
-                const item = document.createElement('div');
-                item.className = 'flight-card';
-                item.style.animation = 'fadeIn 0.45s ease';
-                item.innerHTML = `
-                    ${isLowest ? `<span class="best-value-ribbon"><i class="fas fa-crown"></i> 最優票價</span>` : ''}
+            container.innerHTML = list.map((f, idx) => `
+                <article class="flight-card">
+                    ${f.ribbon ? `<span class="best-value-ribbon">${f.ribbon}</span>` : ""}
                     <div class="airline-info">
-                        <div class="airline-logo">${f.short}</div>
+                        <div class="airline-logo">${f.airlineCode}</div>
                         <div>
-                            <div class="airline-name">${f.airline} <span style="color:var(--sage-green); font-weight:normal;">${f.code}</span></div>
+                            <div class="airline-name">${f.airlineName}</div>
                             <div class="flight-tags">
-                                <span class="tag ${f.direct ? 'direct' : 'stopover'}">${f.direct ? '直飛 Non-stop' : '中轉 1 Stop'}</span>
-                                <span class="tag">${f.craft}</span>
+                                <span class="tag ${f.isDirect ? 'direct' : 'stopover'}">${f.isDirect ? '直飛不停站' : '1 站順暢轉機'}</span>
+                                <span class="tag">${f.aircraft}</span>
                             </div>
                         </div>
                     </div>
+
                     <div class="flight-route">
                         <div class="time-box">
-                            <div class="time">${f.depTime}</div>
-                            <div class="airport">${f.depAirport}</div>
+                            <div class="time">${f.dep}</div>
+                            <div class="airport">${f.originCode} 出發</div>
                         </div>
                         <div class="route-line">
                             <i class="fas fa-plane"></i>
                             <div class="duration">飛行 ${f.duration}</div>
-                            <div class="amenities-row">
-                                ${f.wifi ? '<i class="fas fa-wifi"></i> 機上Wi-Fi · ' : ''}<i class="fas fa-utensils"></i> 含餐點
-                            </div>
+                            <div class="amenities-row">${f.amenities}</div>
                         </div>
                         <div class="time-box">
-                            <div class="time">${f.arrTime}</div>
-                            <div class="airport">${f.arrAirport}</div>
+                            <div class="time">${f.arr}</div>
+                            <div class="airport">${f.destAirport}</div>
                         </div>
                     </div>
+
                     <div class="flight-price">
-                        <span class="cabin-pill">${cabinMeta.label}</span>
-                        <div class="price-amount">NT$ ${formattedPrice}</div>
-                        <div class="price-type"><i class="fas fa-suitcase"></i> ${f.baggage}${cabinMeta.bagExtra}</div>
+                        <span class="cabin-pill">${cabinLabel} · ${pax} 人</span>
+                        <div class="price-amount">NT$ ${f.price.toLocaleString()}</div>
+                        <div class="price-type">每人含稅來回（總計 NT$ ${(f.price * pax).toLocaleString()}）</div>
                     </div>
-                    <button type="button" class="btn-book" onclick="selectFlightBooking('${f.airline}', '${f.code}', '${f.depTime}', '${f.depAirport}', '${f.arrTime}', '${f.arrAirport}', '${f.duration}', '${formattedPrice}', '${f.baggage}${cabinMeta.bagExtra}', '${date}')">
-                        選擇航班 <i class="fas fa-arrow-right"></i>
-                    </button>
-                `;
-                list.appendChild(item);
-            });
+
+                    <div>
+                        <button type="button" class="btn-book" onclick="selectFlightForTrip(${idx})">
+                            <i class="fas fa-check"></i> 選用此航班
+                        </button>
+                    </div>
+                </article>
+            `).join("");
         }
 
-        // 選擇航班並儲存至 localStorage 供 AI 隨行導遊頁面讀取
-        function selectFlightBooking(airline, code, depTime, depAirport, arrTime, arrAirport, duration, price, baggage, date) {
-            const cabinSelect = document.getElementById('cabinClass');
-            const cabinText = cabinSelect ? cabinSelect.options[cabinSelect.selectedIndex].text.split(' ')[0] : '經濟艙';
-            const bookingData = {
-                airline: `${airline} ${code}`,
-                route: `${depAirport} (${depTime}) ➔ ${arrAirport} (${arrTime}) ｜ 飛行時間 ${duration}（出發日期：${date}）`,
-                seat: `${cabinText}（${baggage}）`,
-                price: `NT$ ${price} / 人`
-            };
-            localStorage.setItem('bookedFlightFromPage', JSON.stringify(bookingData));
+        function runSearch(instant = false) {
+            const loading = document.getElementById("searchLoading");
+            const results = document.getElementById("resultsContainer");
 
-            document.getElementById('bookingModalSummary').innerHTML = `
-                <p><strong>✈️ 航班編號：</strong> ${bookingData.airline}</p>
-                <p><strong>🗺️ 航線時段：</strong> ${bookingData.route}</p>
-                <p><strong>💺 艙等行李：</strong> ${bookingData.seat}</p>
-                <p><strong>💰 預估票價：</strong> <span style="color:#9c7252; font-weight:bold;">${bookingData.price}</span></p>
-            `;
-            document.getElementById('bookingModal').classList.add('active');
-        }
-
-        function closeBookingModal() {
-            document.getElementById('bookingModal').classList.remove('active');
-        }
-
-        function quickTrack(code) {
-            document.getElementById('trackFlightNo').value = code;
-            runTrack();
-        }
-
-        // 執行雷達航班即時追蹤
-        function runTrack() {
-            const fNo = document.getElementById('trackFlightNo').value.trim().toUpperCase();
-            const loading = document.getElementById('trackLoading');
-            const resultBox = document.getElementById('trackResult');
-
-            if (!fNo) {
-                alert('請輸入有效的航班編號（例如：BR198, JX800, BR032, CI061...）');
+            if (instant) {
+                renderFlightCards();
                 return;
             }
 
-            resultBox.style.display = 'none';
-            loading.style.display = 'block';
-
+            results.style.display = "none";
+            loading.style.display = "block";
             setTimeout(() => {
-                loading.style.display = 'none';
-                resultBox.style.display = 'block';
-
-                const data = radarTelemetryDB[fNo] || {
-                    airline: `即時追蹤航班 ${fNo}`,
-                    origCode: "TPE",
-                    origCity: "台北桃園國際機場",
-                    destCode: "INTL",
-                    destCity: "海外目的地國際機場",
-                    craft: "Airbus A350-900",
-                    pct: 64,
-                    alt: "38,000 ft",
-                    speed: "910 km/h",
-                    rem: "1h 25m",
-                    depSch: "09:15",
-                    depAct: "09:18 (順利起飛)",
-                    gate: "B5 閘口",
-                    arrSch: "13:30",
-                    arrEst: "13:25 (準時抵達)",
-                    bag: "No. 4 轉盤"
-                };
-
-                document.getElementById('resFlightName').innerText = data.airline;
-                document.getElementById('resStatus').innerText = "準點巡航中 (On Time)";
-                document.getElementById('resBadge').innerText = `飛行中 (${data.pct}%)`;
-
-                document.getElementById('hudOriginCode').innerText = data.origCode;
-                document.getElementById('hudOriginCity').innerText = data.origCity;
-                document.getElementById('hudDestCode').innerText = data.destCode;
-                document.getElementById('hudDestCity').innerText = data.destCity;
-                document.getElementById('hudProgressLabel').innerText = `航程進度 ${data.pct}%`;
-                document.getElementById('hudProgressFill').style.width = `${data.pct}%`;
-                document.getElementById('hudPlaneIcon').style.left = `${data.pct}%`;
-
-                document.getElementById('hudAircraft').innerText = data.craft;
-                document.getElementById('hudAltitude').innerText = data.alt;
-                document.getElementById('hudSpeed').innerText = data.speed;
-                document.getElementById('hudRemaining').innerText = data.rem;
-
-                document.getElementById('resDepTime').innerHTML = `<strong>預定起飛：</strong> ${data.depSch} (${data.origCity})`;
-                document.getElementById('resRealDep').innerHTML = `<strong>實際起飛：</strong> ${data.depAct}`;
-                document.getElementById('resGate').innerHTML = `<strong>登機門：</strong> ${data.gate}`;
-
-                document.getElementById('resArrTime').innerHTML = `<strong>預定抵達：</strong> ${data.arrSch} (${data.destCity})`;
-                document.getElementById('resEstArr').innerHTML = `<strong>預估抵達：</strong> ${data.arrEst}`;
-                document.getElementById('resCarousel').innerHTML = `<strong>行李轉盤：</strong> ${data.bag}`;
-            }, 480);
+                loading.style.display = "none";
+                results.style.display = "block";
+                renderFlightCards();
+            }, 320);
         }
+
+        function syncQuickChipsActive(destCode) {
+            document.querySelectorAll("#quickDestChips .dest-chip").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.code === destCode);
+            });
+        }
+
+        function onDestDropdownChange() {
+            const code = document.getElementById("destination").value;
+            syncQuickChipsActive(code);
+            runSearch(true);
+        }
+
+        function quickSelectDest(destCode, btnEl) {
+            document.getElementById("destination").value = destCode;
+            syncQuickChipsActive(destCode);
+            runSearch(true);
+        }
+
+        function cyclePopularDest() {
+            const cycleList = ["TYO", "CTS", "ICN", "BKK", "CDG", "ZRH", "JFK", "SYD", "DXB"];
+            const sel = document.getElementById("destination");
+            const idx = cycleList.indexOf(sel.value);
+            const nextCode = cycleList[(idx + 1) % cycleList.length];
+            sel.value = nextCode;
+            syncQuickChipsActive(nextCode);
+            runSearch(true);
+        }
+
+        function setSortMode(mode, btnEl) {
+            currentSortMode = mode;
+            document.querySelectorAll(".filter-controls .filter-pill").forEach(b => {
+                if (b.id !== "directOnlyBtn") b.classList.remove("active");
+            });
+            btnEl.classList.add("active");
+            renderFlightCards();
+        }
+
+        function toggleDirectOnly(btnEl) {
+            directOnlyMode = !directOnlyMode;
+            btnEl.classList.toggle("active", directOnlyMode);
+            renderFlightCards();
+        }
+
+        /* ================= 選用航班並同步至 AI 隨行導遊 ================= */
+        function selectFlightForTrip(idx) {
+            const f = currentRenderedFlights[idx];
+            if (!f) return;
+            const dateVal = document.getElementById("flightDate").value || "2026-05-15";
+            const pax = Number(document.getElementById("passengerCount").value) || 2;
+            const cabinText = document.getElementById("cabinClass").selectedOptions[0].text;
+
+            const payload = {
+                airline: f.airlineName,
+                airport: f.destAirport,
+                destination: f.destCity,
+                dep: f.dep,
+                arr: f.arr.replace("+1", ""),
+                price: f.price,
+                date: dateVal
+            };
+
+            localStorage.setItem("aloha_picked_flight", JSON.stringify(payload));
+
+            const existingState = JSON.parse(localStorage.getItem("aloha_trip_state") || "null");
+            if (existingState) {
+                existingState.destination = f.destCity;
+                existingState.startDate = dateVal;
+                existingState.travelers = pax;
+                existingState.flight = payload;
+                existingState.flightCustomized = true;
+                localStorage.setItem("aloha_trip_state", JSON.stringify(existingState));
+            }
+
+            document.getElementById("modalFlightSummary").innerHTML = `
+                <div><strong>航線班次：</strong>${f.airlineName}</div>
+                <div><strong>出發與抵達：</strong>${originNames[f.originCode]}（${f.dep}）➔ ${f.destAirport}（${f.arr}）</div>
+                <div><strong>出發日期：</strong>${dateVal}｜${cabinText}（${pax} 位成人）</div>
+                <div><strong>票價總計：</strong>NT$ ${(f.price * pax).toLocaleString()}（每人 NT$ ${f.price.toLocaleString()}）</div>
+            `;
+            document.getElementById("bookingModal").classList.add("active");
+        }
+
+        function closeBookingModal() {
+            document.getElementById("bookingModal").classList.remove("active");
+        }
+
+        /* ================= 分頁 2：即時雷達動態追蹤 ================= */
+        const radarDatabase = {
+            BR198: { airline: "長榮航空 EVA AIR · BR198", origin: "TPE", originCity: "台北桃園", dest: "NRT", destCity: "東京成田", status: "巡航中 · 準點", progress: 72, alt: "39,000 ft", speed: "895 km/h", eta: "12:55（日本時間）", aircraft: "Boeing 787-10", gate: "T2 · Gate C8", baggage: "第一航廈 4 號轉盤" },
+            JX850: { airline: "星宇航空 STARLUX · JX850", origin: "TPE", originCity: "台北桃園", dest: "CTS", destCity: "札幌新千歲", status: "巡航中 · 準點", progress: 65, alt: "37,000 ft", speed: "880 km/h", eta: "14:05（日本時間）", aircraft: "Airbus A350-900", gate: "T1 · Gate B6", baggage: "國際線 2 號轉盤" },
+            KE186: { airline: "大韓航空 KOREAN AIR · KE186", origin: "TPE", originCity: "台北桃園", dest: "ICN", destCity: "首爾仁川", status: "進場下降中", progress: 88, alt: "18,500 ft", speed: "640 km/h", eta: "11:42（韓國時間）", aircraft: "Boeing 777-300ER", gate: "T1 · Gate D4", baggage: "第二航廈 7 號轉盤" },
+            BR087: { airline: "長榮航空 EVA AIR · BR087", origin: "TPE", originCity: "台北桃園", dest: "CDG", destCity: "巴黎戴高樂", status: "越洋巡航中 · 準點", progress: 58, alt: "38,000 ft", speed: "915 km/h", eta: "07:30（法國時間）", aircraft: "Boeing 777-300ER", gate: "T2 · Gate C2", baggage: "Terminal 1 · Belt 3" },
+            LX139: { airline: "瑞士國際航空 SWISS · LX139", origin: "HKG", originCity: "香港赤鱲角", dest: "ZRH", destCity: "瑞士蘇黎世", status: "巡航中 · 準點", progress: 63, alt: "40,000 ft", speed: "905 km/h", eta: "06:10（瑞士時間）", aircraft: "Boeing 777-300ER", gate: "Gate 24", baggage: "Arrival 2 · Belt 5" },
+            BR032: { airline: "長榮航空 EVA AIR · BR032", origin: "TPE", originCity: "台北桃園", dest: "JFK", destCity: "紐約甘迺迪", status: "北極航線巡航中", progress: 54, alt: "36,000 ft", speed: "930 km/h", eta: "22:15（美東時間）", aircraft: "Boeing 777-300ER", gate: "T2 · Gate C1", baggage: "Terminal 1 · Belt 6" },
+            CI051: { airline: "中華航空 CHINA AIRLINES · CI051", origin: "TPE", originCity: "台北桃園", dest: "SYD", destCity: "澳洲雪梨", status: "南半球巡航中 · 準點", progress: 70, alt: "39,000 ft", speed: "890 km/h", eta: "10:45（雪梨時間）", aircraft: "Airbus A350-900", gate: "T1 · Gate A8", baggage: "T1 International · Belt 4" },
+            EK367: { airline: "阿聯酋航空 EMIRATES · EK367", origin: "TPE", originCity: "台北桃園", dest: "DXB", destCity: "阿聯酋杜拜", status: "巡航中 · 準點", progress: 61, alt: "41,000 ft", speed: "920 km/h", eta: "05:05（杜拜時間）", aircraft: "Airbus A380-800", gate: "T1 · Gate B9", baggage: "Terminal 3 · Belt 9" }
+        };
+
+        function renderRadarCard(code) {
+            const clean = (code || "BR198").toUpperCase().replace(/\s+/g, "");
+            const data = radarDatabase[clean] || {
+                airline: `國際航班遙測 · ${clean}`,
+                origin: "TPE",
+                originCity: "台北桃園",
+                dest: "INTL",
+                destCity: "國際目的地",
+                status: "雷達訊號正常 · 準點巡航",
+                progress: 64,
+                alt: "38,000 ft",
+                speed: "890 km/h",
+                eta: "依當地標準時間準點抵達",
+                aircraft: "Airbus A350 / Boeing 787",
+                gate: "T2 · Gate C5",
+                baggage: "國際航廈 3 號轉盤"
+            };
+
+            document.getElementById("radarDashboard").innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+                    <div>
+                        <div style="font-size:1.35rem; font-weight:bold; color:var(--dark-forest);">${data.airline}</div>
+                        <div style="font-size:0.94rem; color:var(--sage-green);">ADS-B 衛星即時航跡與氣象遙測</div>
+                    </div>
+                    <span style="background:#eaf4ed; color:#1A3021; border:1px solid #b7d3be; padding:6px 16px; border-radius:20px; font-weight:bold; font-size:0.95rem;">
+                        <i class="fas fa-check-circle" style="color:#2e8b57; margin-right:6px;"></i>${data.status}
+                    </span>
+                </div>
+
+                <div class="flight-progress-container">
+                    <div class="progress-endpoints">
+                        <div>
+                            <div class="endpoint-code">${data.origin}</div>
+                            <div class="endpoint-city">${data.originCity}</div>
+                        </div>
+                        <div style="text-align:center; font-size:0.92rem; color:#f3e8de;">
+                            航程進度 <strong>${data.progress}%</strong>
+                        </div>
+                        <div style="text-align:right;">
+                            <div class="endpoint-code">${data.dest}</div>
+                            <div class="endpoint-city">${data.destCity}</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-track-wrap">
+                        <div class="progress-track-fill" style="width:${data.progress}%;"></div>
+                        <div class="progress-plane-icon" style="left:${data.progress}%;">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-hud-grid">
+                        <div class="hud-item">
+                            <small>巡航高度</small>
+                            <strong>${data.alt}</strong>
+                        </div>
+                        <div class="hud-item">
+                            <small>對地巡航速度</small>
+                            <strong>${data.speed}</strong>
+                        </div>
+                        <div class="hud-item">
+                            <small>執飛機型</small>
+                            <strong>${data.aircraft}</strong>
+                        </div>
+                        <div class="hud-item">
+                            <small>預計抵達時間</small>
+                            <strong>${data.eta}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="radar-meta-grid">
+                    <div class="radar-meta-box">
+                        <small><i class="fas fa-door-open" style="color:var(--accent-gold); margin-right:5px;"></i>出發航廈與登機門</small>
+                        <strong>${data.gate}</strong>
+                    </div>
+                    <div class="radar-meta-box">
+                        <small><i class="fas fa-suitcase-rolling" style="color:var(--accent-gold); margin-right:5px;"></i>抵達行李轉盤預測</small>
+                        <strong>${data.baggage}</strong>
+                    </div>
+                    <div class="radar-meta-box">
+                        <small><i class="fas fa-cloud-sun" style="color:var(--accent-gold); margin-right:5px;"></i>目的地機場天候</small>
+                        <strong>能見度良好 · 順風微風</strong>
+                    </div>
+                </div>
+            `;
+        }
+
+        function runTrack() {
+            const val = document.getElementById("trackFlightNo").value.trim();
+            renderRadarCard(val || "BR198");
+        }
+
+        function quickTrack(code) {
+            document.getElementById("trackFlightNo").value = code;
+            renderRadarCard(code);
+        }
+
+        function switchTab(tabName, btnEl) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            document.getElementById("tab-search").classList.toggle("active", tabName === "search");
+            document.getElementById("tab-tracker").classList.toggle("active", tabName === "tracker");
+        }
+
+        /* ================= 初始化（支援從 AI 隨行導遊帶入目的地） ================= */
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const incomingDest = urlParams.get("dest") || "";
+            const incomingDate = urlParams.get("startDate") || "";
+
+            if (incomingDate) {
+                document.getElementById("flightDate").value = incomingDate;
+            }
+            if (incomingDest) {
+                const matchedKey = Object.keys(destinationCatalog).find(k =>
+                    destinationCatalog[k].city.includes(incomingDest) || incomingDest.includes(destinationCatalog[k].city.replace(/日本|韓國|泰國|法國|英國|瑞士|冰島|美國|澳洲/g, ""))
+                );
+                if (matchedKey) {
+                    document.getElementById("destination").value = matchedKey;
+                    syncQuickChipsActive(matchedKey);
+                }
+            }
+
+            renderFlightCards();
+            renderRadarCard("BR198");
+        });
     </script>
 </body>
 </html>
