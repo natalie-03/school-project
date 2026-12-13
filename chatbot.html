@@ -178,6 +178,17 @@
         }
         .btn-primary:hover { background: var(--sage-green); transform: translateY(-2px); }
 
+        .empty-plan-banner {
+            display: none;
+            background: var(--card-bg);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 16px;
+            padding: 46px 28px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
         .workspace-grid {
             display: grid; grid-template-columns: 1.38fr 1fr; gap: 26px; align-items: start;
         }
@@ -575,7 +586,7 @@
 
     <header class="hero">
         <h1>專屬旅遊規劃與 AI 隨行導遊</h1>
-        <p>設定目的地、天數與料理偏好，自動為您編排每日餐桌，並隨時前往美食頁或微調。</p>
+        <p>輸入目的地、天數與料理偏好，自動編排每日餐桌，並即時同步航班、住宿與美食變更。</p>
     </header>
 
     <main class="container">
@@ -619,15 +630,20 @@
                     <h2 style="font-size: 1.32rem; font-weight: normal; color: var(--dark-forest);">
                         <i class="fas fa-compass" style="color: var(--accent-gold); margin-right: 8px;"></i> 填寫旅程基本資訊
                     </h2>
-                    <span style="font-size: 0.83rem; color: var(--sage-green);" id="syncStatusLabel">
-                        <i class="fas fa-magic" style="color: var(--accent-gold);"></i> 設定完成後將自動為您生成各天午晚餐，並支援前往美食頁替換
-                    </span>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span style="font-size: 0.83rem; color: var(--sage-green);" id="syncStatusLabel">
+                            <i class="fas fa-magic" style="color: var(--accent-gold);"></i> 設定後自動生成每日午晚餐
+                        </span>
+                        <button type="button" class="btn-mini" onclick="resetAllTripDataToEmpty()" title="清空所有紀錄並恢復為首次進站空白狀態">
+                            <i class="fas fa-undo"></i> 清空重設
+                        </button>
+                    </div>
                 </div>
 
                 <div class="setup-grid">
                     <div class="form-group">
                         <label><i class="fas fa-globe-asia"></i> 旅遊目的地（城市或國家）</label>
-                        <input type="text" id="setupDest" value="日本東京" placeholder="例如：日本東京、日本北海道、韓國首爾、法國巴黎...">
+                        <input type="text" id="setupDest" value="" placeholder="請輸入目的地，例如：日本東京、日本北海道、韓國首爾、法國巴黎...">
                         <div class="region-detect-tag" id="liveRegionTag"></div>
                     </div>
 
@@ -677,13 +693,13 @@
 
                     <div class="form-group full">
                         <label><i class="fas fa-utensils"></i> 餐飲與料理偏好（自動排入每日午晚餐，可點擊標籤加入）</label>
-                        <input type="text" id="setupCuisine" value="炭火和牛燒肉、職人豚骨拉麵" placeholder="輸入喜愛的料理或點選下方建議...">
+                        <input type="text" id="setupCuisine" value="" placeholder="輸入喜愛的料理或點選下方建議（未填則依目的地自動搭配）...">
                         <div class="cuisine-chips" id="cuisineChipsContainer"></div>
                     </div>
 
                     <div class="form-group full">
                         <label><i class="fas fa-sticky-note"></i> 同行備註事項（選填，將自動避開忌口食材）</label>
-                        <input type="text" id="setupNotes" placeholder="例如：不吃牛肉、偏愛蔬食、有長輩同行希望放慢步調...">
+                        <input type="text" id="setupNotes" value="" placeholder="例如：不吃牛肉、偏愛蔬食、有長輩同行希望放慢步調...">
                     </div>
                 </div>
 
@@ -697,7 +713,23 @@
 
         <!-- ==================== 分頁 2：每日行程與調整 ==================== -->
         <div id="tab-plan" class="tab-content">
-            <div class="workspace-grid">
+            <!-- 尚未填寫目的地時的引導提示 -->
+            <div class="empty-plan-banner" id="emptyPlanBanner">
+                <i class="fas fa-compass" style="font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 12px;"></i>
+                <h3 style="font-size: 1.25rem; font-weight: normal; color: var(--dark-forest); margin-bottom: 8px;">尚未設定旅遊目的地</h3>
+                <p style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 18px;">
+                    請先於「1. 旅程參數設定」輸入想前往的城市或國家，或直接前往「航班頁／美食頁」挑選後系統將自動為您建立行程表。
+                </p>
+                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn-primary" style="padding: 11px 28px; font-size: 0.95rem;" onclick="switchWorkspaceTab('setup')">
+                        前往填寫旅遊目的地 ➔
+                    </button>
+                    <a href="航班.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.9rem;">前往航班頁挑選</a>
+                    <a href="美食.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.9rem;">前往美食頁挑選</a>
+                </div>
+            </div>
+
+            <div class="workspace-grid" id="planWorkspaceGrid">
                 <div>
                     <!-- 1. 航班交通安排 -->
                     <div class="pillar-card" id="syncedFlightCard">
@@ -752,7 +784,7 @@
                                     <i class="fas fa-edit"></i> 更改航班
                                 </button>
                                 <button type="button" class="btn-mini" id="btnResetPickedFlight" style="display: none;" onclick="clearSyncedFlight()">恢復預設</button>
-                                <a href="航班.html" class="btn-mini" onclick="persistTripStateToStorage()">前往航班頁 ➔</a>
+                                <a href="航班.html" id="linkToFlightPage" class="btn-mini" onclick="persistTripStateToStorage()">前往航班頁 ➔</a>
                             </div>
                         </div>
                     </div>
@@ -810,13 +842,13 @@
                         </div>
                     </div>
 
-                    <!-- 3. 在地美饌安排（自動生成各天餐桌 + 單餐替換 + 跳轉美食頁即時同步） -->
+                    <!-- 3. 在地美饌安排 -->
                     <div class="pillar-card" id="syncedDiningCard">
                         <div class="pillar-header">
                             <span style="font-weight: bold; font-size: 1.05rem; color: var(--dark-forest);">
                                 <i class="fas fa-utensils" style="color: var(--accent-gold); margin-right: 6px;"></i> 在地美饌安排（每日午晚餐排程）
                             </span>
-                            <span class="pillar-badge" id="diningSyncBadge">已自動生成 8 餐</span>
+                            <span class="pillar-badge" id="diningSyncBadge">依參數自動排餐</span>
                         </div>
 
                         <div id="syncedDiningContent"></div>
@@ -929,9 +961,9 @@
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
                             <h3 style="font-size: 1.25rem; font-weight: normal; color: var(--dark-forest);">
                                 <i class="far fa-calendar-check" style="color: var(--accent-gold); margin-right: 8px;"></i>
-                                <span id="planHeadline">日本東京 5 日深度行程表</span>
+                                <span id="planHeadline">專屬深度行程表</span>
                             </h3>
-                            <div style="display: flex; gap: 8px;">
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button type="button" class="btn-mini" onclick="switchWorkspaceTab('setup')">
                                     <i class="fas fa-sliders-h"></i> 調整基本參數
                                 </button>
@@ -1009,7 +1041,7 @@
     </footer>
 
     <script>
-        /* ================= 目的地預設資料庫（含各餐期美饌庫） ================= */
+        /* ================= 目的地預設資料庫 ================= */
         const destinationPresets = {
             "日本東京": {
                 region: "東北亞 · 日本", currency: "日圓 (JPY)", visa: "免簽證（需填寫 Visit Japan Web）",
@@ -1033,9 +1065,7 @@
                     { meal: "晚餐", name: "日本橋百年壽喜燒老店", price: 2200 },
                     { meal: "午餐", name: "上野公園洋食屋・經典漢堡排套餐", price: 680 },
                     { meal: "晚餐", name: "新宿思出橫丁・職人炭烤串燒居酒屋", price: 1100 },
-                    { meal: "午餐", name: "築地場外市場・現流三色海鮮丼", price: 980 },
-                    { meal: "晚餐", name: "東京灣景法日創意餐酒館", price: 2500 },
-                    { meal: "午餐", name: "清澄白河烘焙咖啡館＆手作三明治", price: 520 }
+                    { meal: "午餐", name: "築地場外市場・現流三色海鮮丼", price: 980 }
                 ],
                 dailyTemplates: [
                     ["14:30 飯店辦理入住 ＆ 銀座中央通建築散步", "16:30 銀座 Six 屋頂庭園夕陽"],
@@ -1232,31 +1262,35 @@
             "精品手沖咖啡", "米其林餐酒館", "海鮮痛風鍋", "在地夜市小吃"
         ];
 
-        /* ================= 狀態管理與跨頁同步 ================= */
+        /* ================= 狀態管理（首次進站 destination 為空字串） ================= */
         const params = new URLSearchParams(window.location.search);
         const sourceType = params.get("type");
         const sourceId = params.get("id");
 
-        let tripState = {
-            sourceType: sourceType || "",
-            sourceId: sourceId || "",
-            sourceTitle: "",
-            destination: "日本東京",
-            startDate: "2026-05-15",
-            days: 5,
-            travelers: 2,
-            rooms: 1,
-            budgetTier: "standard",
-            cuisine: "炭火和牛燒肉、職人豚骨拉麵",
-            notes: "",
-            flight: null,
-            flightCustomized: false,
-            hotel: null,
-            hotelCustomized: false,
-            dining: [],
-            customSpots: [],
-            editedTimeline: {}
-        };
+        function createDefaultEmptyState() {
+            return {
+                sourceType: "",
+                sourceId: "",
+                sourceTitle: "",
+                destination: "",
+                startDate: "2026-05-15",
+                days: 5,
+                travelers: 2,
+                rooms: 1,
+                budgetTier: "standard",
+                cuisine: "",
+                notes: "",
+                flight: null,
+                flightCustomized: false,
+                hotel: null,
+                hotelCustomized: false,
+                dining: [],
+                customSpots: [],
+                editedTimeline: {}
+            };
+        }
+
+        let tripState = createDefaultEmptyState();
 
         function inferDestinationFromAirport(airportText) {
             const raw = (airportText || "").trim();
@@ -1279,6 +1313,7 @@
 
         function getPresetForDest(destText) {
             const d = (destText || "").trim();
+            if (!d) return null;
             if (d.includes("京都") || d.includes("大阪") || d.includes("關西")) return destinationPresets["日本京都"];
             if (d.includes("北海道") || d.includes("札幌") || d.includes("新千歲")) return destinationPresets["日本北海道"];
             if (d.includes("首爾") || d.includes("韓國") || d.includes("仁川")) return destinationPresets["韓國首爾"];
@@ -1288,11 +1323,11 @@
             if (destinationPresets[d]) return destinationPresets[d];
 
             return {
-                region: `精選國際航線 · ${d || "海外目的地"}`,
+                region: `精選國際航線 · ${d}`,
                 currency: "當地貨幣 / 國際信用卡",
                 visa: "依目的地入境規定（建議備妥回程機票與住宿證明）",
                 insType: "海外突發疾病醫療＋班機延誤旅遊不便險",
-                insAlert: `前往「${d || "海外"}」建議投保完整醫療實支實付與行李／班機延誤保障，並留存 24 小時海外急難救助專線。`,
+                insAlert: `前往「${d}」建議投保完整醫療實支實付與行李／班機延誤保障，並留存 24 小時海外急難救助專線。`,
                 flights: [
                     { airline: "豪華航空直飛／優選轉機航班", airport: `${d} 國際機場`, dep: "08:45", arr: "13:10", price: 22800 },
                     { airline: "精品航空午班機（從容出發）", airport: `${d} 國際機場`, dep: "13:20", arr: "17:40", price: 21500 }
@@ -1320,7 +1355,7 @@
             };
         }
 
-        /* ================= 自動生成各天午晚餐（結合偏好、預算等級與忌口備註） ================= */
+        /* ================= 自動生成各天午晚餐 ================= */
         function applyDietaryFilter(dishName, notesText) {
             const notes = (notesText || "").trim();
             let result = dishName;
@@ -1336,6 +1371,10 @@
         }
 
         function buildAutoDiningSchedule(keepManualOverrides = false) {
+            if (!tripState.destination.trim()) {
+                tripState.dining = [];
+                return;
+            }
             const preset = getPresetForDest(tripState.destination);
             const daysCount = Math.max(1, Number(tripState.days) || 5);
             const budgetMultiplier = tripState.budgetTier === "budget" ? 0.65 : (tripState.budgetTier === "luxury" ? 1.55 : 1.0);
@@ -1453,33 +1492,32 @@
             const spots = [];
             itineraryStr.split("\n").forEach(line => {
                 const m = line.match(/Day\s*(\d+)(?:-\d+)?\s*(.+)/i);
-                if (m) {
-                    spots.push({
-                        day: Number(m[1]),
-                        time: "10:00",
-                        name: m[2].trim()
-                    });
-                }
+                if (m) spots.push({ day: Number(m[1]), time: "10:00", name: m[2].trim() });
             });
             return spots;
         }
 
-        /* ================= 儲存與同步到 localStorage（供首頁與美食頁讀取） ================= */
+        /* ================= 儲存與跨頁同步 ================= */
         function persistTripStateToStorage() {
-            localStorage.setItem("aloha_trip_state", JSON.stringify(tripState));
-
-            const diningLink = document.getElementById("linkToDiningPage");
-            if (diningLink) {
-                const q = new URLSearchParams({
-                    dest: tripState.destination,
-                    days: String(tripState.days),
-                    startDate: tripState.startDate,
-                    from: "chatbot"
-                });
-                diningLink.href = `美食.html?${q.toString()}`;
+            if (!tripState.destination.trim()) {
+                localStorage.removeItem("aloha_trip_state");
+            } else {
+                localStorage.setItem("aloha_trip_state", JSON.stringify(tripState));
             }
 
-            if (tripState.sourceType && tripState.sourceId) {
+            const q = new URLSearchParams({
+                dest: tripState.destination,
+                days: String(tripState.days),
+                startDate: tripState.startDate,
+                from: "chatbot"
+            });
+            const diningLink = document.getElementById("linkToDiningPage");
+            if (diningLink) diningLink.href = `美食.html?${q.toString()}`;
+
+            const flightLink = document.getElementById("linkToFlightPage");
+            if (flightLink) flightLink.href = `航班.html?${q.toString()}`;
+
+            if (tripState.destination && tripState.sourceType && tripState.sourceId) {
                 const customTrips = JSON.parse(localStorage.getItem("aloha_custom_trips") || "{}");
                 const key = `${tripState.sourceType}_${tripState.sourceId}`;
                 customTrips[key] = {
@@ -1521,13 +1559,25 @@
             input.value = list.join("、");
             tripState.cuisine = input.value;
             renderCuisineChips();
-            buildAutoDiningSchedule(true);
-            renderAllWorkspaceSections();
+            if (tripState.destination.trim()) {
+                buildAutoDiningSchedule(true);
+                renderAllWorkspaceSections();
+            }
         }
 
         function updateLiveRegionTag() {
-            const preset = getPresetForDest(tripState.destination);
-            document.getElementById("liveRegionTag").innerHTML = `
+            const dest = tripState.destination.trim();
+            const tagEl = document.getElementById("liveRegionTag");
+            if (!dest) {
+                tagEl.innerHTML = `
+                    <div class="detect-row">
+                        <span><i class="fas fa-info-circle" style="color:var(--accent-gold); margin-right:5px;"></i>尚未輸入目的地：填寫後將自動偵測時區、幣別、入境規定與旅遊險建議</span>
+                    </div>
+                `;
+                return;
+            }
+            const preset = getPresetForDest(dest);
+            tagEl.innerHTML = `
                 <div class="detect-row">
                     <span><i class="fas fa-map-signs" style="color:var(--accent-gold); margin-right:5px;"></i>偵測區域：<strong>${preset.region}</strong></span>
                     <span>幣別：${preset.currency}</span>
@@ -1538,13 +1588,14 @@
 
         function renderFlightCard() {
             const preset = getPresetForDest(tripState.destination);
+            if (!preset) return;
             if (!tripState.flight || !tripState.flightCustomized) {
                 tripState.flight = { ...preset.flights[0] };
             }
             const f = tripState.flight;
             const totalFlight = f.price * tripState.travelers;
 
-            document.getElementById("flightSyncBadge").textContent = tripState.flightCustomized ? "已自訂航班" : "依目的地建議";
+            document.getElementById("flightSyncBadge").textContent = tripState.flightCustomized ? "已選用指定航班" : "依目的地建議";
             document.getElementById("btnResetPickedFlight").style.display = tripState.flightCustomized ? "inline-flex" : "none";
             document.getElementById("syncedFlightContent").innerHTML = `
                 <div><strong>${f.airline}</strong> · 抵達 <strong>${f.airport}</strong></div>
@@ -1557,7 +1608,7 @@
             const notice = document.getElementById("setupFlightNotice");
             if (tripState.flightCustomized) {
                 notice.style.display = "flex";
-                document.getElementById("setupFlightNoticeText").innerHTML = `<i class="fas fa-plane" style="color:var(--accent-gold); margin-right:6px;"></i>已自訂航班：<strong>${f.airline}</strong>（抵達 ${f.airport} · 每人 NT$ ${Number(f.price).toLocaleString()}）`;
+                document.getElementById("setupFlightNoticeText").innerHTML = `<i class="fas fa-plane" style="color:var(--accent-gold); margin-right:6px;"></i>已選用航班：<strong>${f.airline}</strong>（抵達 ${f.airport} · 每人 NT$ ${Number(f.price).toLocaleString()}）`;
             } else {
                 notice.style.display = "none";
             }
@@ -1565,6 +1616,7 @@
 
         function renderHotelCard() {
             const preset = getPresetForDest(tripState.destination);
+            if (!preset) return;
             if (!tripState.hotel || !tripState.hotelCustomized) {
                 const matched = preset.hotels.find(h => h.tier === tripState.budgetTier) || preset.hotels[0];
                 tripState.hotel = { ...matched };
@@ -1573,7 +1625,7 @@
             const nights = Math.max(1, tripState.days - 1);
             const totalHotel = h.price * nights * tripState.rooms;
 
-            document.getElementById("hotelSyncBadge").textContent = tripState.hotelCustomized ? "已自訂旅宿" : "依預算等級建議";
+            document.getElementById("hotelSyncBadge").textContent = tripState.hotelCustomized ? "已選用指定旅宿" : "依預算等級建議";
             document.getElementById("btnResetPickedHotel").style.display = tripState.hotelCustomized ? "inline-flex" : "none";
             document.getElementById("syncedHotelContent").innerHTML = `
                 <div><strong>${h.name}</strong></div>
@@ -1586,7 +1638,7 @@
             const notice = document.getElementById("setupHotelNotice");
             if (tripState.hotelCustomized) {
                 notice.style.display = "flex";
-                document.getElementById("setupHotelNoticeText").innerHTML = `<i class="fas fa-hotel" style="color:var(--accent-gold); margin-right:6px;"></i>已自訂住宿：<strong>${h.name}</strong>（每晚 NT$ ${Number(h.price).toLocaleString()}）`;
+                document.getElementById("setupHotelNoticeText").innerHTML = `<i class="fas fa-hotel" style="color:var(--accent-gold); margin-right:6px;"></i>已選用住宿：<strong>${h.name}</strong>（每晚 NT$ ${Number(h.price).toLocaleString()}）`;
             } else {
                 notice.style.display = "none";
             }
@@ -1651,6 +1703,7 @@
 
         function renderInsuranceBanner() {
             const preset = getPresetForDest(tripState.destination);
+            if (!preset) return;
             document.getElementById("countryInsBanner").innerHTML = `
                 <div class="ins-top-row">
                     <div style="font-weight:bold; font-size:1.02rem;">
@@ -1677,6 +1730,7 @@
 
         function renderDailyTimeline() {
             const preset = getPresetForDest(tripState.destination);
+            if (!preset) return;
             const container = document.getElementById("dailyTimelineContainer");
             document.getElementById("planHeadline").textContent = `${tripState.destination} ${tripState.days} 日深度行程表`;
 
@@ -1750,16 +1804,22 @@
 
         function renderAllWorkspaceSections() {
             updateLiveRegionTag();
-            renderFlightCard();
-            renderHotelCard();
-            renderDiningCard();
-            renderSpotsCard();
-            renderInsuranceBanner();
-            renderDailyTimeline();
+            const hasDest = Boolean(tripState.destination && tripState.destination.trim());
+            document.getElementById("emptyPlanBanner").style.display = hasDest ? "none" : "block";
+            document.getElementById("planWorkspaceGrid").style.display = hasDest ? "grid" : "none";
+
+            if (hasDest) {
+                renderFlightCard();
+                renderHotelCard();
+                renderDiningCard();
+                renderSpotsCard();
+                renderInsuranceBanner();
+                renderDailyTimeline();
+            }
             persistTripStateToStorage();
         }
 
-        /* ================= 頁籤切換與參數同步 ================= */
+        /* ================= 頁籤切換、參數同步與清空重設 ================= */
         function switchWorkspaceTab(tabName) {
             document.getElementById("btnTabSetup").classList.toggle("active", tabName === "setup");
             document.getElementById("btnTabPlan").classList.toggle("active", tabName === "plan");
@@ -1768,7 +1828,7 @@
         }
 
         function syncInputsToState() {
-            tripState.destination = document.getElementById("setupDest").value.trim() || "日本東京";
+            tripState.destination = document.getElementById("setupDest").value.trim();
             tripState.startDate = document.getElementById("setupDate").value || "2026-05-15";
             tripState.days = Number(document.getElementById("setupDays").value) || 5;
             tripState.travelers = Number(document.getElementById("setupTravelers").value) || 2;
@@ -1780,6 +1840,12 @@
 
         function generateFullPlan() {
             syncInputsToState();
+            if (!tripState.destination) {
+                const destInput = document.getElementById("setupDest");
+                destInput.focus();
+                alert("請先輸入您想前往的旅遊目的地（例如：日本東京、日本北海道、韓國首爾）！");
+                return;
+            }
             buildAutoDiningSchedule(true);
             renderAllWorkspaceSections();
             switchWorkspaceTab("plan");
@@ -1787,8 +1853,33 @@
 
             appendConciergeMessage(
                 `已依您的旅遊參數為【${tripState.destination} ${tripState.days} 日】自動生成每日行程與共 ${tripState.dining.length} 餐在地美饌！`,
-                `若想替換任一餐，可點「更換」、直接告訴我（如：第2天晚餐改拉麵），或點擊「前往美食頁挑選 ➔」`
+                `若想替換任一餐或航班，可點「更換」、直接告訴我，或前往「航班頁／美食頁」挑選`
             );
+        }
+
+        function resetAllTripDataToEmpty() {
+            localStorage.removeItem("aloha_trip_state");
+            localStorage.removeItem("aloha_picked_flight");
+            localStorage.removeItem("aloha_picked_hotel");
+            localStorage.removeItem("aloha_picked_dining");
+            tripState = createDefaultEmptyState();
+
+            document.getElementById("setupDest").value = "";
+            document.getElementById("setupDate").value = tripState.startDate;
+            document.getElementById("setupDays").value = String(tripState.days);
+            document.getElementById("setupTravelers").value = String(tripState.travelers);
+            document.getElementById("setupRooms").value = String(tripState.rooms);
+            document.getElementById("setupBudget").value = tripState.budgetTier;
+            document.getElementById("setupCuisine").value = "";
+            document.getElementById("setupNotes").value = "";
+
+            document.getElementById("setupSourceNotice").style.display = "none";
+            document.getElementById("setupFlightNotice").style.display = "none";
+            document.getElementById("setupHotelNotice").style.display = "none";
+
+            renderCuisineChips();
+            renderAllWorkspaceSections();
+            resetChatToCurrentTrip();
         }
 
         /* ================= 四張安排卡片快速編輯抽屜 ================= */
@@ -1801,6 +1892,7 @@
 
         function openQuickFlightEdit() {
             const preset = getPresetForDest(tripState.destination);
+            if (!preset) return;
             const sel = document.getElementById("editFlightPreset");
             const presetOpts = preset.flights.map((f, idx) => `<option value="local_${idx}">${f.airline}（${f.airport} · NT$ ${f.price.toLocaleString()}）</option>`).join("");
             const globalOpts = Object.keys(destinationPresets)
@@ -1900,6 +1992,7 @@
 
         function openQuickHotelEdit() {
             const preset = getPresetForDest(tripState.destination);
+            if (!preset) return;
             const sel = document.getElementById("editHotelPreset");
             sel.innerHTML = preset.hotels.map((h, idx) => `<option value="${idx}">${h.name}（每晚 NT$ ${h.price.toLocaleString()}）</option>`).join("");
             document.getElementById("editHotelName").value = tripState.hotel.name;
@@ -2164,15 +2257,64 @@
 
         function resetChatToCurrentTrip() {
             chatBoxEl.innerHTML = "";
+            if (!tripState.destination.trim()) {
+                appendConciergeMessage(
+                    "您好！我是您的 AI 隨行導遊。\n請先在左側填寫想前往的旅遊目的地，或直接前往「航班頁／美食頁」挑選，我將立即為您自動生成每日行程與餐桌安排！"
+                );
+                return;
+            }
             const intro = tripState.sourceTitle
                 ? `您好！我是您的 AI 隨行導遊，已從首頁同步載入【${tripState.sourceTitle}】。\n目前已為「${tripState.destination}」（共 ${tripState.days} 天）自動排妥每日午晚餐（共 ${tripState.dining.length} 餐），您可隨時更改或前往美食頁挑選！`
-                : `您好！歡迎使用 AI 隨行導遊。\n目前已依您的旅遊參數為「${tripState.destination} ${tripState.days} 日」自動編排共 ${tripState.dining.length} 餐在地美饌，點選任一餐的「更換」或前往「美食頁」即可自由調整！`;
+                : `您好！歡迎使用 AI 隨行導遊。\n目前已依您的旅遊參數為「${tripState.destination} ${tripState.days} 日」自動編排共 ${tripState.dining.length} 餐在地美饌，點選任一餐的「更換」或前往「航班頁／美食頁」即可自由調整！`;
             appendConciergeMessage(intro, "試試輸入：第2天晚餐改湯咖哩、幫我算總花費");
         }
 
-        /* ================= 跨頁面與跨分頁即時同步美食變更 ================= */
+        /* ================= 跨頁面與跨分頁即時同步（航班 + 住宿 + 美食） ================= */
+        function applyFlightObjectToState(flightObj) {
+            if (!flightObj || (!flightObj.airline && !flightObj.airport)) return false;
+
+            const airport = flightObj.airport || flightObj.destination || tripState.flight?.airport || "";
+            const inferredDest = inferDestinationFromAirport(airport);
+            const prevDest = tripState.destination.trim();
+
+            if (inferredDest && inferredDest !== prevDest) {
+                tripState.destination = inferredDest;
+                document.getElementById("setupDest").value = inferredDest;
+                tripState.hotelCustomized = false;
+                tripState.customSpots = [];
+                tripState.editedTimeline = {};
+                buildAutoDiningSchedule(false);
+            } else if (!prevDest && airport) {
+                tripState.destination = airport;
+                document.getElementById("setupDest").value = airport;
+                buildAutoDiningSchedule(false);
+            }
+
+            tripState.flight = {
+                airline: flightObj.airline || "自選航班",
+                airport: airport || `${tripState.destination} 機場`,
+                dep: flightObj.dep || "08:30",
+                arr: flightObj.arr || "12:45",
+                price: Number(flightObj.price) || 15000
+            };
+            tripState.flightCustomized = true;
+            return true;
+        }
+
         function applyDiningItemToSchedule(item) {
             if (!item || !item.name) return false;
+
+            // 若尚未設定目的地，但餐廳帶有 city 資訊，自動帶入該城市作為目的地
+            if (!tripState.destination.trim() && item.city) {
+                tripState.destination = item.city;
+                document.getElementById("setupDest").value = item.city;
+                buildAutoDiningSchedule(false);
+            } else if (!tripState.destination.trim()) {
+                tripState.destination = "日本東京";
+                document.getElementById("setupDest").value = "日本東京";
+                buildAutoDiningSchedule(false);
+            }
+
             const targetDay = Math.min(tripState.days, Math.max(1, Number(item.day) || 1));
             const targetMeal = item.meal === "午餐" ? "午餐" : "晚餐";
             const targetPrice = Number(item.price) || 1200;
@@ -2188,104 +2330,154 @@
             return true;
         }
 
-        function syncExternalDiningUpdates(isInitialLoad = false) {
-            let hasUpdated = false;
-            const syncedNames = [];
-
-            // 1. 檢查網址參數（相容 file:// 本機直接開啟網頁，支援單筆參數或 JSON 陣列參數）
+        function syncAllExternalUpdates(isInitialLoad = false) {
+            let flightUpdated = false;
+            let diningUpdated = false;
+            const diningNames = [];
             const urlParams = new URLSearchParams(window.location.search);
-            const rawPayload = urlParams.get("diningPayload");
-            if (rawPayload) {
+
+            // 1A. 檢查網址上的航班參數（相容 file:// 本機開啟）
+            const rawFlightPayload = urlParams.get("flightPayload");
+            if (rawFlightPayload) {
                 try {
-                    const parsedPayload = JSON.parse(rawPayload);
+                    const parsed = JSON.parse(rawFlightPayload);
+                    if (applyFlightObjectToState(parsed)) flightUpdated = true;
+                } catch (e) {}
+                urlParams.delete("flightPayload");
+            }
+            const qAirline = urlParams.get("airline");
+            const qAirport = urlParams.get("airport");
+            if (qAirline || qAirport) {
+                const ok = applyFlightObjectToState({
+                    airline: qAirline || "自選航班",
+                    airport: qAirport || "",
+                    dep: urlParams.get("dep") || "08:30",
+                    arr: urlParams.get("arr") || "12:45",
+                    price: Number(urlParams.get("flightPrice") || urlParams.get("price")) || 15000
+                });
+                if (ok) flightUpdated = true;
+                ["airline", "airport", "dep", "arr", "flightPrice", "price"].forEach(k => urlParams.delete(k));
+            }
+
+            // 1B. 檢查 localStorage 的航班鍵值（支援多個常見鍵名）
+            const flightKeys = ["aloha_picked_flight", "aloha_selected_flight", "pickedFlight", "selectedFlight"];
+            flightKeys.forEach(key => {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (applyFlightObjectToState(parsed)) flightUpdated = true;
+                    } catch (e) {}
+                    localStorage.removeItem(key);
+                }
+            });
+
+            // 2A. 檢查網址上的美食參數
+            const rawDiningPayload = urlParams.get("diningPayload");
+            if (rawDiningPayload) {
+                try {
+                    const parsedPayload = JSON.parse(rawDiningPayload);
                     const list = Array.isArray(parsedPayload) ? parsedPayload : [parsedPayload];
                     list.forEach(item => {
                         if (applyDiningItemToSchedule(item)) {
-                            hasUpdated = true;
-                            syncedNames.push(`Day ${item.day || 1} ${item.meal || "晚餐"}「${item.name}」`);
+                            diningUpdated = true;
+                            diningNames.push(`Day ${item.day || 1} ${item.meal || "晚餐"}「${item.name}」`);
                         }
                     });
                 } catch (e) {}
                 urlParams.delete("diningPayload");
             }
 
-            const qName = urlParams.get("mealName") || urlParams.get("dining");
-            if (qName) {
+            const qMealName = urlParams.get("mealName") || urlParams.get("dining");
+            if (qMealName) {
                 const item = {
                     day: Number(urlParams.get("mealDay")) || 1,
                     meal: urlParams.get("mealType") || "晚餐",
-                    name: qName,
-                    price: Number(urlParams.get("mealPrice")) || 1200
+                    name: qMealName,
+                    price: Number(urlParams.get("mealPrice")) || 1200,
+                    city: urlParams.get("mealCity") || ""
                 };
                 if (applyDiningItemToSchedule(item)) {
-                    hasUpdated = true;
-                    syncedNames.push(`Day ${item.day} ${item.meal}「${item.name}」`);
+                    diningUpdated = true;
+                    diningNames.push(`Day ${item.day} ${item.meal}「${item.name}」`);
                 }
-                urlParams.delete("mealName");
-                urlParams.delete("dining");
-                urlParams.delete("mealDay");
-                urlParams.delete("mealType");
-                urlParams.delete("mealPrice");
+                ["mealName", "dining", "mealDay", "mealType", "mealPrice", "mealCity"].forEach(k => urlParams.delete(k));
             }
 
-            if (hasUpdated) {
-                const cleanQuery = urlParams.toString();
-                window.history.replaceState({}, "", window.location.pathname + (cleanQuery ? `?${cleanQuery}` : ""));
-            }
+            // 2B. 檢查 localStorage 的美食鍵值
+            const diningKeys = ["aloha_picked_dining", "aloha_selected_dining", "pickedDining"];
+            diningKeys.forEach(key => {
+                const rawPicked = localStorage.getItem(key);
+                if (rawPicked) {
+                    try {
+                        const parsed = JSON.parse(rawPicked);
+                        const list = Array.isArray(parsed) ? parsed : (parsed && parsed.name ? [parsed] : []);
+                        list.forEach(item => {
+                            if (applyDiningItemToSchedule(item)) {
+                                diningUpdated = true;
+                                diningNames.push(`Day ${item.day || 1} ${item.meal || "晚餐"}「${item.name}」`);
+                            }
+                        });
+                    } catch (e) {}
+                    localStorage.removeItem(key);
+                }
+            });
 
-            // 2. 檢查 localStorage 的 aloha_picked_dining（支援單筆物件或陣列）
-            const rawPicked = localStorage.getItem("aloha_picked_dining");
-            if (rawPicked) {
-                try {
-                    const parsed = JSON.parse(rawPicked);
-                    const list = Array.isArray(parsed) ? parsed : (parsed && parsed.name ? [parsed] : []);
-                    list.forEach(item => {
-                        if (applyDiningItemToSchedule(item)) {
-                            hasUpdated = true;
-                            syncedNames.push(`Day ${item.day || 1} ${item.meal || "晚餐"}「${item.name}」`);
-                        }
-                    });
-                } catch (e) {}
-                localStorage.removeItem("aloha_picked_dining");
-            }
-
-            // 3. 若美食頁直接改寫了 aloha_trip_state.dining，於切回分頁時同步讀入
-            if (!isInitialLoad && !hasUpdated) {
+            // 3. 切回分頁時檢查 aloha_trip_state 是否有外部頁面直接寫入的航班／住宿／美食變更
+            if (!isInitialLoad) {
                 const rawState = localStorage.getItem("aloha_trip_state");
                 if (rawState) {
                     try {
-                        const latestState = JSON.parse(rawState);
-                        if (latestState && Array.isArray(latestState.dining) &&
-                            JSON.stringify(latestState.dining) !== JSON.stringify(tripState.dining)) {
-                            tripState.dining = latestState.dining;
-                            hasUpdated = true;
+                        const latest = JSON.parse(rawState);
+                        if (latest) {
+                            if (latest.flight && JSON.stringify(latest.flight) !== JSON.stringify(tripState.flight)) {
+                                applyFlightObjectToState(latest.flight);
+                                flightUpdated = true;
+                            }
+                            if (Array.isArray(latest.dining) && JSON.stringify(latest.dining) !== JSON.stringify(tripState.dining)) {
+                                tripState.dining = latest.dining;
+                                diningUpdated = true;
+                            }
                         }
                     } catch (e) {}
                 }
             }
 
-            if (hasUpdated) {
+            if (flightUpdated || diningUpdated) {
+                const cleanQuery = urlParams.toString();
+                window.history.replaceState({}, "", window.location.pathname + (cleanQuery ? `?${cleanQuery}` : ""));
+
                 renderAllWorkspaceSections();
-                flashCard("syncedDiningCard");
                 switchWorkspaceTab("plan");
-                const detail = syncedNames.length ? `：${syncedNames.join("、")}` : "";
-                appendConciergeMessage(`已從「美食頁面」同步更新餐廳安排${detail}，每日行程表與總花費試算均已即時更新！`);
+
+                if (flightUpdated) {
+                    flashCard("syncedFlightCard");
+                    appendConciergeMessage(
+                        `已從「航班頁面」同步更新為【${tripState.flight.airline}】（抵達 ${tripState.flight.airport}），目的地「${tripState.destination}」與首日落地動線均已更新！`
+                    );
+                }
+                if (diningUpdated) {
+                    flashCard("syncedDiningCard");
+                    const detail = diningNames.length ? `：${diningNames.join("、")}` : "";
+                    appendConciergeMessage(
+                        `已從「美食頁面」同步更新餐廳安排${detail}，每日行程表與總花費試算均已即時更新！`
+                    );
+                }
             }
         }
 
-        window.addEventListener("focus", () => syncExternalDiningUpdates(false));
-        window.addEventListener("storage", (e) => {
-            if (e.key === "aloha_picked_dining" || e.key === "aloha_trip_state") {
-                syncExternalDiningUpdates(false);
-            }
+        window.addEventListener("focus", () => syncAllExternalUpdates(false));
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") syncAllExternalUpdates(false);
         });
+        window.addEventListener("storage", () => syncAllExternalUpdates(false));
 
         /* ================= 初始化載入 ================= */
         document.addEventListener("DOMContentLoaded", () => {
             const itemFromIndex = resolveIndexCatalogItem(sourceType, sourceId);
 
             if (itemFromIndex) {
-                const dest = itemFromIndex.location || "日本東京";
+                const dest = itemFromIndex.location || "";
                 tripState.sourceType = sourceType;
                 tripState.sourceId = sourceId;
                 tripState.sourceTitle = itemFromIndex.title;
@@ -2294,13 +2486,13 @@
                 tripState.days = parseDaysFromItem(itemFromIndex);
                 tripState.customSpots = parseSpotsFromItinerary(itemFromIndex.itinerary);
                 tripState.notes = itemFromIndex.host ? `旅伴主揪：${itemFromIndex.host}（${itemFromIndex.slots}）` : `參考攻略：${itemFromIndex.title}`;
-                buildAutoDiningSchedule(false);
+                if (dest) buildAutoDiningSchedule(false);
 
                 document.getElementById("setupSourceNotice").style.display = "flex";
                 document.getElementById("setupSourceNoticeText").innerHTML = `<i class="fas fa-link" style="color:var(--accent-gold); margin-right:6px;"></i>已從首頁同步載入：<strong>${itemFromIndex.title}</strong>`;
             } else {
                 const saved = JSON.parse(localStorage.getItem("aloha_trip_state") || "null");
-                if (saved && saved.destination) {
+                if (saved && saved.destination && saved.destination.trim()) {
                     tripState = { ...tripState, ...saved };
                     if (tripState.flightCustomized && tripState.flight?.airport) {
                         const syncedDest = inferDestinationFromAirport(tripState.flight.airport);
@@ -2309,9 +2501,8 @@
                     if (!Array.isArray(tripState.dining) || tripState.dining.length === 0) {
                         buildAutoDiningSchedule(false);
                     }
-                } else {
-                    buildAutoDiningSchedule(false);
                 }
+                // 若無任何舊紀錄，tripState.destination 維持 ""（空白）
             }
 
             document.getElementById("setupDest").value = tripState.destination;
@@ -2327,7 +2518,9 @@
                 document.getElementById(id).addEventListener("change", () => {
                     const prevDest = tripState.destination;
                     syncInputsToState();
-                    if (prevDest !== tripState.destination) {
+                    if (!tripState.destination) {
+                        tripState.dining = [];
+                    } else if (prevDest !== tripState.destination) {
                         tripState.flightCustomized = false;
                         tripState.hotelCustomized = false;
                         tripState.customSpots = [];
@@ -2341,7 +2534,7 @@
             });
 
             document.getElementById("setupDest").addEventListener("input", () => {
-                tripState.destination = document.getElementById("setupDest").value.trim() || "日本東京";
+                tripState.destination = document.getElementById("setupDest").value.trim();
                 updateLiveRegionTag();
             });
 
@@ -2349,10 +2542,10 @@
             renderAllWorkspaceSections();
             resetChatToCurrentTrip();
 
-            // 檢查並套用從「美食.html」帶回的新餐廳設定
-            syncExternalDiningUpdates(true);
+            // 檢查並套用從「航班.html」或「美食.html」帶回的新設定
+            syncAllExternalUpdates(true);
 
-            if (itemFromIndex || params.get("tab") === "plan") {
+            if ((itemFromIndex && tripState.destination) || params.get("tab") === "plan") {
                 switchWorkspaceTab("plan");
             }
         });
