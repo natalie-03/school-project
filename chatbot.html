@@ -23,17 +23,21 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html {
+            font-size: 17px;
+        }
+
         body {
             background-color: var(--off-white);
             color: var(--dark-forest);
             font-family: var(--font-kai);
             line-height: 1.8;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             overflow-x: hidden;
         }
 
         .navbar {
-            padding: 16px 6%;
+            padding: 16px 5%;
             display: flex; justify-content: space-between; align-items: center;
             position: sticky; top: 0; z-index: 1000;
             background: rgba(249, 251, 249, 0.92);
@@ -42,7 +46,7 @@
         }
 
         .logo {
-            font-size: 1.38rem; font-weight: bold;
+            font-size: 1.42rem; font-weight: bold;
             letter-spacing: 0.16em; color: var(--dark-forest);
             text-decoration: none; display: flex; align-items: center; gap: 10px;
         }
@@ -50,7 +54,7 @@
 
         .nav-links { display: flex; align-items: center; gap: 22px; }
         .nav-links a {
-            text-decoration: none; color: var(--dark-forest); font-size: 0.92rem;
+            text-decoration: none; color: var(--dark-forest); font-size: 0.96rem;
             transition: 0.3s; position: relative; display: flex; align-items: center; gap: 6px;
             padding: 4px 0;
         }
@@ -83,9 +87,9 @@
             font-size: clamp(2rem, 3.8vw, 2.6rem);
             font-weight: normal; letter-spacing: 0.2em; margin-bottom: 12px;
         }
-        .hero p { font-size: 1rem; color: #dce5dd; max-width: 720px; margin: 0 auto; }
+        .hero p { font-size: 1.05rem; color: #dce5dd; max-width: 760px; margin: 0 auto; }
 
-        .container { max-width: 1440px; margin: 0 auto; padding: 0 3% 90px; }
+        .container { max-width: 1480px; margin: 0 auto; padding: 0 3% 90px; }
 
         .tab-header {
             display: inline-flex; justify-content: center; gap: 8px;
@@ -97,7 +101,7 @@
         }
         .tab-btn {
             background: transparent; border: none; padding: 11px 28px;
-            font-family: var(--font-kai); font-size: 0.96rem; font-weight: bold;
+            font-family: var(--font-kai); font-size: 1rem; font-weight: bold;
             color: var(--sage-green); cursor: pointer; border-radius: 30px; transition: 0.3s;
             display: flex; align-items: center; gap: 8px; white-space: nowrap;
         }
@@ -110,7 +114,7 @@
         .setup-card {
             background: var(--card-bg); border: 1px solid var(--border-color);
             border-top: 4px solid var(--dark-forest); border-radius: 16px;
-            padding: 36px 40px; box-shadow: var(--shadow-soft); max-width: 980px; margin: 0 auto;
+            padding: 36px 40px; box-shadow: var(--shadow-soft); max-width: 1020px; margin: 0 auto;
         }
 
         .setup-sync-notice {
@@ -120,7 +124,7 @@
             border-radius: 10px;
             padding: 12px 16px;
             margin-bottom: 14px;
-            font-size: 0.88rem;
+            font-size: 0.94rem;
             color: var(--dark-forest);
             justify-content: space-between;
             align-items: center;
@@ -131,16 +135,16 @@
         .setup-grid {
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 24px;
         }
-        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
         .form-group.full { grid-column: 1 / -1; }
         .form-group label {
-            font-size: 0.92rem; font-weight: bold; color: var(--dark-forest);
+            font-size: 1rem; font-weight: bold; color: var(--dark-forest);
             display: flex; align-items: center; gap: 7px;
         }
         .form-group label i { color: var(--accent-gold); }
         .form-group input, .form-group select {
             padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px;
-            font-family: var(--font-kai); font-size: 0.95rem; background: var(--off-white);
+            font-family: var(--font-kai); font-size: 1.02rem; background: var(--off-white);
             color: var(--dark-forest); outline: none; transition: 0.3s;
         }
         .form-group input:focus, .form-group select:focus {
@@ -151,7 +155,7 @@
         .region-detect-tag {
             margin-top: 6px; padding: 11px 14px; border-radius: 8px;
             background: var(--light-sage); border: 1px solid #c3d8c6;
-            color: var(--dark-forest); font-size: 0.84rem;
+            color: var(--dark-forest); font-size: 0.9rem;
             display: flex; flex-direction: column; gap: 5px; transition: 0.3s;
         }
         .detect-row {
@@ -159,11 +163,11 @@
             flex-wrap: wrap; gap: 6px;
         }
 
-        .cuisine-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+        .cuisine-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
         .chip-btn {
             background: var(--off-white); border: 1px solid var(--border-color);
-            color: var(--sage-green); padding: 4px 12px; border-radius: 18px;
-            font-family: var(--font-kai); font-size: 0.83rem; cursor: pointer; transition: 0.25s;
+            color: var(--sage-green); padding: 5px 13px; border-radius: 18px;
+            font-family: var(--font-kai); font-size: 0.9rem; cursor: pointer; transition: 0.25s;
         }
         .chip-btn:hover, .chip-btn.selected {
             background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest);
@@ -171,7 +175,7 @@
 
         .btn-primary {
             background: var(--dark-forest); color: #ffffff; border: none;
-            padding: 14px 44px; font-family: var(--font-kai); font-size: 1rem;
+            padding: 14px 44px; font-family: var(--font-kai); font-size: 1.05rem;
             border-radius: 8px; cursor: pointer; letter-spacing: 0.14em;
             display: inline-flex; align-items: center; gap: 10px;
             box-shadow: 0 8px 20px rgba(26, 48, 33, 0.18); transition: 0.3s;
@@ -191,7 +195,7 @@
 
         .workspace-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(440px, 1fr);
+            grid-template-columns: minmax(0, 1.18fr) minmax(470px, 1fr);
             gap: 28px;
             align-items: start;
         }
@@ -219,7 +223,7 @@
             padding-bottom: 10px; border-bottom: 1px dashed var(--border-color);
         }
         .pillar-badge {
-            font-size: 0.8rem; padding: 3px 12px; border-radius: 20px;
+            font-size: 0.86rem; padding: 3px 12px; border-radius: 20px;
             background: var(--light-sage); color: var(--dark-forest);
             border: 1px solid var(--border-color);
         }
@@ -241,7 +245,7 @@
         }
         .quick-edit-drawer.open { display: block; }
         .quick-edit-title {
-            font-size: 0.92rem;
+            font-size: 0.98rem;
             font-weight: bold;
             color: var(--dark-forest);
             margin-bottom: 12px;
@@ -255,26 +259,26 @@
             gap: 12px;
             margin-bottom: 12px;
         }
-        .qe-field { display: flex; flex-direction: column; gap: 4px; }
+        .qe-field { display: flex; flex-direction: column; gap: 5px; }
         .qe-field.full { grid-column: 1 / -1; }
         .qe-field label {
-            font-size: 0.8rem;
+            font-size: 0.88rem;
             color: var(--sage-green);
             font-weight: bold;
         }
         .qe-field input, .qe-field select {
-            padding: 8px 11px;
+            padding: 9px 12px;
             border: 1px solid var(--border-color);
             border-radius: 7px;
             font-family: var(--font-kai);
-            font-size: 0.88rem;
+            font-size: 0.95rem;
             background: #ffffff;
             color: var(--dark-forest);
             outline: none;
         }
         .qe-field input:focus, .qe-field select:focus { border-color: var(--accent-gold); }
         .qe-sync-hint {
-            font-size: 0.78rem;
+            font-size: 0.84rem;
             color: #8c6244;
             margin-top: 3px;
         }
@@ -288,10 +292,10 @@
             background: var(--dark-forest);
             color: #ffffff;
             border: none;
-            padding: 7px 16px;
+            padding: 8px 18px;
             border-radius: 7px;
             font-family: var(--font-kai);
-            font-size: 0.85rem;
+            font-size: 0.92rem;
             cursor: pointer;
             transition: 0.25s;
             display: inline-flex;
@@ -305,12 +309,12 @@
         }
         .synced-item-tag {
             background: var(--off-white); border: 1px solid var(--border-color);
-            border-radius: 8px; padding: 5px 11px; font-size: 0.84rem;
+            border-radius: 8px; padding: 6px 12px; font-size: 0.9rem;
             color: var(--dark-forest); display: inline-flex; align-items: center; gap: 7px;
         }
         .synced-item-tag button {
             background: none; border: none; color: var(--sage-green);
-            cursor: pointer; font-size: 0.85rem; padding: 0 2px;
+            cursor: pointer; font-size: 0.9rem; padding: 0 2px;
         }
         .synced-item-tag button:hover { color: #b84a39; }
 
@@ -325,7 +329,7 @@
             background: var(--off-white);
             border: 1px solid var(--border-color);
             border-radius: 9px;
-            padding: 9px 12px;
+            padding: 10px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -339,11 +343,11 @@
         .dining-slot-info {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
             min-width: 0;
         }
         .dining-slot-head {
-            font-size: 0.78rem;
+            font-size: 0.85rem;
             color: #9c7252;
             font-weight: bold;
             display: flex;
@@ -351,8 +355,8 @@
             gap: 6px;
         }
         .dining-source-tag {
-            font-size: 0.7rem;
-            padding: 1px 6px;
+            font-size: 0.76rem;
+            padding: 1px 7px;
             border-radius: 10px;
             background: var(--light-sage);
             color: var(--sage-green);
@@ -363,7 +367,7 @@
             color: #8c6244;
         }
         .dining-slot-name {
-            font-size: 0.87rem;
+            font-size: 0.95rem;
             font-weight: bold;
             color: var(--dark-forest);
             white-space: nowrap;
@@ -371,7 +375,7 @@
             text-overflow: ellipsis;
         }
         .dining-slot-price {
-            font-size: 0.78rem;
+            font-size: 0.85rem;
             color: var(--sage-green);
         }
         .dining-slot-btns {
@@ -385,8 +389,8 @@
             border: 1px solid var(--border-color);
             color: var(--dark-forest);
             font-family: var(--font-kai);
-            font-size: 0.76rem;
-            padding: 3px 8px;
+            font-size: 0.82rem;
+            padding: 4px 9px;
             border-radius: 5px;
             cursor: pointer;
             transition: 0.2s;
@@ -401,7 +405,7 @@
             border: none;
             color: var(--sage-green);
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             padding: 3px 5px;
         }
         .btn-slot-del:hover { color: #b84a39; }
@@ -420,19 +424,19 @@
         }
         .ins-region-pill {
             background: var(--accent-gold); color: var(--dark-forest);
-            font-weight: bold; font-size: 0.8rem; padding: 3px 12px; border-radius: 20px;
+            font-weight: bold; font-size: 0.86rem; padding: 3px 12px; border-radius: 20px;
         }
         .ins-alert-note {
             background: rgba(184, 151, 126, 0.18);
             border-left: 3px solid var(--accent-gold);
-            padding: 8px 12px; border-radius: 6px; font-size: 0.85rem;
+            padding: 9px 13px; border-radius: 6px; font-size: 0.92rem;
             color: #f7eadf; margin: 10px 0 14px;
         }
         .btn-ins-calc {
             display: inline-flex; align-items: center; gap: 8px;
             background: var(--accent-gold); color: var(--dark-forest);
-            text-decoration: none; font-weight: bold; font-size: 0.86rem;
-            padding: 7px 16px; border-radius: 8px; transition: 0.3s;
+            text-decoration: none; font-weight: bold; font-size: 0.92rem;
+            padding: 8px 16px; border-radius: 8px; transition: 0.3s;
             border: none; font-family: var(--font-kai); cursor: pointer;
         }
         .btn-ins-calc:hover { background: #cbb09a; }
@@ -442,24 +446,24 @@
             padding: 18px 20px; margin-bottom: 16px; background: var(--off-white);
         }
         .day-title {
-            font-size: 1.06rem; font-weight: bold; color: var(--dark-forest);
+            font-size: 1.12rem; font-weight: bold; color: var(--dark-forest);
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px dashed var(--border-color); padding-bottom: 8px; margin-bottom: 12px;
         }
         .timeline-item {
             display: flex; justify-content: space-between; align-items: flex-start;
-            gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(220, 231, 221, 0.5);
-            font-size: 0.92rem;
+            gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(220, 231, 221, 0.5);
+            font-size: 0.98rem;
         }
         .timeline-item:last-child { border-bottom: none; }
         .time-slot {
-            font-weight: bold; color: #9c7252; min-width: 72px; flex-shrink: 0;
+            font-weight: bold; color: #9c7252; min-width: 74px; flex-shrink: 0;
         }
         .spot-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .btn-mini {
             background: #ffffff; border: 1px solid var(--border-color);
-            color: var(--sage-green); padding: 4px 11px; border-radius: 6px;
-            font-family: var(--font-kai); font-size: 0.8rem; cursor: pointer; transition: 0.2s;
+            color: var(--sage-green); padding: 5px 12px; border-radius: 6px;
+            font-family: var(--font-kai); font-size: 0.88rem; cursor: pointer; transition: 0.2s;
             text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
         }
         .btn-mini:hover { background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest); }
@@ -474,13 +478,13 @@
             border-color: var(--accent-gold);
         }
 
-        /* 右側 AI 隨行導遊面板（已調寬並優化字距行距） */
+        /* 右側 AI 隨行導遊面板（已放大字體並配合加寬版面） */
         .concierge-panel {
             background: var(--card-bg); border: 1px solid var(--border-color);
             border-top: 4px solid var(--accent-gold); border-radius: 16px;
             box-shadow: var(--shadow-soft); display: flex; flex-direction: column;
-            height: 760px; position: sticky; top: 88px; overflow: hidden;
-            letter-spacing: 0.03em;
+            height: 780px; position: sticky; top: 88px; overflow: hidden;
+            letter-spacing: 0.04em;
         }
         .concierge-header {
             background: var(--dark-forest); color: #ffffff;
@@ -497,11 +501,11 @@
         }
         .quick-action-btn {
             background: #ffffff; border: 1px solid var(--border-color);
-            color: var(--dark-forest); padding: 7px 11px; border-radius: 8px;
-            font-family: var(--font-kai); font-size: 0.81rem; cursor: pointer;
-            text-align: left; transition: 0.25s; display: flex; align-items: center; gap: 7px;
+            color: var(--dark-forest); padding: 8px 12px; border-radius: 8px;
+            font-family: var(--font-kai); font-size: 0.92rem; cursor: pointer;
+            text-align: left; transition: 0.25s; display: flex; align-items: center; gap: 8px;
         }
-        .quick-action-btn i { color: var(--accent-gold); width: 14px; text-align: center; flex-shrink: 0; }
+        .quick-action-btn i { color: var(--accent-gold); width: 15px; text-align: center; flex-shrink: 0; }
         .quick-action-btn:hover {
             background: var(--dark-forest); color: #ffffff; border-color: var(--dark-forest);
         }
@@ -512,8 +516,8 @@
             background: #fcfdfc;
         }
         .msg-bubble {
-            max-width: 92%; padding: 11px 15px; border-radius: 12px;
-            font-size: 0.86rem; line-height: 1.68; animation: fadeIn 0.3s ease;
+            max-width: 93%; padding: 12px 16px; border-radius: 12px;
+            font-size: 1rem; line-height: 1.72; animation: fadeIn 0.3s ease;
             white-space: pre-line;
         }
         .msg-concierge {
@@ -525,9 +529,9 @@
             color: #ffffff;
         }
         .msg-footnote {
-            margin-top: 8px; padding-top: 8px;
+            margin-top: 9px; padding-top: 8px;
             border-top: 1px dashed var(--border-color);
-            font-size: 0.8rem; color: var(--sage-green);
+            font-size: 0.88rem; color: var(--sage-green);
         }
 
         .chat-input-box {
@@ -535,14 +539,14 @@
             background: #ffffff; display: flex; gap: 10px;
         }
         .chat-input-box input {
-            flex: 1; padding: 10px 14px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-family: var(--font-kai); font-size: 0.88rem;
+            flex: 1; padding: 11px 14px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-family: var(--font-kai); font-size: 0.98rem;
             background: var(--off-white); outline: none;
         }
         .chat-input-box button {
             background: var(--dark-forest); color: #ffffff; border: none;
-            padding: 0 18px; border-radius: 8px; font-family: var(--font-kai);
-            cursor: pointer; transition: 0.25s; flex-shrink: 0;
+            padding: 0 20px; border-radius: 8px; font-family: var(--font-kai);
+            font-size: 1rem; cursor: pointer; transition: 0.25s; flex-shrink: 0;
         }
         .chat-input-box button:hover { background: var(--accent-gold); }
 
@@ -554,13 +558,13 @@
         .modal-overlay.active { display: flex; }
         .modal-card {
             background: #ffffff; border-top: 4px solid var(--accent-gold);
-            border-radius: 14px; max-width: 460px; width: 100%; padding: 26px;
+            border-radius: 14px; max-width: 480px; width: 100%; padding: 26px;
             box-shadow: 0 20px 45px rgba(0,0,0,0.22);
         }
 
         .footer {
             background-color: var(--dark-forest); color: var(--off-white);
-            padding: 38px 5%; text-align: center; font-size: 0.88rem;
+            padding: 38px 5%; text-align: center; font-size: 0.92rem;
         }
 
         @keyframes fadeIn {
@@ -568,9 +572,9 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 1060px) {
+        @media (max-width: 1120px) {
             .workspace-grid { grid-template-columns: 1fr; }
-            .concierge-panel { position: static; height: 620px; }
+            .concierge-panel { position: static; height: 640px; }
             .setup-grid, .quick-edit-grid, .dining-schedule-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
         }
@@ -636,11 +640,11 @@
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                    <h2 style="font-size: 1.32rem; font-weight: normal; color: var(--dark-forest);">
+                    <h2 style="font-size: 1.38rem; font-weight: normal; color: var(--dark-forest);">
                         <i class="fas fa-compass" style="color: var(--accent-gold); margin-right: 8px;"></i> 填寫旅程基本資訊
                     </h2>
                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                        <span style="font-size: 0.83rem; color: var(--sage-green);" id="syncStatusLabel">
+                        <span style="font-size: 0.9rem; color: var(--sage-green);" id="syncStatusLabel">
                             <i class="fas fa-magic" style="color: var(--accent-gold);"></i> 設定後自動生成每日午晚餐
                         </span>
                         <button type="button" class="btn-mini" onclick="resetAllTripDataToEmpty()" title="清空所有紀錄並恢復為首次進站空白狀態">
@@ -739,16 +743,16 @@
         <div id="tab-plan" class="tab-content">
             <div class="empty-plan-banner" id="emptyPlanBanner">
                 <i class="fas fa-compass" style="font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 12px;"></i>
-                <h3 style="font-size: 1.25rem; font-weight: normal; color: var(--dark-forest); margin-bottom: 8px;">尚未設定旅遊目的地</h3>
-                <p style="font-size: 0.92rem; color: var(--sage-green); margin-bottom: 18px;">
+                <h3 style="font-size: 1.3rem; font-weight: normal; color: var(--dark-forest); margin-bottom: 8px;">尚未設定旅遊目的地</h3>
+                <p style="font-size: 0.98rem; color: var(--sage-green); margin-bottom: 18px;">
                     請先於「1. 旅程參數設定」選擇或輸入想前往的城市或國家，或直接前往「航班頁／美食頁」挑選後系統將自動為您建立行程表。
                 </p>
                 <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                    <button type="button" class="btn-primary" style="padding: 11px 28px; font-size: 0.95rem;" onclick="switchWorkspaceTab('setup')">
+                    <button type="button" class="btn-primary" style="padding: 11px 28px; font-size: 0.98rem;" onclick="switchWorkspaceTab('setup')">
                         前往選擇旅遊目的地 ➔
                     </button>
-                    <a href="航班.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.9rem;">前往航班頁挑選</a>
-                    <a href="美食.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.9rem;">前往美食頁挑選</a>
+                    <a href="航班.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.95rem;">前往航班頁挑選</a>
+                    <a href="美食.html" class="btn-mini" style="padding: 11px 18px; font-size: 0.95rem;">前往美食頁挑選</a>
                 </div>
             </div>
 
@@ -757,13 +761,13 @@
                     <!-- 1. 航班交通安排 -->
                     <div class="pillar-card" id="syncedFlightCard">
                         <div class="pillar-header">
-                            <span style="font-weight: bold; font-size: 1.05rem; color: var(--dark-forest);">
+                            <span style="font-weight: bold; font-size: 1.12rem; color: var(--dark-forest);">
                                 <i class="fas fa-plane-departure" style="color: var(--accent-gold); margin-right: 6px;"></i> 航班交通安排
                             </span>
                             <span class="pillar-badge" id="flightSyncBadge">依目的地建議</span>
                         </div>
 
-                        <div id="syncedFlightContent" style="font-size: 0.92rem; color: var(--dark-forest); line-height: 1.85;"></div>
+                        <div id="syncedFlightContent" style="font-size: 0.98rem; color: var(--dark-forest); line-height: 1.85;"></div>
 
                         <div class="quick-edit-drawer" id="flightQuickEditBox">
                             <div class="quick-edit-title">
@@ -801,7 +805,7 @@
                         </div>
 
                         <div class="pillar-footer">
-                            <span style="font-size: 0.8rem; color: var(--sage-green);" id="flightSyncFootNote"></span>
+                            <span style="font-size: 0.88rem; color: var(--sage-green);" id="flightSyncFootNote"></span>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button type="button" class="btn-mini btn-mini-gold" onclick="openQuickFlightEdit()">
                                     <i class="fas fa-edit"></i> 更改航班
@@ -815,13 +819,13 @@
                     <!-- 2. 下榻旅宿安排 -->
                     <div class="pillar-card" id="syncedHotelCard">
                         <div class="pillar-header">
-                            <span style="font-weight: bold; font-size: 1.05rem; color: var(--dark-forest);">
+                            <span style="font-weight: bold; font-size: 1.12rem; color: var(--dark-forest);">
                                 <i class="fas fa-hotel" style="color: var(--accent-gold); margin-right: 6px;"></i> 下榻旅宿安排
                             </span>
                             <span class="pillar-badge" id="hotelSyncBadge">依預算等級建議</span>
                         </div>
 
-                        <div id="syncedHotelContent" style="font-size: 0.92rem; color: var(--dark-forest); line-height: 1.85;"></div>
+                        <div id="syncedHotelContent" style="font-size: 0.98rem; color: var(--dark-forest); line-height: 1.85;"></div>
 
                         <div class="quick-edit-drawer" id="hotelQuickEditBox">
                             <div class="quick-edit-title">
@@ -854,7 +858,7 @@
                         </div>
 
                         <div class="pillar-footer">
-                            <span style="font-size: 0.8rem; color: var(--sage-green);" id="hotelSyncFootNote"></span>
+                            <span style="font-size: 0.88rem; color: var(--sage-green);" id="hotelSyncFootNote"></span>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button type="button" class="btn-mini btn-mini-gold" onclick="openQuickHotelEdit()">
                                     <i class="fas fa-edit"></i> 更改住宿
@@ -868,7 +872,7 @@
                     <!-- 3. 在地美饌安排 -->
                     <div class="pillar-card" id="syncedDiningCard">
                         <div class="pillar-header">
-                            <span style="font-weight: bold; font-size: 1.05rem; color: var(--dark-forest);">
+                            <span style="font-weight: bold; font-size: 1.12rem; color: var(--dark-forest);">
                                 <i class="fas fa-utensils" style="color: var(--accent-gold); margin-right: 6px;"></i> 在地美饌安排（每日午晚餐排程）
                             </span>
                             <span class="pillar-badge" id="diningSyncBadge">依參數自動排餐</span>
@@ -910,7 +914,7 @@
                         </div>
 
                         <div class="pillar-footer">
-                            <span style="font-size: 0.8rem; color: var(--sage-green);" id="diningTotalFootNote">已同步排入下方每日時刻表</span>
+                            <span style="font-size: 0.88rem; color: var(--sage-green);" id="diningTotalFootNote">已同步排入下方每日時刻表</span>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button type="button" class="btn-mini" onclick="regenerateMealsFromSetup()" title="依據目前的目的地、天數與料理偏好重新產生餐單">
                                     <i class="fas fa-sync-alt"></i> 依參數重排餐食
@@ -926,13 +930,13 @@
                     <!-- 4. 精選景點安排 -->
                     <div class="pillar-card" id="syncedSpotsCard">
                         <div class="pillar-header">
-                            <span style="font-weight: bold; font-size: 1.05rem; color: var(--dark-forest);">
+                            <span style="font-weight: bold; font-size: 1.12rem; color: var(--dark-forest);">
                                 <i class="fas fa-compass" style="color: var(--accent-gold); margin-right: 6px;"></i> 精選景點安排
                             </span>
                             <span class="pillar-badge" id="spotsSyncBadge">經典動線配置</span>
                         </div>
 
-                        <div id="syncedSpotsContent" style="font-size: 0.92rem; color: var(--dark-forest);"></div>
+                        <div id="syncedSpotsContent" style="font-size: 0.98rem; color: var(--dark-forest);"></div>
 
                         <div class="quick-edit-drawer" id="spotsQuickEditBox">
                             <div class="quick-edit-title">
@@ -966,7 +970,7 @@
                         </div>
 
                         <div class="pillar-footer">
-                            <span style="font-size: 0.8rem; color: var(--sage-green);">可點擊「更改景點」指定想去的展覽或地標</span>
+                            <span style="font-size: 0.88rem; color: var(--sage-green);">可點擊「更改景點」指定想去的展覽或地標</span>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button type="button" class="btn-mini btn-mini-gold" onclick="openQuickSpotsEdit()">
                                     <i class="fas fa-edit"></i> 更改景點
@@ -982,7 +986,7 @@
                     <!-- 6. 每日行程時刻表 -->
                     <div class="panel-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
-                            <h3 style="font-size: 1.25rem; font-weight: normal; color: var(--dark-forest);">
+                            <h3 style="font-size: 1.32rem; font-weight: normal; color: var(--dark-forest);">
                                 <i class="far fa-calendar-check" style="color: var(--accent-gold); margin-right: 8px;"></i>
                                 <span id="planHeadline">專屬深度行程表</span>
                             </h3>
@@ -1003,13 +1007,13 @@
                 <aside class="concierge-panel">
                     <div class="concierge-header">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-robot" style="color: var(--accent-gold); font-size: 1.2rem;"></i>
+                            <i class="fas fa-robot" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
                             <div>
-                                <div style="font-weight: bold; font-size: 1rem;">AI 隨行導遊</div>
-                                <div style="font-size: 0.75rem; opacity: 0.85;">即時連動每日餐桌、景點與總預算試算</div>
+                                <div style="font-weight: bold; font-size: 1.12rem;">AI 隨行導遊</div>
+                                <div style="font-size: 0.85rem; opacity: 0.88;">即時連動每日餐桌、景點與總預算試算</div>
                             </div>
                         </div>
-                        <button type="button" class="btn-mini" style="padding: 4px 11px;" onclick="resetChatToCurrentTrip()">重置對話</button>
+                        <button type="button" class="btn-mini" style="padding: 5px 12px;" onclick="resetChatToCurrentTrip()">重置對話</button>
                     </div>
 
                     <div class="quick-actions-bar">
@@ -1041,7 +1045,7 @@
     <!-- 單點微調 Modal -->
     <div class="modal-overlay" id="spotModal" onclick="if(event.target===this) closeSpotModal()">
         <div class="modal-card">
-            <h3 style="font-size: 1.15rem; margin-bottom: 14px; color: var(--dark-forest);">
+            <h3 style="font-size: 1.2rem; margin-bottom: 14px; color: var(--dark-forest);">
                 <i class="fas fa-edit" style="color: var(--accent-gold); margin-right: 6px;"></i> 微調單日行程項目
             </h3>
             <div class="qe-field" style="margin-bottom: 12px;">
@@ -1636,7 +1640,7 @@
                     <span><i class="fas fa-map-signs" style="color:var(--accent-gold); margin-right:5px;"></i>偵測區域：<strong>${preset.region}</strong></span>
                     <span>幣別：${preset.currency}</span>
                 </div>
-                <div style="font-size:0.8rem; color:var(--sage-green);">入境提醒：${preset.visa}</div>
+                <div style="font-size:0.86rem; color:var(--sage-green);">入境提醒：${preset.visa}</div>
             `;
         }
 
@@ -1653,7 +1657,7 @@
             document.getElementById("btnResetPickedFlight").style.display = tripState.flightCustomized ? "inline-flex" : "none";
             document.getElementById("syncedFlightContent").innerHTML = `
                 <div><strong>${f.airline}</strong> · 抵達 <strong>${f.airport}</strong></div>
-                <div style="font-size:0.86rem; color:var(--sage-green);">
+                <div style="font-size:0.92rem; color:var(--sage-green);">
                     去程時間：${tripState.startDate}（${f.dep} 起飛 → ${f.arr} 抵達）｜每人來回 <strong>NT$ ${Number(f.price).toLocaleString()}</strong>
                 </div>
             `;
@@ -1683,7 +1687,7 @@
             document.getElementById("btnResetPickedHotel").style.display = tripState.hotelCustomized ? "inline-flex" : "none";
             document.getElementById("syncedHotelContent").innerHTML = `
                 <div><strong>${h.name}</strong></div>
-                <div style="font-size:0.86rem; color:var(--sage-green);">
+                <div style="font-size:0.92rem; color:var(--sage-green);">
                     ${h.room}｜連住 <strong>${nights} 晚</strong> × ${tripState.rooms} 間（每晚 NT$ ${Number(h.price).toLocaleString()}）
                 </div>
             `;
@@ -1716,7 +1720,7 @@
 
             const box = document.getElementById("syncedDiningContent");
             if (!list.length) {
-                box.innerHTML = `<div style="font-size:0.88rem; color:var(--sage-green);">目前尚未安排餐食，可點擊下方「依參數重排餐食」或「前往美食頁挑選」。</div>`;
+                box.innerHTML = `<div style="font-size:0.94rem; color:var(--sage-green);">目前尚未安排餐食，可點擊下方「依參數重排餐食」或「前往美食頁挑選」。</div>`;
                 return;
             }
 
@@ -1760,12 +1764,12 @@
             if (!preset) return;
             document.getElementById("countryInsBanner").innerHTML = `
                 <div class="ins-top-row">
-                    <div style="font-weight:bold; font-size:1.02rem;">
+                    <div style="font-weight:bold; font-size:1.08rem;">
                         <i class="fas fa-shield-alt" style="color:var(--accent-gold); margin-right:6px;"></i> 目的地專屬旅途保障建議
                     </div>
                     <span class="ins-region-pill">${preset.region}</span>
                 </div>
-                <div style="font-size:0.9rem;">建議方案：<strong>${preset.insType}</strong>（投保天數：${tripState.days} 天 / ${tripState.travelers} 人）</div>
+                <div style="font-size:0.96rem;">建議方案：<strong>${preset.insType}</strong>（投保天數：${tripState.days} 天 / ${tripState.travelers} 人）</div>
                 <div class="ins-alert-note">${preset.insAlert}</div>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <a href="保險.html" class="btn-ins-calc" onclick="persistTripStateToStorage()">
@@ -1833,7 +1837,7 @@
                     <div class="day-block">
                         <div class="day-title">
                             <span>Day ${day} · ${dateLabel}</span>
-                            <span style="font-size:0.82rem; color:var(--sage-green); font-weight:normal;">${tripState.destination}</span>
+                            <span style="font-size:0.88rem; color:var(--sage-green); font-weight:normal;">${tripState.destination}</span>
                         </div>
                         ${items.map((it, idx) => {
                             const key = `${day}_${idx}`;
