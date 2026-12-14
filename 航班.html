@@ -82,10 +82,10 @@
             font-size: clamp(1.9rem, 3.6vw, 2.45rem);
             font-weight: normal; letter-spacing: 0.18em; margin-bottom: 10px;
         }
-        .hero p { font-size: 1.02rem; color: #dce5dd; max-width: 720px; margin: 0 auto; }
+        .hero p { font-size: 1.02rem; color: #dce5dd; max-width: 740px; margin: 0 auto; }
 
         .container {
-            width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 24px 90px;
+            width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px 90px;
         }
 
         /* === 搜尋面板 === */
@@ -101,20 +101,20 @@
         }
         .search-grid {
             display: grid;
-            grid-template-columns: 1.25fr 1fr 1fr 0.85fr auto;
-            gap: 14px;
+            grid-template-columns: 1.15fr 0.95fr 0.95fr 0.85fr 1fr auto;
+            gap: 12px;
             align-items: end;
         }
         .field-box { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .field-box label {
-            font-size: 0.9rem; font-weight: bold; color: var(--dark-forest);
-            display: flex; align-items: center; gap: 6px;
+            font-size: 0.88rem; font-weight: bold; color: var(--dark-forest);
+            display: flex; align-items: center; gap: 6px; white-space: nowrap;
         }
         .field-box label i { color: var(--accent-gold); }
         .field-box input, .field-box select {
-            width: 100%; padding: 11px 13px;
+            width: 100%; min-width: 0; padding: 11px 12px;
             border: 1px solid var(--border-color); border-radius: 8px;
-            font-family: var(--font-kai); font-size: 0.98rem;
+            font-family: var(--font-kai); font-size: 0.96rem;
             background: var(--off-white); color: var(--dark-forest); outline: none;
         }
         .field-box input:focus, .field-box select:focus {
@@ -123,11 +123,64 @@
 
         .btn-search {
             background: var(--dark-forest); color: #ffffff; border: none;
-            padding: 12px 24px; border-radius: 8px; font-family: var(--font-kai);
-            font-size: 1rem; cursor: pointer; transition: 0.25s; white-space: nowrap;
+            padding: 12px 22px; border-radius: 8px; font-family: var(--font-kai);
+            font-size: 0.98rem; cursor: pointer; transition: 0.25s; white-space: nowrap;
             display: inline-flex; align-items: center; gap: 8px; height: 46px;
         }
         .btn-search:hover { background: var(--sage-green); }
+
+        /* 艙等快速切換列 */
+        .cabin-quick-bar {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cabin-quick-label {
+            font-size: 0.92rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .cabin-quick-label i { color: var(--accent-gold); }
+        .cabin-pills-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cabin-pill-btn {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            color: var(--sage-green);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-family: var(--font-kai);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cabin-pill-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--dark-forest);
+        }
+        .cabin-pill-btn.active {
+            background: var(--dark-forest);
+            color: #ffffff;
+            border-color: var(--dark-forest);
+            font-weight: bold;
+        }
+        .cabin-pill-btn.active i {
+            color: var(--accent-gold);
+        }
 
         .sync-status-bar {
             margin-top: 14px; padding: 11px 16px;
@@ -148,7 +201,7 @@
             padding: 22px 26px;
             box-shadow: var(--shadow-soft);
             display: grid;
-            grid-template-columns: 1.4fr 1.2fr auto;
+            grid-template-columns: 1.45fr 1.15fr auto;
             gap: 20px;
             align-items: center;
             transition: 0.25s;
@@ -178,6 +231,35 @@
             line-height: 1.7;
         }
 
+        /* 卡片內艙等微調按鈕列 */
+        .card-cabin-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .mini-cabin-btn {
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            color: var(--sage-green);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: var(--font-kai);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mini-cabin-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--dark-forest);
+        }
+        .mini-cabin-btn.active {
+            background: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+            color: var(--dark-forest);
+            font-weight: bold;
+        }
+
         .price-col { text-align: right; }
         .price-main { font-size: 1.32rem; font-weight: bold; color: var(--dark-forest); }
         .price-sub { font-size: 0.84rem; color: var(--sage-green); margin-bottom: 10px; }
@@ -205,13 +287,15 @@
             padding: 38px 5%; text-align: center; font-size: 0.92rem;
         }
 
+        @media (max-width: 1120px) {
+            .search-grid { grid-template-columns: repeat(3, 1fr); }
+        }
         @media (max-width: 980px) {
-            .search-grid { grid-template-columns: 1fr 1fr; }
             .flight-card { grid-template-columns: 1fr; text-align: left; }
             .price-col { text-align: left; }
             .nav-links { display: none; }
         }
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .search-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -219,21 +303,23 @@
 <body>
 
     <nav class="navbar">
-        <a href="index.html" class="logo"><i class="fas fa-paper-plane"></i> Aloha Travel</a>
+        <a href="index.html" class="logo" onclick="syncCurrentFlightSelectionToStorage()">
+            <i class="fas fa-paper-plane"></i> Aloha Travel
+        </a>
         <div class="nav-links">
-            <a href="index.html"><i class="fas fa-home"></i> 首頁 Home</a>
+            <a href="index.html" onclick="syncCurrentFlightSelectionToStorage()"><i class="fas fa-home"></i> 首頁 Home</a>
             <a href="航班.html" class="active"><i class="fas fa-plane"></i> 航班 Search</a>
-            <a href="住宿.html"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
-            <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
-            <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
-            <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
+            <a href="住宿.html" onclick="syncCurrentFlightSelectionToStorage()"><i class="fas fa-hotel"></i> 住宿 Hotel</a>
+            <a href="美食.html" onclick="syncCurrentFlightSelectionToStorage()"><i class="fas fa-utensils"></i> 美食 Dining</a>
+            <a href="旅遊.html" onclick="syncCurrentFlightSelectionToStorage()"><i class="fas fa-compass"></i> 旅遊 Travel</a>
+            <a href="保險.html" onclick="syncCurrentFlightSelectionToStorage()"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
+            <a href="chatbot.html" class="nav-btn-ai" onclick="syncCurrentFlightSelectionToStorage()"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
     <header class="hero">
         <h1>精選往返航班搜尋</h1>
-        <p>點選「選用並前往每日行程」後，將自動同步航班、日期與人數，並直接開啟每日行程與調整。</p>
+        <p>可自由切換頭等艙、商務艙、豪華經濟艙與經濟艙，點選「選用並前往每日行程」即自動同步至每日行程與調整。</p>
     </header>
 
     <main class="container">
@@ -284,14 +370,35 @@
                     </select>
                 </div>
 
+                <div class="field-box">
+                    <label><i class="fas fa-crown"></i> 搭乘艙等</label>
+                    <select id="flightCabinInput" onchange="setSelectedCabin(this.value)">
+                        <option value="economy" selected>經濟艙 (Economy)</option>
+                        <option value="premium">豪華經濟艙 (Premium)</option>
+                        <option value="business">商務艙 (Business)</option>
+                        <option value="first">頭等艙 (First Class)</option>
+                    </select>
+                </div>
+
                 <button type="button" class="btn-search" onclick="renderFlightResults(true)">
                     <i class="fas fa-search"></i> 更新航班
                 </button>
             </div>
 
+            <!-- 艙等一鍵切換列 -->
+            <div class="cabin-quick-bar">
+                <span class="cabin-quick-label"><i class="fas fa-gem"></i> 快速切換艙等禮遇：</span>
+                <div class="cabin-pills-group" id="cabinQuickPills">
+                    <button type="button" class="cabin-pill-btn active" data-cabin="economy" onclick="setSelectedCabin('economy')">經濟艙</button>
+                    <button type="button" class="cabin-pill-btn" data-cabin="premium" onclick="setSelectedCabin('premium')">豪華經濟艙</button>
+                    <button type="button" class="cabin-pill-btn" data-cabin="business" onclick="setSelectedCabin('business')"><i class="fas fa-glass-cheers"></i> 商務艙</button>
+                    <button type="button" class="cabin-pill-btn" data-cabin="first" onclick="setSelectedCabin('first')"><i class="fas fa-crown"></i> 頭等艙</button>
+                </div>
+            </div>
+
             <div class="sync-status-bar" id="flightSyncBar">
                 <span id="flightSyncSummaryText"></span>
-                <a href="chatbot.html?tab=plan" class="btn-go-ai" onclick="localStorage.setItem('aloha_open_tab', 'plan')">
+                <a href="chatbot.html?tab=plan" class="btn-go-ai" onclick="syncCurrentFlightSelectionToStorage(); localStorage.setItem('aloha_open_tab', 'plan');">
                     <i class="fas fa-map-marked-alt"></i> 直接前往每日行程與調整 ➔
                 </a>
             </div>
@@ -305,43 +412,71 @@
     </footer>
 
     <script>
+        const CABIN_CONFIG = {
+            economy:  {
+                label: '經濟艙',
+                multiplier: 1.0,
+                perk: '含 23kg 託運與標準機上餐點',
+                highlights: ['免費機上餐點與個人娛樂系統', '含 1 件 23kg 託運行李額度']
+            },
+            premium:  {
+                label: '豪華經濟艙',
+                multiplier: 1.45,
+                perk: '加寬腿部空間 · 優先登機與 2 件託運',
+                highlights: ['加寬伸展腿部空間與優先報到登機', '含 2 件 23kg 託運行李額度']
+            },
+            business: {
+                label: '商務艙',
+                multiplier: 2.4,
+                perk: '全平躺座椅 · 機場貴賓室與星級機上美饌',
+                highlights: ['180° 全平躺座椅與專屬機場貴賓室', '星級主廚機上美饌＋優先行李提領']
+            },
+            first:    {
+                label: '頭等艙',
+                multiplier: 3.8,
+                perk: '獨立私人套房 · 專車接駁與頂級魚子醬佳餚',
+                highlights: ['獨立拉門私人套房與機場專車接駁禮遇', '頂級魚子醬香檳饗宴＋專屬禮賓服務']
+            }
+        };
+
         const FLIGHT_CATALOG = {
             '日本東京': [
-                { airline: '長榮航空', code: 'BR198 / BR197', route: '桃園 TPE ⇄ 東京成田 NRT', time: '去程 08:50 - 13:15 ｜ 回程 14:15 - 17:15', cabin: '經典經濟艙 · 含 23kg 託運', price: 15200, badge: '直飛熱門' },
-                { airline: '星宇航空', code: 'JX800 / JX801', route: '桃園 TPE ⇄ 東京成田 NRT', time: '去程 08:30 - 12:45 ｜ 回程 13:55 - 16:50', cabin: '精品經濟艙 · 機上 Wi-Fi', price: 16400, badge: '口碑首選' },
-                { airline: '中華航空', code: 'CI220 / CI221', route: '台北松山 TSA ⇄ 東京羽田 HND', time: '去程 09:00 - 12:55 ｜ 回程 14:15 - 17:15', cabin: '市區對市區 · 含 23kg 託運', price: 17500, badge: '市區直達' }
+                { airline: '長榮航空', code: 'BR198 / BR197', route: '桃園 TPE ⇄ 東京成田 NRT', time: '去程 08:50 - 13:15 ｜ 回程 14:15 - 17:15', price: 15200, badge: '直飛熱門' },
+                { airline: '星宇航空', code: 'JX800 / JX801', route: '桃園 TPE ⇄ 東京成田 NRT', time: '去程 08:30 - 12:45 ｜ 回程 13:55 - 16:50', price: 16400, badge: '口碑首選' },
+                { airline: '中華航空', code: 'CI220 / CI221', route: '台北松山 TSA ⇄ 東京羽田 HND', time: '去程 09:00 - 12:55 ｜ 回程 14:15 - 17:15', price: 17500, badge: '市區直達' }
             ],
             '日本京都': [
-                { airline: '星宇航空', code: 'JX820 / JX821', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 07:40 - 11:15 ｜ 回程 12:25 - 14:35', cabin: '精品經濟艙 · 含 23kg 託運', price: 14800, badge: '早去午回' },
-                { airline: '長榮航空', code: 'BR132 / BR131', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 08:30 - 12:10 ｜ 回程 13:10 - 15:15', cabin: '經典經濟艙 · 含 23kg 託運', price: 14500, badge: '直飛穩定' }
+                { airline: '星宇航空', code: 'JX820 / JX821', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 07:40 - 11:15 ｜ 回程 12:25 - 14:35', price: 14800, badge: '早去午回' },
+                { airline: '長榮航空', code: 'BR132 / BR131', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 08:30 - 12:10 ｜ 回程 13:10 - 15:15', price: 14500, badge: '直飛穩定' }
             ],
             '日本大阪': [
-                { airline: '中華航空', code: 'CI156 / CI157', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 08:10 - 11:45 ｜ 回程 12:50 - 14:55', cabin: '經典經濟艙 · 含 23kg 託運', price: 14500, badge: '直飛推薦' },
-                { airline: '星宇航空', code: 'JX822 / JX823', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 09:20 - 12:55 ｜ 回程 14:05 - 16:15', cabin: '精品經濟艙 · 含 23kg 託運', price: 15300, badge: '質感首選' }
+                { airline: '中華航空', code: 'CI156 / CI157', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 08:10 - 11:45 ｜ 回程 12:50 - 14:55', price: 14500, badge: '直飛推薦' },
+                { airline: '星宇航空', code: 'JX822 / JX823', route: '桃園 TPE ⇄ 關西機場 KIX', time: '去程 09:20 - 12:55 ｜ 回程 14:05 - 16:15', price: 15300, badge: '質感首選' }
             ],
             '日本北海道': [
-                { airline: '長榮航空', code: 'BR116 / BR115', route: '桃園 TPE ⇄ 札幌新千歲 CTS', time: '去程 09:30 - 14:05 ｜ 回程 15:20 - 18:55', cabin: '經典經濟艙 · 含 23kg 託運', price: 18900, badge: '直飛北海道' },
-                { airline: '星宇航空', code: 'JX850 / JX851', route: '桃園 TPE ⇄ 札幌新千歲 CTS', time: '去程 09:25 - 14:00 ｜ 回程 15:15 - 18:50', cabin: '精品經濟艙 · 含 23kg 託運', price: 19800, badge: '雪季熱銷' }
+                { airline: '長榮航空', code: 'BR116 / BR115', route: '桃園 TPE ⇄ 札幌新千歲 CTS', time: '去程 09:30 - 14:05 ｜ 回程 15:20 - 18:55', price: 18900, badge: '直飛北海道' },
+                { airline: '星宇航空', code: 'JX850 / JX851', route: '桃園 TPE ⇄ 札幌新千歲 CTS', time: '去程 09:25 - 14:00 ｜ 回程 15:15 - 18:50', price: 19800, badge: '雪季熱銷' }
             ],
             '韓國首爾': [
-                { airline: '大韓航空', code: 'KE186 / KE185', route: '桃園 TPE ⇄ 首爾仁川 ICN', time: '去程 12:15 - 15:45 ｜ 回程 09:00 - 10:55', cabin: '韓籍旗艦 · 含 23kg 託運', price: 11200, badge: '高性價比' },
-                { airline: '長榮航空', code: 'BR160 / BR159', route: '桃園 TPE ⇄ 首爾仁川 ICN', time: '去程 15:15 - 18:45 ｜ 回程 19:45 - 21:40', cabin: '經典經濟艙 · 晚回充實', price: 11800, badge: '晚回推薦' }
+                { airline: '大韓航空', code: 'KE186 / KE185', route: '桃園 TPE ⇄ 首爾仁川 ICN', time: '去程 12:15 - 15:45 ｜ 回程 09:00 - 10:55', price: 11200, badge: '高性價比' },
+                { airline: '長榮航空', code: 'BR160 / BR159', route: '桃園 TPE ⇄ 首爾仁川 ICN', time: '去程 15:15 - 18:45 ｜ 回程 19:45 - 21:40', price: 11800, badge: '晚回推薦' }
             ],
             '香港': [
-                { airline: '國泰航空', code: 'CX495 / CX494', route: '桃園 TPE ⇄ 香港赤鱲角 HKG', time: '去程 13:20 - 15:25 ｜ 回程 10:15 - 12:10', cabin: '班次密集 · 含 23kg 託運', price: 8600, badge: '航程 1.5 小時' },
-                { airline: '星宇航空', code: 'JX231 / JX232', route: '桃園 TPE ⇄ 香港赤鱲角 HKG', time: '去程 08:00 - 10:05 ｜ 回程 11:20 - 13:15', cabin: '精品經濟艙 · 含 23kg 託運', price: 9200, badge: '早班首選' }
+                { airline: '國泰航空', code: 'CX495 / CX494', route: '桃園 TPE ⇄ 香港赤鱲角 HKG', time: '去程 13:20 - 15:25 ｜ 回程 10:15 - 12:10', price: 8600, badge: '航程 1.5 小時' },
+                { airline: '星宇航空', code: 'JX231 / JX232', route: '桃園 TPE ⇄ 香港赤鱲角 HKG', time: '去程 08:00 - 10:05 ｜ 回程 11:20 - 13:15', price: 9200, badge: '早班首選' }
             ],
             '泰國曼谷': [
-                { airline: '星宇航空', code: 'JX741 / JX742', route: '桃園 TPE ⇄ 曼谷蘇凡納布 BKK', time: '去程 09:30 - 12:25 ｜ 回程 13:45 - 18:30', cabin: '精品經濟艙 · 含 23kg 託運', price: 11800, badge: '午去晚回' },
-                { airline: '長榮航空', code: 'BR201 / BR202', route: '桃園 TPE ⇄ 曼谷蘇凡納布 BKK', time: '去程 09:40 - 12:35 ｜ 回程 14:40 - 19:25', cabin: '經典經濟艙 · 含 23kg 託運', price: 11500, badge: '直飛推薦' }
+                { airline: '星宇航空', code: 'JX741 / JX742', route: '桃園 TPE ⇄ 曼谷蘇凡納布 BKK', time: '去程 09:30 - 12:25 ｜ 回程 13:45 - 18:30', price: 11800, badge: '午去晚回' },
+                { airline: '長榮航空', code: 'BR201 / BR202', route: '桃園 TPE ⇄ 曼谷蘇凡納布 BKK', time: '去程 09:40 - 12:35 ｜ 回程 14:40 - 19:25', price: 11500, badge: '直飛推薦' }
             ],
             '法國巴黎': [
-                { airline: '長榮航空', code: 'BR87 / BR88', route: '桃園 TPE ⇄ 巴黎戴高樂 CDG', time: '去程 23:30 - 07:35+1 ｜ 回程 11:20 - 06:30+1', cabin: '直飛不中停 · 含 2 件 23kg', price: 36800, badge: '直飛歐洲' },
-                { airline: '法國航空', code: 'AF557 / AF552', route: '桃園 TPE ⇄ 巴黎戴高樂 CDG', time: '去程 22:25 - 06:15+1 ｜ 回程 10:40 - 05:50+1', cabin: '法式優雅 · 含 23kg 託運', price: 35400, badge: '直飛精選' }
+                { airline: '長榮航空', code: 'BR87 / BR88', route: '桃園 TPE ⇄ 巴黎戴高樂 CDG', time: '去程 23:30 - 07:35+1 ｜ 回程 11:20 - 06:30+1', price: 36800, badge: '直飛不中停' },
+                { airline: '法國航空', code: 'AF557 / AF552', route: '桃園 TPE ⇄ 巴黎戴高樂 CDG', time: '去程 22:25 - 06:15+1 ｜ 回程 10:40 - 05:50+1', price: 35400, badge: '直飛精選' }
             ]
         };
 
         let chosenFlightCode = '';
+        let selectedCabin = 'economy';
 
         function parseLocalDate(str) {
             const [y, m, d] = (str || '').split('-').map(Number);
@@ -371,6 +506,15 @@
             return formatLocalDate(d1);
         }
 
+        function computeCabinPrice(basePrice, cabinKey) {
+            const cfg = CABIN_CONFIG[cabinKey] || CABIN_CONFIG.economy;
+            return Math.round(((Number(basePrice) || 15200) * cfg.multiplier) / 100) * 100;
+        }
+
+        function cleanFlightBaseName(rawName) {
+            return String(rawName || '').replace(/\s*【(?:經濟艙|豪華經濟艙|商務艙|頭等艙)】/g, '').trim();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const tripState = JSON.parse(localStorage.getItem('aloha_trip_state') || 'null');
             const savedFlight = JSON.parse(localStorage.getItem('aloha_selected_flight') || 'null');
@@ -380,13 +524,18 @@
             const days = (savedFlight && savedFlight.days) || (tripState && tripState.days) || 5;
             const returnDate = (savedFlight && savedFlight.returnDate) || addDaysStr(departDate, days - 1);
             const travelers = (savedFlight && savedFlight.travelers) || (tripState && tripState.travelers) || 2;
+            const initialCabin = (savedFlight && savedFlight.cabin && CABIN_CONFIG[savedFlight.cabin])
+                ? savedFlight.cabin
+                : ((tripState && tripState.cabin && CABIN_CONFIG[tripState.cabin]) ? tripState.cabin : 'economy');
 
             if (savedFlight && savedFlight.code) chosenFlightCode = savedFlight.code;
+            selectedCabin = initialCabin;
 
             document.getElementById('flightDestInput').value = dest;
             document.getElementById('flightDepartInput').value = departDate;
             document.getElementById('flightReturnInput').value = returnDate;
             document.getElementById('flightTravelersInput').value = String(travelers);
+            syncCabinSelectorUI(selectedCabin);
 
             ['flightDestInput', 'flightDepartInput', 'flightReturnInput', 'flightTravelersInput'].forEach(id => {
                 document.getElementById(id).addEventListener('change', () => {
@@ -398,6 +547,22 @@
 
             renderFlightResults(false);
         });
+
+        function syncCabinSelectorUI(cabinKey) {
+            const sel = document.getElementById('flightCabinInput');
+            if (sel) sel.value = cabinKey;
+            document.querySelectorAll('#cabinQuickPills .cabin-pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cabin === cabinKey);
+            });
+        }
+
+        function setSelectedCabin(newCabinKey) {
+            if (!CABIN_CONFIG[newCabinKey]) return;
+            selectedCabin = newCabinKey;
+            syncCabinSelectorUI(selectedCabin);
+            syncCurrentFlightSelectionToStorage();
+            renderFlightResults(false);
+        }
 
         function ensureValidDateOrder() {
             const dep = document.getElementById('flightDepartInput').value;
@@ -413,8 +578,8 @@
                 if (dest.includes(k) || k.includes(dest)) return list;
             }
             return [
-                { airline: '精選航空', code: 'AL801 / AL802', route: `桃園 TPE ⇄ ${dest}`, time: '去程 09:15 - 14:20 ｜ 回程 15:40 - 20:30', cabin: '經典經濟艙 · 含 23kg 託運', price: 18500, badge: '精選推薦' },
-                { airline: '旗艦航空', code: 'AL905 / AL906', route: `桃園 TPE ⇄ ${dest}`, time: '去程 13:30 - 18:45 ｜ 回程 20:10 - 01:15+1', cabin: '舒適經濟艙 · 含 2 件託運', price: 21200, badge: '彈性時段' }
+                { airline: '精選航空', code: 'AL801 / AL802', route: `桃園 TPE ⇄ ${dest}`, time: '去程 09:15 - 14:20 ｜ 回程 15:40 - 20:30', price: 18500, badge: '精選推薦' },
+                { airline: '旗艦航空', code: 'AL905 / AL906', route: `桃園 TPE ⇄ ${dest}`, time: '去程 13:30 - 18:45 ｜ 回程 20:10 - 01:15+1', price: 21200, badge: '彈性時段' }
             ];
         }
 
@@ -426,6 +591,8 @@
             const travelers = parseInt(document.getElementById('flightTravelersInput').value, 10) || 2;
             const days = calcTripDays(departDate, returnDate);
             const nights = Math.max(1, days - 1);
+            const cabinInfo = CABIN_CONFIG[selectedCabin] || CABIN_CONFIG.economy;
+            const isUpgradedCabin = selectedCabin !== 'economy';
 
             if (shouldSyncNow) {
                 syncCurrentFlightSelectionToStorage();
@@ -436,30 +603,40 @@
 
             container.innerHTML = flights.map((f, idx) => {
                 const isChosen = chosenFlightCode === f.code;
-                const totalPrice = f.price * travelers;
+                const unitPrice = computeCabinPrice(f.price, selectedCabin);
+                const totalPrice = unitPrice * travelers;
                 return `
                     <div class="flight-card ${isChosen ? 'selected-card' : ''}">
                         <div>
                             <div class="airline-title">
                                 <i class="fas fa-plane" style="color:var(--accent-gold);"></i>
                                 <span>${f.airline} ${f.code}</span>
+                                <span class="tag-pill ${isUpgradedCabin ? 'gold' : ''}">${cabinInfo.label}</span>
                                 <span class="tag-pill ${isChosen ? 'gold' : ''}">${isChosen ? '✓ 已同步至行程' : f.badge}</span>
                             </div>
                             <div class="route-schedule">
                                 <div>航線：<strong>${f.route}</strong></div>
                                 <div>日期：去程 <strong>${departDate}</strong> ➔ 回程 <strong>${returnDate}</strong>（${days} 天 ${nights} 夜）</div>
-                                <div>時刻：${f.time} ｜ ${f.cabin}</div>
+                                <div>時刻：${f.time} ｜ ${cabinInfo.perk}</div>
+                            </div>
+                            <div class="card-cabin-switcher">
+                                ${Object.entries(CABIN_CONFIG).map(([key, cfg]) => `
+                                    <button type="button" class="mini-cabin-btn ${selectedCabin === key ? 'active' : ''}" onclick="setSelectedCabin('${key}')">
+                                        ${cfg.label}
+                                    </button>
+                                `).join('')}
                             </div>
                         </div>
 
                         <div style="font-size:0.9rem; color:var(--sage-green);">
-                            <div><i class="fas fa-check-circle" style="color:var(--accent-gold); margin-right:5px;"></i>免費機上餐點與個人娛樂系統</div>
-                            <div><i class="fas fa-suitcase-rolling" style="color:var(--accent-gold); margin-right:5px;"></i>支援出發前 48 小時彈性改期</div>
+                            <div><i class="fas fa-check-circle" style="color:var(--accent-gold); margin-right:5px;"></i>${cabinInfo.highlights[0]}</div>
+                            <div><i class="fas fa-suitcase-rolling" style="color:var(--accent-gold); margin-right:5px;"></i>${cabinInfo.highlights[1]}</div>
+                            <div><i class="fas fa-calendar-check" style="color:var(--accent-gold); margin-right:5px;"></i>支援出發前 48 小時彈性改期</div>
                         </div>
 
                         <div class="price-col">
-                            <div class="price-main">NT$ ${f.price.toLocaleString()} <small style="font-size:0.82rem; font-weight:normal;">/人</small></div>
-                            <div class="price-sub">${travelers} 位旅客合計 NT$ ${totalPrice.toLocaleString()}</div>
+                            <div class="price-main">NT$ ${unitPrice.toLocaleString()} <small style="font-size:0.82rem; font-weight:normal;">/人</small></div>
+                            <div class="price-sub">${cabinInfo.label} · ${travelers} 位合計 NT$ ${totalPrice.toLocaleString()}</div>
                             <button type="button" class="btn-select-flight ${isChosen ? 'is-chosen' : ''}" onclick="selectFlightAndSync('${dest}', ${idx})">
                                 <i class="fas ${isChosen ? 'fa-check' : 'fa-arrow-right'}"></i>
                                 選用並前往每日行程
@@ -472,7 +649,7 @@
             updateSyncSummaryBar(dest, departDate, returnDate, days, travelers);
         }
 
-        // 點擊「選用並前往每日行程」：寫入同步資料並直接跳轉至 chatbot.html 的「2. 每日行程與調整」
+        // 點擊「選用並前往每日行程」：寫入完整航班與艙等資料並跳轉至 chatbot.html 的「2. 每日行程與調整」
         function selectFlightAndSync(dest, idx) {
             const flights = getFlightsForDest(dest);
             const chosen = flights[idx];
@@ -483,12 +660,15 @@
             const returnDate = document.getElementById('flightReturnInput').value;
             const travelers = parseInt(document.getElementById('flightTravelersInput').value, 10) || 2;
             const days = calcTripDays(departDate, returnDate);
+            const unitPrice = computeCabinPrice(chosen.price, selectedCabin);
 
             const payload = {
                 destination: dest,
                 code: chosen.code,
                 name: `${chosen.airline} ${chosen.code}（${chosen.route}）`,
-                price: chosen.price,
+                basePrice: chosen.price,
+                price: unitPrice,
+                cabin: selectedCabin,
                 departDate,
                 returnDate,
                 days,
@@ -496,6 +676,7 @@
             };
 
             localStorage.setItem('aloha_selected_flight', JSON.stringify(payload));
+            syncTripStateCabinAndDates(dest, departDate, days, travelers, selectedCabin);
             localStorage.setItem('aloha_open_tab', 'plan');
             renderFlightResults(false);
 
@@ -515,15 +696,20 @@
             const flights = getFlightsForDest(dest);
             const matched = flights.find(f => f.code === chosenFlightCode) || flights[0];
 
+            const basePrice = (existing && existing.destination === dest && existing.basePrice)
+                ? Number(existing.basePrice)
+                : matched.price;
+            const unitPrice = computeCabinPrice(basePrice, selectedCabin);
+
             const updated = {
                 destination: dest,
-                code: matched.code,
-                name: existing && existing.destination === dest && existing.name
-                    ? existing.name
+                code: (existing && existing.destination === dest && existing.code) ? existing.code : matched.code,
+                name: (existing && existing.destination === dest && existing.name)
+                    ? cleanFlightBaseName(existing.name)
                     : `${matched.airline} ${matched.code}（${matched.route}）`,
-                price: existing && existing.destination === dest && existing.price
-                    ? existing.price
-                    : matched.price,
+                basePrice,
+                price: unitPrice,
+                cabin: selectedCabin,
                 departDate,
                 returnDate,
                 days,
@@ -531,13 +717,27 @@
             };
 
             localStorage.setItem('aloha_selected_flight', JSON.stringify(updated));
+            syncTripStateCabinAndDates(dest, departDate, days, travelers, selectedCabin);
+        }
+
+        function syncTripStateCabinAndDates(dest, departDate, days, travelers, cabinKey) {
+            const tripState = JSON.parse(localStorage.getItem('aloha_trip_state') || 'null');
+            if (tripState && tripState.destination) {
+                tripState.destination = dest;
+                tripState.date = departDate;
+                tripState.days = days;
+                tripState.travelers = travelers;
+                tripState.cabin = cabinKey;
+                localStorage.setItem('aloha_trip_state', JSON.stringify(tripState));
+            }
         }
 
         function updateSyncSummaryBar(dest, departDate, returnDate, days, travelers) {
             const saved = JSON.parse(localStorage.getItem('aloha_selected_flight') || 'null');
-            const label = saved && saved.name ? saved.name : '系統推薦直飛航班';
+            const label = saved && saved.name ? cleanFlightBaseName(saved.name) : '系統推薦直飛航班';
+            const cabinLabel = (CABIN_CONFIG[selectedCabin] || CABIN_CONFIG.economy).label;
             document.getElementById('flightSyncSummaryText').innerHTML =
-                `<i class="fas fa-sync-alt" style="color:var(--accent-gold); margin-right:6px;"></i>目前同步狀態：<strong>${dest}</strong> ｜ 去程 <strong>${departDate}</strong> ➔ 回程 <strong>${returnDate}</strong>（${days} 天 · ${travelers} 人）｜ <strong>${label}</strong>`;
+                `<i class="fas fa-sync-alt" style="color:var(--accent-gold); margin-right:6px;"></i>目前同步狀態：<strong>${dest}</strong> ｜ <strong>【${cabinLabel}】</strong> ｜ 去程 <strong>${departDate}</strong> ➔ 回程 <strong>${returnDate}</strong>（${days} 天 · ${travelers} 人）｜ <strong>${label}</strong>`;
         }
     </script>
 </body>
