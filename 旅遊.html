@@ -266,6 +266,7 @@
             padding: 6px 8px;
             border-radius: 50px;
             display: flex;
+            align-items: center;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             border: 1px solid rgba(184, 151, 126, 0.3);
         }
@@ -313,6 +314,7 @@
             position: relative;
             z-index: 10;
             padding: 0 5%;
+            flex-wrap: wrap;
         }
 
         .stat-card {
@@ -323,12 +325,14 @@
             border-radius: 8px;
             text-align: center;
             box-shadow: 0 10px 25px rgba(26, 48, 33, 0.05);
-            width: 200px;
+            width: 210px;
+            cursor: pointer;
             transition: transform 0.3s ease;
         }
 
         .stat-card:hover {
             transform: translateY(-4px);
+            border-color: var(--accent-gold);
         }
 
         .stat-num {
@@ -342,6 +346,24 @@
         .stat-label {
             font-size: 0.9rem;
             color: var(--sage-green);
+        }
+
+        /* === 篩選與 AI 連動提示條 === */
+        .filter-banner {
+            display: none;
+            background: var(--accent-gold-light);
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-banner.visible {
+            display: flex;
         }
 
         /* === 內容佈局 === */
@@ -407,7 +429,7 @@
 
         /* 清單卷軸區 */
         .list-wrap {
-            max-height: 480px;
+            max-height: 520px;
             overflow-y: auto;
             padding-right: 5px;
         }
@@ -427,25 +449,71 @@
 
         .list-item {
             padding: 18px 20px;
-            border-bottom: 1px solid var(--border-color);
+            border: 1px solid var(--border-color);
             cursor: pointer;
             transition: 0.25s;
-            border-radius: 4px;
-            margin-bottom: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
             background: #fff;
         }
 
         .list-item:hover {
             background: var(--accent-gold-light);
+            border-color: var(--accent-gold);
             transform: translateX(3px);
+        }
+
+        .item-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
         }
 
         .item-title {
             font-weight: bold;
-            margin-bottom: 8px;
             color: var(--dark-forest);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             letter-spacing: 0.05em;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .item-tag-pill {
+            font-size: 0.78rem;
+            padding: 3px 10px;
+            border-radius: 14px;
+            background: var(--off-white);
+            border: 1px solid var(--border-color);
+            color: var(--sage-green);
+            white-space: nowrap;
+        }
+
+        .btn-ask-ai-mini {
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            border-radius: 14px;
+            background: var(--dark-forest);
+            color: var(--off-white);
+            border: none;
+            font-family: var(--font-kai);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-ask-ai-mini:hover {
+            background: var(--accent-gold);
+            color: var(--dark-forest);
         }
 
         .item-meta {
@@ -465,7 +533,7 @@
         .item-desc {
             font-size: 0.9rem;
             color: var(--sage-green);
-            line-height: 1.6;
+            line-height: 1.65;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -504,6 +572,7 @@
         .rank-item {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             padding: 12px 15px;
             margin-bottom: 10px;
             background: var(--off-white);
@@ -551,14 +620,14 @@
             border: 1px solid var(--border-color);
         }
 
-        .cloud-word:hover {
+        .cloud-word:hover, .cloud-word.active-tag {
             transform: scale(1.08) translateY(-2px);
             background: var(--dark-forest) !important;
             color: var(--off-white) !important;
             border-color: var(--dark-forest);
         }
 
-        /* === 登入/註冊 Modal === */
+        /* === 登入/註冊 & 貼文詳情 Modal === */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -572,6 +641,7 @@
             opacity: 0;
             visibility: hidden;
             transition: all 0.3s ease;
+            padding: 16px;
         }
 
         .modal-overlay.active {
@@ -590,6 +660,13 @@
             position: relative;
             transform: translateY(20px);
             transition: transform 0.3s ease;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .modal-container.wide {
+            max-width: 640px;
+            border-top: 3px solid var(--accent-gold);
         }
 
         .modal-overlay.active .modal-container {
@@ -709,6 +786,94 @@
             color: var(--dark-forest);
         }
 
+        .detail-body-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 18px;
+            margin: 16px 0;
+            max-height: 320px;
+            overflow-y: auto;
+            white-space: pre-line;
+            font-size: 0.95rem;
+            color: var(--dark-forest);
+            line-height: 1.85;
+        }
+
+        .btn-chat-cta {
+            background: var(--dark-forest);
+            color: var(--off-white);
+            border: 1px solid var(--dark-forest);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-family: var(--font-kai);
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .btn-chat-cta:hover {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--dark-forest);
+        }
+
+        .btn-outline-cta {
+            background: #ffffff;
+            color: var(--dark-forest);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: var(--font-kai);
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn-outline-cta:hover {
+            background: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+        }
+
+        /* 右下角懸浮 AI 助手入口 */
+        .floating-chat-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--dark-forest);
+            color: var(--off-white);
+            border: 1.5px solid var(--accent-gold);
+            padding: 13px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 28px rgba(26, 48, 33, 0.22);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .floating-chat-btn i {
+            color: var(--accent-gold);
+            font-size: 1.15rem;
+        }
+
+        .floating-chat-btn:hover {
+            background: var(--accent-gold);
+            color: var(--dark-forest);
+            transform: translateY(-3px);
+        }
+
+        .floating-chat-btn:hover i {
+            color: var(--dark-forest);
+        }
+
         /* === 頁尾 === */
         .footer {
             background-color: var(--dark-forest);
@@ -772,7 +937,7 @@
 
     <!-- 導覽列 Navbar -->
     <nav class="navbar" id="mainNavbar">
-        <a href="#" class="logo">
+        <a href="index.html" class="logo">
             <i class="fas fa-paper-plane logo-icon"></i>
             <span>Aloha Travel</span>
         </a>
@@ -816,31 +981,48 @@
             <h1>讓世界成為你的遊樂場</h1>
             <p>尋找完美旅伴，分享獨家攻略，即刻出發探索世界</p>
             <div class="search-wrap">
-                <input type="text" class="search-input" placeholder="搜尋目的地、風格或旅伴...">
-                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜尋目的地、風格或旅伴...">
+                <button class="search-btn" id="searchBtn" title="搜尋"><i class="fas fa-search"></i></button>
             </div>
         </div>
     </header>
 
     <!-- 統計數據卡片 -->
     <div class="stats">
-        <div class="stat-card">
+        <div class="stat-card" onclick="document.getElementById('guideCard').scrollIntoView({behavior:'smooth'})">
             <span class="stat-num" id="statGuide">0</span>
             <span class="stat-label">精選旅遊攻略</span>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" onclick="document.getElementById('companionCard').scrollIntoView({behavior:'smooth'})">
             <span class="stat-num" id="statCompanion">0</span>
             <span class="stat-label">尋找中的旅伴</span>
+        </div>
+        <div class="stat-card" onclick="goToChat('請幫我推薦適合本季出發的熱門旅遊行程與注意事項')">
+            <span class="stat-num"><i class="fas fa-robot" style="color:var(--accent-gold); font-size:1.5rem;"></i></span>
+            <span class="stat-label">立即諮詢 AI 助手</span>
         </div>
     </div>
 
     <!-- 內容主體 -->
-    <div class="container">
+    <div class="container" id="mainContainer">
+        <!-- 篩選與 AI 連動提示條 -->
+        <div class="filter-banner" id="filterBanner">
+            <span id="filterStatusText"></span>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-chat-cta" id="filterAskAiBtn" style="padding:6px 16px; font-size:0.86rem;">
+                    <i class="fas fa-robot"></i> 請 AI 規劃此主題行程
+                </button>
+                <button type="button" class="btn-outline-cta" onclick="resetFilters()" style="padding:6px 14px; font-size:0.86rem;">
+                    顯示全部
+                </button>
+            </div>
+        </div>
+
         <div class="grid-layout">
             <!-- 左側主要欄位 -->
             <div class="main-col">
                 <!-- 最新旅遊攻略 -->
-                <div class="card">
+                <div class="card" id="guideCard">
                     <div class="card-header">
                         <div class="card-title"><i class="fas fa-map-marked-alt"></i> 最新旅遊攻略</div>
                         <span class="badge" id="badgeGuide">載入中</span>
@@ -849,7 +1031,7 @@
                 </div>
 
                 <!-- 尋找旅行夥伴 -->
-                <div class="card">
+                <div class="card" id="companionCard">
                     <div class="card-header">
                         <div class="card-title"><i class="fas fa-user-friends"></i> 尋找旅行夥伴</div>
                         <span class="badge" id="badgeCompanion">載入中</span>
@@ -883,6 +1065,23 @@
                     </div>
                     <div class="word-cloud" id="wordCloud"></div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 貼文詳情 & 連到 Chat 彈窗 -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-container wide">
+            <button class="modal-close" id="closeDetailBtn"><i class="fas fa-times"></i></button>
+            <span class="badge" id="detailCategoryBadge" style="display:inline-block; margin-bottom:10px;"></span>
+            <h2 id="detailTitle" style="font-size:1.35rem; margin-bottom:10px; line-height:1.5;"></h2>
+            <div class="item-meta" id="detailMeta"></div>
+            <div class="detail-body-box" id="detailBody"></div>
+            <div style="display:flex; justify-content:flex-end; gap:12px; flex-wrap:wrap; margin-top:16px;">
+                <button type="button" class="btn-outline-cta" id="closeDetailFooterBtn">關閉視窗</button>
+                <button type="button" class="btn-chat-cta" id="detailAskAiBtn">
+                    <i class="fas fa-robot"></i> 帶入 AI 助手規劃討論
+                </button>
             </div>
         </div>
     </div>
@@ -949,6 +1148,12 @@
         </div>
     </div>
 
+    <!-- 右下角懸浮 AI 聊天按鈕 -->
+    <a href="chatbot.html" class="floating-chat-btn">
+        <i class="fas fa-robot"></i>
+        <span>AI 旅遊顧問</span>
+    </a>
+
     <!-- 頁尾 -->
     <footer class="footer">
         <div class="footer-logo">
@@ -961,6 +1166,7 @@
             <a href="美食.html">在地美旬</a>
             <a href="旅遊.html">山海漫旅</a>
             <a href="保險.html">平安保障</a>
+            <a href="chatbot.html">AI 助手</a>
         </div>
         <p>&copy; 2026 Aloha Travel. All rights reserved. 靜享質感旅遊的從容。</p>
     </footer>
@@ -972,7 +1178,7 @@
     <script src="./js/8.js"></script>
 
     <script>
-        // 導覽列滾動陰影效果
+        // === 1. 導覽列滾動陰影效果 ===
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('mainNavbar');
             if (window.scrollY > 40) {
@@ -982,7 +1188,7 @@
             }
         });
 
-        // 登入 Modal 控制
+        // === 2. 登入 Modal 控制 ===
         const authModal = document.getElementById('authModal');
         const openAuthBtn = document.getElementById('openAuthBtn');
         const closeAuthBtn = document.getElementById('closeAuthBtn');
@@ -1009,7 +1215,7 @@
             registerForm.style.display = 'block';
         });
 
-        // 會員狀態管理
+        // === 3. 會員狀態管理 ===
         const userProfileMenu = document.getElementById('userProfileMenu');
         const userNameDisplay = document.getElementById('userNameDisplay');
         const avatarInitial = document.getElementById('avatarInitial');
@@ -1029,230 +1235,399 @@
             event.preventDefault();
             let name = '尊榮貴賓';
             if (type === 'register') {
-                const regNameInput = document.getElementById('regName').value;
+                const regNameInput = document.getElementById('regName').value.trim();
                 if (regNameInput) name = regNameInput;
             } else {
-                const emailInput = document.getElementById('loginEmail').value;
-                if (emailInput) name = emailInput.split('@')[0];
+                const loginEmailInput = document.getElementById('loginEmail').value.trim();
+                if (loginEmailInput) name = loginEmailInput.split('@')[0];
             }
             setLoggedInState(name);
         }
 
-        userProfileMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
+        userProfileMenu.addEventListener('click', () => {
             userDropdown.classList.toggle('active');
         });
 
-        document.addEventListener('click', () => userDropdown.classList.remove('active'));
-
-        logoutBtn.addEventListener('click', () => {
+        logoutBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             localStorage.removeItem('aloha_user');
+            userDropdown.classList.remove('active');
             userProfileMenu.style.display = 'none';
             openAuthBtn.style.display = 'flex';
         });
 
-        // 檢查已登入狀態
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedUser = localStorage.getItem('aloha_user');
-            if (savedUser) {
-                setLoggedInState(savedUser);
+        // 恢復先前登入狀態
+        const savedUser = localStorage.getItem('aloha_user');
+        if (savedUser) setLoggedInState(savedUser);
+
+        // === 4. 跳轉連到 chatbot.html 的核心函式 ===
+        function goToChat(promptText, contextObj = null) {
+            const cleanPrompt = String(promptText || '').trim();
+            if (contextObj) {
+                localStorage.setItem('aloha_ai_context', JSON.stringify(contextObj));
             }
-            new App();
+            localStorage.setItem('aloha_chat_prompt', cleanPrompt);
+            window.location.href = `chatbot.html?q=${encodeURIComponent(cleanPrompt)}&topic=${encodeURIComponent(cleanPrompt)}`;
+        }
+
+        function askAiAboutPost(post, event) {
+            if (event) event.stopPropagation();
+            const promptText = post.isCompanion
+                ? `我想了解這則「${post.destination}」旅伴招募的行程建議與注意事項：${post.cleanTitle}`
+                : `請根據這篇「${post.destination}」旅遊攻略，幫我整理重點與規劃類似行程：${post.cleanTitle}`;
+
+            goToChat(promptText, {
+                id: post.id,
+                title: post.cleanTitle,
+                destination: post.destination,
+                category: post.category,
+                isCompanion: post.isCompanion,
+                summary: post.body.slice(0, 600)
+            });
+        }
+
+        // === 5. 整合 data.js / d.js / 7.js / 8.js 並智慧分類 ===
+        const DESTINATION_RULES = [
+            { name: '香港', region: 'asia', keywords: ['香港', '太平山', '中環', '旺角', '尖沙咀', '尖沙嘴', '銅鑼灣', '八達通', '香港迪士尼', '蘭桂坊', '叮叮車'] },
+            { name: '日本大阪 / 京都', region: 'asia', keywords: ['大阪', '京都', '環球影城', '心齋橋', '難波', '梅田', '奈良', '勝尾寺', '神戶', '關西'] },
+            { name: '日本東京 / 鎌倉', region: 'asia', keywords: ['東京', '富士山', '富士急', '鎌倉', '江之島', '橫濱', '池袋', '東京迪士尼', '晴空塔'] },
+            { name: '日本北海道', region: 'asia', keywords: ['北海道', '札幌', '小樽', '旭川', '函館', '洞爺湖', '手稻', '留壽都', '星野度假村', '新千歲'] },
+            { name: '日本九州 / 沖繩 / 四國', region: 'asia', keywords: ['九州', '福岡', '熊本', '由布院', '長崎', '別府', '博多', '阿蘇', '高千穗', '沖繩', '國際通', '四國', '香川', '小豆島', '青森', '八甲田山', '名古屋', '白馬', '苗場'] },
+            { name: '越南富國島 / 峴港 / 胡志明', region: 'asia', keywords: ['越南', '富國島', '胡志明', '峴港', '會安', '巴拿山', '美奈', '古芝地道', '湄公河', '河內'] },
+            { name: '韓國首爾 / 釜山 / 濟州', region: 'asia', keywords: ['韓國', '首爾', '釜山', '濟州', '弘大', '仁川', '海雲台', '樂天', '愛寶樂園'] },
+            { name: '泰國 / 東南亞', region: 'asia', keywords: ['泰國', '曼谷', '湄南河', '菲律賓', '科隆', '馬尼拉', '印尼', '雅加達', '日惹', '峇里島', '科莫多', '馬來西亞', '吉隆坡'] },
+            { name: '中國各地', region: 'asia', keywords: ['上海', '武漢', '杭州', '重慶', '昆明', '成都', '雲南', '大理', '四川', '甘肅', '敦煌', '北京', '西安', '哈爾濱', '普陀山', '金廈', '深圳'] },
+            { name: '台灣國內旅遊', region: 'asia', keywords: ['宜蘭', '太平山', '新竹', '司馬庫斯', '苗栗', '台東', '花蓮', '台中', '嘉義', '阿里山', '台南', '高雄', '淡水', '台北', '台灣'] },
+            { name: '義大利 / 瑞士 / 德瑞', region: 'europe', keywords: ['義大利', '羅馬', '威尼斯', '米蘭', '佛羅倫斯', '五漁村', '瑞士', '少女峰', '馬特洪峰', '德瑞', '新天鵝堡'] },
+            { name: '奧捷 / 中歐 / 荷比法', region: 'europe', keywords: ['奧捷', '維也納', '布達佩斯', '布拉格', '荷比法', '斯特拉斯堡', '科爾馬', '歐洲'] },
+            { name: '北歐極光（瑞典 / 冰島 / 芬蘭）', region: 'europe', keywords: ['瑞典', '斯德哥爾摩', 'abisko', '冰島', '芬蘭', '挪威', '極光'] },
+            { name: '美加 / 阿拉斯加 / 黃刀鎮', region: 'america', keywords: ['美國', '紐約', '西雅圖', '阿拉斯加', '丹佛', '新墨西哥', '加拿大', '溫哥華', '黃刀鎮', '墨西哥', '古巴'] },
+            { name: '澳洲 / 紐西蘭', region: 'oceania', keywords: ['澳洲', '雪梨', '黃金海岸', '墨爾本', '紐西蘭', '大洋洲'] },
+            { name: '埃及 / 肯亞 / 非洲', region: 'africa', keywords: ['埃及', '肯亞', '摩洛哥', '非洲'] }
+        ];
+
+        function collectAllRawSources() {
+            const rawItems = [];
+            const possibleVars = [
+                'discussionData', 'guideData', 'companionData', 'travelData',
+                'postsData', 'postData', 'articles', 'forumData', 'data', 'd', 'data7', 'data8'
+            ];
+
+            possibleVars.forEach(varName => {
+                const val = window[varName];
+                if (Array.isArray(val)) {
+                    rawItems.push(...val);
+                } else if (val && typeof val === 'object') {
+                    Object.values(val).forEach(sub => {
+                        if (Array.isArray(sub)) rawItems.push(...sub);
+                    });
+                }
+            });
+            return rawItems;
+        }
+
+        function normalizePosts(rawList) {
+            const seen = new Set();
+            const result = [];
+
+            rawList.forEach((item, idx) => {
+                if (!item || typeof item !== 'object') return;
+                const rawTitle = String(item.title || item.subject || item.name || item.content || '').trim();
+                if (!rawTitle || rawTitle === '無標題' || /^尋找旅伴\s*\d+$/.test(rawTitle)) return;
+
+                const lines = rawTitle.split('\n').map(l => l.trim()).filter(Boolean);
+                let headline = lines[0] === '精華文章' && lines[1] ? lines[1] : lines[0];
+
+                const dedupKey = headline.slice(0, 28);
+                if (seen.has(dedupKey)) return;
+                seen.add(dedupKey);
+
+                const catMatch = headline.match(/#(國外遊記|國內遊記|徵旅伴|請益|住宿開箱|黑特|其他)/);
+                const category = item.category || (catMatch ? catMatch[1] : '旅遊分享');
+                const isCompanion = item.type === 'companion' || category === '徵旅伴' || /徵旅伴|徵雪伴|徵潛友|徵飯友|徽友/.test(headline);
+
+                let cleanTitle = headline
+                    .replace(/#(國外遊記|國內遊記|徵旅伴|請益|住宿開箱|黑特|其他)\s*/g, '')
+                    .replace(/^[‖\s]+/, '')
+                    .trim() || headline;
+
+                let author = item.author || '社群旅人';
+                let postTime = item.posted || item.date || '近期發布';
+                const bodyLines = [];
+                const extraBody = (item.title && (item.content || item.body || item.description))
+                    ? String(item.content || item.body || item.description).trim()
+                    : '';
+
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (i <= 3 && line.length === 1 && /^[A-Za-z]$/.test(line)) continue;
+                    if (line === '追蹤' || line === '(已編輯)' || line === '❝ 引用的文章') continue;
+                    if (i <= 4 && author === '社群旅人' && line.length <= 22 && !line.includes('。')) {
+                        author = line;
+                        continue;
+                    }
+                    if (i <= 5 && /^(今天|昨天|\d+\s*月\s*\d+\s*日|\d+\s*天|\d+\s*小時)/.test(line)) {
+                        postTime = line;
+                        continue;
+                    }
+                    bodyLines.push(line);
+                }
+
+                const body = extraBody || bodyLines.join('\n') || cleanTitle;
+                const fullText = `${headline} ${body}`;
+
+                let destination = (item.destination && item.destination !== '未知目的地') ? item.destination : '探索世界';
+                let region = (item.region === 'americas') ? 'america' : (item.region || 'asia');
+
+                for (const rule of DESTINATION_RULES) {
+                    if (rule.keywords.some(kw => fullText.toLowerCase().includes(kw.toLowerCase()))) {
+                        destination = rule.name;
+                        region = rule.region;
+                        break;
+                    }
+                }
+
+                let gender = item.gender || '不拘';
+                if (/限女|女生佳|只徵女生|男性勿擾|限定女生|徵1名女伴|女性友人/.test(fullText)) gender = '限女性';
+                else if (/男性友人|性別：男/.test(fullText)) gender = '限男性';
+
+                const tags = (fullText.match(/#[\u4e00-\u9fa5A-Za-z0-9_]+/g) || [])
+                    .map(t => t.replace('#', ''))
+                    .filter(t => !['國外遊記', '國內遊記', '請益', '其他', '討論', '分享'].includes(t));
+
+                result.push({
+                    id: String(item.id ?? (idx + 1)),
+                    cleanTitle,
+                    category,
+                    isCompanion,
+                    author,
+                    postTime,
+                    body,
+                    destination,
+                    region,
+                    gender,
+                    status: item.status || '徵集中',
+                    tags
+                });
+            });
+
+            return result;
+        }
+
+        // === 6. 渲染與互動篩選 ===
+        const allPosts = normalizePosts(collectAllRawSources());
+        const guidePosts = allPosts.filter(p => !p.isCompanion);
+        const companionPosts = allPosts.filter(p => p.isCompanion);
+
+        let filterState = {
+            keyword: '',
+            region: 'all',
+            tag: ''
+        };
+
+        function matchFilter(post) {
+            const kw = filterState.keyword.trim().toLowerCase();
+            const tg = filterState.tag.trim().toLowerCase();
+            const hay = `${post.cleanTitle} ${post.destination} ${post.author} ${post.body} ${post.tags.join(' ')}`.toLowerCase();
+            if (kw && !hay.includes(kw)) return false;
+            if (tg && !hay.includes(tg)) return false;
+            return true;
+        }
+
+        function renderAll() {
+            // 統計數字
+            document.getElementById('statGuide').textContent = guidePosts.length;
+            document.getElementById('statCompanion').textContent = companionPosts.length;
+
+            // 篩選提示列
+            const banner = document.getElementById('filterBanner');
+            const activeKeyword = filterState.keyword || filterState.tag;
+            if (activeKeyword) {
+                document.getElementById('filterStatusText').textContent = `目前篩選主題：「${activeKeyword}」`;
+                document.getElementById('filterAskAiBtn').onclick = () => {
+                    goToChat(`請幫我規劃「${activeKeyword}」的旅遊行程、必去景點與預算建議`);
+                };
+                banner.classList.add('visible');
+            } else {
+                banner.classList.remove('visible');
+            }
+
+            // 渲染最新旅遊攻略
+            const filteredGuides = guidePosts.filter(matchFilter);
+            document.getElementById('badgeGuide').textContent = `共 ${filteredGuides.length} 篇`;
+            const guideListEl = document.getElementById('guideList');
+            guideListEl.innerHTML = filteredGuides.length === 0
+                ? `<div style="text-align:center; padding:35px; color:var(--sage-green);">沒有符合條件的旅遊攻略</div>`
+                : filteredGuides.map(post => `
+                    <div class="list-item" onclick="openDetailModal('${escapeHtml(post.id)}')">
+                        <div class="item-top-row">
+                            <div class="item-title">${escapeHtml(post.cleanTitle)}</div>
+                            <div class="item-actions">
+                                <span class="item-tag-pill">${escapeHtml(post.destination)}</span>
+                                <button type="button" class="btn-ask-ai-mini" onclick='askAiAboutPost(${JSON.stringify(post).replace(/'/g, "&#39;")}, event)'>
+                                    <i class="fas fa-robot"></i> 問 AI
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-meta">
+                            <span><i class="fas fa-tag"></i>#${escapeHtml(post.category)}</span>
+                            <span><i class="far fa-user"></i>${escapeHtml(post.author)}</span>
+                            <span><i class="far fa-clock"></i>${escapeHtml(post.postTime)}</span>
+                        </div>
+                        <div class="item-desc">${escapeHtml(post.body.replace(/\n+/g, ' '))}</div>
+                    </div>
+                `).join('');
+
+            // 渲染尋找旅行夥伴
+            const filteredCompanions = companionPosts.filter(p => {
+                if (filterState.region !== 'all' && p.region !== filterState.region) return false;
+                return matchFilter(p);
+            });
+            document.getElementById('badgeCompanion').textContent = `${filteredCompanions.length} 組徵集中`;
+            const companionListEl = document.getElementById('companionList');
+            companionListEl.innerHTML = filteredCompanions.length === 0
+                ? `<div style="text-align:center; padding:35px; color:var(--sage-green);">此地區目前沒有符合條件的旅伴招募</div>`
+                : filteredCompanions.map(post => `
+                    <div class="list-item" onclick="openDetailModal('${escapeHtml(post.id)}')">
+                        <div class="item-top-row">
+                            <div class="item-title">${escapeHtml(post.cleanTitle)}</div>
+                            <div class="item-actions">
+                                <span class="item-tag-pill">${escapeHtml(post.status)} · ${escapeHtml(post.gender)}</span>
+                                <button type="button" class="btn-ask-ai-mini" onclick='askAiAboutPost(${JSON.stringify(post).replace(/'/g, "&#39;")}, event)'>
+                                    <i class="fas fa-robot"></i> 問 AI
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-meta">
+                            <span><i class="fas fa-map-pin"></i>${escapeHtml(post.destination)}</span>
+                            <span><i class="far fa-user"></i>${escapeHtml(post.author)}</span>
+                            <span><i class="far fa-clock"></i>${escapeHtml(post.postTime)}</span>
+                        </div>
+                        <div class="item-desc">${escapeHtml(post.body.replace(/\n+/g, ' '))}</div>
+                    </div>
+                `).join('');
+        }
+
+        function renderSidebar() {
+            // 熱門目的地排行
+            const destCounts = {};
+            allPosts.forEach(p => {
+                if (p.destination && p.destination !== '探索世界') {
+                    destCounts[p.destination] = (destCounts[p.destination] || 0) + 1;
+                }
+            });
+            const topDests = Object.entries(destCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            document.getElementById('rankingList').innerHTML = topDests.map(([dest, count], i) => `
+                <div class="rank-item" onclick="applyKeyword('${escapeHtml(dest.split(' ')[0])}')">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="rank-num">${i + 1}</span>
+                        <span style="font-weight:bold; font-size:0.95rem;">${escapeHtml(dest)}</span>
+                    </div>
+                    <span class="item-tag-pill">${count} 篇</span>
+                </div>
+            `).join('');
+
+            // 熱門標籤文字雲
+            const tagCounts = {};
+            allPosts.forEach(p => p.tags.forEach(t => {
+                if (t.length >= 2 && t.length <= 10) tagCounts[t] = (tagCounts[t] || 0) + 1;
+            }));
+            ['東京', '大阪', '北海道', '香港', '富國島', '胡志明', '峴港', '釜山', '濟州島', '獨旅', '滑雪', '極光', '迪士尼'].forEach(k => {
+                if (!tagCounts[k]) tagCounts[k] = 1;
+            });
+            const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 18);
+            document.getElementById('wordCloud').innerHTML = topTags.map(([tag, count]) => {
+                const size = Math.min(1.15, 0.85 + count * 0.04).toFixed(2);
+                const active = filterState.tag === tag ? 'active-tag' : '';
+                return `<span class="cloud-word ${active}" style="font-size:${size}rem;" onclick="toggleTag('${escapeHtml(tag)}')">#${escapeHtml(tag)}</span>`;
+            }).join('');
+        }
+
+        function applyKeyword(kw) {
+            filterState.keyword = kw;
+            document.getElementById('searchInput').value = kw;
+            renderAll();
+            document.getElementById('mainContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleTag(tag) {
+            filterState.tag = (filterState.tag === tag) ? '' : tag;
+            renderSidebar();
+            renderAll();
+        }
+
+        function resetFilters() {
+            filterState = { keyword: '', region: 'all', tag: '' };
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('#regionTabs .tab').forEach((t, i) => t.classList.toggle('active', i === 0));
+            renderSidebar();
+            renderAll();
+        }
+
+        // === 7. 貼文詳情 Modal ===
+        const detailModal = document.getElementById('detailModal');
+        function openDetailModal(postId) {
+            const post = allPosts.find(p => p.id === String(postId));
+            if (!post) return;
+
+            document.getElementById('detailCategoryBadge').textContent = post.isCompanion
+                ? `旅伴招募 · ${post.destination}`
+                : `#${post.category} · ${post.destination}`;
+            document.getElementById('detailTitle').textContent = post.cleanTitle;
+            document.getElementById('detailMeta').innerHTML = `
+                <span><i class="far fa-user"></i>${escapeHtml(post.author)}</span>
+                <span><i class="far fa-clock"></i>${escapeHtml(post.postTime)}</span>
+                ${post.isCompanion ? `<span><i class="fas fa-venus-mars"></i>性別條件：${escapeHtml(post.gender)}</span>` : ''}
+            `;
+            document.getElementById('detailBody').textContent = post.body;
+            document.getElementById('detailAskAiBtn').onclick = () => askAiAboutPost(post);
+
+            detailModal.classList.add('active');
+        }
+
+        document.getElementById('closeDetailBtn').addEventListener('click', () => detailModal.classList.remove('active'));
+        document.getElementById('closeDetailFooterBtn').addEventListener('click', () => detailModal.classList.remove('active'));
+        detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.classList.remove('active'); });
+
+        // === 8. 事件綁定與初始化 ===
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', () => {
+            filterState.keyword = searchInput.value;
+            renderAll();
+        });
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                filterState.keyword = searchInput.value;
+                renderAll();
+                document.getElementById('mainContainer').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            filterState.keyword = searchInput.value;
+            renderAll();
+            document.getElementById('mainContainer').scrollIntoView({ behavior: 'smooth' });
         });
 
-        // Aloha Travel 核心 App 邏輯
-        class App {
-            constructor() {
-                this.guideData = [];
-                this.companionData = [];
-                this.wordCloudData = [];
-                this.topLocations = [];
+        document.querySelectorAll('#regionTabs .tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('#regionTabs .tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                filterState.region = tab.dataset.region;
+                renderAll();
+            });
+        });
 
-                this.init();
-            }
-
-            init() {
-                setTimeout(() => {
-                    this.prepareData();
-                    this.renderGuides();
-                    this.renderCompanions('all');
-                    this.renderRanking();
-                    this.renderWordCloud();
-                    this.updateStats();
-                    this.setupTabs();
-                    this.setupSearch();
-                }, 100);
-            }
-            
-            prepareData() {
-                if (typeof realContentData !== 'undefined') this.guideData = realContentData;
-                if (typeof discussionData !== 'undefined') this.companionData = discussionData;
-                if (typeof topLocations !== 'undefined') this.topLocations = topLocations;
-                if (typeof hotKeywords !== 'undefined') {
-                    this.wordCloudData = hotKeywords;
-                } else {
-                    this.wordCloudData = this.topLocations;
-                }
-            }
-
-            renderGuides() {
-                const container = document.getElementById('guideList');
-                if (!this.guideData.length) {
-                    container.innerHTML = '<div style="padding:20px; text-align:center; color:#888;">無旅遊攻略數據</div>';
-                    return;
-                }
-
-                container.innerHTML = this.guideData.slice(0, 10).map(item => `
-                    <div class="list-item" onclick="alert('跳轉至文章 ID: ${item.id || ''}')">
-                        <div class="item-title">${item.title || '無標題'}</div>
-                        <div class="item-meta">
-                            <span><i class="fas fa-user"></i> ${item.author || '匿名'}</span>
-                            <span><i class="fas fa-map-marker-alt"></i> ${item.company || item.position || item.location || '未知地點'}</span>
-                            <span><i class="far fa-calendar"></i> ${item.posted || item.date || '近期'}</span>
-                            <span><i class="fas fa-heart"></i> ${item.likes || 0}</span>
-                        </div>
-                        <div class="item-desc">${item.preview || item.desc || '無內容描述...'}</div>
-                    </div>
-                `).join('');
-            }
-
-            renderCompanions(filterRegion) {
-                const container = document.getElementById('companionList');
-                if (!this.companionData.length) {
-                    container.innerHTML = '<div style="padding:20px; text-align:center; color:#888;">無旅伴數據</div>';
-                    return;
-                }
-
-                const data = filterRegion === 'all' ? this.companionData : this.companionData.filter(c => c.region === filterRegion);
-                container.innerHTML = data.length ? data.slice(0, 10).map(item => `
-                    <div class="list-item" onclick="alert('查看旅伴需求: ${item.title || ''}')">
-                        <div class="item-title">${item.title || '無標題'}</div>
-                        <div class="item-meta">
-                            <span><i class="far fa-calendar"></i> ${item.posted || item.date || '未知日期'}</span>
-                            <span><i class="fas fa-users"></i> ${item.needed ? '缺' + item.needed : '人數不限'}</span>
-                            <span><i class="fas fa-venus-mars"></i> ${item.gender || '不拘'}</span>
-                        </div>
-                        <div style="font-size:0.85rem; color:var(--sage-green); margin-top:5px; display:flex; gap:10px;">
-                            <span style="background:rgba(74,99,78,0.1); padding:2px 10px; border-radius:12px;">${item.duration || '天數未定'}</span>
-                            <span style="background:rgba(184,151,126,0.15); padding:2px 10px; border-radius:12px; color:var(--dark-forest)">${item.status || '徵集中'}</span>
-                        </div>
-                    </div>
-                `).join('') : '<div style="padding:20px; text-align:center; color:#888;">此區域暫無資料</div>';
-            }
-
-            renderRanking() {
-                const container = document.getElementById('rankingList');
-                if (!this.topLocations || !this.topLocations.length) {
-                    container.innerHTML = '<div style="padding:20px; text-align:center; color:#888;">無排行數據</div>';
-                    return;
-                }
-
-                container.innerHTML = this.topLocations.slice(0, 10).map((item, i) => {
-                    const name = item.name || item.text || item.destination || '未知地點';
-                    const count = item.count || item.size || 0;
-                    
-                    return `
-                    <div class="rank-item">
-                        <div class="rank-num">${i + 1}</div>
-                        <div style="flex:1; font-weight:bold; color:var(--dark-forest);">
-                            ${name}
-                        </div>
-                        <div style="color:var(--sage-green); font-size:0.85rem; display:flex; align-items:center;">
-                            <i class="fas fa-fire" style="color:var(--accent-gold); margin-right:4px;"></i> ${count}
-                        </div>
-                    </div>`;
-                }).join('');
-            }
-
-            renderWordCloud() {
-                const container = document.getElementById('wordCloud');
-                if (!this.wordCloudData || !this.wordCloudData.length) {
-                    container.innerHTML = '<div style="padding:20px; text-align:center; color:#888;">無標籤數據</div>';
-                    return;
-                }
-
-                const processedData = this.wordCloudData.map(item => {
-                    if (typeof item === 'string') return { text: item, count: 1 };
-                    return { text: item.text || item.name || item.word || String(item), count: item.count || 1 };
-                });
-
-                container.innerHTML = processedData.slice(0, 15).map(word => `
-                    <span class="cloud-word" data-word="${word.text}">
-                        #${word.text}
-                    </span>
-                `).join('');
-
-                container.querySelectorAll('.cloud-word').forEach(word => {
-                    word.addEventListener('click', () => {
-                        const term = word.dataset.word;
-                        document.querySelector('.search-input').value = term;
-                        this.performSearch(term);
-                    });
-                });
-            }
-
-            updateStats() {
-                const elGuide = document.getElementById('statGuide');
-                const elCompanion = document.getElementById('statCompanion');
-                const elBadgeGuide = document.getElementById('badgeGuide');
-                const elBadgeCompanion = document.getElementById('badgeCompanion');
-
-                if(elGuide) elGuide.textContent = this.guideData.length;
-                if(elCompanion) elCompanion.textContent = this.companionData.length;
-                if(elBadgeGuide) elBadgeGuide.textContent = `${this.guideData.length} 篇`;
-                if(elBadgeCompanion) elBadgeCompanion.textContent = `${this.companionData.length} 則`;
-            }
-
-            setupTabs() {
-                document.querySelectorAll('#regionTabs .tab').forEach(tab => {
-                    tab.addEventListener('click', () => {
-                        document.querySelectorAll('#regionTabs .tab').forEach(t => t.classList.remove('active'));
-                        tab.classList.add('active');
-                        this.renderCompanions(tab.dataset.region);
-                    });
-                });
-            }
-
-            setupSearch() {
-                const searchBtn = document.querySelector('.search-btn');
-                const searchInput = document.querySelector('.search-input');
-                const runSearch = () => this.performSearch(searchInput.value.trim());
-                searchBtn.addEventListener('click', runSearch);
-                searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') runSearch(); });
-            }
-
-            performSearch(term) {
-                if (!term) {
-                    this.renderGuides();
-                    this.renderCompanions('all');
-                    return;
-                }
-                const lowerTerm = term.toLowerCase();
-
-                const filteredGuides = this.guideData.filter(item =>
-                    (item.title && item.title.toLowerCase().includes(lowerTerm)) ||
-                    (item.location && item.location.toLowerCase().includes(lowerTerm)) ||
-                    (item.preview && item.preview.toLowerCase().includes(lowerTerm))
-                );
-
-                const filteredCompanions = this.companionData.filter(item =>
-                    (item.title && item.title.toLowerCase().includes(lowerTerm)) ||
-                    (item.destination && item.destination.toLowerCase().includes(lowerTerm))
-                );
-
-                document.getElementById('guideList').innerHTML = filteredGuides.length ? filteredGuides.map(item => `
-                    <div class="list-item">
-                        <div class="item-title">${item.title}</div>
-                        <div class="item-meta"><span><i class="fas fa-map-marker-alt"></i> ${item.location || '探索中'}</span></div>
-                    </div>`).join('') : '<div style="padding:20px; text-align:center; color:#888;">未找到相關攻略</div>';
-
-                document.getElementById('companionList').innerHTML = filteredCompanions.length ? filteredCompanions.map(item => `
-                    <div class="list-item">
-                        <div class="item-title">${item.title}</div>
-                        <div class="item-meta"><span><i class="fas fa-users"></i> ${item.needed ? '缺' + item.needed : '揪團中'}</span></div>
-                    </div>`).join('') : '<div style="padding:20px; text-align:center; color:#888;">未找到相關旅伴</div>';
-            }
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
+
+        // 啟動渲染
+        renderSidebar();
+        renderAll();
     </script>
 </body>
 </html>
