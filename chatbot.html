@@ -239,7 +239,6 @@
             display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
         }
 
-        /* 航班卡片上的艙等即時切換器 */
         .cabin-inline-bar {
             margin-top: 12px;
             padding: 10px 14px;
@@ -510,7 +509,7 @@
         .modal-overlay.active { display: flex; }
         .modal-card {
             background: #ffffff; border-top: 4px solid var(--accent-gold);
-            border-radius: 14px; max-width: 520px; width: 100%; padding: 24px 26px;
+            border-radius: 14px; max-width: 550px; width: 100%; padding: 24px 26px;
             box-shadow: 0 20px 45px rgba(0,0,0,0.22); max-height: 90vh; overflow-y: auto;
         }
         .modal-slot-selector {
@@ -525,10 +524,20 @@
             font-size: 0.9rem; font-weight: bold; color: var(--dark-forest); white-space: nowrap;
         }
         .modal-slot-selector select {
-            flex: 1; padding: 6px 10px; border: 1px solid var(--border-color);
+            flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid var(--border-color);
             border-radius: 6px; font-family: var(--font-kai); font-size: 0.92rem;
             background: #ffffff; color: var(--dark-forest); outline: none;
         }
+        .modal-section-label {
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: var(--dark-forest);
+            margin: 10px 0 7px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .modal-section-label i { color: var(--accent-gold); }
         .swap-option-btn {
             width: 100%; text-align: left; padding: 10px 14px;
             margin-bottom: 8px; border-radius: 8px;
@@ -538,6 +547,23 @@
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
         }
         .swap-option-btn:hover { background: var(--accent-gold-light); border-color: var(--accent-gold); }
+        .swap-option-btn.featured-ramen {
+            background: #fcf8f3;
+            border: 1.5px solid var(--accent-gold);
+        }
+        .swap-option-btn.featured-ramen:hover {
+            background: var(--accent-gold-light);
+        }
+        .ramen-badge {
+            font-size: 0.74rem;
+            background: var(--accent-gold);
+            color: var(--dark-forest);
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
         .btn-apply-edit {
             background: var(--dark-forest); color: #ffffff; border: none;
             padding: 9px 16px; border-radius: 7px; font-family: var(--font-kai);
@@ -804,7 +830,7 @@
                         </div>
                     </div>
 
-                    <!-- 3. 每日自動排餐清單（支援「在這更換」與「前往美食頁更換餐廳」） -->
+                    <!-- 3. 每日自動排餐清單 -->
                     <div class="pillar-card" id="pillarDining">
                         <div class="pillar-header">
                             <h3 style="font-size: 1.15rem; font-weight: normal;"><i class="fas fa-utensils" style="color: var(--accent-gold); margin-right: 8px;"></i> 每日自動排餐清單</h3>
@@ -875,7 +901,7 @@
                     <div class="chat-messages" id="chatMessages"></div>
 
                     <form class="chat-input-box" onsubmit="handleChatSubmit(event)">
-                        <input type="text" id="chatInput" placeholder="輸入「改成頭等艙」、「改商務艙」或詢問行程建議..." autocomplete="off">
+                        <input type="text" id="chatInput" placeholder="輸入「改成頭等艙」、「換成職人豚骨拉麵」或詢問建議..." autocomplete="off">
                         <button type="submit">發送</button>
                     </form>
                 </aside>
@@ -901,7 +927,6 @@
                 </button>
             </div>
 
-            <div style="font-size: 0.88rem; color: var(--sage-green); margin-bottom: 8px;">點選當地精選推薦餐廳直接套用：</div>
             <div id="mealSwapOptionsList" style="margin-bottom: 14px;"></div>
 
             <div style="border-top: 1px dashed var(--border-color); padding-top: 12px;">
@@ -926,6 +951,16 @@
             business: { label: '商務艙',     multiplier: 2.4,  perk: '全平躺座椅 · 機場貴賓室與星級機上美饌' },
             first:    { label: '頭等艙',     multiplier: 3.8,  perk: '獨立私人套房 · 專車接駁與頂級魚子醬佳餚' }
         };
+
+        // 人氣料理選項（包含「職人豚骨拉麵」，全目的地通用一鍵更換）
+        const SIGNATURE_CUISINE_PRESETS = [
+            { label: '職人豚骨拉麵', price: 480, featured: true },
+            { label: '炭火和牛燒肉', price: 1150, featured: false },
+            { label: '江戶前握壽司', price: 980, featured: false },
+            { label: '在地海鮮大餐', price: 950, featured: false },
+            { label: '精品手沖咖啡與下午茶', price: 420, featured: false },
+            { label: '米其林推薦餐酒館', price: 1380, featured: false }
+        ];
 
         function formatDateStr(dateObj) {
             const y = dateObj.getFullYear();
@@ -1084,7 +1119,7 @@
         };
 
         const QUICK_DEST_CHIPS = ['日本東京', '日本京都', '日本北海道', '韓國首爾', '香港', '泰國曼谷', '法國巴黎'];
-        const CUISINE_CHIPS = ['炭火和牛燒肉', '職人豚骨拉麵', '江戶前握壽司', '在地海鮮大餐', '精品手沖咖啡', '米其林餐酒館', '在地夜市小吃', '特色下午茶'];
+        const CUISINE_CHIPS = ['職人豚骨拉麵', '炭火和牛燒肉', '江戶前握壽司', '在地海鮮大餐', '精品手沖咖啡', '米其林餐酒館', '在地夜市小吃', '特色下午茶'];
 
         let tripState = {
             destination: '',
@@ -1562,7 +1597,7 @@
                     day: dayNum,
                     slot: slotType,
                     name: `${tripState.destination} · ${chosen}`,
-                    price: Math.round((650 * tierMultiplier) / 50) * 50,
+                    price: Math.round((480 * tierMultiplier) / 50) * 50,
                     isCustom: true
                 };
             }
@@ -1773,7 +1808,26 @@
             container.innerHTML = blocks.join('');
         }
 
-        /* ==================== 在這更換餐廳彈窗邏輯 ==================== */
+        /* ==================== 在這更換餐廳彈窗邏輯（含職人豚骨拉麵） ==================== */
+        function getCombinedMealOptions(destName) {
+            const prof = resolveProfile(destName);
+            const destMeals = prof ? prof.meals.map(m => ({
+                name: m.name,
+                price: m.price,
+                group: 'local',
+                featured: false
+            })) : [];
+
+            const signatureMeals = SIGNATURE_CUISINE_PRESETS.map(item => ({
+                name: `${destName} · ${item.label}`,
+                price: item.price,
+                group: 'signature',
+                featured: Boolean(item.featured)
+            }));
+
+            return [...signatureMeals, ...destMeals];
+        }
+
         function openMealSwapModal(slotIndex) {
             if (!Array.isArray(tripState.diningSchedule) || tripState.diningSchedule.length === 0) return;
             activeSwapSlotIndex = Math.max(0, Math.min(slotIndex, tripState.diningSchedule.length - 1));
@@ -1795,32 +1849,53 @@
         }
 
         function renderModalPresetMeals() {
-            const prof = resolveProfile(tripState.destination);
             const target = tripState.diningSchedule[activeSwapSlotIndex];
-            if (!prof || !target) return;
+            if (!target) return;
 
             document.getElementById('mealSwapModalTitle').innerHTML =
                 `<i class="fas fa-utensils" style="color:var(--accent-gold); margin-right:6px;"></i>更換 Day ${target.day} ${target.slot} 餐廳`;
 
             const tierMultiplier = tripState.tier === 'budget' ? 0.78 : (tripState.tier === 'luxury' ? 1.55 : 1);
-            document.getElementById('mealSwapOptionsList').innerHTML = prof.meals.map((m, i) => {
+            const allOptions = getCombinedMealOptions(tripState.destination);
+
+            const renderBtn = (m, idx) => {
                 const estPrice = Math.round((m.price * tierMultiplier) / 50) * 50;
                 const isCurrent = target.name === m.name;
                 return `
-                    <button type="button" class="swap-option-btn" onclick="selectPresetMealForSlot(${i})">
+                    <button type="button" class="swap-option-btn ${m.featured ? 'featured-ramen' : ''}" onclick="selectPresetMealForSlot(${idx})">
                         <span>
                             ${isCurrent ? '<i class="fas fa-check-circle" style="color:var(--accent-gold); margin-right:5px;"></i>' : ''}
                             <strong>${escapeHtml(m.name)}</strong>
+                            ${m.featured ? '<span class="ramen-badge">人氣推薦</span>' : ''}
                         </span>
                         <span style="color:var(--sage-green); font-size:0.86rem; white-space:nowrap;">每人 NT$ ${estPrice.toLocaleString()}</span>
                     </button>
                 `;
-            }).join('');
+            };
+
+            const sigHtml = allOptions
+                .map((m, idx) => ({ m, idx }))
+                .filter(x => x.m.group === 'signature')
+                .map(x => renderBtn(x.m, x.idx))
+                .join('');
+
+            const localHtml = allOptions
+                .map((m, idx) => ({ m, idx }))
+                .filter(x => x.m.group === 'local')
+                .map(x => renderBtn(x.m, x.idx))
+                .join('');
+
+            document.getElementById('mealSwapOptionsList').innerHTML = `
+                <div class="modal-section-label"><i class="fas fa-fire"></i> 人氣招牌料理快選</div>
+                ${sigHtml}
+                <div class="modal-section-label" style="margin-top: 14px;"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(tripState.destination)} · 當地精選推薦</div>
+                ${localHtml}
+            `;
         }
 
-        function selectPresetMealForSlot(mealIdx) {
-            const prof = resolveProfile(tripState.destination);
-            const chosen = prof && prof.meals[mealIdx];
+        function selectPresetMealForSlot(combinedIdx) {
+            const allOptions = getCombinedMealOptions(tripState.destination);
+            const chosen = allOptions[combinedIdx];
             const target = tripState.diningSchedule[activeSwapSlotIndex];
             if (!chosen || !target) return;
 
@@ -1836,12 +1911,12 @@
         }
 
         function randomSwapCurrentSlot() {
-            const prof = resolveProfile(tripState.destination);
             const target = tripState.diningSchedule[activeSwapSlotIndex];
-            if (!prof || !target || prof.meals.length === 0) return;
+            if (!target) return;
 
-            const candidates = prof.meals.filter(m => m.name !== target.name);
-            const pool = candidates.length > 0 ? candidates : prof.meals;
+            const allOptions = getCombinedMealOptions(tripState.destination);
+            const candidates = allOptions.filter(m => m.name !== target.name);
+            const pool = candidates.length > 0 ? candidates : allOptions;
             const picked = pool[Math.floor(Math.random() * pool.length)];
 
             const tierMultiplier = tripState.tier === 'budget' ? 0.78 : (tripState.tier === 'luxury' ? 1.55 : 1);
@@ -1925,7 +2000,7 @@
                 box.innerHTML = `
                     <div class="msg-bubble msg-concierge">
                         已同步最新行程：「<strong>${escapeHtml(tripState.destination)}</strong>」（${escapeHtml(tripState.date)} ➔ ${escapeHtml(retDate)} · 目前艙等：<strong>${cabinLabel}</strong>）！
-                        你可以直接對我說「<strong>改成頭等艙</strong>」、「<strong>升級商務艙</strong>」或「<strong>改豪華經濟艙</strong>」，我會立即為你切換並重算預算；左側排餐清單也可直接點擊「在這更換」或前往美食頁挑選。
+                        你可以直接對我說「<strong>改成頭等艙</strong>」、「<strong>升級商務艙</strong>」或「<strong>換成職人豚骨拉麵</strong>」，我會立即為你切換並重算預算；左側排餐清單也可直接點擊「在這更換」。
                     </div>
                 `;
             } else {
@@ -1985,6 +2060,7 @@
         }
 
         function buildSmartAiReply(question) {
+            // 1. 偵測艙等切換
             let detectedCabin = null;
             if (/頭等/.test(question)) detectedCabin = 'first';
             else if (/商務/.test(question)) detectedCabin = 'business';
@@ -2005,6 +2081,40 @@
                 return {
                     text: `已為你將「${tripState.destination}」往返航班即時切換為【${info.label}】！\n• 艙等禮遇：${info.perk}\n• 調整後票價：每人 NT$ ${unitPrice.toLocaleString()}（${tripState.travelers} 人合計 NT$ ${totalFlight.toLocaleString()}）\n左側航班卡片與預估總預算皆已同步更新完成。`,
                     footnote: '若要更換其他航空公司或時段，可點擊左側「前往航班頁更換班次與日期」。'
+                };
+            }
+
+            // 2. 偵測換餐指令（例如：換成職人豚骨拉麵 / Day 2 晚餐改職人豚骨拉麵）
+            const matchedPreset = SIGNATURE_CUISINE_PRESETS.find(p => question.includes(p.label) || (/拉麵/.test(question) && p.label === '職人豚骨拉麵'));
+            if (matchedPreset && /換|改|要|吃/.test(question)) {
+                if (!tripState.destination || !Array.isArray(tripState.diningSchedule) || tripState.diningSchedule.length === 0) {
+                    return {
+                        text: `已記錄你想品嚐「${matchedPreset.label}」，請先在左側設定旅遊目的地後生成行程，即可自動排入餐桌！`,
+                        footnote: ''
+                    };
+                }
+                const dayMatch = question.match(/day\s*(\d+)|第\s*(\d+)\s*天/i);
+                const targetDay = dayMatch ? parseInt(dayMatch[1] || dayMatch[2], 10) : 1;
+                const targetSlot = /午餐/.test(question) ? '午餐' : (/晚餐/.test(question) ? '晚餐' : null);
+
+                let slotIdx = tripState.diningSchedule.findIndex(m =>
+                    m.day === targetDay && (targetSlot ? m.slot === targetSlot : true)
+                );
+                if (slotIdx < 0) slotIdx = 0;
+
+                const tierMultiplier = tripState.tier === 'budget' ? 0.78 : (tripState.tier === 'luxury' ? 1.55 : 1);
+                const estPrice = Math.round((matchedPreset.price * tierMultiplier) / 50) * 50;
+                const slotItem = tripState.diningSchedule[slotIdx];
+                slotItem.name = `${tripState.destination} · ${matchedPreset.label}`;
+                slotItem.price = estPrice;
+                slotItem.isCustom = true;
+
+                persistTripStateToStorage();
+                renderWorkspace(slotIdx);
+
+                return {
+                    text: `已為你將 Day ${slotItem.day} ${slotItem.slot} 更換為「${slotItem.name}」（預估每人 NT$ ${estPrice.toLocaleString()}），左側排餐清單與總預算已即時更新！`,
+                    footnote: '若想調整其他餐次，可點擊排餐卡片上的「在這更換」按鈕。'
                 };
             }
 
