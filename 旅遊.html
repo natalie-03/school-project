@@ -539,7 +539,7 @@
         .item-title {
             font-weight: bold;
             color: var(--dark-forest);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             letter-spacing: 0.05em;
         }
 
@@ -718,7 +718,7 @@
         }
 
         .modal-container.wide {
-            max-width: 600px;
+            max-width: 640px;
         }
 
         .modal-overlay.active .modal-container {
@@ -876,6 +876,20 @@
 
         .btn-aloha-outline:hover {
             background: var(--accent-gold-light);
+        }
+
+        .detail-body-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px;
+            margin: 16px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-line;
+            font-size: 0.94rem;
+            color: var(--dark-forest);
+            line-height: 1.85;
         }
 
         .stamp-grid {
@@ -1047,7 +1061,7 @@
         <div class="stat-card" onclick="scrollToCard('guideSectionCard')">
             <span class="stat-num" id="statGuide">0</span>
             <span class="stat-label">精選旅遊攻略</span>
-            <span class="stat-hint">點擊進入 AI 助手討論 ➔</span>
+            <span class="stat-hint">點擊瀏覽社群真實心得 ➔</span>
         </div>
         <div class="stat-card" onclick="scrollToCard('companionSectionCard')">
             <span class="stat-num" id="statCompanion">0</span>
@@ -1077,8 +1091,15 @@
                 <!-- 最新旅遊攻略 -->
                 <div class="card" id="guideSectionCard">
                     <div class="card-header">
-                        <div class="card-title"><i class="fas fa-map-marked-alt"></i> 最新旅遊攻略</div>
+                        <div class="card-title"><i class="fas fa-map-marked-alt"></i> 最新旅遊攻略與情報</div>
                         <span class="badge" id="badgeGuide">載入中</span>
+                    </div>
+                    <div class="tabs" id="guideCategoryTabs">
+                        <button type="button" class="tab active" data-cat="all">全部文章</button>
+                        <button type="button" class="tab" data-cat="國外遊記">國外遊記</button>
+                        <button type="button" class="tab" data-cat="國內遊記">國內遊記</button>
+                        <button type="button" class="tab" data-cat="請益">行程請益</button>
+                        <button type="button" class="tab" data-cat="其他">實用攻略</button>
                     </div>
                     <div class="list-wrap" id="guideList"></div>
                 </div>
@@ -1090,33 +1111,32 @@
                         <span class="badge" id="badgeCompanion">載入中</span>
                     </div>
                     <div class="tabs" id="regionTabs">
-                        <div class="tab active" data-region="all">全部</div>
-                        <div class="tab" data-region="asia">亞洲</div>
-                        <div class="tab" data-region="europe">歐洲</div>
-                        <div class="tab" data-region="america">美洲</div>
-                        <div class="tab" data-region="oceania">大洋洲</div>
-                        <div class="tab" data-region="africa">非洲</div>
+                        <button type="button" class="tab active" data-region="all">全部地區</button>
+                        <button type="button" class="tab" data-region="asia">日韓港澳與東南亞</button>
+                        <button type="button" class="tab" data-region="domestic">台灣國內</button>
+                        <button type="button" class="tab" data-region="europe">歐洲長線</button>
+                        <button type="button" class="tab" data-region="americas">美洲極光</button>
                     </div>
                     <div class="list-wrap" id="companionList"></div>
                 </div>
             </div>
 
-            <!-- 右側次要欄位 -->
+            <!-- 右側邊欄 -->
             <div class="side-col">
-                <!-- 熱門目的地 -->
+                <!-- 熱門目的地排行榜 -->
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title"><i class="fas fa-trophy"></i> 熱門目的地 Top 8</div>
-                        <span style="font-size: 0.8rem; color: var(--sage-green);">點擊跳轉 AI 助手</span>
+                        <div class="card-title"><i class="fas fa-fire"></i> 熱門目的地排行</div>
+                        <span class="badge">TOP 8</span>
                     </div>
-                    <div style="padding: 0 5px;" id="rankingList"></div>
+                    <div id="rankingList"></div>
                 </div>
 
-                <!-- 熱門標籤 / 文字雲 -->
+                <!-- 熱門旅遊標籤文字雲 -->
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title"><i class="fas fa-hashtag"></i> 熱門標籤</div>
-                        <span style="font-size: 0.8rem; color: var(--sage-green);">點擊篩選</span>
+                        <div class="card-title"><i class="fas fa-tags"></i> 熱門探索標籤</div>
+                        <span class="badge">點擊篩選</span>
                     </div>
                     <div class="word-cloud" id="wordCloud"></div>
                 </div>
@@ -1124,746 +1144,622 @@
         </div>
     </div>
 
-    <!-- 盲盒 / 護照 Modal -->
-    <div class="modal-overlay" id="interactiveModal" onclick="if(event.target===this) closeInteractiveModal()">
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="footer-logo"><i class="fas fa-paper-plane"></i> Aloha Travel</div>
+        <p>結合真實旅人社群情報與 AI 智慧行程規劃的專屬旅行夥伴</p>
+        <div class="footer-nav">
+            <a href="index.html">首頁 Home</a>
+            <a href="航班.html">航班查詢</a>
+            <a href="住宿.html">精選住宿</a>
+            <a href="美食.html">在地美食</a>
+            <a href="旅遊.html">旅遊攻略</a>
+            <a href="保險.html">旅遊保險</a>
+            <a href="chatbot.html">AI 智慧助理</a>
+        </div>
+        <p style="opacity: 0.6; font-size: 0.8rem;">&copy; 2026 Aloha Travel. All Rights Reserved.</p>
+    </footer>
+
+    <!-- 貼文詳情 / 盲盒結果 Modal -->
+    <div class="modal-overlay" id="detailModal">
         <div class="modal-container wide">
-            <button type="button" class="modal-close" onclick="closeInteractiveModal()"><i class="fas fa-times"></i></button>
-            <div id="interactiveModalBody"></div>
+            <button type="button" class="modal-close" onclick="closeModal('detailModal')"><i class="fas fa-times"></i></button>
+            <div id="detailModalBadge" class="badge" style="display:inline-block; margin-bottom:10px;"></div>
+            <h2 id="detailModalTitle" style="font-size:1.35rem; margin-bottom:10px; line-height:1.5;"></h2>
+            <div id="detailModalMeta" class="item-meta"></div>
+            <div id="detailModalBody" class="detail-body-box"></div>
+            <div style="display:flex; justify-content:flex-end; gap:12px; flex-wrap:wrap; margin-top:16px;">
+                <button type="button" class="btn-aloha-outline" onclick="closeModal('detailModal')">關閉視窗</button>
+                <button type="button" class="btn-aloha-primary" id="askAiBtn">
+                    <i class="fas fa-robot"></i> 帶入 AI 助手規劃討論
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- 登入 / 註冊 Modal -->
     <div class="modal-overlay" id="authModal">
         <div class="modal-container">
-            <button type="button" class="modal-close" id="closeAuthBtn"><i class="fas fa-times"></i></button>
-            
+            <button type="button" class="modal-close" onclick="closeModal('authModal')"><i class="fas fa-times"></i></button>
             <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tabLogin">帳號登入</button>
-                <button type="button" class="auth-tab" id="tabRegister">新用戶註冊</button>
+                <button type="button" class="auth-tab active" onclick="switchAuthTab('login', this)">會員登入</button>
+                <button type="button" class="auth-tab" onclick="switchAuthTab('register', this)">註冊新帳號</button>
             </div>
-
-            <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')">
-                <div class="form-group">
-                    <label for="loginEmail">電子郵件 / 帳號</label>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="nameInputGroup" style="display:none;">
+                    <label>旅人暱稱</label>
                     <div class="input-wrapper">
-                        <i class="far fa-envelope input-icon"></i>
-                        <input type="email" id="loginEmail" class="form-control" placeholder="example@domain.com" required value="traveler@Aloha.com">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="form-control" id="authNameInput" placeholder="請輸入您的稱呼">
                     </div>
                 </div>
-
                 <div class="form-group">
-                    <label for="loginPassword">密碼</label>
+                    <label>電子信箱</label>
                     <div class="input-wrapper">
-                        <i class="fas fa-lock input-icon"></i>
-                        <input type="password" id="loginPassword" class="form-control" placeholder="請輸入密碼" required value="password123">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" class="form-control" id="authEmailInput" required placeholder="traveler@aloha.com">
                     </div>
                 </div>
-
-                <button type="submit" class="btn-submit">開啟我的旅程</button>
-            </form>
-
-            <form id="registerForm" style="display: none;" onsubmit="handleAuthSubmit(event, 'register')">
                 <div class="form-group">
-                    <label for="regName">您的稱呼 / 暱稱</label>
-                    <div class="input-wrapper">
-                        <i class="far fa-user input-icon"></i>
-                        <input type="text" id="regName" class="form-control" placeholder="例如：林漫旅" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="regEmail">電子郵件</label>
-                    <div class="input-wrapper">
-                        <i class="far fa-envelope input-icon"></i>
-                        <input type="email" id="regEmail" class="form-control" placeholder="example@domain.com" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="regPassword">設定密碼</label>
+                    <label>密碼</label>
                     <div class="input-wrapper">
                         <i class="fas fa-lock input-icon"></i>
-                        <input type="password" id="regPassword" class="form-control" placeholder="至少8位數密碼" required>
+                        <input type="password" class="form-control" required placeholder="請輸入密碼">
                     </div>
                 </div>
-
-                <button type="submit" class="btn-submit">註冊並領取探險護照</button>
+                <button type="submit" class="btn-submit" id="authSubmitBtn">立即啟程</button>
             </form>
         </div>
     </div>
 
-    <!-- 頁尾 -->
-    <footer class="footer">
-        <div class="footer-logo">
-            <i class="fas fa-paper-plane"></i> Aloha Travel
+    <!-- 個人探險護照 Modal -->
+    <div class="modal-overlay" id="passportModal">
+        <div class="modal-container wide">
+            <button type="button" class="modal-close" onclick="closeModal('passportModal')"><i class="fas fa-times"></i></button>
+            <h2 style="font-size:1.4rem; margin-bottom:6px;"><i class="fas fa-passport" style="color:var(--accent-gold);"></i> Aloha 旅人探險護照</h2>
+            <p style="font-size:0.9rem; color:var(--sage-green);">瀏覽攻略、尋找旅伴、使用搜尋或盲盒皆可自動解鎖紀念印章！</p>
+            <div class="stamp-grid" id="stampGrid"></div>
         </div>
-        <div class="footer-nav">
-            <a href="index.html">首頁</a>
-            <a href="航班.html">航班搜尋</a>
-            <a href="住宿.html">嚴選住宿</a>
-            <a href="美食.html">在地美旬</a>
-            <a href="旅遊.html">山海漫旅</a>
-            <a href="保險.html">平安保障</a>
-            <a href="chatbot.html">AI 助手</a>
-        </div>
-        <p>&copy; 2026 Aloha Travel. All rights reserved. 靜享質感旅遊的從容。</p>
-    </footer>
+    </div>
 
+    <!-- Toast 提示 -->
     <div class="aloha-toast" id="alohaToast">
         <i class="fas fa-sparkles" style="color: var(--accent-gold);"></i>
-        <span id="alohaToastText">已完成</span>
+        <span id="toastText"></span>
     </div>
 
-    <script src="./js/data.js"></script>
-    <script src="./js/d.js"></script>
-    <script src="./js/7.js"></script>
-    <script src="./js/8.js"></script>
+    <!-- 直接引入你的 7.js 資料檔 -->
+    <script src="7.js"></script>
 
     <script>
-        /* ================= 擴充版完整資料庫 ================= */
-        const allGuidesData = [
-            {
-                id: "g-kyoto", stampId: "stamp-japan",
-                title: "京都賞楓與私房茶屋漫步指南",
-                location: "日本京都", defaultDate: "2026-11-18", defaultDays: 5, budget: "NT$ 42,000 / 人",
-                date: "2026-11-10", author: "漫旅達人",
-                tags: ["#文青漫旅", "#米其林美食", "#古蹟巡禮", "#小眾祕境"],
-                desc: "避開人潮擁擠的熱門景點，帶您深入洛北隱密寺院，品嚐道地宇治抹茶與京都家常懷石料理。",
-                itinerary: "Day 1 抵達京都・鴨川納涼漫步\nDay 2 洛北圓光寺・詩仙堂・哲學之道\nDay 3 宇治平等院・百年茶莊手作抹茶\nDay 4 嵐山竹林小徑・保津川遊船\nDay 5 錦市場巡禮・關西機場返程"
-            },
-            {
-                id: "g-hokkaido", stampId: "stamp-japan",
-                title: "北海道冬季粉雪與流冰破冰船之旅",
-                location: "日本北海道", defaultDate: "2027-02-06", defaultDays: 6, budget: "NT$ 54,000 / 人",
-                date: "2026-11-08", author: "雪國旅人",
-                tags: ["#深度自駕", "#小眾祕境", "#米其林美食"],
-                desc: "前進道東網走搭乘破冰船，入住阿寒湖畔露天溫泉旅館，在零下雪原品嚐現撈帝王蟹。",
-                itinerary: "Day 1 札幌小樽運河雪燈之路\nDay 2 旭川企鵝散步・層雲峽冰瀑祭\nDay 3 網走流冰破冰船・知床半島\nDay 4 阿寒湖愛努村・雪見露天溫泉\nDay 5 帶廣十勝豚丼・新千歲採買"
-            },
-            {
-                id: "g-seoul", stampId: "stamp-japan",
-                title: "首爾聖水洞文青選物 ＆ 漢江野餐散步",
-                location: "韓國首爾", defaultDate: "2026-12-12", defaultDays: 4, budget: "NT$ 24,500 / 人",
-                date: "2026-11-06", author: "首爾咖啡控",
-                tags: ["#文青漫旅", "#米其林美食", "#城市慢遊"],
-                desc: "精選紅磚倉庫改造的獨立香氛品牌、設計師選物店，以及汝矣島漢江公園夕陽炸雞地圖。",
-                itinerary: "Day 1 弘大延南洞咖啡街・明洞夜市\nDay 2 聖水洞選物店巡禮・首爾林散步\nDay 3 景福宮韓服體驗・北村韓屋村\nDay 4 廣藏市場美食・仁川機場返程"
-            },
-            {
-                id: "g-chiangmai", stampId: "stamp-japan",
-                title: "清邁古城慢活：森林咖啡館與水燈節祈福",
-                location: "泰國清邁", defaultDate: "2026-11-24", defaultDays: 5, budget: "NT$ 26,000 / 人",
-                date: "2026-11-02", author: "蘭納慢旅人",
-                tags: ["#文青漫旅", "#海島度假", "#小眾祕境"],
-                desc: "住進尼曼區綠意精品旅宿，體驗正宗泰北蘭納廚藝課、道德大象保護營與萬人天燈盛典。",
-                itinerary: "Day 1 清邁古城塔佩門・週日夜市\nDay 2 泰北蘭納料理廚藝教室・尼曼路\nDay 3 道德大象友善保護營一日體驗\nDay 4 素帖山雙龍寺・山谷森林咖啡館\nDay 5 瓦洛洛市場伴手禮・返程"
-            },
-            {
-                id: "g-iceland", stampId: "stamp-iceland",
-                title: "冰島極光環島自駕全攻略",
-                location: "冰島雷克雅維克", defaultDate: "2027-01-20", defaultDays: 10, budget: "NT$ 95,000 / 人",
-                date: "2026-11-05", author: "極光獵人",
-                tags: ["#極光追逐", "#深度自駕", "#小眾祕境"],
-                desc: "冬季自駕裝備清單、尋找極光的最佳APP推薦，以及冰川健行與藍湖溫泉的完美預約時段解析。",
-                itinerary: "Day 1-2 雷克雅維克・黃金圈間歇泉\nDay 3-4 塞里雅蘭瀑布・維克黑沙灘\nDay 5-6 瓦特納冰川藍冰洞・冰河湖\nDay 7-8 東部峽灣・米湖地熱溫泉\nDay 9-10 藍湖溫泉・返程"
-            },
-            {
-                id: "g-swiss", stampId: "stamp-swiss",
-                title: "瑞士阿爾卑斯景觀列車：策馬特與少女峰全覽",
-                location: "瑞士策馬特", defaultDate: "2027-05-15", defaultDays: 8, budget: "NT$ 92,000 / 人",
-                date: "2026-10-30", author: "阿爾卑斯旅人",
-                tags: ["#登山健行", "#鐵道旅行", "#文青漫旅"],
-                desc: "善用 Swiss Travel Pass 搭乘冰河列車與黃金列車，在五湖健行步道捕捉馬特洪峰完美倒影。",
-                itinerary: "Day 1-2 蘇黎世・琉森湖畔與皮拉圖斯山\nDay 3-4 黃金列車前往因特拉肯・少女峰\nDay 5-6 冰河列車前往策馬特・五湖健行\nDay 7-8 日內瓦湖區・蘇黎世返程"
-            },
-            {
-                id: "g-tuscany", stampId: "stamp-swiss",
-                title: "義大利托斯卡納：莊園品酒與絲柏之路自駕",
-                location: "義大利佛羅倫斯", defaultDate: "2027-04-18", defaultDays: 7, budget: "NT$ 78,000 / 人",
-                date: "2026-10-25", author: "托斯卡納豔陽",
-                tags: ["#深度自駕", "#米其林美食", "#古蹟巡禮"],
-                desc: "駕車漫遊奧爾恰谷丘陵，入住百年石砌酒莊品嚐奇揚地紅酒，造訪天空之城白露里治奧。",
-                itinerary: "Day 1-2 佛羅倫斯烏菲茲美術館・聖母百花大教堂\nDay 3-4 奇揚地酒莊品酒・西恩納貝殼廣場\nDay 5-6 奧爾恰谷絲柏之路・天空之城\nDay 7 羅馬競技場巡禮・返程"
-            },
-            {
-                id: "g-california", stampId: "stamp-america",
-                title: "美國加州 1號公路海岸自駕：大蘇爾與夕陽",
-                location: "美國舊金山", defaultDate: "2027-03-22", defaultDays: 8, budget: "NT$ 76,000 / 人",
-                date: "2026-10-22", author: "西岸公路客",
-                tags: ["#深度自駕", "#海島度假", "#城市慢遊"],
-                desc: "從舊金山金門大橋一路向南開往洛杉磯，沿途飽覽比克斯比大橋與太平洋懸崖絕美海景。",
-                itinerary: "Day 1-2 舊金山金門大橋・漁人碼頭\nDay 3-4 蒙特雷十七哩路・卡梅爾小鎮\nDay 5-6 大蘇爾懸崖海岸・聖塔芭芭拉\nDay 7-8 洛杉磯好萊塢・聖塔莫尼卡"
-            },
-            {
-                id: "g-peru", stampId: "stamp-america",
-                title: "秘魯馬丘比丘 ＆ 彩虹山：印加帝國探險",
-                location: "秘魯庫斯科", defaultDate: "2027-04-10", defaultDays: 9, budget: "NT$ 98,000 / 人",
-                date: "2026-10-18", author: "安地斯行者",
-                tags: ["#登山健行", "#古蹟巡禮", "#小眾祕境"],
-                desc: "搭乘全景天窗觀景火車深入雲霧繚繞的失落之城，親眼見證印加文明巨石建築奇蹟。",
-                itinerary: "Day 1-2 利馬歷史城區・美食巡禮\nDay 3-4 庫斯科古城・聖谷馬拉斯鹽田\nDay 5-6 觀景火車前往熱水鎮・馬丘比丘\nDay 7-9 彩虹山健行・利馬返程"
-            },
-            {
-                id: "g-nz", stampId: "stamp-nz",
-                title: "南島紐西蘭：星空與峽灣健行之旅",
-                location: "紐西蘭皇后鎮", defaultDate: "2027-03-05", defaultDays: 9, budget: "NT$ 82,000 / 人",
-                date: "2026-10-28", author: "山海戶外咖",
-                tags: ["#登山健行", "#深度自駕", "#海島度假"],
-                desc: "深入米佛峽灣與庫克山國家公園，解鎖世界頂級健行步道與蒂卡波湖的璀璨銀河夜景。",
-                itinerary: "Day 1-2 基督城・蒂卡波湖暗空觀星\nDay 3-4 庫克山胡克谷冰川湖健行\nDay 5-6 瓦納卡孤獨樹・箭鎮秋色\nDay 7-9 皇后鎮高空纜車・米佛峽灣遊輪"
-            },
-            {
-                id: "g-australia", stampId: "stamp-nz",
-                title: "澳洲大堡礁與聖靈群島：水上飛機巡禮",
-                location: "澳洲聖靈群島", defaultDate: "2027-04-25", defaultDays: 6, budget: "NT$ 58,000 / 人",
-                date: "2026-10-12", author: "珊瑚海潛水員",
-                tags: ["#海島度假", "#野生動物", "#奢華露營"],
-                desc: "搭乘水上飛機俯瞰絕美心形礁，踏上如絲綢般潔白的白天堂沙灘與海龜共游。",
-                itinerary: "Day 1-2 布里斯本轉飛漢密爾頓島\nDay 3 心形礁水上飛機觀光飛行\nDay 4 白天堂沙灘・大堡礁浮潛\nDay 5-6 雪梨歌劇院・港灣大橋返程"
-            },
-            {
-                id: "g-tanzania", stampId: "stamp-africa",
-                title: "東非大遷徙：坦尚尼亞 Safari 尋奇",
-                location: "坦尚尼亞塞倫蓋蒂", defaultDate: "2027-06-15", defaultDays: 8, budget: "NT$ 138,000 / 人",
-                date: "2026-10-15", author: "野性大自然",
-                tags: ["#野生動物", "#奢華露營", "#小眾祕境"],
-                desc: "親臨塞倫蓋蒂國家公園，見證百萬角馬橫渡馬拉河的壯闊震撼，入住頂級生態帳篷營地。",
-                itinerary: "Day 1-2 吉利馬札羅抵達・塔蘭吉雷象群\nDay 3-4 恩戈羅恩戈羅火山口獵遊\nDay 5-6 塞倫蓋蒂大草原日出熱氣球\nDay 7-8 馬拉河畔追蹤動物・返程"
-            }
+        // === 1. 目的地與地區自動辨識字典（解決 7.js 中「未知目的地」的問題） ===
+        const DESTINATION_RULES = [
+            { name: '香港', region: 'asia', keywords: ['香港', '太平山', '中環', '旺角', '尖沙咀', '尖沙嘴', '銅鑼灣', '八達通', '香港迪士尼', '蘭桂坊', '叮叮車'] },
+            { name: '日本大阪 / 京都', region: 'asia', keywords: ['大阪', '京都', '環球影城', '心齋橋', '難波', '梅田', '奈良', '勝尾寺', '神戶', '關西'] },
+            { name: '日本東京 / 鎌倉', region: 'asia', keywords: ['東京', '富士山', '富士急', '鎌倉', '江之島', '橫濱', '池袋', '東京迪士尼', '晴空塔'] },
+            { name: '日本北海道', region: 'asia', keywords: ['北海道', '札幌', '小樽', '旭川', '函館', '洞爺湖', '手稻', '留壽都', '星野度假村', '新千歲'] },
+            { name: '日本九州 / 沖繩 / 四國', region: 'asia', keywords: ['九州', '福岡', '熊本', '由布院', '長崎', '別府', '博多', '阿蘇', '高千穗', '沖繩', '國際通', '四國', '香川', '小豆島', '青森', '八甲田山', '名古屋', '白馬', '苗場'] },
+            { name: '越南富國島 / 峴港 / 胡志明', region: 'asia', keywords: ['越南', '富國島', '胡志明', '峴港', '會安', '巴拿山', '美奈', '古芝地道', '湄公河', '河內'] },
+            { name: '韓國首爾 / 釜山 / 濟州', region: 'asia', keywords: ['韓國', '首爾', '釜山', '濟州', '弘大', '仁川', '海雲台', '樂天', '愛寶樂園'] },
+            { name: '泰國曼谷', region: 'asia', keywords: ['泰國', '曼谷', '湄南河'] },
+            { name: '菲律賓 / 印尼 / 馬來西亞', region: 'asia', keywords: ['菲律賓', '科隆', '馬尼拉', '印尼', '雅加達', '日惹', '峇里島', '科莫多', '馬來西亞', '吉隆坡'] },
+            { name: '中國各地', region: 'asia', keywords: ['上海', '武漢', '杭州', '重慶', '昆明', '成都', '雲南', '大理', '四川', '甘肅', '敦煌', '北京', '西安', '哈爾濱', '普陀山', '金廈', '深圳'] },
+            { name: '台灣宜蘭 / 太平山', region: 'domestic', keywords: ['宜蘭', '太平山', '礁溪', 'color walk'] },
+            { name: '台灣新竹 / 苗栗', region: 'domestic', keywords: ['新竹', '司馬庫斯', '五峰', '苗栗', '南莊', '大湖'] },
+            { name: '台灣花東', region: 'domestic', keywords: ['台東', '花蓮', '伯朗大道', '三仙台', '清水斷崖', '太麻里', '卑南'] },
+            { name: '台灣中南部 / 北部', region: 'domestic', keywords: ['台中', '嘉義', '阿里山', '奮起湖', '奧萬大', '埔里', '台南', '高雄', '駁二', '淡水', '台北', '汐止', '高鐵假期'] },
+            { name: '義大利 / 瑞士 / 德瑞', region: 'europe', keywords: ['義大利', '羅馬', '威尼斯', '米蘭', '佛羅倫斯', '五漁村', '瑞士', '少女峰', '馬特洪峰', '德瑞', '新天鵝堡'] },
+            { name: '奧捷 / 中歐 / 荷比法', region: 'europe', keywords: ['奧捷', '維也納', '布達佩斯', '布拉格', '荷比法', '斯特拉斯堡', '科爾馬', '歐洲'] },
+            { name: '北歐極光（瑞典 / 冰島 / 芬蘭）', region: 'europe', keywords: ['瑞典', '斯德哥爾摩', 'abisko', '冰島', '芬蘭', '挪威', '極光'] },
+            { name: '美加 / 阿拉斯加 / 黃刀鎮', region: 'americas', keywords: ['美國', '紐約', '西雅圖', '阿拉斯加', '丹佛', '新墨西哥', '加拿大', '溫哥華', '黃刀鎮', '墨西哥', '古巴'] },
+            { name: '澳洲 / 埃及 / 土耳其 / 肯亞', region: 'other', keywords: ['澳洲', '雪梨', '黃金海岸', '埃及', '土耳其', '肯亞'] }
         ];
 
-        const allCompanionsData = [
-            // 亞洲 (4)
-            {
-                id: "c-1", region: "asia", regionName: "亞洲", stampId: "stamp-japan",
-                title: "【日本東京 ＆ 箱根 5日】溫泉旅館與美術館慢旅徵 2 位旅伴",
-                location: "日本東京", date: "2026-12-18 ~ 12-22", host: "Claire（30歲 · 建築設計師）", slots: "尚缺 2 人", budget: "NT$ 38,000 / 人",
-                tags: ["#文青漫旅", "#米其林美食", "#古蹟巡禮"],
-                desc: "已訂妥箱根強羅私人露天風呂旅館與森美術館門票，不趕早八行程，歡迎喜歡拍照與美食的朋友同行。",
-                itinerary: "Day 1 東京表參道建築巡禮\nDay 2 浪漫特快前往箱根・強羅溫泉旅館\nDay 3 雕刻之森美術館・蘆之湖海賊船\nDay 4 六本木森美術館・銀座燒肉\nDay 5 淺草寺散步・成田返程"
-            },
-            {
-                id: "c-2", region: "asia", regionName: "亞洲", stampId: "stamp-japan",
-                title: "【韓國首爾 ＆ 釜山雙城 6日】海岸膠囊列車與烤肉巡禮",
-                location: "韓國首爾", date: "2027-01-10 ~ 01-15", host: "Kevin（28歲 · 商業攝影師）", slots: "尚缺 1 人", budget: "NT$ 26,500 / 人",
-                tags: ["#米其林美食", "#文青漫旅", "#城市慢遊"],
-                desc: "前三天首爾聖水洞咖啡廳探店，後三天搭 KTX 前往釜山海雲台搭乘天空膠囊列車，我帶單眼幫大家拍美照！",
-                itinerary: "Day 1-3 首爾聖水洞・景福宮・弘大烤肉\nDay 4-5 KTX 前往釜山・天空膠囊列車・廣安里大橋\nDay 6 甘川洞文化村・金海機場返程"
-            },
-            {
-                id: "c-3", region: "asia", regionName: "亞洲", stampId: "stamp-japan",
-                title: "【泰國清邁 5日】古城咖啡館、泰式廚藝課與大象友善營地",
-                location: "泰國清邁", date: "2027-02-04 ~ 02-08", host: "Mia（32歲 · 品牌企劃）", slots: "尚缺 2 人", budget: "NT$ 22,000 / 人",
-                tags: ["#小眾祕境", "#海島度假", "#文青漫旅"],
-                desc: "入住古城區蘭納風格精品庭院旅店，一起逛週日夜市、學做道地泰北咖哩並拜訪道德大象保護區。",
-                itinerary: "Day 1 清邁古城漫步・塔佩門\nDay 2 泰北料理廚藝課・尼曼區下午茶\nDay 3 道德大象友善保護營\nDay 4 素帖山雙龍寺・森林咖啡館\nDay 5 伴手禮採買・返程"
-            },
-            {
-                id: "c-4", region: "asia", regionName: "亞洲", stampId: "stamp-japan",
-                title: "【越南峴港 ＆ 會安古鎮 5日】燈籠夜船與巴拿山佛手橋",
-                location: "越南峴港", date: "2027-03-14 ~ 03-18", host: "Nina（29歲 · 視覺設計師）", slots: "尚缺 2 人", budget: "NT$ 23,500 / 人",
-                tags: ["#海島度假", "#古蹟巡禮", "#米其林美食"],
-                desc: "已預訂美溪沙灘海景飯店與會安河畔精品民宿，晚上一起放水燈、喝越式滴漏咖啡，輕鬆不累人。",
-                itinerary: "Day 1 峴港美溪沙灘夕陽・海鮮大餐\nDay 2 巴拿山黃金佛手橋・法國村\nDay 3 迦南島竹籃船・會安古鎮燈籠夜船\nDay 4 越式咖啡手作體驗・按摩放鬆\nDay 5 漢市場採買・返程"
-            },
-            // 歐洲 (4)
-            {
-                id: "c-5", region: "europe", regionName: "歐洲", stampId: "stamp-iceland",
-                title: "【冰島 10日極光環島自駕】徵會開車的旅伴分攤四驅車與玻璃屋",
-                location: "冰島雷克雅維克", date: "2027-02-14 ~ 02-23", host: "Eric（34歲 · 軟體工程師）", slots: "尚缺 2 人", budget: "NT$ 92,000 / 人",
-                tags: ["#極光追逐", "#深度自駕", "#小眾祕境"],
-                desc: "已租好四輪驅動大型 SUV，行程包含藍冰洞健行、黑沙灘與藍湖溫泉，晚上一起追極光。",
-                itinerary: "Day 1-3 雷克雅維克・黃金圈・南岸瀑布\nDay 4-6 維克黑沙灘・瓦特納藍冰洞・冰河湖\nDay 7-9 米湖溫泉・教堂山極光\nDay 10 藍湖溫泉・返程"
-            },
-            {
-                id: "c-6", region: "europe", regionName: "歐洲", stampId: "stamp-swiss",
-                title: "【瑞士 8日阿爾卑斯景觀列車】策馬特馬特洪峰日出健行",
-                location: "瑞士策馬特", date: "2027-05-12 ~ 05-19", host: "Sophie（31歲 · 藥師）", slots: "尚缺 1 人", budget: "NT$ 88,000 / 人",
-                tags: ["#登山健行", "#鐵道旅行", "#文青漫旅"],
-                desc: "全程搭乘冰河列車與黃金列車，在策馬特連住兩晚欣賞馬特洪峰金色日出。",
-                itinerary: "Day 1-2 蘇黎世・琉森湖遊船\nDay 3-4 少女峰鐵道・格林德瓦夢幻山坡\nDay 5-6 冰河列車前往策馬特・五湖健行\nDay 7-8 伯恩老城・蘇黎世返程"
-            },
-            {
-                id: "c-7", region: "europe", regionName: "歐洲", stampId: "stamp-swiss",
-                title: "【義大利托斯卡納 7日酒莊自駕】佛羅倫斯與奧爾恰谷慢旅",
-                location: "義大利佛羅倫斯", date: "2027-04-20 ~ 04-26", host: "Marco（35歲 · 侍酒師）", slots: "尚缺 2 人", budget: "NT$ 76,000 / 人",
-                tags: ["#深度自駕", "#米其林美食", "#古蹟巡禮"],
-                desc: "親自帶大家走訪私人家族酒莊品飲頂級 Brunello 紅酒，住宿已訂好托斯卡納山丘泳池莊園。",
-                itinerary: "Day 1-2 佛羅倫斯藝術巡禮・丁骨牛排\nDay 3-5 托斯卡納莊園住宿・酒莊品酒・皮恩扎\nDay 6-7 天空之城・羅馬返程"
-            },
-            {
-                id: "c-8", region: "europe", regionName: "歐洲", stampId: "stamp-swiss",
-                title: "【西班牙巴塞隆納 ＆ 安達魯西亞 9日】高第建築與佛朗明哥",
-                location: "西班牙巴塞隆納", date: "2027-05-03 ~ 05-11", host: "Elena（30歲 · 策展人）", slots: "尚缺 2 人", budget: "NT$ 79,000 / 人",
-                tags: ["#古蹟巡禮", "#米其林美食", "#城市慢遊"],
-                desc: "聖家堂登塔門票已搶到！南下塞維亞與格拉納達阿爾罕布拉宮，每晚一起吃 Tapas 喝 Sangria。",
-                itinerary: "Day 1-4 巴塞隆納聖家堂・奎爾公園・波蓋利亞市場\nDay 5-7 格拉納達阿爾罕布拉宮・塞維亞王宮\nDay 8-9 馬德里普拉多美術館・返程"
-            },
-            // 美洲 (3)
-            {
-                id: "c-9", region: "america", regionName: "美洲", stampId: "stamp-america",
-                title: "【美國加州 1號公路自駕 8日】舊金山到洛杉磯海岸夕陽之旅",
-                location: "美國舊金山", date: "2027-03-18 ~ 03-25", host: "Jason（29歲 · 產品經理）", slots: "尚缺 2 人", budget: "NT$ 74,000 / 人",
-                tags: ["#深度自駕", "#海島度假", "#城市慢遊"],
-                desc: "沿著大蘇爾懸崖海岸線一路向南，停留卡梅爾童話小鎮與聖塔莫尼卡海灘看日落。",
-                itinerary: "Day 1-2 舊金山金門大橋・九曲花街\nDay 3-5 1號公路海岸自駕・卡梅爾・大蘇爾\nDay 6-8 洛杉磯天文台・聖塔莫尼卡海灘"
-            },
-            {
-                id: "c-10", region: "america", regionName: "美洲", stampId: "stamp-america",
-                title: "【秘魯馬丘比丘 ＆ 彩虹山 9日】印加古道與庫斯科文化探險",
-                location: "秘魯庫斯科", date: "2027-04-08 ~ 04-16", host: "Leo（35歲 · 戶外領隊）", slots: "尚缺 2 人", budget: "NT$ 96,000 / 人",
-                tags: ["#登山健行", "#古蹟巡禮", "#小眾祕境"],
-                desc: "先在聖谷低海拔適應高度再搭觀景火車前往馬丘比丘，沿途與羊駝近距離合影。",
-                itinerary: "Day 1-2 利馬老城區\nDay 3-5 庫斯科・聖谷・馬丘比丘全景火車\nDay 6-9 彩虹山健行・返程"
-            },
-            {
-                id: "c-11", region: "america", regionName: "美洲", stampId: "stamp-america",
-                title: "【加拿大洛磯山脈 7日】班夫國家公園露易絲湖獨木舟",
-                location: "加拿大班夫", date: "2027-06-18 ~ 06-24", host: "Grace（33歲 · 財務分析師）", slots: "尚缺 2 人", budget: "NT$ 85,000 / 人",
-                tags: ["#登山健行", "#深度自駕", "#小眾祕境"],
-                desc: "六月湖水剛融冰呈現最夢幻的蒂芬妮藍！自駕冰原大道並入住班夫小鎮木屋。",
-                itinerary: "Day 1-2 卡加利・班夫硫磺山纜車\nDay 3-5 露易絲湖・夢蓮湖・哥倫比亞冰原大道\nDay 6-7 優鶴國家公園翡翠湖・返程"
-            },
-            // 大洋洲 (2)
-            {
-                id: "c-12", region: "oceania", regionName: "大洋洲", stampId: "stamp-nz",
-                title: "【紐西蘭南島 9日星空自駕】蒂卡波觀星與皇后鎮高空跳傘",
-                location: "紐西蘭皇后鎮", date: "2027-03-02 ~ 03-10", host: "Hannah（27歲 · 插畫家）", slots: "尚缺 2 人", budget: "NT$ 78,000 / 人",
-                tags: ["#深度自駕", "#登山健行", "#奢華露營"],
-                desc: "右駕經驗豐富，已訂好蒂卡波湖畔景觀民宿，徵喜歡大自然與公路旅行的旅伴分攤油資。",
-                itinerary: "Day 1-3 基督城・蒂卡波湖銀河觀星・庫克山\nDay 4-6 瓦納卡・皇后鎮極限運動體驗\nDay 7-9 米佛峽灣遊輪・返程"
-            },
-            {
-                id: "c-13", region: "oceania", regionName: "大洋洲", stampId: "stamp-nz",
-                title: "【澳洲大堡礁 ＆ 聖靈群島 6日】心形礁水上飛機與白天堂沙灘",
-                location: "澳洲聖靈群島", date: "2027-04-20 ~ 04-25", host: "Daniel（33歲 · 財務顧問）", slots: "尚缺 1 人", budget: "NT$ 56,000 / 人",
-                tags: ["#海島度假", "#野生動物"],
-                desc: "入住漢密爾頓島海景度假村，已預約雙體帆船出海浮潛與心形礁觀光飛行體驗。",
-                itinerary: "Day 1-2 漢密爾頓島環島巡禮\nDay 3 心形礁水上飛機飛行\nDay 4-6 白天堂沙灘・雪梨歌劇院返程"
-            },
-            // 非洲 (2)
-            {
-                id: "c-14", region: "africa", regionName: "非洲", stampId: "stamp-africa",
-                title: "【坦尚尼亞 8日獵遊】塞倫蓋蒂草原與奢華帳篷營地招募同好",
-                location: "坦尚尼亞塞倫蓋蒂", date: "2027-06-10 ~ 06-17", host: "Vivian（36歲 · 紀錄片導演）", slots: "尚缺 2 人", budget: "NT$ 135,000 / 人",
-                tags: ["#野生動物", "#奢華露營", "#小眾祕境"],
-                desc: "包車專屬資深獵遊嚮導吉普車，四人成行每人可直接省下近兩萬包車差額。",
-                itinerary: "Day 1-2 塔蘭吉雷國家公園象群\nDay 3-5 恩戈羅恩戈羅火山口・塞倫蓋蒂追尋五霸\nDay 6-8 日出熱氣球・馬拉河畔返程"
-            },
-            {
-                id: "c-15", region: "africa", regionName: "非洲", stampId: "stamp-africa",
-                title: "【摩洛哥撒哈拉沙漠 9日】舍夫沙萬藍城與星空奢華帳篷",
-                location: "摩洛哥馬拉喀什", date: "2027-04-12 ~ 04-20", host: "Yuki（31歲 · 選品店主理人）", slots: "尚缺 2 人", budget: "NT$ 72,000 / 人",
-                tags: ["#小眾祕境", "#奢華露營", "#古蹟巡禮"],
-                desc: "騎駱駝進入梅爾祖卡沙丘看日落，入住設有獨立衛浴的沙漠白色奢華帳篷營地與傳統 Riad 庭院。",
-                itinerary: "Day 1-3 卡薩布蘭卡・舍夫沙萬藍色山城・菲斯古城\nDay 4-6 撒哈拉沙漠騎駱駝・奢華星空帳篷\nDay 7-9 馬拉喀什德吉瑪廣場・返程"
-            }
-        ];
+        const REGION_LABELS = {
+            all: '全部地區',
+            asia: '日韓港澳與東南亞',
+            domestic: '台灣國內',
+            europe: '歐洲長線',
+            americas: '美洲極光',
+            other: '紐澳與中東非'
+        };
 
-        const rankingsData = [
-            { id: "dest-1", rank: 1, title: "日本 · 京都與箱根", location: "日本京都", score: "98,420", budget: "NT$ 42,000 / 人", desc: "秋季紅葉與百年溫泉旅館首選，結合洛北寺院靜謐茶屋與箱根私人風呂。" },
-            { id: "dest-2", rank: 2, title: "冰島 · 環島極光之路", location: "冰島雷克雅維克", score: "84,100", budget: "NT$ 95,000 / 人", desc: "冬季追尋歐若拉極光爆發、瓦特納藍冰洞探險與藍湖地熱溫泉。" },
-            { id: "dest-3", rank: 3, title: "瑞士 · 阿爾卑斯景觀列車", location: "瑞士策馬特", score: "76,350", budget: "NT$ 92,000 / 人", desc: "冰河列車與黃金列車全景玻璃窗巡禮，健行捕捉馬特洪峰倒影。" },
-            { id: "dest-4", rank: 4, title: "紐西蘭 · 南島星空峽灣", location: "紐西蘭皇后鎮", score: "69,120", budget: "NT$ 82,000 / 人", desc: "蒂卡波國際暗空保護區觀星、庫克山冰川健行與米佛峽灣遊輪。" },
-            { id: "dest-5", rank: 5, title: "義大利 · 托斯卡納酒莊之路", location: "義大利佛羅倫斯", score: "64,880", budget: "NT$ 78,000 / 人", desc: "漫遊奧爾恰谷絲柏大道，入住百年酒莊品飲頂級奇揚地紅酒。" },
-            { id: "dest-6", rank: 6, title: "美國 · 加州一號海岸公路", location: "美國舊金山", score: "61,450", budget: "NT$ 76,000 / 人", desc: "沿大蘇爾懸崖海岸自駕南下，停留卡梅爾小鎮與聖塔莫尼卡海灘。" },
-            { id: "dest-7", rank: 7, title: "坦尚尼亞 · 塞倫蓋蒂大遷徙", location: "坦尚尼亞塞倫蓋蒂", score: "58,900", budget: "NT$ 138,000 / 人", desc: "搭乘敞篷吉普車追蹤非洲五霸，下榻草原奢華生態帳篷營地。" },
-            { id: "dest-8", rank: 8, title: "韓國 · 首爾聖水洞與釜山海岸", location: "韓國首爾", score: "55,320", budget: "NT$ 26,500 / 人", desc: "探索首爾獨立香氛選物街區與釜山海雲台天空膠囊列車。" }
-        ];
+        // === 2. 解析與清洗 7.js 資料 ===
+        function parseDiscussionData(rawList) {
+            if (!Array.isArray(rawList)) return [];
+            const seenTitles = new Set();
+            const parsed = [];
 
-        const tagCloudData = [
-            { tag: "#極光追逐", size: "1.06rem" }, { tag: "#深度自駕", size: "0.96rem" },
-            { tag: "#海島度假", size: "0.88rem" }, { tag: "#登山健行", size: "1.02rem" },
-            { tag: "#文青漫旅", size: "1.1rem" },  { tag: "#野生動物", size: "0.9rem" },
-            { tag: "#米其林美食", size: "1.04rem" }, { tag: "#古蹟巡禮", size: "0.88rem" },
-            { tag: "#小眾祕境", size: "1rem" },    { tag: "#奢華露營", size: "0.94rem" },
-            { tag: "#鐵道旅行", size: "0.92rem" }, { tag: "#城市慢遊", size: "0.9rem" }
-        ];
+            rawList.forEach(item => {
+                const rawTitle = (item.title || '').trim();
+                if (!rawTitle || rawTitle === '無標題' || /^尋找旅伴\s*\d+$/.test(rawTitle)) return;
 
-        const passportStampsCatalog = [
-            { id: "stamp-japan", icon: "⛩️", name: "和風東亞章", desc: "探索日本、韓國或東南亞行程" },
-            { id: "stamp-iceland", icon: "🌌", name: "極光獵人章", desc: "探索冰島極光行程" },
-            { id: "stamp-swiss", icon: "🏔️", name: "歐陸漫遊章", desc: "探索瑞士或義大利旅程" },
-            { id: "stamp-america", icon: "🌄", name: "美洲探險章", desc: "探索北美公路或秘魯古蹟" },
-            { id: "stamp-nz", icon: "🔭", name: "南半球星辰章", desc: "解鎖紐西蘭或澳洲之旅" },
-            { id: "stamp-africa", icon: "🦁", name: "曠野奇遇章", desc: "探索坦尚尼亞或摩洛哥" }
-        ];
+                const lines = rawTitle.split('\n').map(l => l.trim()).filter(Boolean);
+                let headline = lines[0] === '精華文章' && lines[1] ? lines[1] : lines[0];
 
-        const gachaPool = [
-            { place: "日本京都 · 洛北秘境", type: "guide", id: "g-kyoto", fortune: "宜：清晨七點獨享無人竹林與熱抹茶｜忌：把行程表排滿每小時兩個點", tip: "帶一本喜歡的口袋書，在鴨川畔吹風發呆一小時吧！" },
-            { place: "冰島 · 維克黑沙灘與極光", type: "guide", id: "g-iceland", fortune: "宜：把鬧鐘設在凌晨一點等極光爆發｜忌：忘記多帶一雙羊毛厚襪", tip: "太陽風暴指數正在上升，準備好相機腳架出發！" },
-            { place: "瑞士 · 策馬特馬特洪峰", type: "guide", id: "g-swiss", fortune: "宜：搭乘景觀列車靠右窗入座｜忌：在山頂餐廳猶豫要不要點起司鍋", tip: "阿爾卑斯山的空氣自帶薄荷清香，深呼吸三次再出發。" },
-            { place: "義大利 · 托斯卡納酒莊莊園", type: "guide", id: "g-tuscany", fortune: "宜：傍晚在絲柏樹大道散步看夕陽｜忌：錯過現刨黑松露手工寬麵", tip: "把步調放慢一半，享受陽光與紅酒的微醺時光。" },
-            { place: "紐西蘭 · 蒂卡波銀河小鎮", type: "guide", id: "g-nz", fortune: "宜：關掉手機螢幕抬頭數流星｜忌：低估南半球夏夜的涼風", tip: "在好牧羊人教堂前許下的旅行願望，今年特別容易實現！" },
-            { place: "摩洛哥 · 撒哈拉星空帳篷", type: "companion", id: "c-15", fortune: "宜：騎駱駝登上沙丘迎接日出｜忌：忘記準備防風沙絲巾", tip: "無邊無際的金色沙海會帶走所有日常疲憊。" }
-        ];
+                // 去除重複貼文（7.js 內有部分重覆抓到的文章）
+                const dedupKey = headline.slice(0, 28);
+                if (seenTitles.has(dedupKey)) return;
+                seenTitles.add(dedupKey);
 
-        /* ================= 同步資料供 chatbot.html 讀取 ================= */
-        localStorage.setItem("aloha_catalog_guides", JSON.stringify(allGuidesData));
-        localStorage.setItem("aloha_catalog_companions", JSON.stringify(allCompanionsData));
-        localStorage.setItem("aloha_catalog_destinations", JSON.stringify(rankingsData));
+                // 擷取分類標籤
+                const catMatch = headline.match(/#(國外遊記|國內遊記|徵旅伴|請益|住宿開箱|黑特|其他)/);
+                const category = catMatch ? catMatch[1] : '其他';
+                const isCompanion = category === '徵旅伴' || /徵旅伴|徵雪伴|徵潛友|徵飯友|徽友/.test(headline);
 
-        let activeRegion = "all";
-        let activeKeyword = "";
-        let activeTag = "";
-        let unlockedStamps = JSON.parse(localStorage.getItem("aloha_stamps") || '["stamp-japan"]');
+                // 清理顯示標題
+                let cleanTitle = headline
+                    .replace(/#(國外遊記|國內遊記|徵旅伴|請益|住宿開箱|黑特|其他)\s*/g, '')
+                    .replace(/^[‖\s]+/, '')
+                    .trim();
+                if (!cleanTitle) cleanTitle = headline;
 
-        // 點擊卡片後直接連到 chatbot.html
-        function goToChatbot(type, id, stampId) {
-            if (stampId && !unlockedStamps.includes(stampId)) {
-                unlockedStamps.push(stampId);
-                localStorage.setItem("aloha_stamps", JSON.stringify(unlockedStamps));
-            }
-            window.location.href = `chatbot.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
-        }
+                // 擷取作者與發文時間（過濾 Dcard 單字頭像與「追蹤」字樣）
+                let author = '社群旅人';
+                let postTime = item.posted || '近期發布';
+                const bodyLines = [];
 
-        function showToast(msg) {
-            const toast = document.getElementById("alohaToast");
-            document.getElementById("alohaToastText").textContent = msg;
-            toast.classList.add("show");
-            clearTimeout(window._alohaToastTimer);
-            window._alohaToastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-        }
-
-        function getTravelerTitle(stampCount) {
-            if (stampCount >= 5) return "傳奇環球探險家";
-            if (stampCount >= 3) return "資深秘境收藏家";
-            if (stampCount >= 2) return "星光自駕旅人";
-            return "漫遊初心者";
-        }
-
-        function updateStatsDisplay() {
-            document.getElementById("statGuide").textContent = allGuidesData.length;
-            document.getElementById("statCompanion").textContent = allCompanionsData.length;
-            document.getElementById("statStamps").textContent = `${unlockedStamps.length} / ${passportStampsCatalog.length}`;
-            const titleEl = document.getElementById("userTitleBadge");
-            if (titleEl) titleEl.textContent = getTravelerTitle(unlockedStamps.length);
-        }
-
-        /* ================= 渲染各區塊 ================= */
-        function renderGuides() {
-            const kw = activeKeyword.toLowerCase();
-            const tag = activeTag.toLowerCase();
-
-            const filtered = allGuidesData.filter(g => {
-                if (tag && !(g.tags || []).some(t => t.toLowerCase() === tag)) return false;
-                if (kw) {
-                    const text = `${g.title} ${g.location} ${g.author} ${g.desc} ${(g.tags || []).join(" ")}`.toLowerCase();
-                    if (!text.includes(kw)) return false;
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (i <= 3 && line.length === 1 && /^[A-Za-z]$/.test(line)) continue;
+                    if (line === '追蹤' || line === '(已編輯)' || line === '❝ 引用的文章') continue;
+                    if (i <= 4 && author === '社群旅人' && line.length <= 22 && !line.includes('。')) {
+                        author = line;
+                        continue;
+                    }
+                    if (i <= 5 && /^(今天|昨天|\d+\s*月\s*\d+\s*日|\d+\s*天|\d+\s*小時)/.test(line)) {
+                        postTime = line;
+                        continue;
+                    }
+                    bodyLines.push(line);
                 }
-                return true;
+
+                const body = bodyLines.join('\n') || cleanTitle;
+                const fullText = `${headline} ${body}`;
+
+                // 智慧辨識目的地與區域
+                let destination = (item.destination && item.destination !== '未知目的地') ? item.destination : '探索世界';
+                let region = item.region || 'asia';
+
+                for (const rule of DESTINATION_RULES) {
+                    if (rule.keywords.some(kw => fullText.toLowerCase().includes(kw.toLowerCase()))) {
+                        destination = rule.name;
+                        region = rule.region;
+                        break;
+                    }
+                }
+
+                // 智慧辨識性別需求
+                let gender = item.gender || '不拘';
+                if (/限女|女生佳|只徵女生|男性勿擾|限定女生|徵1名女伴|女性友人/.test(fullText)) {
+                    gender = '限女性';
+                } else if (/男性友人|性別：男/.test(fullText)) {
+                    gender = '限男性';
+                }
+
+                // 擷取所有 #Hashtag
+                const tags = (fullText.match(/#[\u4e00-\u9fa5A-Za-z0-9_]+/g) || [])
+                    .map(t => t.replace('#', ''))
+                    .filter(t => !['國外遊記', '國內遊記', '請益', '其他', '討論', '分享'].includes(t));
+
+                parsed.push({
+                    id: item.id,
+                    cleanTitle,
+                    category,
+                    isCompanion,
+                    author,
+                    postTime,
+                    body,
+                    destination,
+                    region,
+                    gender,
+                    needed: item.needed || '1-2人',
+                    status: item.status || '徵集中',
+                    tags
+                });
             });
 
-            document.getElementById("badgeGuide").textContent = `共 ${filtered.length} 篇 · 點擊問 AI 助手`;
-            const container = document.getElementById("guideList");
+            return parsed;
+        }
 
-            if (!filtered.length) {
-                container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--sage-green);">找不到符合條件的攻略，請點擊上方「顯示全部」或試試盲盒抽籤！</div>`;
+        // === 3. 全域狀態管理 ===
+        const rawSource = (typeof discussionData !== 'undefined') ? discussionData : [];
+        const allPosts = parseDiscussionData(rawSource);
+        const guidePosts = allPosts.filter(p => !p.isCompanion);
+        const companionPosts = allPosts.filter(p => p.isCompanion);
+
+        let state = {
+            searchQuery: '',
+            guideCategory: 'all',
+            companionRegion: 'all',
+            selectedTag: '',
+            stamps: JSON.parse(localStorage.getItem('aloha_stamps') || '[]')
+        };
+
+        const STAMPS_CONFIG = [
+            { id: 'first_visit', icon: 'fa-compass', name: '初入航線', desc: '造訪 Aloha Travel 探索首頁' },
+            { id: 'read_guide', icon: 'fa-book-open', name: '攻略收藏家', desc: '閱讀任一篇旅人真實攻略' },
+            { id: 'find_buddy', icon: 'fa-user-friends', name: '結伴同行', desc: '查看任一則旅伴招募貼文' },
+            { id: 'use_search', icon: 'fa-search', name: '精準領航員', desc: '使用關鍵字或標籤篩選目的地' },
+            { id: 'spin_gacha', icon: 'fa-dice', name: '命運探險家', desc: '使用手氣不錯旅遊盲盒' },
+            { id: 'ask_ai', icon: 'fa-robot', name: 'AI 智囊團', desc: '將貼文帶入 AI 助手規劃行程' }
+        ];
+
+        // === 4. 初始化渲染 ===
+        document.addEventListener('DOMContentLoaded', () => {
+            unlockStamp('first_visit', false);
+            updateStats();
+            renderGuides();
+            renderCompanions();
+            renderRanking();
+            renderWordCloud();
+            bindEvents();
+            restoreUserSession();
+        });
+
+        function updateStats() {
+            document.getElementById('statGuide').textContent = guidePosts.length;
+            document.getElementById('statCompanion').textContent = companionPosts.length;
+            document.getElementById('statStamps').textContent = `${state.stamps.length} / ${STAMPS_CONFIG.length}`;
+        }
+
+        function filterItemMatch(post) {
+            const q = state.searchQuery.trim().toLowerCase();
+            const tag = state.selectedTag.trim().toLowerCase();
+            const haystack = `${post.cleanTitle} ${post.destination} ${post.author} ${post.body} ${post.tags.join(' ')}`.toLowerCase();
+
+            if (q && !haystack.includes(q)) return false;
+            if (tag && !haystack.includes(tag)) return false;
+            return true;
+        }
+
+        function renderGuides() {
+            const listEl = document.getElementById('guideList');
+            const filtered = guidePosts.filter(p => {
+                if (state.guideCategory !== 'all' && p.category !== state.guideCategory) return false;
+                return filterItemMatch(p);
+            });
+
+            document.getElementById('badgeGuide').textContent = `共 ${filtered.length} 篇`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--sage-green);">找不到符合條件的攻略文章，試試清除篩選條件吧！</div>`;
                 return;
             }
 
-            container.innerHTML = filtered.map(g => `
-                <div class="list-item" onclick="goToChatbot('guide', '${g.id}', '${g.stampId}')">
+            listEl.innerHTML = filtered.map(post => `
+                <div class="list-item" onclick="openPostDetail(${post.id})">
                     <div class="item-header-row">
-                        <div class="item-title">${g.title}</div>
-                        <span class="item-pill">
-                            <i class="fas fa-robot"></i> 問 AI 規劃 ➔
-                        </span>
+                        <div class="item-title">${escapeHtml(post.cleanTitle)}</div>
+                        <span class="item-pill">${escapeHtml(post.destination)}</span>
                     </div>
                     <div class="item-meta">
-                        <span><i class="fas fa-map-marker-alt"></i> ${g.location}</span>
-                        <span><i class="far fa-clock"></i> ${g.date}</span>
-                        <span><i class="far fa-user"></i> ${g.author}</span>
+                        <span><i class="fas fa-tag"></i>#${escapeHtml(post.category)}</span>
+                        <span><i class="far fa-user"></i>${escapeHtml(post.author)}</span>
+                        <span><i class="far fa-clock"></i>${escapeHtml(post.postTime)}</span>
                     </div>
-                    <div class="item-desc">${g.desc}</div>
+                    <div class="item-desc">${escapeHtml(post.body.replace(/\n+/g, ' '))}</div>
                 </div>
-            `).join("");
+            `).join('');
         }
 
         function renderCompanions() {
-            const kw = activeKeyword.toLowerCase();
-            const tag = activeTag.toLowerCase();
-
-            const filtered = allCompanionsData.filter(c => {
-                if (activeRegion !== "all" && c.region !== activeRegion) return false;
-                if (tag && !(c.tags || []).some(t => t.toLowerCase() === tag)) return false;
-                if (kw) {
-                    const text = `${c.title} ${c.location} ${c.regionName} ${c.host} ${c.desc} ${(c.tags || []).join(" ")}`.toLowerCase();
-                    if (!text.includes(kw)) return false;
-                }
-                return true;
+            const listEl = document.getElementById('companionList');
+            const filtered = companionPosts.filter(p => {
+                if (state.companionRegion !== 'all' && p.region !== state.companionRegion) return false;
+                return filterItemMatch(p);
             });
 
-            document.getElementById("badgeCompanion").textContent = `招募中 ${filtered.length} 團 · 點擊問 AI`;
-            const container = document.getElementById("companionList");
+            document.getElementById('badgeCompanion').textContent = `${filtered.length} 組徵集中`;
 
-            if (!filtered.length) {
-                container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--sage-green);">此洲別或關鍵字目前尚無旅伴團，歡迎切換其他洲別分頁！</div>`;
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--sage-green);">此地區目前沒有符合條件的旅伴招募，歡迎切換其他地區看看！</div>`;
                 return;
             }
 
-            container.innerHTML = filtered.map(c => `
-                <div class="list-item" onclick="goToChatbot('companion', '${c.id}', '${c.stampId}')">
+            listEl.innerHTML = filtered.map(post => `
+                <div class="list-item" onclick="openPostDetail(${post.id})">
                     <div class="item-header-row">
-                        <div class="item-title">${c.title}</div>
-                        <span class="item-pill">
-                            <i class="fas fa-robot"></i> AI 諮詢旅伴 ➔
-                        </span>
+                        <div class="item-title">${escapeHtml(post.cleanTitle)}</div>
+                        <span class="item-pill">${escapeHtml(post.status)} · ${escapeHtml(post.gender)}</span>
                     </div>
                     <div class="item-meta">
-                        <span><i class="fas fa-globe-asia"></i> ${c.regionName} · ${c.location}</span>
-                        <span><i class="far fa-calendar-alt"></i> ${c.date}</span>
-                        <span><i class="fas fa-users"></i> ${c.slots}</span>
+                        <span><i class="fas fa-map-pin"></i>${escapeHtml(post.destination)}</span>
+                        <span><i class="far fa-user"></i>發起人：${escapeHtml(post.author)}</span>
+                        <span><i class="far fa-clock"></i>${escapeHtml(post.postTime)}</span>
                     </div>
-                    <div class="item-desc">${c.desc}</div>
+                    <div class="item-desc">${escapeHtml(post.body.replace(/\n+/g, ' '))}</div>
                 </div>
-            `).join("");
+            `).join('');
         }
 
-        function renderRankings() {
-            document.getElementById("rankingList").innerHTML = rankingsData.map(r => `
-                <div class="rank-item" onclick="goToChatbot('destination', '${r.id}', 'stamp-japan')">
+        function renderRanking() {
+            const counts = {};
+            allPosts.forEach(p => {
+                if (p.destination && p.destination !== '探索世界') {
+                    counts[p.destination] = (counts[p.destination] || 0) + 1;
+                }
+            });
+
+            const sorted = Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 8);
+
+            const rankEl = document.getElementById('rankingList');
+            rankEl.innerHTML = sorted.map(([dest, count], idx) => `
+                <div class="rank-item" onclick="applyQuickFilter('${escapeHtml(dest.split(' ')[0])}')">
                     <div class="rank-left">
-                        <div class="rank-num">${r.rank}</div>
-                        <div>
-                            <div style="font-weight: bold; color: var(--dark-forest);">${r.title}</div>
-                            <div style="font-size: 0.82rem; color: var(--sage-green);">熱搜指數：${r.score}</div>
-                        </div>
+                        <span class="rank-num">${idx + 1}</span>
+                        <span style="font-weight:bold; font-size:0.95rem;">${escapeHtml(dest)}</span>
                     </div>
-                    <i class="fas fa-robot" style="color: var(--accent-gold); font-size: 0.9rem;"></i>
+                    <span class="item-pill">${count} 篇討論</span>
                 </div>
-            `).join("");
+            `).join('');
         }
 
         function renderWordCloud() {
-            document.getElementById("wordCloud").innerHTML = tagCloudData.map(item => {
-                const isActive = activeTag === item.tag;
-                return `
-                    <span class="cloud-word ${isActive ? 'active-tag' : ''}" 
-                          style="font-size:${item.size};" 
-                          onclick="handleTagClick('${item.tag}')">
-                        ${item.tag}
-                    </span>
-                `;
-            }).join("");
+            const tagCounts = {};
+            allPosts.forEach(p => {
+                p.tags.forEach(t => {
+                    if (t.length >= 2 && t.length <= 10) {
+                        tagCounts[t] = (tagCounts[t] || 0) + 1;
+                    }
+                });
+            });
+
+            // 補充熱門旅遊關鍵字確保文字雲豐富
+            const defaultKeywords = ['東京', '大阪', '北海道', '香港', '富國島', '胡志明', '峴港', '釜山', '濟州島', '獨旅', '滑雪', '蜜月', '極光', '司馬庫斯', '迪士尼'];
+            defaultKeywords.forEach(kw => {
+                if (!tagCounts[kw]) tagCounts[kw] = 1;
+            });
+
+            const topTags = Object.entries(tagCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 18);
+
+            const cloudEl = document.getElementById('wordCloud');
+            cloudEl.innerHTML = topTags.map(([tag, count]) => {
+                const size = Math.min(1.18, 0.85 + count * 0.05).toFixed(2);
+                const isActive = state.selectedTag === tag ? 'active-tag' : '';
+                return `<span class="cloud-word ${isActive}" style="font-size:${size}rem;" onclick="toggleTagFilter('${escapeHtml(tag)}')">#${escapeHtml(tag)}</span>`;
+            }).join('');
         }
 
-        function syncFilterBanner() {
-            const banner = document.getElementById("filterBanner");
-            const clearBtn = document.getElementById("searchClearBtn");
-            const conditions = [];
-            if (activeKeyword) conditions.push(`關鍵字「${activeKeyword}」`);
-            if (activeTag) conditions.push(`標籤「${activeTag}」`);
-            if (activeRegion !== "all") {
-                const regionMap = { asia: "亞洲", europe: "歐洲", america: "美洲", oceania: "大洋洲", africa: "非洲" };
-                conditions.push(`洲別「${regionMap[activeRegion]}」`);
-            }
-            clearBtn.classList.toggle("visible", Boolean(activeKeyword));
-            if (conditions.length) {
-                document.getElementById("filterBannerText").innerHTML = `<i class="fas fa-compass" style="color:var(--accent-gold); margin-right:6px;"></i>目前篩選：<strong>${conditions.join(" ＋ ")}</strong>`;
-                banner.classList.add("visible");
-            } else {
-                banner.classList.remove("visible");
-            }
-        }
+        // === 5. 互動篩選與彈窗邏輯 ===
+        function bindEvents() {
+            // 導覽列滾動陰影
+            window.addEventListener('scroll', () => {
+                document.getElementById('mainNavbar').classList.toggle('scrolled', window.scrollY > 30);
+            });
 
-        function scrollToCard(id) {
-            document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-
-        function triggerSearch() {
-            activeKeyword = document.getElementById("searchInput").value.trim();
-            renderGuides();
-            renderCompanions();
-            syncFilterBanner();
-            scrollToCard("exploreContainer");
-        }
-
-        function resetFilters() {
-            activeRegion = "all";
-            activeKeyword = "";
-            activeTag = "";
-            document.getElementById("searchInput").value = "";
-            document.querySelectorAll("#regionTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.region === "all"));
-            renderWordCloud();
-            renderGuides();
-            renderCompanions();
-            syncFilterBanner();
-        }
-
-        function handleTagClick(tag) {
-            activeTag = (activeTag === tag) ? "" : tag;
-            renderWordCloud();
-            renderGuides();
-            renderCompanions();
-            syncFilterBanner();
-        }
-
-        function spinDestinationGacha() {
-            const pick = gachaPool[Math.floor(Math.random() * gachaPool.length)];
-            document.getElementById("interactiveModalBody").innerHTML = `
-                <div style="text-align:center; padding: 6px 0;">
-                    <div style="font-size:2.4rem; margin-bottom:6px;">🎫✨</div>
-                    <div style="font-size:0.84rem; color:var(--accent-gold); letter-spacing:0.15em;">ALOHA 命定旅遊盲盒</div>
-                    <h2 style="font-size:1.55rem; font-weight:normal; color:var(--dark-forest); margin:8px 0 14px;">${pick.place}</h2>
-                    <div style="background:var(--off-white); border:1px solid var(--border-color); border-radius:10px; padding:16px; text-align:left; margin-bottom:16px;">
-                        <div style="font-weight:bold; color:var(--dark-forest); margin-bottom:6px;">🎋 旅途運勢：${pick.fortune}</div>
-                        <div style="font-size:0.9rem; color:var(--sage-green);">🧭 隨身錦囊：${pick.tip}</div>
-                    </div>
-                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-                        <a href="chatbot.html?type=${encodeURIComponent(pick.type)}&id=${encodeURIComponent(pick.id)}" class="btn-aloha-primary">
-                            <i class="fas fa-robot"></i> 立即連到 AI 助手規劃此行程 ➔
-                        </a>
-                        <button type="button" class="btn-aloha-outline" onclick="spinDestinationGacha()">
-                            <i class="fas fa-dice"></i> 再抽一次
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.getElementById("interactiveModal").classList.add("active");
-        }
-
-        function openPassportModal() {
-            userDropdown.classList.remove("active");
-            const userName = localStorage.getItem("aloha_user") || "尊榮貴賓";
-
-            document.getElementById("interactiveModalBody").innerHTML = `
-                <div style="font-size:0.84rem; color:var(--accent-gold); margin-bottom:4px;">ALOHA DIGITAL PASSPORT</div>
-                <h2 style="font-size:1.45rem; font-weight:normal; margin-bottom:12px;">
-                    ${userName} 的探險護照 · <span style="font-size:1rem; color:var(--sage-green);">稱號：${getTravelerTitle(unlockedStamps.length)}</span>
-                </h2>
-                <div class="stamp-grid">
-                    ${passportStampsCatalog.map(st => {
-                        const ok = unlockedStamps.includes(st.id);
-                        return `
-                            <div class="passport-stamp ${ok ? 'unlocked' : ''}">
-                                <div style="font-size:1.8rem; margin-bottom:4px;">${ok ? st.icon : '🔒'}</div>
-                                <div style="font-weight:bold; font-size:0.9rem;">${st.name}</div>
-                                <div style="font-size:0.75rem; color:var(--sage-green); margin-top:2px;">${ok ? '已蓋章解鎖' : st.desc}</div>
-                            </div>
-                        `;
-                    }).join("")}
-                </div>
-                <div style="margin-top:16px; text-align:right;">
-                    <a href="chatbot.html" class="btn-aloha-primary"><i class="fas fa-robot"></i> 前往 AI 助手繼續規劃 ➔</a>
-                </div>
-            `;
-            document.getElementById("interactiveModal").classList.add("active");
-        }
-
-        function closeInteractiveModal() {
-            document.getElementById("interactiveModal").classList.remove("active");
-        }
-
-        /* ================= 導覽列與會員登入控制 ================= */
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('mainNavbar');
-            if (window.scrollY > 40) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
-        });
-
-        const authModal = document.getElementById('authModal');
-        const openAuthBtn = document.getElementById('openAuthBtn');
-        const closeAuthBtn = document.getElementById('closeAuthBtn');
-        const tabLogin = document.getElementById('tabLogin');
-        const tabRegister = document.getElementById('tabRegister');
-        const loginForm = document.getElementById('loginForm');
-        const registerForm = document.getElementById('registerForm');
-
-        openAuthBtn.addEventListener('click', () => authModal.classList.add('active'));
-        closeAuthBtn.addEventListener('click', () => authModal.classList.remove('active'));
-        authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.remove('active'); });
-
-        tabLogin.addEventListener('click', () => {
-            tabLogin.classList.add('active');
-            tabRegister.classList.remove('active');
-            loginForm.style.display = 'block';
-            registerForm.style.display = 'none';
-        });
-
-        tabRegister.addEventListener('click', () => {
-            tabRegister.classList.add('active');
-            tabLogin.classList.remove('active');
-            loginForm.style.display = 'none';
-            registerForm.style.display = 'block';
-        });
-
-        const userProfileMenu = document.getElementById('userProfileMenu');
-        const userNameDisplay = document.getElementById('userNameDisplay');
-        const avatarInitial = document.getElementById('avatarInitial');
-        const userDropdown = document.getElementById('userDropdown');
-        const logoutBtn = document.getElementById('logoutBtn');
-
-        function setLoggedInState(userName) {
-            openAuthBtn.style.display = 'none';
-            userProfileMenu.style.display = 'flex';
-            userNameDisplay.textContent = userName;
-            avatarInitial.textContent = userName.charAt(0);
-            document.getElementById('userTitleBadge').textContent = getTravelerTitle(unlockedStamps.length);
-            authModal.classList.remove('active');
-            localStorage.setItem('aloha_user', userName);
-        }
-
-        function handleAuthSubmit(event, type) {
-            event.preventDefault();
-            let name = '尊榮貴賓';
-            if (type === 'register') {
-                const regNameInput = document.getElementById('regName').value.trim();
-                if (regNameInput) name = regNameInput;
-            } else {
-                const emailInput = document.getElementById('loginEmail').value.trim();
-                if (emailInput) name = emailInput.split('@')[0];
-            }
-            setLoggedInState(name);
-            showToast(`歡迎回來，${name}！`);
-        }
-
-        userProfileMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
-            userDropdown.classList.toggle('active');
-        });
-        document.addEventListener('click', () => userDropdown.classList.remove('active'));
-
-        logoutBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            localStorage.removeItem('aloha_user');
-            userProfileMenu.style.display = 'none';
-            openAuthBtn.style.display = 'flex';
-            userDropdown.classList.remove('active');
-            showToast('已安全登出帳號');
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedUser = localStorage.getItem('aloha_user');
-            if (savedUser) setLoggedInState(savedUser);
-
+            // 搜尋框即時輸入與 Enter
             const searchInput = document.getElementById('searchInput');
             searchInput.addEventListener('input', () => {
-                activeKeyword = searchInput.value.trim();
-                renderGuides();
-                renderCompanions();
-                syncFilterBanner();
+                state.searchQuery = searchInput.value;
+                document.getElementById('searchClearBtn').classList.toggle('visible', state.searchQuery.length > 0);
+                refreshAllLists();
             });
             searchInput.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') triggerSearch();
             });
 
-            document.querySelectorAll('#regionTabs .tab').forEach(tab => {
-                tab.addEventListener('click', () => {
-                    document.querySelectorAll('#regionTabs .tab').forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    activeRegion = tab.dataset.region;
-                    renderCompanions();
-                    syncFilterBanner();
+            // 攻略分類分頁
+            document.querySelectorAll('#guideCategoryTabs .tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#guideCategoryTabs .tab').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.guideCategory = btn.dataset.cat;
+                    renderGuides();
                 });
             });
 
-            updateStatsDisplay();
+            // 旅伴地區分頁
+            document.querySelectorAll('#regionTabs .tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#regionTabs .tab').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.companionRegion = btn.dataset.region;
+                    renderCompanions();
+                });
+            });
+
+            // 登入按鈕
+            document.getElementById('openAuthBtn').addEventListener('click', () => openModal('authModal'));
+            document.getElementById('userProfileMenu').addEventListener('click', () => {
+                document.getElementById('userDropdown').classList.toggle('active');
+            });
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                localStorage.removeItem('aloha_user');
+                document.getElementById('userProfileMenu').style.display = 'none';
+                document.getElementById('openAuthBtn').style.display = 'flex';
+                showToast('已安全登出帳號');
+            });
+        }
+
+        function triggerSearch() {
+            state.searchQuery = document.getElementById('searchInput').value;
+            if (state.searchQuery.trim()) {
+                unlockStamp('use_search');
+            }
+            refreshAllLists();
+            scrollToCard('exploreContainer');
+        }
+
+        function applyQuickFilter(keyword) {
+            state.searchQuery = keyword;
+            document.getElementById('searchInput').value = keyword;
+            document.getElementById('searchClearBtn').classList.add('visible');
+            unlockStamp('use_search');
+            refreshAllLists();
+            scrollToCard('exploreContainer');
+        }
+
+        function toggleTagFilter(tag) {
+            state.selectedTag = (state.selectedTag === tag) ? '' : tag;
+            if (state.selectedTag) unlockStamp('use_search');
+            renderWordCloud();
+            refreshAllLists();
+        }
+
+        function resetFilters() {
+            state.searchQuery = '';
+            state.selectedTag = '';
+            state.guideCategory = 'all';
+            state.companionRegion = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClearBtn').classList.remove('visible');
+            document.querySelectorAll('#guideCategoryTabs .tab').forEach((b, i) => b.classList.toggle('active', i === 0));
+            document.querySelectorAll('#regionTabs .tab').forEach((b, i) => b.classList.toggle('active', i === 0));
+            renderWordCloud();
+            refreshAllLists();
+        }
+
+        function refreshAllLists() {
             renderGuides();
             renderCompanions();
-            renderRankings();
-            renderWordCloud();
-        });
+            const banner = document.getElementById('filterBanner');
+            const conditions = [];
+            if (state.searchQuery) conditions.push(`關鍵字「${state.searchQuery}」`);
+            if (state.selectedTag) conditions.push(`標籤 #${state.selectedTag}`);
+
+            if (conditions.length > 0) {
+                document.getElementById('filterBannerText').textContent = `目前篩選條件：${conditions.join(' ＋ ')}`;
+                banner.classList.add('visible');
+            } else {
+                banner.classList.remove('visible');
+            }
+        }
+
+        function openPostDetail(postId) {
+            const post = allPosts.find(p => p.id === postId);
+            if (!post) return;
+
+            if (post.isCompanion) {
+                unlockStamp('find_buddy');
+            } else {
+                unlockStamp('read_guide');
+            }
+
+            document.getElementById('detailModalBadge').textContent = post.isCompanion
+                ? `旅伴招募 · ${post.destination}`
+                : `#${post.category} · ${post.destination}`;
+            document.getElementById('detailModalTitle').textContent = post.cleanTitle;
+            document.getElementById('detailModalMeta').innerHTML = `
+                <span><i class="far fa-user"></i>${escapeHtml(post.author)}</span>
+                <span><i class="far fa-clock"></i>${escapeHtml(post.postTime)}</span>
+                ${post.isCompanion ? `<span><i class="fas fa-venus-mars"></i>性別條件：${escapeHtml(post.gender)}</span>` : ''}
+            `;
+            document.getElementById('detailModalBody').textContent = post.body;
+
+            const askBtn = document.getElementById('askAiBtn');
+            askBtn.onclick = () => {
+                unlockStamp('ask_ai', false);
+                const promptPayload = {
+                    title: post.cleanTitle,
+                    destination: post.destination,
+                    category: post.category,
+                    summary: post.body.slice(0, 600)
+                };
+                localStorage.setItem('aloha_ai_context', JSON.stringify(promptPayload));
+                window.location.href = `chatbot.html?topic=${encodeURIComponent(post.cleanTitle)}`;
+            };
+
+            openModal('detailModal');
+        }
+
+        function spinDestinationGacha() {
+            if (allPosts.length === 0) return;
+            unlockStamp('spin_gacha');
+            const randomPost = allPosts[Math.floor(Math.random() * allPosts.length)];
+            showToast(`🎲 命運盲盒為你抽中：【${randomPost.destination}】`);
+            openPostDetail(randomPost.id);
+        }
+
+        // === 6. 護照印章與會員模擬 ===
+        function unlockStamp(stampId, notify = true) {
+            if (!state.stamps.includes(stampId)) {
+                state.stamps.push(stampId);
+                localStorage.setItem('aloha_stamps', JSON.stringify(state.stamps));
+                updateStats();
+                if (notify) {
+                    const info = STAMPS_CONFIG.find(s => s.id === stampId);
+                    if (info) showToast(`✦ 解鎖新探險印章：【${info.name}】`);
+                }
+            }
+        }
+
+        function openPassportModal() {
+            const grid = document.getElementById('stampGrid');
+            grid.innerHTML = STAMPS_CONFIG.map(s => {
+                const unlocked = state.stamps.includes(s.id);
+                return `
+                    <div class="passport-stamp ${unlocked ? 'unlocked' : ''}">
+                        <i class="fas ${s.icon}" style="font-size:1.6rem; color:${unlocked ? 'var(--accent-gold)' : '#9ca3af'}; margin-bottom:8px;"></i>
+                        <div style="font-weight:bold; font-size:0.92rem;">${s.name}</div>
+                        <div style="font-size:0.76rem; color:var(--sage-green); margin-top:4px;">${s.desc}</div>
+                    </div>
+                `;
+            }).join('');
+            openModal('passportModal');
+        }
+
+        function switchAuthTab(mode, el) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('nameInputGroup').style.display = mode === 'register' ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').textContent = mode === 'register' ? '建立旅人護照' : '立即啟程';
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('authNameInput').value.trim();
+            const emailInput = document.getElementById('authEmailInput').value.trim();
+            const displayName = nameInput || emailInput.split('@')[0] || '探索者';
+
+            localStorage.setItem('aloha_user', JSON.stringify({ name: displayName }));
+            restoreUserSession();
+            closeModal('authModal');
+            showToast(`歡迎回來，${displayName}！`);
+        }
+
+        function restoreUserSession() {
+            const saved = JSON.parse(localStorage.getItem('aloha_user') || 'null');
+            if (saved && saved.name) {
+                document.getElementById('openAuthBtn').style.display = 'none';
+                document.getElementById('userProfileMenu').style.display = 'flex';
+                document.getElementById('userNameDisplay').textContent = saved.name;
+                document.getElementById('avatarInitial').textContent = saved.name.charAt(0).toUpperCase();
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function scrollToCard(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('alohaToast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
     </script>
 </body>
 </html>
