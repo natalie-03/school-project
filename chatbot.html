@@ -239,39 +239,53 @@
             display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
         }
 
-        .cabin-inline-bar {
+        /* 航班卡片上的日期與艙等即時調整區 */
+        .flight-inline-controls {
             margin-top: 12px;
-            padding: 10px 14px;
+            padding: 12px 14px;
             background: var(--accent-gold-light);
             border: 1px solid var(--accent-gold);
             border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            align-items: end;
         }
-        .cabin-inline-bar label {
-            font-size: 0.92rem;
+        .flight-control-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .flight-control-field label {
+            font-size: 0.84rem;
             font-weight: bold;
             color: var(--dark-forest);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
+            white-space: nowrap;
         }
-        .cabin-select-inline {
-            padding: 7px 14px;
+        .flight-control-field label i {
+            color: #8c6244;
+        }
+        .cabin-select-inline,
+        .flight-date-inline {
+            width: 100%;
+            min-width: 0;
+            padding: 7px 10px;
             border: 1px solid var(--accent-gold);
             border-radius: 7px;
             background: #ffffff;
             color: var(--dark-forest);
             font-family: var(--font-kai);
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: bold;
             cursor: pointer;
             outline: none;
         }
-        .cabin-select-inline:focus {
+        .cabin-select-inline:focus,
+        .flight-date-inline:focus {
             box-shadow: 0 0 0 3px rgba(184, 151, 126, 0.25);
         }
 
@@ -581,7 +595,10 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        @media (max-width: 1320px) { .dining-schedule-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 1320px) {
+            .dining-schedule-grid { grid-template-columns: 1fr; }
+            .flight-inline-controls { grid-template-columns: 1fr 1fr; }
+        }
         @media (max-width: 1080px) {
             .workspace-grid { grid-template-columns: 1fr; }
             .concierge-panel { position: static; height: 640px; }
@@ -589,6 +606,9 @@
             .nav-links { display: none; }
             .container { padding: 0 16px 70px; }
             .setup-card { padding: 26px 20px; }
+        }
+        @media (max-width: 600px) {
+            .flight-inline-controls { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -611,7 +631,7 @@
 
     <header class="hero">
         <h1>專屬旅遊規劃與 AI 隨行導遊</h1>
-        <p>可直接在頁面或 AI 隨行導遊升級頭等艙／商務艙、即時更換每日餐廳，並與各專屬分頁雙向同步。</p>
+        <p>可直接在每日行程調整去回程日期、升級頭等艙／商務艙與更換每日餐廳，並與各專屬分頁雙向同步。</p>
     </header>
 
     <main class="container">
@@ -789,7 +809,7 @@
                 <div>
                     <div class="country-ins-banner" id="countryInsBanner"></div>
 
-                    <!-- 1. 往返航班配置 -->
+                    <!-- 1. 往返航班配置（可直接修改去程／回程日期與艙等） -->
                     <div class="pillar-card" id="pillarFlight">
                         <div class="pillar-header">
                             <h3 style="font-size: 1.15rem; font-weight: normal;"><i class="fas fa-plane-departure" style="color: var(--accent-gold); margin-right: 8px;"></i> 往返航班配置</h3>
@@ -797,19 +817,29 @@
                         </div>
                         <div id="flightSummaryBody" style="font-size: 0.96rem;"></div>
 
-                        <div class="cabin-inline-bar">
-                            <label for="planCabinSelect"><i class="fas fa-crown" style="color: var(--accent-gold);"></i> 搭乘艙等（亦可直接請右側 AI 隨行導遊切換）：</label>
-                            <select id="planCabinSelect" class="cabin-select-inline" onchange="changeFlightCabin(this.value, true)">
-                                <option value="economy">經濟艙（Economy）</option>
-                                <option value="premium">豪華經濟艙（Premium Economy）</option>
-                                <option value="business">商務艙（Business Class）</option>
-                                <option value="first">頭等艙（First Class）</option>
-                            </select>
+                        <div class="flight-inline-controls">
+                            <div class="flight-control-field">
+                                <label for="planDepartDateInput"><i class="fas fa-plane-departure"></i> 去程日期（直接修改）</label>
+                                <input type="date" id="planDepartDateInput" class="flight-date-inline" onchange="handlePlanFlightDateChange('depart')">
+                            </div>
+                            <div class="flight-control-field">
+                                <label for="planReturnDateInput"><i class="fas fa-plane-arrival"></i> 回程日期（自動重算天數）</label>
+                                <input type="date" id="planReturnDateInput" class="flight-date-inline" onchange="handlePlanFlightDateChange('return')">
+                            </div>
+                            <div class="flight-control-field">
+                                <label for="planCabinSelect"><i class="fas fa-crown"></i> 搭乘艙等</label>
+                                <select id="planCabinSelect" class="cabin-select-inline" onchange="changeFlightCabin(this.value, true)">
+                                    <option value="economy">經濟艙（Economy）</option>
+                                    <option value="premium">豪華經濟艙（Premium）</option>
+                                    <option value="business">商務艙（Business）</option>
+                                    <option value="first">頭等艙（First Class）</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="pillar-footer">
                             <a href="航班.html" class="btn-page-link" onclick="persistTripStateToStorage()">
-                                <i class="fas fa-plane"></i> 前往航班頁更換班次與日期 ➔
+                                <i class="fas fa-plane"></i> 前往航班頁更換班次 ➔
                             </a>
                             <span style="font-weight: bold; color: var(--dark-forest);" id="flightSubtotal"></span>
                         </div>
@@ -901,7 +931,7 @@
                     <div class="chat-messages" id="chatMessages"></div>
 
                     <form class="chat-input-box" onsubmit="handleChatSubmit(event)">
-                        <input type="text" id="chatInput" placeholder="輸入「改成頭等艙」、「換成職人豚骨拉麵」或詢問建議..." autocomplete="off">
+                        <input type="text" id="chatInput" placeholder="輸入「改成頭等艙」、「換成職人豚骨拉麵」或日期建議..." autocomplete="off">
                         <button type="submit">發送</button>
                     </form>
                 </aside>
@@ -952,7 +982,6 @@
             first:    { label: '頭等艙',     multiplier: 3.8,  perk: '獨立私人套房 · 專車接駁與頂級魚子醬佳餚' }
         };
 
-        // 人氣料理選項（包含「職人豚骨拉麵」，全目的地通用一鍵更換）
         const SIGNATURE_CUISINE_PRESETS = [
             { label: '職人豚骨拉麵', price: 480, featured: true },
             { label: '炭火和牛燒肉', price: 1150, featured: false },
@@ -1215,30 +1244,77 @@
             }
         }
 
-        function handleSetupDateOrDaysChange() {
-            const newDate = document.getElementById('setupDate').value || '2026-11-26';
-            const newDays = parseInt(document.getElementById('setupDays').value, 10) || 5;
+        // 在「2. 每日行程與調整」的航班卡片直接修改去程／回程日期
+        function handlePlanFlightDateChange(changedField) {
+            const depInput = document.getElementById('planDepartDateInput');
+            const retInput = document.getElementById('planReturnDateInput');
+            if (!depInput || !retInput) return;
 
-            tripState.date = newDate;
-            tripState.days = newDays;
-            updateLiveDatePreviewUI(newDate, newDays);
+            let newDepart = depInput.value || tripState.date || '2026-11-26';
+            let newReturn = retInput.value || getReturnDateStr(newDepart, tripState.days);
+            let newDays = tripState.days || 5;
 
-            const returnDate = getReturnDateStr(newDate, newDays);
-            if (tripState.flight) {
-                tripState.flight.departDate = newDate;
-                tripState.flight.returnDate = returnDate;
+            if (changedField === 'depart') {
+                // 修改去程日期時，保持原本旅遊天數並自動順延回程日期
+                newReturn = getReturnDateStr(newDepart, newDays);
+                retInput.value = newReturn;
+            } else {
+                // 修改回程日期時，若回程早於或等於去程，自動設為至少 2 天 1 夜
+                const d1 = parseDateStr(newDepart);
+                const d2 = parseDateStr(newReturn);
+                if (!d2 || (d1 && d2 <= d1)) {
+                    newReturn = getReturnDateStr(newDepart, 2);
+                    retInput.value = newReturn;
+                }
+                newDays = calcDaysFromDates(newDepart, newReturn) || 2;
             }
 
-            persistTripStateToStorage();
-            refreshSyncBanners();
+            applyNewTripDates(newDepart, newDays, true);
+        }
+
+        // 統一套用新的出發日期與天數，並同步更新參數頁、航班、住宿晚數、排餐與時間軸
+        function applyNewTripDates(newDate, newDays, flashFlightCard = false) {
+            tripState.date = newDate;
+            tripState.days = Math.max(2, Number(newDays) || 5);
+            const returnDate = getReturnDateStr(tripState.date, tripState.days);
+
+            ensureDaysOptionExists(tripState.days);
+            const setupDateEl = document.getElementById('setupDate');
+            const setupDaysEl = document.getElementById('setupDays');
+            if (setupDateEl) setupDateEl.value = tripState.date;
+            if (setupDaysEl) setupDaysEl.value = String(tripState.days);
+            updateLiveDatePreviewUI(tripState.date, tripState.days);
+
+            if (tripState.flight) {
+                tripState.flight.departDate = tripState.date;
+                tripState.flight.returnDate = returnDate;
+            }
 
             if (tripState.destination) {
                 const prof = resolveProfile(tripState.destination);
                 const tierMultiplier = tripState.tier === 'budget' ? 0.78 : (tripState.tier === 'luxury' ? 1.55 : 1);
-                syncDiningScheduleDays(prof, tierMultiplier, newDays);
-                persistTripStateToStorage();
-                renderWorkspace();
+                syncDiningScheduleDays(prof, tierMultiplier, tripState.days);
             }
+
+            refreshSyncBanners();
+            persistTripStateToStorage();
+
+            if (tripState.destination) {
+                renderWorkspace();
+                if (flashFlightCard) {
+                    const card = document.getElementById('pillarFlight');
+                    if (card) {
+                        card.classList.add('flash-sync');
+                        setTimeout(() => card.classList.remove('flash-sync'), 1300);
+                    }
+                }
+            }
+        }
+
+        function handleSetupDateOrDaysChange() {
+            const newDate = document.getElementById('setupDate').value || '2026-11-26';
+            const newDays = parseInt(document.getElementById('setupDays').value, 10) || 5;
+            applyNewTripDates(newDate, newDays, false);
         }
 
         function updateLiveDatePreviewUI(departDateStr, days) {
@@ -1681,10 +1757,18 @@
                 <div style="font-size:0.88rem; color:var(--sage-green); margin-top:3px;"><i class="fas fa-sparkles" style="color:var(--accent-gold); margin-right:5px;"></i>艙等禮遇：${cabinInfo.perk}</div>
                 <div style="font-size:0.9rem; color:var(--dark-forest); margin-top:5px;">
                     <i class="far fa-calendar-check" style="color:var(--accent-gold); margin-right:5px;"></i>
-                    去程日期：<strong>${escapeHtml(departStr)}</strong> ｜ 回程日期：<strong>${escapeHtml(returnStr)}</strong>（共 ${tripState.days} 天）
+                    去程日期：<strong>${escapeHtml(departStr)}</strong> ｜ 回程日期：<strong>${escapeHtml(returnStr)}</strong>（共 ${tripState.days} 天 ${nights} 夜）
                 </div>
                 <div style="font-size:0.86rem; color:var(--sage-green); margin-top:3px;">每人來回票價 NT$ ${tripState.flight.price.toLocaleString()} × ${tripState.travelers} 位旅客</div>
             `;
+
+            const planDepEl = document.getElementById('planDepartDateInput');
+            const planRetEl = document.getElementById('planReturnDateInput');
+            if (planDepEl) planDepEl.value = departStr;
+            if (planRetEl) {
+                planRetEl.min = getReturnDateStr(departStr, 2);
+                planRetEl.value = returnStr;
+            }
             document.getElementById('planCabinSelect').value = cabinKey;
             document.getElementById('flightSubtotal').textContent = `小計 NT$ ${flightTotal.toLocaleString()}`;
 
@@ -1736,7 +1820,7 @@
             `).join('');
 
             const grandTotal = flightTotal + hotelTotal + diningTotal;
-            document.getElementById('budgetBreakdownText').textContent = `含機票(${cabinInfo.label}) NT$ ${flightTotal.toLocaleString()} ＋ 住宿 NT$ ${hotelTotal.toLocaleString()} ＋ 餐飲 NT$ ${diningTotal.toLocaleString()}`;
+            document.getElementById('budgetBreakdownText').textContent = `含機票(${cabinInfo.label}) NT$ ${flightTotal.toLocaleString()} ＋ 住宿(${nights}晚) NT$ ${hotelTotal.toLocaleString()} ＋ 餐飲 NT$ ${diningTotal.toLocaleString()}`;
             document.getElementById('grandTotalDisplay').textContent = `預估總預算 NT$ ${grandTotal.toLocaleString()}`;
 
             renderDailyTimeline(allSpots);
@@ -2000,7 +2084,7 @@
                 box.innerHTML = `
                     <div class="msg-bubble msg-concierge">
                         已同步最新行程：「<strong>${escapeHtml(tripState.destination)}</strong>」（${escapeHtml(tripState.date)} ➔ ${escapeHtml(retDate)} · 目前艙等：<strong>${cabinLabel}</strong>）！
-                        你可以直接對我說「<strong>改成頭等艙</strong>」、「<strong>升級商務艙</strong>」或「<strong>換成職人豚骨拉麵</strong>」，我會立即為你切換並重算預算；左側排餐清單也可直接點擊「在這更換」。
+                        你可以直接在左側航班卡片修改<strong>去程／回程日期</strong>與艙等，或對我說「<strong>改成頭等艙</strong>」、「<strong>換成職人豚骨拉麵</strong>」、「<strong>改為 2026-12-10 出發</strong>」，系統會立即重算整份行程與預算！
                     </div>
                 `;
             } else {
@@ -2060,7 +2144,24 @@
         }
 
         function buildSmartAiReply(question) {
-            // 1. 偵測艙等切換
+            // 1. 偵測日期修改指令（例如：2026-12-10 或 2026-12-10 到 2026-12-15）
+            const isoDates = question.match(/\d{4}-\d{2}-\d{2}/g);
+            if (isoDates && isoDates.length >= 1) {
+                const newDepart = isoDates[0];
+                let newDays = tripState.days || 5;
+                if (isoDates.length >= 2) {
+                    const computed = calcDaysFromDates(isoDates[0], isoDates[1]);
+                    if (computed) newDays = computed;
+                }
+                applyNewTripDates(newDepart, newDays, true);
+                const newReturn = getReturnDateStr(newDepart, newDays);
+                return {
+                    text: `已為你將航班與整份行程日期更新為：\n• 去程日期：${newDepart}\n• 回程日期：${newReturn}（共 ${newDays} 天 ${Math.max(1, newDays - 1)} 夜）\n左側航班卡片、住宿晚數、每日排餐與時間軸皆已同步更新完成！`,
+                    footnote: '你也可以隨時在左側「往返航班配置」卡片上直接點選日曆微調去回程日期。'
+                };
+            }
+
+            // 2. 偵測艙等切換
             let detectedCabin = null;
             if (/頭等/.test(question)) detectedCabin = 'first';
             else if (/商務/.test(question)) detectedCabin = 'business';
@@ -2080,11 +2181,11 @@
                 const totalFlight = unitPrice * tripState.travelers;
                 return {
                     text: `已為你將「${tripState.destination}」往返航班即時切換為【${info.label}】！\n• 艙等禮遇：${info.perk}\n• 調整後票價：每人 NT$ ${unitPrice.toLocaleString()}（${tripState.travelers} 人合計 NT$ ${totalFlight.toLocaleString()}）\n左側航班卡片與預估總預算皆已同步更新完成。`,
-                    footnote: '若要更換其他航空公司或時段，可點擊左側「前往航班頁更換班次與日期」。'
+                    footnote: '若要更換其他航空公司或時段，可點擊左側「前往航班頁更換班次」。'
                 };
             }
 
-            // 2. 偵測換餐指令（例如：換成職人豚骨拉麵 / Day 2 晚餐改職人豚骨拉麵）
+            // 3. 偵測換餐指令
             const matchedPreset = SIGNATURE_CUISINE_PRESETS.find(p => question.includes(p.label) || (/拉麵/.test(question) && p.label === '職人豚骨拉麵'));
             if (matchedPreset && /換|改|要|吃/.test(question)) {
                 if (!tripState.destination || !Array.isArray(tripState.diningSchedule) || tripState.diningSchedule.length === 0) {
