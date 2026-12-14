@@ -227,13 +227,13 @@
             <a href="美食.html"><i class="fas fa-utensils"></i> 美食 Dining</a>
             <a href="旅遊.html"><i class="fas fa-compass"></i> 旅遊 Travel</a>
             <a href="保險.html"><i class="fas fa-shield-alt"></i> 保險 Insurance</a>
-            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 助手</a>
+            <a href="chatbot.html" class="nav-btn-ai"><i class="fas fa-robot"></i> AI 隨行導遊</a>
         </div>
     </nav>
 
     <header class="hero">
         <h1>精選往返航班搜尋</h1>
-        <p>修改出發日期、回程日期或選用航班後，將自動同步更新至 AI 行程規劃與每日時間軸。</p>
+        <p>點選「選用並前往每日行程」後，將自動同步航班、日期與人數，並直接開啟每日行程與調整。</p>
     </header>
 
     <main class="container">
@@ -291,7 +291,9 @@
 
             <div class="sync-status-bar" id="flightSyncBar">
                 <span id="flightSyncSummaryText"></span>
-                <a href="chatbot.html" class="btn-go-ai"><i class="fas fa-robot"></i> 前往 AI 行程檢視同步結果 ➔</a>
+                <a href="chatbot.html?tab=plan" class="btn-go-ai" onclick="localStorage.setItem('aloha_open_tab', 'plan')">
+                    <i class="fas fa-map-marked-alt"></i> 直接前往每日行程與調整 ➔
+                </a>
             </div>
         </section>
 
@@ -370,7 +372,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // 讀取 chatbot.html 或既有行程的日期與目的地
             const tripState = JSON.parse(localStorage.getItem('aloha_trip_state') || 'null');
             const savedFlight = JSON.parse(localStorage.getItem('aloha_selected_flight') || 'null');
 
@@ -387,7 +388,6 @@
             document.getElementById('flightReturnInput').value = returnDate;
             document.getElementById('flightTravelersInput').value = String(travelers);
 
-            // 監聽輸入框變化 ➔ 即時同步日期與天數給 chatbot.html
             ['flightDestInput', 'flightDepartInput', 'flightReturnInput', 'flightTravelersInput'].forEach(id => {
                 document.getElementById(id).addEventListener('change', () => {
                     ensureValidDateOrder();
@@ -461,8 +461,8 @@
                             <div class="price-main">NT$ ${f.price.toLocaleString()} <small style="font-size:0.82rem; font-weight:normal;">/人</small></div>
                             <div class="price-sub">${travelers} 位旅客合計 NT$ ${totalPrice.toLocaleString()}</div>
                             <button type="button" class="btn-select-flight ${isChosen ? 'is-chosen' : ''}" onclick="selectFlightAndSync('${dest}', ${idx})">
-                                <i class="fas ${isChosen ? 'fa-check' : 'fa-sync-alt'}"></i>
-                                ${isChosen ? '已選用並同步' : '選用此航班並同步至行程'}
+                                <i class="fas ${isChosen ? 'fa-check' : 'fa-arrow-right'}"></i>
+                                選用並前往每日行程
                             </button>
                         </div>
                     </div>
@@ -472,6 +472,7 @@
             updateSyncSummaryBar(dest, departDate, returnDate, days, travelers);
         }
 
+        // 點擊「選用並前往每日行程」：寫入同步資料並直接跳轉至 chatbot.html 的「2. 每日行程與調整」
         function selectFlightAndSync(dest, idx) {
             const flights = getFlightsForDest(dest);
             const chosen = flights[idx];
@@ -495,10 +496,14 @@
             };
 
             localStorage.setItem('aloha_selected_flight', JSON.stringify(payload));
+            localStorage.setItem('aloha_open_tab', 'plan');
             renderFlightResults(false);
+
+            setTimeout(() => {
+                window.location.href = 'chatbot.html?tab=plan';
+            }, 180);
         }
 
-        // 若使用者在航班頁修改了日期、目的地或人數，也自動把最新參數同步給 chatbot.html
         function syncCurrentFlightSelectionToStorage() {
             const dest = document.getElementById('flightDestInput').value.trim() || '日本東京';
             const departDate = document.getElementById('flightDepartInput').value;
