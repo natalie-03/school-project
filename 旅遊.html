@@ -1228,11 +1228,11 @@
         <span id="toastText"></span>
     </div>
 
-    <!-- 直接引入你的 7.js 資料檔 -->
+    <!-- 直接引入 js 資料夾內的 7.js -->
     <script src="js/7.js"></script>
 
     <script>
-        // === 1. 目的地與地區自動辨識字典（解決 7.js 中「未知目的地」的問題） ===
+        // === 1. 目的地與地區自動辨識字典 ===
         const DESTINATION_RULES = [
             { name: '香港', region: 'asia', keywords: ['香港', '太平山', '中環', '旺角', '尖沙咀', '尖沙嘴', '銅鑼灣', '八達通', '香港迪士尼', '蘭桂坊', '叮叮車'] },
             { name: '日本大阪 / 京都', region: 'asia', keywords: ['大阪', '京都', '環球影城', '心齋橋', '難波', '梅田', '奈良', '勝尾寺', '神戶', '關西'] },
@@ -1255,49 +1255,57 @@
             { name: '澳洲 / 埃及 / 土耳其 / 肯亞', region: 'other', keywords: ['澳洲', '雪梨', '黃金海岸', '埃及', '土耳其', '肯亞'] }
         ];
 
-        const REGION_LABELS = {
-            all: '全部地區',
-            asia: '日韓港澳與東南亞',
-            domestic: '台灣國內',
-            europe: '歐洲長線',
-            americas: '美洲極光',
-            other: '紐澳與中東非'
-        };
+        // === 2. 自動偵測全域資料來源 ===
+        function detectRawData() {
+            if (typeof discussionData !== 'undefined' && Array.isArray(discussionData)) return discussionData;
+            const candidateNames = ['travelData', 'postsData', 'postData', 'posts', 'articles', 'forumData', 'data', 'list'];
+            for (const name of candidateNames) {
+                if (Array.isArray(window[name]) && window[name].length > 0) {
+                    return window[name];
+                }
+            }
+            return [];
+        }
 
-        // === 2. 解析與清洗 7.js 資料 ===
+        // === 3. 解析與清洗資料 ===
         function parseDiscussionData(rawList) {
             if (!Array.isArray(rawList)) return [];
             const seenTitles = new Set();
             const parsed = [];
 
-            rawList.forEach(item => {
-                const rawTitle = (item.title || '').trim();
+            rawList.forEach((item, index) => {
+                if (!item || typeof item !== 'object') return;
+
+                const rawTitle = String(
+                    item.title || item.subject || item.name || item.content || item.text || item.body || ''
+                ).trim();
+
                 if (!rawTitle || rawTitle === '無標題' || /^尋找旅伴\s*\d+$/.test(rawTitle)) return;
 
                 const lines = rawTitle.split('\n').map(l => l.trim()).filter(Boolean);
                 let headline = lines[0] === '精華文章' && lines[1] ? lines[1] : lines[0];
 
-                // 去除重複貼文（7.js 內有部分重覆抓到的文章）
                 const dedupKey = headline.slice(0, 28);
                 if (seenTitles.has(dedupKey)) return;
                 seenTitles.add(dedupKey);
 
-                // 擷取分類標籤
                 const catMatch = headline.match(/#(國外遊記|國內遊記|徵旅伴|請益|住宿開箱|黑特|其他)/);
-                const category = catMatch ? catMatch[1] : '其他';
+                const category = item.category || (catMatch ? catMatch[1] : '其他');
                 const isCompanion = category === '徵旅伴' || /徵旅伴|徵雪伴|徵潛友|徵飯友|徽友/.test(headline);
 
-                // 清理顯示標題
                 let cleanTitle = headline
                     .replace(/#(國外遊記|國內遊記|徵旅伴|請益|住宿開箱|黑特|其他)\s*/g, '')
                     .replace(/^[‖\s]+/, '')
                     .trim();
                 if (!cleanTitle) cleanTitle = headline;
 
-                // 擷取作者與發文時間（過濾 Dcard 單字頭像與「追蹤」字樣）
-                let author = '社群旅人';
-                let postTime = item.posted || '近期發布';
+                let author = item.author || '社群旅人';
+                let postTime = item.posted || item.date || item.time || '近期發布';
                 const bodyLines = [];
+
+                const extraBody = (item.title && (item.content || item.body || item.description))
+                    ? String(item.content || item.body || item.description).trim()
+                    : '';
 
                 for (let i = 1; i < lines.length; i++) {
                     const line = lines[i];
@@ -1314,10 +1322,9 @@
                     bodyLines.push(line);
                 }
 
-                const body = bodyLines.join('\n') || cleanTitle;
+                const body = extraBody || bodyLines.join('\n') || cleanTitle;
                 const fullText = `${headline} ${body}`;
 
-                // 智慧辨識目的地與區域
                 let destination = (item.destination && item.destination !== '未知目的地') ? item.destination : '探索世界';
                 let region = item.region || 'asia';
 
@@ -1329,7 +1336,6 @@
                     }
                 }
 
-                // 智慧辨識性別需求
                 let gender = item.gender || '不拘';
                 if (/限女|女生佳|只徵女生|男性勿擾|限定女生|徵1名女伴|女性友人/.test(fullText)) {
                     gender = '限女性';
@@ -1337,13 +1343,12 @@
                     gender = '限男性';
                 }
 
-                // 擷取所有 #Hashtag
                 const tags = (fullText.match(/#[\u4e00-\u9fa5A-Za-z0-9_]+/g) || [])
                     .map(t => t.replace('#', ''))
                     .filter(t => !['國外遊記', '國內遊記', '請益', '其他', '討論', '分享'].includes(t));
 
                 parsed.push({
-                    id: item.id,
+                    id: String(item.id ?? (index + 1)),
                     cleanTitle,
                     category,
                     isCompanion,
@@ -1362,11 +1367,10 @@
             return parsed;
         }
 
-        // === 3. 全域狀態管理 ===
-        const rawSource = (typeof discussionData !== 'undefined') ? discussionData : [];
-        const allPosts = parseDiscussionData(rawSource);
-        const guidePosts = allPosts.filter(p => !p.isCompanion);
-        const companionPosts = allPosts.filter(p => p.isCompanion);
+        // === 4. 全域狀態與資料載入 ===
+        let allPosts = [];
+        let guidePosts = [];
+        let companionPosts = [];
 
         let state = {
             searchQuery: '',
@@ -1385,16 +1389,95 @@
             { id: 'ask_ai', icon: 'fa-robot', name: 'AI 智囊團', desc: '將貼文帶入 AI 助手規劃行程' }
         ];
 
-        // === 4. 初始化渲染 ===
-        document.addEventListener('DOMContentLoaded', () => {
-            unlockStamp('first_visit', false);
+        function loadAndRenderData(rawArray) {
+            allPosts = parseDiscussionData(rawArray);
+            guidePosts = allPosts.filter(p => !p.isCompanion);
+            companionPosts = allPosts.filter(p => p.isCompanion);
+
             updateStats();
             renderGuides();
             renderCompanions();
             renderRanking();
             renderWordCloud();
+        }
+
+        function showManualImportBar() {
+            const container = document.getElementById('exploreContainer');
+            if (!container || document.getElementById('manualImportBox')) return;
+
+            const box = document.createElement('div');
+            box.id = 'manualImportBox';
+            box.style.cssText = 'background:#fff8eb; border:1.5px solid #B8977E; border-radius:10px; padding:16px 22px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;';
+            box.innerHTML = `
+                <div>
+                    <strong style="color:#1A3021;"><i class="fas fa-exclamation-triangle" style="color:#B8977E;"></i> 尚未自動讀取到 js/7.js 資料</strong>
+                    <p style="font-size:0.88rem; color:#4A634E; margin-top:4px;">請確認 <code>js/7.js</code> 路徑是否正確，或直接點右側按鈕手動選取 <code>7.js</code> 檔案匯入：</p>
+                </div>
+                <div>
+                    <input type="file" id="manualFileInput" accept=".js,.json,.txt" style="display:none;">
+                    <button type="button" class="btn-aloha-primary" onclick="document.getElementById('manualFileInput').click()">
+                        <i class="fas fa-file-upload"></i> 手動選擇 7.js 匯入
+                    </button>
+                </div>
+            `;
+            container.prepend(box);
+
+            document.getElementById('manualFileInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        const text = evt.target.result;
+                        const startIdx = text.indexOf('[');
+                        const endIdx = text.lastIndexOf(']');
+                        if (startIdx === -1 || endIdx === -1) throw new Error('檔案內找不到陣列資料 [...]');
+                        const arrayStr = text.slice(startIdx, endIdx + 1);
+                        let parsedArray;
+                        try {
+                            parsedArray = JSON.parse(arrayStr);
+                        } catch {
+                            parsedArray = (new Function('return ' + arrayStr))();
+                        }
+                        loadAndRenderData(parsedArray);
+                        box.remove();
+                        showToast(`✅ 成功手動匯入 ${allPosts.length} 筆旅遊資料！`);
+                    } catch (err) {
+                        alert('解析檔案失敗：' + err.message);
+                    }
+                };
+                reader.readAsText(file, 'UTF-8');
+            });
+        }
+
+        // === 5. 初始化渲染 ===
+        document.addEventListener('DOMContentLoaded', () => {
+            unlockStamp('first_visit', false);
             bindEvents();
             restoreUserSession();
+
+            const initialRaw = detectRawData();
+            if (initialRaw.length > 0) {
+                loadAndRenderData(initialRaw);
+            } else {
+                fetch('js/7.js')
+                    .then(res => res.text())
+                    .then(text => {
+                        const startIdx = text.indexOf('[');
+                        const endIdx = text.lastIndexOf(']');
+                        if (startIdx !== -1 && endIdx !== -1) {
+                            const arr = (new Function('return ' + text.slice(startIdx, endIdx + 1)))();
+                            loadAndRenderData(arr);
+                        } else {
+                            loadAndRenderData([]);
+                            showManualImportBar();
+                        }
+                    })
+                    .catch(() => {
+                        loadAndRenderData([]);
+                        showManualImportBar();
+                    });
+            }
         });
 
         function updateStats() {
@@ -1423,12 +1506,12 @@
             document.getElementById('badgeGuide').textContent = `共 ${filtered.length} 篇`;
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--sage-green);">找不到符合條件的攻略文章，試試清除篩選條件吧！</div>`;
+                listEl.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--sage-green);">目前沒有符合條件的攻略文章。</div>`;
                 return;
             }
 
             listEl.innerHTML = filtered.map(post => `
-                <div class="list-item" onclick="openPostDetail(${post.id})">
+                <div class="list-item" onclick="openPostDetail('${escapeHtml(post.id)}')">
                     <div class="item-header-row">
                         <div class="item-title">${escapeHtml(post.cleanTitle)}</div>
                         <span class="item-pill">${escapeHtml(post.destination)}</span>
@@ -1453,12 +1536,12 @@
             document.getElementById('badgeCompanion').textContent = `${filtered.length} 組徵集中`;
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--sage-green);">此地區目前沒有符合條件的旅伴招募，歡迎切換其他地區看看！</div>`;
+                listEl.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--sage-green);">此地區目前沒有符合條件的旅伴招募。</div>`;
                 return;
             }
 
             listEl.innerHTML = filtered.map(post => `
-                <div class="list-item" onclick="openPostDetail(${post.id})">
+                <div class="list-item" onclick="openPostDetail('${escapeHtml(post.id)}')">
                     <div class="item-header-row">
                         <div class="item-title">${escapeHtml(post.cleanTitle)}</div>
                         <span class="item-pill">${escapeHtml(post.status)} · ${escapeHtml(post.gender)}</span>
@@ -1486,6 +1569,11 @@
                 .slice(0, 8);
 
             const rankEl = document.getElementById('rankingList');
+            if (sorted.length === 0) {
+                rankEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--sage-green);">載入資料後將自動統計排行</div>`;
+                return;
+            }
+
             rankEl.innerHTML = sorted.map(([dest, count], idx) => `
                 <div class="rank-item" onclick="applyQuickFilter('${escapeHtml(dest.split(' ')[0])}')">
                     <div class="rank-left">
@@ -1507,7 +1595,6 @@
                 });
             });
 
-            // 補充熱門旅遊關鍵字確保文字雲豐富
             const defaultKeywords = ['東京', '大阪', '北海道', '香港', '富國島', '胡志明', '峴港', '釜山', '濟州島', '獨旅', '滑雪', '蜜月', '極光', '司馬庫斯', '迪士尼'];
             defaultKeywords.forEach(kw => {
                 if (!tagCounts[kw]) tagCounts[kw] = 1;
@@ -1525,14 +1612,12 @@
             }).join('');
         }
 
-        // === 5. 互動篩選與彈窗邏輯 ===
+        // === 6. 互動篩選與彈窗邏輯 ===
         function bindEvents() {
-            // 導覽列滾動陰影
             window.addEventListener('scroll', () => {
                 document.getElementById('mainNavbar').classList.toggle('scrolled', window.scrollY > 30);
             });
 
-            // 搜尋框即時輸入與 Enter
             const searchInput = document.getElementById('searchInput');
             searchInput.addEventListener('input', () => {
                 state.searchQuery = searchInput.value;
@@ -1543,7 +1628,6 @@
                 if (e.key === 'Enter') triggerSearch();
             });
 
-            // 攻略分類分頁
             document.querySelectorAll('#guideCategoryTabs .tab').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('#guideCategoryTabs .tab').forEach(b => b.classList.remove('active'));
@@ -1553,7 +1637,6 @@
                 });
             });
 
-            // 旅伴地區分頁
             document.querySelectorAll('#regionTabs .tab').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('#regionTabs .tab').forEach(b => b.classList.remove('active'));
@@ -1563,7 +1646,6 @@
                 });
             });
 
-            // 登入按鈕
             document.getElementById('openAuthBtn').addEventListener('click', () => openModal('authModal'));
             document.getElementById('userProfileMenu').addEventListener('click', () => {
                 document.getElementById('userDropdown').classList.toggle('active');
@@ -1575,13 +1657,18 @@
                 document.getElementById('openAuthBtn').style.display = 'flex';
                 showToast('已安全登出帳號');
             });
+
+            // 點擊 Modal 外部遮罩自動關閉
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) overlay.classList.remove('active');
+                });
+            });
         }
 
         function triggerSearch() {
             state.searchQuery = document.getElementById('searchInput').value;
-            if (state.searchQuery.trim()) {
-                unlockStamp('use_search');
-            }
+            if (state.searchQuery.trim()) unlockStamp('use_search');
             refreshAllLists();
             scrollToCard('exploreContainer');
         }
@@ -1632,7 +1719,7 @@
         }
 
         function openPostDetail(postId) {
-            const post = allPosts.find(p => p.id === postId);
+            const post = allPosts.find(p => String(p.id) === String(postId));
             if (!post) return;
 
             if (post.isCompanion) {
@@ -1669,14 +1756,16 @@
         }
 
         function spinDestinationGacha() {
-            if (allPosts.length === 0) return;
+            if (allPosts.length === 0) {
+                showToast('請先確認 js/7.js 資料已匯入！');
+                return;
+            }
             unlockStamp('spin_gacha');
             const randomPost = allPosts[Math.floor(Math.random() * allPosts.length)];
             showToast(`🎲 命運盲盒為你抽中：【${randomPost.destination}】`);
             openPostDetail(randomPost.id);
         }
 
-        // === 6. 護照印章與會員模擬 ===
         function unlockStamp(stampId, notify = true) {
             if (!state.stamps.includes(stampId)) {
                 state.stamps.push(stampId);
